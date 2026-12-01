@@ -3,14 +3,28 @@
 <html lang="en">
 <!-- SCARDOZO Natru R2 — source: PortafolioFisioNatalia.zip (V3, verified); restores R1. -->
 <head>
-<!-- SCARDOZO PROGRAMMING — V15 / R2 global integration. Source: latest user-provided R2 files. -->
+<!-- SCARDOZO PROGRAMMING — Natru V15.1 / Performance optimization. -->
 <meta charset="utf-8"/>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  root.classList.add('natru-js');
+  try {
+    const saved = ['language', 'scardozo_case_lang']
+      .map(k => localStorage.getItem(k))
+      .find(v => v === 'en' || v === 'es');
+    if (saved) root.lang = saved;
+  } catch {}
+})();
+</script>
+
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Natru la Fisio — Branding, UX/UI &amp; Frontend | SCARDOZO PROGRAMMING</title>
 <meta content="Natru la Fisio case study: brand identity, frontend development, accessible navigation and responsive web design for Natalia’s professional physiotherapy portfolio." data-i18n-content="metaDescription" name="description"/>
 <meta content="#050a1a" name="theme-color"/>
 <link href="../../Picture/SCARDOZO_avatar_web_128.png" rel="icon" type="image/png"/>
-<link as="image" href="assets/caso-estudio/natru-banner-retrato-natalia.webp" rel="preload" type="image/webp"/>
+<link rel="preload" as="image" type="image/webp" imagesrcset="assets/caso-estudio/natru-banner-retrato-natalia-480.webp 480w, assets/caso-estudio/natru-banner-retrato-natalia-960.webp 960w, assets/caso-estudio/natru-banner-retrato-natalia-1280.webp 1280w, assets/caso-estudio/natru-banner-retrato-natalia.webp 1642w" imagesizes="(max-width: 540px) calc(100vw - 58px), (max-width: 980px) min(774px, calc(94vw - 26px)), 520px"/>
 <link href="https://scardozoprogramming.github.io/Websites/PortafolioFisioNatalia/portafolionatalia.html" rel="canonical"/><meta content="article" property="og:type"/><meta content="Natru la Fisio — Branding, UX/UI &amp; Frontend | SCARDOZO PROGRAMMING" data-i18n-content="metaTitle" property="og:title"/><meta content="Natru la Fisio case study: brand identity, frontend development, accessible navigation and responsive web design for Natalia’s professional physiotherapy portfolio." data-i18n-content="metaDescription" property="og:description"/><meta content="https://scardozoprogramming.github.io/Websites/PortafolioFisioNatalia/portafolionatalia.html" property="og:url"/><meta content="https://scardozoprogramming.github.io/Websites/PortafolioFisioNatalia/assets/caso-estudio/natru-banner-retrato-natalia.webp" property="og:image"/><meta content="en_US" property="og:locale"/><meta content="es_ES" property="og:locale:alternate"/><meta content="summary_large_image" name="twitter:card"/><meta content="Natru la Fisio — Branding, UX/UI &amp; Frontend | SCARDOZO PROGRAMMING" data-i18n-content="metaTitle" name="twitter:title"/><meta content="Natru la Fisio case study: brand identity, frontend development, accessible navigation and responsive web design for Natalia’s professional physiotherapy portfolio." data-i18n-content="metaDescription" name="twitter:description"/><meta content="https://scardozoprogramming.github.io/Websites/PortafolioFisioNatalia/assets/caso-estudio/natru-banner-retrato-natalia.webp" name="twitter:image"/><style>
 :root { color-scheme: dark; --bg:#050a1a; --surface:#10192c; --text:#edf5ff;
       --muted:#b7c8dc; --cyan:#38ddf8; --violet:#ba9aff;
@@ -118,40 +132,75 @@ main:focus-visible, main [tabindex="-1"]:focus-visible { outline:3px solid var(-
 .footer-logo {aspect-ratio:1024 / 341;}
 #dialogLoading,#dialogError {padding:20px;text-align:center;}
 .demo-window[data-mode=mobile] {width:min(100%,392px);}
+
+/* Natru V15.1 - visual stability */
+html[lang="es"] [data-natru-locale="en"],
+html:not([lang="es"]) [data-natru-locale="es"] {
+  display: none !important;
+}
+
+html.natru-js #langToggle[hidden] {
+  display: inline-flex !important;
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.natru-js #motionToggle[hidden] {
+    display: inline-flex !important;
+    visibility: hidden;
+  }
+}
+
+.footer a {
+  width: min(100%, 510px);
+}
+
+.footer-logo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1024 / 341;
+}
+
+@media (max-width: 760px) {
+  .footer a {
+    width: min(100%, 340px);
+  }
+}
+
 </style></head>
 <body><canvas aria-hidden="true" id="binaryCanvas"></canvas>
-<a class="skip" data-i18n="skip" href="#main">Skip to main content</a>
+<a class="skip" data-i18n="skip" href="#main"><span data-natru-locale="en" lang="en">Skip to main content</span><span data-natru-locale="es" lang="es">Saltar al contenido principal</span></a>
 <header class="site-header">
 <div class="container header-inner">
 <a aria-label="SCARDOZO PROGRAMMING — back to projects" class="brand" data-i18n-aria="brandAria" href="../../index.html#projects">
-<img alt="" height="128" src="../../Picture/SCARDOZO_avatar_con_detalles_transparente.png" srcset="../../Picture/SCARDOZO_avatar_web_128.png" decoding="async" width="128"/>
+<img alt="" height="128" src="../../Picture/SCARDOZO_avatar_con_detalles_transparente.png" srcset="../../Picture/SCARDOZO_avatar_web_64.webp 64w, ../../Picture/SCARDOZO_avatar_web_128.webp 128w" sizes="(max-width:760px) 39px, 52px" decoding="async" width="128"/>
 <span>
 <strong>SCARDOZO PROGRAMMING</strong>
 <small>Santiago Cardozo Botero</small>
 </span>
 </a>
 <nav aria-label="Case study navigation" class="header-actions" data-i18n-aria="navAria">
-<a class="button ghost" data-i18n="backProjects" href="../../index.html#projects">Back to projects</a>
-<a data-i18n="navTechnical" href="#technical">Technical</a><a data-i18n="navIdentity" href="#identity">Brand identity</a><a data-i18n="navDemo" href="#demo">Demo</a><button aria-label="Cambiar idioma a español" class="button" hidden="" id="langToggle" lang="es" type="button">Español</button>
+<a class="button ghost" data-i18n="backProjects" href="../../index.html#projects"><span data-natru-locale="en" lang="en">Back to projects</span><span data-natru-locale="es" lang="es">Volver a proyectos</span></a>
+<a data-i18n="navTechnical" href="#technical"><span data-natru-locale="en" lang="en">Technical</span><span data-natru-locale="es" lang="es">Desarrollo</span></a><a data-i18n="navIdentity" href="#identity"><span data-natru-locale="en" lang="en">Brand identity</span><span data-natru-locale="es" lang="es">Identidad visual</span></a><a data-i18n="navDemo" href="#demo"><span data-natru-locale="en" lang="en">Demo</span><span data-natru-locale="es" lang="es">Demo</span></a><button aria-label="Cambiar idioma a español" class="button" hidden="" id="langToggle" lang="es" type="button"><span data-natru-locale="en" lang="es">Español</span><span data-natru-locale="es" lang="en">English</span></button>
 </nav>
 </div>
 </header>
 <main class="container" id="main" tabindex="-1">
 <section aria-labelledby="page-title" class="hero">
 <div class="panel hero-copy">
-<p class="eyebrow" data-i18n="heroEyebrow">CASE STUDY · BRANDING + FRONTEND</p>
-<h1 id="page-title">Natru la Fisio</h1><p class="hero-subtitle" data-i18n="heroSubtitle">Brand identity, UX/UI and frontend development</p>
-<p class="lead" data-i18n="heroIntro">I designed the brand identity and built a professional portfolio website for Leydy Natalia Parra Hernández, organizing her clinical experience into a clear, accessible structure.</p>
+<p class="eyebrow" data-i18n="heroEyebrow"><span data-natru-locale="en" lang="en">CASE STUDY · BRANDING + FRONTEND</span><span data-natru-locale="es" lang="es">CASO DE ESTUDIO · BRANDING + FRONTEND</span></p>
+<h1 id="page-title">Natru la Fisio</h1><p class="hero-subtitle" data-i18n="heroSubtitle"><span data-natru-locale="en" lang="en">Brand identity, UX/UI and frontend development</span><span data-natru-locale="es" lang="es">Identidad de marca, UX/UI y desarrollo frontend</span></p>
+<p class="lead" data-i18n="heroIntro"><span data-natru-locale="en" lang="en">I designed the brand identity and built a professional portfolio website for Leydy Natalia Parra Hernández, organizing her clinical experience into a clear, accessible structure.</span><span data-natru-locale="es" lang="es">Diseñé la identidad de marca y desarrollé un portafolio profesional para Leydy Natalia Parra Hernández, organizando su trayectoria clínica en una estructura clara y accesible.</span></p>
 <div class="actions">
-<a class="button primary" data-i18n="openLive" href="index.html" rel="noopener noreferrer" target="_blank">Explore the website ↗</a>
-<a class="button ghost" data-i18n="seeCode" href="#technical">Technical work</a>
-<a class="button ghost" data-i18n="seeDemo" href="#demo">Responsive demo</a>
+<a class="button primary" data-i18n="openLive" href="index.html" rel="noopener noreferrer" target="_blank"><span data-natru-locale="en" lang="en">Explore the website ↗</span><span data-natru-locale="es" lang="es">Explorar la web ↗</span></a>
+<a class="button ghost" data-i18n="seeCode" href="#technical"><span data-natru-locale="en" lang="en">Technical work</span><span data-natru-locale="es" lang="es">Desarrollo técnico</span></a>
+<a class="button ghost" data-i18n="seeDemo" href="#demo"><span data-natru-locale="en" lang="en">Responsive demo</span><span data-natru-locale="es" lang="es">Demo responsive</span></a>
 </div>
-<div aria-label="Project disciplines" class="tags" data-i18n-aria="disciplinesAria" role="group"><span class="tag">HTML · CSS · JavaScript</span><span class="tag" data-i18n="brandTag">Brand identity</span><span class="tag" data-i18n="uxTag">UX/UI</span><span class="tag" data-i18n="responsiveTag">Responsive</span></div>
-<button class="motion-control" data-paused="false" hidden="" id="motionToggle" type="button"><span data-i18n="motionLabel">Pause background animation</span></button></div>
+<div aria-label="Project disciplines" class="tags" data-i18n-aria="disciplinesAria" role="group"><span class="tag">HTML · CSS · JavaScript</span><span class="tag" data-i18n="brandTag"><span data-natru-locale="en" lang="en">Brand identity</span><span data-natru-locale="es" lang="es">Identidad de marca</span></span><span class="tag" data-i18n="uxTag"><span data-natru-locale="en" lang="en">UX/UI</span><span data-natru-locale="es" lang="es">UX/UI</span></span><span class="tag" data-i18n="responsiveTag"><span data-natru-locale="en" lang="en">Responsive</span><span data-natru-locale="es" lang="es">Responsive</span></span></div>
+<button class="motion-control" data-paused="false" hidden="" id="motionToggle" type="button"><span data-i18n="motionLabel"><span data-natru-locale="en" lang="en">Pause background animation</span><span data-natru-locale="es" lang="es">Pausar animación del fondo</span></span></button></div>
 <figure class="panel hero-image">
-<div class="media shot"><img alt="Original Natru la Fisio hero design with Natalia’s professional portrait" data-i18n-alt="assetAlt0" decoding="async" fetchpriority="high" height="958" src="assets/caso-estudio/natru-banner-retrato-natalia.webp" width="1642"/></div>
-<figcaption class="caption"><span data-i18n="bannerCaption">Original hero composition with the Natru la Fisio identity and a professional portrait of Natalia.</span><a aria-label="Enlarge artwork: Original Natru la Fisio hero design with Natalia’s professional portrait" class="button ghost zoom-link" data-asset-alt="assetAlt0" data-i18n="zoom" data-i18n-aria="zoomAsset0" href="assets/caso-estudio/natru-banner-retrato-natalia.webp">Enlarge artwork</a></figcaption>
+<div class="media shot"><img alt="Original Natru la Fisio hero design with Natalia’s professional portrait" data-i18n-alt="assetAlt0" decoding="async" fetchpriority="high" height="958" src="assets/caso-estudio/natru-banner-retrato-natalia.webp" srcset="assets/caso-estudio/natru-banner-retrato-natalia-480.webp 480w, assets/caso-estudio/natru-banner-retrato-natalia-960.webp 960w, assets/caso-estudio/natru-banner-retrato-natalia-1280.webp 1280w, assets/caso-estudio/natru-banner-retrato-natalia.webp 1642w" sizes="(max-width: 540px) calc(100vw - 58px), (max-width: 980px) min(774px, calc(94vw - 26px)), 520px" width="1642"/></div>
+<figcaption class="caption"><span data-i18n="bannerCaption"><span data-natru-locale="en" lang="en">Original hero composition with the Natru la Fisio identity and a professional portrait of Natalia.</span><span data-natru-locale="es" lang="es">Diseño original de cabecera con la identidad de Natru la Fisio y la fotografía profesional de Natalia.</span></span><a aria-label="Enlarge artwork: Original Natru la Fisio hero design with Natalia’s professional portrait" class="button ghost zoom-link" data-asset-alt="assetAlt0" data-i18n="zoom" data-i18n-aria="zoomAsset0" href="assets/caso-estudio/natru-banner-retrato-natalia.webp"><span data-natru-locale="en" lang="en">Enlarge artwork</span><span data-natru-locale="es" lang="es">Ampliar material gráfico</span></a></figcaption>
 </figure>
 </section>
 <div aria-label="Project facts" class="fact-grid" data-i18n-aria="factsAria" role="group">
@@ -180,8 +229,8 @@ main:focus-visible, main [tabindex="-1"]:focus-visible { outline:3px solid var(-
 <div class="section-heading"><p class="eyebrow" data-i18n="brandLabel">03 / VISUAL IDENTITY</p><h2 data-i18n="brandTitle" id="identity-title">Branding is part of the work too</h2><p data-i18n="brandIntro">A focused set of original assets: wordmark variants, color choices and typography that tie the website together. This is not a gallery of every variation.</p></div>
 <div class="brandgrid">
 <div class="logo-board">
-<figure class="brand-figure"><div class="media logo-media light"><img alt="Original Natru la Fisio horizontal wordmark in plum, rose and sage" data-i18n-alt="assetAlt1" decoding="async" height="457" loading="lazy" src="assets/caso-estudio/natru-logo-horizontal.webp" width="2048"/></div><figcaption class="figlabel"><span data-i18n="brandLogo">Original wordmark</span><a aria-label="Enlarge artwork: Original Natru la Fisio horizontal wordmark in plum, rose and sage" class="button ghost zoom-link" data-asset-alt="assetAlt1" data-i18n="zoom" data-i18n-aria="zoomAsset1" href="assets/caso-estudio/natru-logo-horizontal.webp">Enlarge artwork</a></figcaption></figure>
-<figure class="brand-figure"><div class="media logo-media dark"><img alt="White monochrome Natru la Fisio wordmark" data-i18n-alt="assetAlt2" decoding="async" height="1025" loading="lazy" src="assets/caso-estudio/natru-monocromo-blanco.webp" width="1532"/></div><figcaption class="figlabel"><span data-i18n="brandMono">Monochrome variant</span><a aria-label="Enlarge artwork: White monochrome Natru la Fisio wordmark" class="button ghost zoom-link" data-asset-alt="assetAlt2" data-i18n="zoom" data-i18n-aria="zoomAsset2" href="assets/caso-estudio/natru-monocromo-blanco.webp">Enlarge artwork</a></figcaption></figure>
+<figure class="brand-figure"><div class="media logo-media light"><img alt="Original Natru la Fisio horizontal wordmark in plum, rose and sage" data-i18n-alt="assetAlt1" decoding="async" height="457" loading="lazy" src="assets/caso-estudio/natru-logo-horizontal.webp" srcset="assets/caso-estudio/natru-logo-horizontal-320.webp 320w, assets/caso-estudio/natru-logo-horizontal-640.webp 640w, assets/caso-estudio/natru-logo-horizontal-960.webp 960w, assets/caso-estudio/natru-logo-horizontal.webp 2048w" sizes="auto, (max-width: 760px) calc(100vw - 92px), 500px" width="2048"/></div><figcaption class="figlabel"><span data-i18n="brandLogo">Original wordmark</span><a aria-label="Enlarge artwork: Original Natru la Fisio horizontal wordmark in plum, rose and sage" class="button ghost zoom-link" data-asset-alt="assetAlt1" data-i18n="zoom" data-i18n-aria="zoomAsset1" href="assets/caso-estudio/natru-logo-horizontal.webp">Enlarge artwork</a></figcaption></figure>
+<figure class="brand-figure"><div class="media logo-media dark"><img alt="White monochrome Natru la Fisio wordmark" data-i18n-alt="assetAlt2" decoding="async" height="1025" loading="lazy" src="assets/caso-estudio/natru-monocromo-blanco.webp" srcset="assets/caso-estudio/natru-monocromo-blanco-400.webp 400w, assets/caso-estudio/natru-monocromo-blanco-800.webp 800w, assets/caso-estudio/natru-monocromo-blanco.webp 1532w" sizes="auto, (max-width: 760px) calc(100vw - 92px), 500px" width="1532"/></div><figcaption class="figlabel"><span data-i18n="brandMono">Monochrome variant</span><a aria-label="Enlarge artwork: White monochrome Natru la Fisio wordmark" class="button ghost zoom-link" data-asset-alt="assetAlt2" data-i18n="zoom" data-i18n-aria="zoomAsset2" href="assets/caso-estudio/natru-monocromo-blanco.webp">Enlarge artwork</a></figcaption></figure>
 </div>
 <div class="brand-explain">
 <h3 data-i18n="visualSystem">A system, not isolated elements</h3>
@@ -213,7 +262,7 @@ main:focus-visible, main [tabindex="-1"]:focus-visible { outline:3px solid var(-
 <div class="demo-topbar"><span aria-hidden="true" class="demo-dots"><i></i><i></i><i></i></span><span>scardozoprogramming.github.io / Natru la Fisio</span></div>
 <div class="demo-screen">
 <div class="demo-placeholder" id="demoPlaceholder">
-<div class="media demo-media"><img alt="Original brand composition used as the project thumbnail" data-i18n-alt="assetAlt3" height="597" loading="lazy" src="assets/caso-estudio/natru-miniatura-portafolio.webp" width="1024"/></div>
+<div class="media demo-media"><img alt="Original brand composition used as the project thumbnail" data-i18n-alt="assetAlt3" height="597" loading="lazy" src="assets/caso-estudio/natru-miniatura-portafolio.webp" srcset="assets/caso-estudio/natru-miniatura-portafolio-400.webp 400w, assets/caso-estudio/natru-miniatura-portafolio-800.webp 800w, assets/caso-estudio/natru-miniatura-portafolio.webp 1024w" sizes="auto, (max-width: 760px) calc(100vw - 84px), 760px" width="1024"/></div>
 <p data-i18n="previewNote">Original project presentation artwork, not a browser screenshot. Load the live website using the interactive preview.</p>
 <button class="button primary" data-i18n="loadDemo" hidden="" id="demoLoad" type="button">Load interactive website</button>
 <a aria-label="Enlarge artwork: Original brand composition used as the project thumbnail" class="button ghost zoom-link" data-asset-alt="assetAlt3" data-i18n="zoom" data-i18n-aria="zoomAsset3" href="assets/caso-estudio/natru-miniatura-portafolio.webp">Enlarge artwork</a></div>
