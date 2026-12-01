@@ -1,289 +1,616 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="title">LOBSTAR! | Game Programmer Portfolio Project</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="LOBSTAR! Unity arcade action case study: gameplay, UI, feedback and Florida GameFest 2025 recognition." data-i18n-content="meta_description" name="description"/>
+<title data-i18n="title">LOBSTAR! — Game Programming | SCARDOZO PROGRAMMING</title><meta content="#050a1a" name="theme-color"/><link href="../../Picture/SCARDOZO_avatar_con_detalles_transparente.png" rel="icon" type="image/png"/><link href="https://scardozoprogramming.github.io/Videogames/Lobstar/lobstar.html" rel="canonical"/><meta content="article" property="og:type"/><meta content="https://scardozoprogramming.github.io/Videogames/Lobstar/lobstar.html" property="og:url"/><meta content="LOBSTAR! — Game Programming | SCARDOZO PROGRAMMING" data-i18n-content="title" property="og:title"/><meta content="LOBSTAR! Unity arcade action case study: gameplay, UI, feedback and Florida GameFest 2025 recognition." data-i18n-content="meta_description" property="og:description"/><meta content="https://scardozoprogramming.github.io/Videogames/Lobstar/lobstar-poster.PNG" property="og:image"/><meta content="en_US" property="og:locale"/><meta content="es_ES" property="og:locale:alternate"/><meta content="summary_large_image" name="twitter:card"/><meta content="LOBSTAR! — Game Programming | SCARDOZO PROGRAMMING" data-i18n-content="title" name="twitter:title"/><meta content="LOBSTAR! Unity arcade action case study: gameplay, UI, feedback and Florida GameFest 2025 recognition." data-i18n-content="meta_description" name="twitter:description"/><meta content="https://scardozoprogramming.github.io/Videogames/Lobstar/lobstar-poster.PNG" name="twitter:image"/><style>
+:root { color-scheme: dark; --bg:#050a1a; --surface:#10192c; --text:#edf5ff;
+      --muted:#b7c8dc; --cyan:#38ddf8; --violet:#ba9aff; 
+      --line:#30405c; --max:1180px; --radius:18px; --focus:#ffe09a; --nav-offset:110px; }
+*,*::before,*::after { box-sizing:border-box }
+html { scroll-behavior:smooth;scroll-padding-top:var(--nav-offset) }
+body { margin:0;min-width:0;color:var(--text);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 10% 0%,#102d44 0,transparent 38%),radial-gradient(ellipse at 95% 70%,#1f1639 0,transparent 44%),var(--bg) }
+a { color:inherit;text-decoration:none }
+button { font:inherit;color:inherit;cursor:pointer }
+img { display:block;max-width:100% }
+h1,h2,h3,p,figure { margin:0 }
+p { color:var(--muted);overflow-wrap:anywhere }
+h1,h2,h3 { line-height:1.2;text-wrap:balance;overflow-wrap:anywhere }
+h1 { font-size:clamp(2.1rem,4vw,3.3rem);letter-spacing:-.045em;text-wrap:wrap }
+h2 { font-size:clamp(1.65rem,3vw,2.4rem);letter-spacing:-.025em }
+h3 { font-size:1.18rem }
+:focus-visible { outline:3px solid var(--focus);outline-offset:4px }
+[hidden] { display:none!important }
+.skip { position:fixed;top:.5rem;left:.5rem;transform:translateY(-150%);z-index:100;padding:.8rem;background:var(--surface);border:2px solid var(--focus);border-radius:8px }
+.skip:focus { transform:none }
+.container { width:min(100%,var(--max));margin-inline:auto;padding-inline:clamp(16px,3vw,32px) }
+.site-header { position:sticky;top:10px;z-index:5;width:calc(min(100%,var(--max)) - 2 * clamp(16px,3vw,32px));margin:20px auto 0;border:1px solid var(--line);border-radius:var(--radius);background:rgba(8,15,32,.97);box-shadow:0 12px 32px #0005 }
+.header-inner { display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px }
+.brand { display:flex;align-items:center;gap:10px;min-width:0;border-radius:8px }
+.brand img { width:52px;height:52px;object-fit:contain;flex:none }
+.brand strong { display:block;font-size:.92rem;line-height:1.25;letter-spacing:.035em }
+.brand small { display:block;font-size:.78rem;color:var(--muted) }
+.brand:hover strong { color:var(--violet) }
+.header-actions,.actions,.tags { display:flex;align-items:center;flex-wrap:wrap;gap:9px }
+.header-actions { gap:4px;justify-content:flex-end }
+.header-actions a { padding:8px 10px;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;color:var(--muted);font-size:.92rem;font-weight:650 }
+.header-actions a:hover,.header-actions a[aria-current="location"] { background:#1b2b44;color:var(--violet) }
+.header-actions a[aria-current="location"] { box-shadow:inset 0 -2px 0 var(--violet) }
+.button { display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:10px 16px;border:1px solid #536781;border-radius:10px;background:#172238;color:var(--text);font-size:.95rem;font-weight:650;line-height:1.4;transition:background .18s,border-color .18s }
+.button:hover { background:#223451;border-color:var(--violet) }
+.button.primary { background:var(--violet);border-color:var(--violet);color:#140a2b }
+.button.primary:hover { background:#ded0ff }
+.button.ghost { background:transparent }
+.button.ghost:hover { background:#223451 }
+.eyebrow { font-size:.82rem;font-weight:750;text-transform:uppercase;letter-spacing:.13em;color:var(--violet);margin-bottom:12px }
+.hero { display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:center;padding-top:clamp(32px,5vw,56px) }
+.hero-copy { min-width:0;padding:clamp(18px,2.6vw,28px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start }
+.hero-copy .lead { font-size:1.04rem;max-width:56ch;margin-top:12px }
+.hero-copy .actions { margin-top:16px }
+.tags { margin-top:16px;gap:8px }
+.tag { border:1px solid var(--line);border-radius:6px;padding:4px 10px;color:var(--text);background:#111b30;font-size:.84rem }
+.panel { background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden }
+.hero-image { align-self:center;display:flex;flex-direction:column;justify-content:center;padding:12px;box-shadow:0 18px 50px #0006;min-width:0 }
+.hero-image .shot { border-radius:11px;width:100%;flex:none }
+.hero-image figcaption { padding:10px 4px 2px;font-size:.84rem;color:var(--muted) }
+.section { margin-top:clamp(44px,6vw,72px) }
+.section-heading { margin-bottom:20px }
+.section-heading p:not(.eyebrow) { margin-top:12px;max-width:78ch }
+.micro { font-size:.8rem;font-weight:750;letter-spacing:.07em;color:var(--violet);text-transform:uppercase }
+.media { position:relative;display:grid;place-items:center;aspect-ratio:16/9;min-width:0;background:radial-gradient(ellipse at center,#1b2840,#080e1c 78%);overflow:hidden }
+.media img { position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center }
+.media-fallback { padding:16px;text-align:center;color:var(--muted);font-size:.9rem }
+.note { margin-top:16px;padding-left:14px;border-left:3px solid var(--violet);font-size:.88rem;color:var(--muted) }
+.footer { margin:clamp(44px,6vw,72px) auto 0;text-align:center }
+.footer .container { padding-block:32px 18px;border-top:1px solid var(--line);padding-inline:0 }
+.footer-logo { width:min(100%,510px);height:auto;max-height:220px;object-fit:contain;margin:0 auto 16px }
+.footer p { font-size:.87rem }
+.footer-fallback { font-weight:750;letter-spacing:.06em;margin-bottom:16px }
+#binaryCanvas { position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.36 }
+main.container,.footer { position:relative;z-index:1 }
+.motion-control { display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:12px;padding:5px 0;border:0;background:transparent;color:var(--muted);font-size:.84rem;text-align:left;text-decoration:underline;text-underline-offset:3px }
+.motion-control:hover { color:var(--violet) }
+.motion-control::before { content:"";width:8px;height:8px;border-radius:50%;border:1px solid currentColor;flex:none }
+.header-actions a.button { border-color:transparent;background:transparent }
+.header-actions a.button:hover { background:#1b2b44 }
+.hero-subtitle { font-size:clamp(1.1rem,2.1vw,1.5rem);color:var(--violet);font-weight:650;margin-top:8px;line-height:1.35 }
+.hero-copy .motion-control { align-self:flex-start }
 
-  <meta name="description" data-i18n-content="meta_description" content="Unity arcade action game portfolio project.">
-  <meta property="og:title" content="LOBSTAR!">
-  <meta property="og:description" content="Unity arcade action game portfolio project by Santiago Cardozo Botero.">
-  <meta property="og:image" content="lobstar-poster.PNG">
-  <meta property="og:type" content="website">
+/* LOBSTAR! V3 — portfolio V12 / Game Programming. */
+.fact-grid,.grid,.overview-facts,.project-nav{display:grid;gap:16px;min-width:0}.fact-grid,.grid-3,.project-nav{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}.overview-facts{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}.fact-grid{margin-top:24px}.card,.fact{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;overflow-wrap:anywhere}.fact{border-top:3px solid var(--violet)}.fact strong{display:block;color:var(--violet);font-size:clamp(1.2rem,2.4vw,1.8rem);line-height:1.3}.fact span,.overview-fact span{display:block;color:var(--muted);font-size:.92rem;margin-top:8px}.overview-fact strong{display:block;color:var(--violet);font-size:.92rem}.section>.muted{margin-top:12px;max-width:78ch}.section>.grid,.section>.overview-facts{margin-top:20px}.card h3{margin-bottom:10px}.contribution>span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:#0b1425;color:var(--violet);font-weight:750;margin-bottom:12px}.card ul{margin:0;padding-left:1.15rem;color:var(--muted)}.card li+li{margin-top:8px}.award-card{border-top:3px solid var(--violet)}.hero-image .shot{aspect-ratio:auto;min-height:180px;display:flex;align-items:center;justify-content:center}.hero-image .shot img{position:static;width:auto;height:auto;max-width:100%;max-height:min(520px,65vh);object-fit:contain}.hero-image figcaption{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.zoom-link{font-size:.88rem}.video-shell{margin-top:20px;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#080e1c}.video-shell video{display:block;width:100%;height:auto;max-height:72vh;aspect-ratio:16/9;object-fit:contain;background:#080e1c}.video-actions{margin-top:12px}.media-caption{margin-top:12px}.doc-panel{padding:clamp(20px,4vw,32px);border-top:3px solid var(--violet)}.doc-panel p{margin:12px 0 18px}.tools-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.tool{text-align:center;display:flex;align-items:center;flex-direction:column;gap:8px}.tool .tool-media{width:72px;height:64px;display:grid;place-items:center}.tool img{max-width:100%;max-height:64px;object-fit:contain}.tool small{font-size:.8rem;color:var(--muted)}.project-nav{align-items:stretch}.project-link{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);min-width:0;overflow-wrap:anywhere}.project-link:hover{border-color:var(--violet)}.project-link.current{border-color:var(--violet);background:#171c35}.project-link .media{aspect-ratio:16/10;border-radius:8px}.project-link strong{font-size:1rem}.project-link small{color:var(--muted);font-size:.8rem}.project-link .media img{padding:4px}.flow-panel{margin-top:20px;padding:20px}.flow-panel>p{margin-top:8px}.flow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:16px 0 0;padding:0;list-style:none}.flow-grid li{position:relative;display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid var(--line);border-radius:12px;background:#0b1425;min-width:0;overflow-wrap:anywhere}.flow-grid li:not(:last-child)::after{content:"→";position:absolute;right:-23px;top:50%;transform:translateY(-50%);color:var(--violet);font-weight:750}.flow-grid li p{font-size:.88rem}.flow-step{color:var(--violet);font-weight:750;font-size:.82rem}.footer{width:min(100%,var(--max));padding-inline:clamp(16px,3vw,32px)}.footer a{display:block;width:fit-content;max-width:100%;margin:auto;border-radius:8px}.motion-control[data-paused=false]::before{background:var(--violet)}.image-dialog{color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;width:min(96vw,1280px);max-width:96vw;max-height:92dvh;overflow:auto;box-shadow:0 20px 70px #000a}.image-dialog::backdrop{background:#030712e8}.dialog-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.dialog-bar h2{font-size:clamp(1rem,2.5vw,1.4rem);min-width:0;overflow-wrap:anywhere}.dialog-bar .button{flex:none}.dialog-image{display:block;max-width:100%;width:auto;height:auto;max-height:70dvh;object-fit:contain;margin:0 auto;border-radius:8px}.dialog-actions{display:flex;justify-content:flex-end;margin-top:12px}.dialog-actions a{color:var(--violet);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}body:has(.image-dialog[open]){overflow:hidden}#viewerLoading{padding:12px;text-align:center}
+@media(max-width:980px){.header-inner{flex-wrap:wrap}.header-actions{flex:1 1 100%;justify-content:center;border-top:1px solid var(--line);padding-top:6px}:root{--nav-offset:160px}.hero{grid-template-columns:1fr}.hero-image{max-width:800px;width:100%;justify-self:center}.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}.tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.site-header{position:relative;top:auto;margin-top:10px}:root{--nav-offset:16px}.header-inner{gap:8px;padding:10px}.header-actions{justify-content:flex-start}.header-actions a{font-size:.88rem;padding:8px 6px;flex:1 1 auto}.header-actions #langToggle{flex:1 1 auto}.brand img{width:39px;height:39px}.hero{padding-top:30px;gap:22px}.hero-copy{padding:20px}.grid-3,.flow-grid,.project-nav{grid-template-columns:1fr}.flow-grid li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-27px;transform:translateX(-50%)}.footer-logo{width:min(100%,340px)}}
+@media(max-width:520px){.actions{width:100%}.actions .button{flex:1 1 100%}.brand strong{font-size:.8rem}.grid-4,.fact-grid,.overview-facts{grid-template-columns:1fr}.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card,.fact{padding:16px}.image-dialog{padding:12px}.dialog-bar .button{padding:8px 10px}}
+@media(max-height:500px){.site-header{position:relative;top:auto}:root{--nav-offset:16px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="../shared/project-theme.css">
-</head>
-
+/* V3: award hierarchy, evidence, technical flow and reusable game navigation. */
+.hero{grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:clamp(16px,2.4vw,28px)}
+.hero-award{margin-top:12px;padding:10px 12px;border-left:3px solid var(--violet);border-radius:0 10px 10px 0;background:#1a2039;width:100%}.hero-award .micro{display:block;font-size:.73rem}.hero-award .hero-subtitle{margin-top:3px;font-size:clamp(1rem,1.7vw,1.25rem)}
+.hero-copy .actions{gap:8px}.hero-copy .actions .button{padding-inline:12px}.hero-copy .tags{margin-top:12px}.hero-copy .motion-control{margin-top:6px}.hero-image figcaption{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}.hero-image figcaption span{flex:1 1 190px}.hero-image figcaption .button{flex:none}
+.overview-compact{margin-top:24px;padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}.overview-compact .overview-facts{margin-top:14px}.overview-compact .overview-fact{padding:14px;background:#0b1425}.overview-compact .eyebrow{margin-bottom:6px}.overview-compact h2{font-size:clamp(1.35rem,2.4vw,1.8rem)}
+.award-panel{padding:clamp(18px,3vw,30px);border-top:3px solid var(--violet);background:linear-gradient(130deg,#181c37,var(--surface))}.award-grid,.contribution-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.award-recognition{background:#10192c;display:flex;flex-direction:column;align-items:flex-start;gap:8px}.award-recognition svg{color:var(--violet);flex:none}.award-recognition h3{margin:0}.award-context{margin-top:14px;padding:12px 14px;border-left:3px solid var(--violet);font-size:.88rem;color:var(--muted)}.award-context strong{display:block;color:var(--text);margin-bottom:3px}
+.evidence-intro{margin-top:10px}.video-shell{max-width:960px;margin-inline:auto}.video-shell video{max-height:70vh}.evidence-doc{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 20px}.evidence-doc .eyebrow,.evidence-doc h2,.evidence-doc p{grid-column:1}.evidence-doc .eyebrow,.evidence-doc p{margin:0}.evidence-doc .button{grid-column:2;grid-row:1/4;max-width:100%}.contribution{border-top:3px solid var(--violet)}
+.flow-grid li{padding:16px;gap:9px}.flow-step{display:grid;place-items:center;width:34px;height:34px;background:#211e39;border:1px solid var(--line);border-radius:8px}.flow-label{font-size:.73rem;font-weight:750;color:var(--violet);letter-spacing:.07em}.flow-details{display:flex;flex-wrap:wrap;gap:6px}.flow-details span{padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:#172238;font-size:.8rem;color:var(--muted)}.flow-note{font-size:.86rem}
+.project-link-meta{display:grid;gap:4px;padding:3px 4px}.project-link.current .project-link-meta small{color:var(--violet)}.project-link .media{aspect-ratio:16/10}.project-link .media img{padding:4px}.tool-media:empty{display:none}
+@media(max-width:980px){.hero{grid-template-columns:1fr}.hero-image .shot img{max-height:min(520px,65vh)}}
+@media(max-width:760px){.section{margin-top:40px}.hero{padding-top:22px;gap:16px}.hero-copy{padding:18px}.hero-copy .lead{font-size:.96rem;margin-top:8px}.hero-image .shot img{max-height:min(440px,65vh)}.overview-compact,.evidence-doc{margin-top:18px}.evidence-doc{grid-template-columns:1fr}.evidence-doc .button{grid-column:1;grid-row:auto;justify-self:start;margin-top:6px}.project-nav{gap:10px}.project-link{display:grid;grid-template-columns:minmax(76px,112px) minmax(0,1fr);align-items:center;gap:12px}.project-link .media{aspect-ratio:4/3}.project-link .media img{padding:3px}}
+@media(max-width:520px){.hero-copy .actions{display:grid;grid-template-columns:1fr 1fr}.hero-copy .actions .button:first-child{grid-column:1/-1}.hero-copy .actions .button{padding:9px 8px;font-size:.88rem}.hero-copy .eyebrow{font-size:.75rem;margin-bottom:8px}.hero-copy .tags{gap:5px}.tag{font-size:.77rem;padding:3px 7px}.hero-image .shot img{max-height:360px}.award-grid,.contribution-grid{grid-template-columns:1fr}.evidence-doc .button{width:100%}.fact-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:16px}.fact{padding:10px 7px}.fact strong{font-size:clamp(.85rem,3.8vw,1.15rem)}.fact span{font-size:.76rem;margin-top:5px}.overview-compact{padding:15px}.hero-image figcaption .button{flex:1 1 100%}}
+</style></head>
 <body data-project="lobstar">
-  <a class="skip-link" href="#mainContent" data-i18n="skip_link">
-    Skip to content
-  </a>
+<a class="skip" data-i18n="skip_link" href="#mainContent">Skip to content</a>
+<canvas aria-hidden="true" id="binaryCanvas"></canvas>
+<header class="site-header"><div class="container header-inner"><a aria-label="SCARDOZO PROGRAMMING — back to projects" class="brand" data-i18n-aria="brand_aria" href="../../index.html#projects"><img alt="" height="56" src="../../Picture/SCARDOZO_avatar_con_detalles_transparente.png" width="56"/><span><strong>SCARDOZO PROGRAMMING</strong><small>Santiago Cardozo Botero</small></span></a><nav aria-label="Project navigation" class="header-actions" data-i18n-aria="nav_aria"><a class="button ghost" data-i18n="back_link" href="../../index.html#projects">Back to projects</a><a data-i18n="trailer_link" href="#trailer-lobstar">Trailer</a><a data-i18n="nav_doc" href="#documentation">PDF</a><a data-i18n="nav_role" href="#role">Contribution</a><a data-i18n="nav_technical" href="#technical">Technical</a><button aria-label="Cambiar idioma a español" class="button" hidden="" id="langToggle" lang="es" type="button">Español</button></nav></div></header>
+<main class="container" id="mainContent" tabindex="-1">
+<section aria-labelledby="page-title" class="hero">
+<div class="panel hero-copy">
+<span class="eyebrow" data-i18n="hero_badge">GAME PROGRAMMING · UNITY ARCADE ACTION</span>
+<h1 id="page-title">LOBSTAR!</h1>
+<div class="hero-award"><span class="micro" data-i18n="hero_award_label">Team recognition</span><p class="hero-subtitle" data-i18n="subtitle">Florida GameFest 2025 — Best Game, public vote and jury.</p></div><p class="lead" data-i18n="hero_lead">Unity arcade action game. My contribution: gameplay, UI, feedback and integration.</p>
+<div class="actions">
+<a class="button primary" data-i18n="hero_cta_trailer" href="#trailer-lobstar">Watch trailer</a>
+<a class="button ghost" data-i18n="hero_cta_role" href="#role">My contribution</a>
+<a class="button ghost" data-i18n="hero_pdf" href="#documentation">Project PDF</a></div>
+<div class="tags"><span class="tag" data-i18n="role_label">Game Programmer</span><span class="tag">Unity</span><span class="tag">Gameplay · UI</span></div><button class="motion-control" data-paused="false" hidden="" id="motionToggle" type="button"><span data-i18n="motionLabel">Pause background animation</span></button></div>
+<figure class="panel hero-image"><div class="media shot"><img alt="LOBSTAR! project poster" data-i18n-alt="hero_alt" decoding="async" fetchpriority="high" src="lobstar-poster.PNG"/></div><figcaption><span data-i18n="hero_caption">Original LOBSTAR! project poster.</span><a aria-label="Enlarge poster: LOBSTAR!" class="button ghost zoom-link" data-i18n="zoom" data-i18n-aria="zoom_aria" href="lobstar-poster.PNG" id="zoomCover">Enlarge poster</a></figcaption></figure></section><div aria-label="Project facts" class="fact-grid" role="group">
+<article class="fact"><strong>9</strong><span data-i18n="hero_stat1_p">Team members</span></article>
+<article class="fact"><strong>Unity</strong><span data-i18n="hero_stat2_p">Game engine</span></article>
+<article class="fact"><strong>2024–2025</strong><span data-i18n="hero_stat3_p">Development period</span></article>
+</div>
+<section aria-labelledby="project-info-title" class="section" id="project-info" tabindex="-1">
+<p class="eyebrow" data-i18n="info_kicker">01 / PROJECT INFO</p>
+<h2 data-i18n="info_h2" id="project-info-title">Project at a glance</h2>
+<div class="grid grid-4">
+<article class="card overview-fact">
+<strong data-i18n="info1_h">Role</strong>
+<span data-i18n="info1_p">Game Programmer</span>
+</article>
+<article class="card overview-fact">
+<strong data-i18n="info2_h">Focus</strong>
+<span data-i18n="info2_p">Gameplay, UI and Unity integration</span>
+</article>
+<article class="card overview-fact">
+<strong data-i18n="info3_h">Evidence</strong>
+<span data-i18n="info3_p">Trailer and project PDF</span>
+</article>
+<article class="card overview-fact">
+<strong data-i18n="info4_h">Result</strong>
+<span data-i18n="info4_p">Florida GameFest winner</span>
+</article>
+</div>
+</section><section aria-labelledby="overview-title" class="section overview-compact" id="overview" tabindex="-1"><p class="eyebrow" data-i18n="section_overview">PROJECT OVERVIEW</p>
+<h2 data-i18n="overview_h2" id="overview-title">Project overview</h2>
+<p class="muted" data-i18n="overview_p">Unity arcade action game focused on dynamic gameplay, clear player feedback and a polished presentation.</p>
+<div class="overview-facts">
+<article class="card overview-fact">
+<strong data-i18n="overview_fact1_h">Arcade action</strong>
+<span data-i18n="overview_fact1_p">Genre</span>
+</article>
+<article class="card overview-fact">
+<strong data-i18n="overview_fact2_h">Award winner</strong>
+<span data-i18n="overview_fact2_p">Florida GameFest 2025</span>
+</article>
+</div>
+</section><section aria-labelledby="award-title" class="section panel award-panel" id="award" tabindex="-1">
+<p class="eyebrow" data-i18n="award_kicker">02 / TEAM RECOGNITION</p>
+<h2 data-i18n="award_h2" id="award-title">Florida GameFest 2025</h2>
+<p class="muted" data-i18n="award_p">Team production and recognition at Florida GameFest.</p>
+<div class="grid award-grid">
+<article class="card award-card award-recognition"><svg aria-hidden="true" fill="none" focusable="false" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="28"><path d="M8 3h8v6a4 4 0 0 1-8 0V3ZM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v5m-4 3h8m-7-3h6"></path></svg>
+<h3 data-i18n="award1_h">Public vote</h3>
+<p class="muted" data-i18n="award1_p">Best Game recognition by public vote.</p>
+</article>
+<article class="card award-card award-recognition"><svg aria-hidden="true" fill="none" focusable="false" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="28"><path d="M8 3h8v6a4 4 0 0 1-8 0V3ZM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v5m-4 3h8m-7-3h6"></path></svg>
+<h3 data-i18n="award2_h">Jury recognition</h3>
+<p class="muted" data-i18n="award2_p">Best Game recognition by the jury.</p>
+</article>
 
-  <canvas id="lobstarCanvas" aria-hidden="true"></canvas>
-
-  <div class="wrap">
-    <header class="site-header">
-      <a class="brand" href="../../index.html">
-        <span class="logo">SCB</span>
-        <span>
-          <strong>Santiago Cardozo Botero</strong>
-          <small data-i18n="role_label">Game Programmer</small>
-        </span>
-      </a>
-
-      <nav class="nav-actions" aria-label="Project navigation">
-          <a class="btn" href="../../index.html" data-i18n="back_link">← Back</a>
-          <a class="btn" href="#trailer-lobstar" data-i18n="trailer_link">Trailer</a>
-          <a class="btn" href="#play" data-i18n="play_link">Play</a>
-          <button class="btn btn-primary" id="langToggle" type="button">
-            Español
-          </button>
-      </nav>
-    </header>
-
-    <main id="mainContent">
-      <section class="hero panel">
-        <div>
-          <span class="eyebrow" data-i18n="hero_badge">Unity Arcade Action Project</span>
-          <h1>LOB<span>STAR!</span></h1>
-          <p class="subtitle" data-i18n="subtitle"></p>
-
-          <div class="actions">
-            <a class="btn btn-primary" href="#trailer-lobstar" data-i18n="hero_cta_trailer">
-              Watch Trailer
-            </a>
-            <a class="btn" href="#role" data-i18n="hero_cta_role">See My Role</a>
-          </div>
-        </div>
-
-        <div class="stats">
-          <article class="card"><strong>9</strong><span data-i18n="hero_stat1_p"></span></article>
-          <article class="card"><strong>Unity</strong><span data-i18n="hero_stat2_p"></span></article>
-          <article class="card"><strong>2024–2025</strong><span data-i18n="hero_stat3_p"></span></article>
-        </div>
-      </section>
-
-      <section class="panel project-info" id="project-info">
-        <span class="kicker" data-i18n="info_kicker"></span>
-        <h2 data-i18n="info_h2"></h2>
-
-        <div class="grid grid-4">
-          <article class="card overview-fact">
-            <strong data-i18n="info1_h"></strong>
-            <span data-i18n="info1_p"></span>
-          </article>
-          <article class="card overview-fact">
-            <strong data-i18n="info2_h"></strong>
-            <span data-i18n="info2_p"></span>
-          </article>
-          <article class="card overview-fact">
-            <strong data-i18n="info3_h"></strong>
-            <span data-i18n="info3_p"></span>
-          </article>
-          <article class="card overview-fact">
-            <strong data-i18n="info4_h"></strong>
-            <span data-i18n="info4_p"></span>
-          </article>
-        </div>
-      </section>
-
-      <section class="carousel" data-carousel aria-label="Other portfolio projects">
-          <button
-            class="carousel-card side"
-            type="button"
-            data-url="https://scardozoprogramming.github.io/Videogames/OSSMaskProtocol/ossmaskprotocol.html"
-            aria-label="Open previous project">
-            <img
-              src="../OSSMaskProtocol/Ilustración_OSS MASK PROTOCOL.png"
-              alt="Preview of previous project"
-              loading="lazy"
-              decoding="async">
-          </button>
-
-          <article class="carousel-card active" aria-label="Current project: LOBSTAR!">
-            <img
-              src="lobstar-poster.PNG"
-              alt="LOBSTAR! project cover">
-          </article>
-
-          <button
-            class="carousel-card side"
-            type="button"
-            data-url="https://scardozoprogramming.github.io/Videogames/SmackThatRooster/smackthatrooster.html"
-            aria-label="Open next project">
-            <img
-              src="../SmackThatRooster/SmackThatRooster.PNG"
-              alt="Preview of next project"
-              loading="lazy"
-              decoding="async">
-          </button>
-      </section>
-
-      <section class="panel">
-        <h2 data-i18n="trailer_h2"></h2>
-        <div class="video-shell">
-          <video id="trailer-lobstar" controls preload="metadata">
-            <source src="Lobstartrailer.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
-        </div>
-        <p class="muted media-caption" data-i18n="trailer_caption"></p>
-      </section>
-      
-      <section class="panel" id="play">
-          <span class="kicker" data-i18n="play_kicker">Playable Build</span>
-
-          <h2 data-i18n="play_h2">
-            Play LOBSTAR!
-          </h2>
-
-          <div class="play-button-wrap">
-            <a
-              class="btn btn-primary play-button"
-              href="https://theflash48.github.io/Lobstar/"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-i18n="play_button">
-              ▶ Play Now
-            </a>
-          </div>
-      </section> 
-
-      <section class="panel" id="documentation">
-        <span class="kicker" data-i18n="doc_kicker"></span>
-        <h2 data-i18n="doc_h2"></h2>
-        <p class="muted" data-i18n="doc_p"></p>
-        <a class="btn btn-primary" href="LOBSTAR.pdf" target="_blank" rel="noopener noreferrer" data-i18n="doc_button"></a>
-      </section>
-
-      <section class="panel" id="overview">
-          <h2 data-i18n="overview_h2"></h2>
-          <p class="muted" data-i18n="overview_p"></p>
-
-          <div class="overview-facts">
-            <article class="card overview-fact">
-              <strong data-i18n="overview_fact1_h"></strong>
-              <span data-i18n="overview_fact1_p"></span>
-            </article>
-
-            <article class="card overview-fact">
-              <strong data-i18n="overview_fact2_h"></strong>
-              <span data-i18n="overview_fact2_p"></span>
-            </article>
-          </div>
-      </section>
-
-      <section class="panel" id="award">
-        <span class="kicker" data-i18n="award_kicker"></span>
-        <h2 data-i18n="award_h2"></h2>
-        <p class="muted" data-i18n="award_p"></p>
-
-        <div class="grid grid-3">
-          <article class="card">
-            <h3 data-i18n="award1_h"></h3>
-            <p class="muted" data-i18n="award1_p"></p>
-          </article>
-          <article class="card">
-            <h3 data-i18n="award2_h"></h3>
-            <p class="muted" data-i18n="award2_p"></p>
-          </article>
-          <article class="card">
-            <h3 data-i18n="award3_h"></h3>
-            <p class="muted" data-i18n="award3_p"></p>
-          </article>
-        </div>
-      </section>
-
-      <section class="panel" id="role">
-        <span class="kicker" data-i18n="role_kicker"></span>
-        <h2 data-i18n="role_h2"></h2>
-        <p class="muted" data-i18n="role_p"></p>
-
-        <div class="grid grid-4">
-          <article class="card contribution">
-            <span>01</span>
-            <h3 data-i18n="contribution1_h"></h3>
-            <p class="muted" data-i18n="contribution1_p"></p>
-          </article>
-
-          <article class="card contribution">
-            <span>02</span>
-            <h3 data-i18n="contribution2_h"></h3>
-            <p class="muted" data-i18n="contribution2_p"></p>
-          </article>
-
-          <article class="card contribution">
-            <span>03</span>
-            <h3 data-i18n="contribution3_h"></h3>
-            <p class="muted" data-i18n="contribution3_p"></p>
-          </article>
-
-          <article class="card contribution">
-            <span>04</span>
-            <h3 data-i18n="contribution4_h"></h3>
-            <p class="muted" data-i18n="contribution4_p"></p>
-          </article>
-        </div>
-      </section>
-
-      <section class="panel" id="technical">
-        <span class="kicker" data-i18n="technical_kicker"></span>
-        <h2 data-i18n="technical_h2"></h2>
-
-        <div class="grid grid-3">
-          <article class="card">
-            <h3 data-i18n="tech_ui_h2"></h3>
-            <ul>
-              <li data-i18n="tech_ui_li1"></li>
-              <li data-i18n="tech_ui_li2"></li>
-              <li data-i18n="tech_ui_li3"></li>
-            </ul>
-          </article>
-
-          <article class="card">
-            <h3 data-i18n="tech_feedback_h2"></h3>
-            <ul>
-              <li data-i18n="tech_feedback_li1"></li>
-              <li data-i18n="tech_feedback_li2"></li>
-              <li data-i18n="tech_feedback_li3"></li>
-            </ul>
-          </article>
-
-          <article class="card">
-              <h3 data-i18n="tech_gameplay_h2"></h3>
-              <ul>
-                <li data-i18n="tech_gameplay_li1"></li>
-                <li data-i18n="tech_gameplay_li2"></li>
-                <li data-i18n="tech_gameplay_li3"></li>
-              </ul>
-          </article>
-        </div>
-      </section>
-
-      <section class="panel" id="tools">
-        <h2 data-i18n="tools_h2"></h2>
-
-        <div class="grid tools-grid">
-          <article class="card tool"><img src="Unity Logo.png" alt="Unity"><strong>Unity</strong></article>
-          <article class="card tool"><img src="Visual Studio Logo.png" alt="Visual Studio"><strong>Visual Studio</strong></article>
-          <article class="card tool"><img src="GitHub Logo.png" alt="GitHub"><strong>GitHub</strong></article>
-          <article class="card tool"><img src="Git LFS Logo.png" alt="Git LFS"><strong>Git LFS</strong></article>
-          <article class="card tool"><img src="Canva Logo.png" alt="Canva"><strong>Canva</strong><small data-i18n="canva_small"></small></article>
-        </div>
-      </section>
-    </main>
-
-    <footer>© <span id="year"></span> Santiago Cardozo Botero</footer>
-  </div>
-
-  <script src="../shared/project-data.js"></script>
-  <script src="../shared/i18n.js"></script>
-  <script src="../shared/carousel.js"></script>
-  <script src="../shared/project.js"></script>
-</body>
+</div>
+<article class="award-context">
+<strong data-i18n="award3_h">Portfolio value</strong>
+<p class="muted" data-i18n="award3_p">External recognition complements the project evidence.</p>
+</article></section><section aria-labelledby="trailer-title" class="section" id="trailer-lobstar" tabindex="-1"><p class="eyebrow" data-i18n="trailer_kicker">03 / GAMEPLAY EVIDENCE</p>
+<h2 data-i18n="trailer_h2" id="trailer-title">Gameplay trailer</h2><p class="evidence-intro" data-i18n="evidence_intro">Watch the original trailer or consult the project documentation.</p>
+<div class="video-shell">
+<video aria-label="LOBSTAR! gameplay trailer" controls="" data-i18n-aria="video_aria" id="trailerVideo" playsinline="" poster="lobstar-poster.PNG" preload="none"><source src="Lobstartrailer.mp4" type="video/mp4"/><span data-i18n="video_fallback">Your browser does not support embedded video.</span></video>
+</div>
+<p class="muted media-caption" data-i18n="trailer_caption">Arcade gameplay, player feedback and final presentation.</p>
+<p class="note" data-i18n="video_error" hidden="" id="videoError" role="status">Trailer unavailable in this browser. Try opening the original file.</p><div class="actions video-actions"><a class="button ghost" data-i18n="video_link" href="Lobstartrailer.mp4" rel="noopener noreferrer" target="_blank">Open original trailer ↗</a></div></section><section aria-labelledby="documentation-title" class="section panel doc-panel evidence-doc" id="documentation" tabindex="-1">
+<p class="eyebrow" data-i18n="doc_section">04 / PROJECT DOCUMENTATION</p>
+<h2 data-i18n="doc_h2" id="documentation-title">Project PDF</h2>
+<p class="muted" data-i18n="doc_p">Supporting material about the game, production and presentation.</p>
+<a class="button primary" data-i18n="doc_button" href="LOBSTAR.pdf" rel="noopener noreferrer" target="_blank">View project PDF ↗</a>
+</section><section aria-labelledby="role-title" class="section" id="role" tabindex="-1">
+<p class="eyebrow" data-i18n="role_kicker">05 / MY CONTRIBUTION</p>
+<h2 data-i18n="role_h2" id="role-title">My role in the project</h2>
+<p class="muted" data-i18n="role_p">My programming work covered gameplay, UI, technical implementation and integration in Unity.</p>
+<div class="grid contribution-grid">
+<article class="card contribution">
+<span>01</span>
+<h3 data-i18n="contribution1_h">Gameplay programming</h3>
+<p class="muted" data-i18n="contribution1_p">Implemented and adjusted mechanics, responsiveness and player control.</p>
+</article>
+<article class="card contribution">
+<span>02</span>
+<h3 data-i18n="contribution2_h">UI systems</h3>
+<p class="muted" data-i18n="contribution2_p">Worked on menus, buttons and interface behaviour.</p>
+</article>
+<article class="card contribution">
+<span>03</span>
+<h3 data-i18n="contribution3_h">Feedback and polish</h3>
+<p class="muted" data-i18n="contribution3_p">Added clearer, more reactive player feedback.</p>
+</article>
+<article class="card contribution">
+<span>04</span>
+<h3 data-i18n="contribution4_h">Unity integration</h3>
+<p class="muted" data-i18n="contribution4_p">Integrated assets, scripts and systems in an organised Unity project.</p>
+</article>
+</div>
+</section><section aria-labelledby="technical-title" class="section" id="technical" tabindex="-1">
+<p class="eyebrow" data-i18n="technical_kicker">06 / TECHNICAL DETAILS</p>
+<h2 data-i18n="technical_h2" id="technical-title">Technical implementation</h2>
+<div class="grid grid-3">
+<article class="card">
+<h3 data-i18n="tech_ui_h2">UI and interaction</h3>
+<ul>
+<li data-i18n="tech_ui_li1">Interactive buttons and menu navigation.</li>
+<li data-i18n="tech_ui_li2">Adaptive UI connected to gameplay.</li>
+<li data-i18n="tech_ui_li3">Clear player information and actions.</li>
+</ul>
+</article>
+<article class="card">
+<h3 data-i18n="tech_feedback_h2">Game feel and feedback</h3>
+<ul>
+<li data-i18n="tech_feedback_li1">Visual feedback for player actions.</li>
+<li data-i18n="tech_feedback_li2">State updates tied to gameplay events.</li>
+<li data-i18n="tech_feedback_li3">Polish for clarity and responsiveness.</li>
+</ul>
+</article>
+<article class="card">
+<h3 data-i18n="tech_gameplay_h2">Gameplay programming</h3>
+<ul>
+<li data-i18n="tech_gameplay_li1">Core systems and player interactions.</li>
+<li data-i18n="tech_gameplay_li2">Game flow, victory/defeat and scene transitions.</li>
+<li data-i18n="tech_gameplay_li3">Mechanics integrated with UI, feedback and game states.</li>
+</ul>
+</article>
+</div>
+<section aria-labelledby="flow-title" class="panel flow-panel"><h3 data-i18n="flow_title" id="flow-title">Gameplay systems — conceptual flow</h3><p data-i18n="flow_intro">Based on the documented gameplay, UI and feedback contributions, not a reconstruction of game source code.</p><ol class="flow-grid" role="list"><li><span aria-hidden="true" class="flow-step">01</span><span class="flow-label" data-i18n="flow_input_label">PLAYER INPUT</span><strong data-i18n="flow1">Player interaction</strong><p data-i18n="flow1_desc">Controls and mechanics</p><div class="flow-details"><span data-i18n="flow_controls">Mechanics and controls</span></div></li><li><span aria-hidden="true" class="flow-step">02</span><span class="flow-label" data-i18n="flow_state_label">GAME STATE</span><strong data-i18n="flow2">Gameplay and game state</strong><p data-i18n="flow2_desc">Events, victory/defeat and transitions</p><div class="flow-details"><span data-i18n="flow_states">Game flow · victory / defeat</span><span data-i18n="flow_scenes">Scene transitions</span></div></li><li><span aria-hidden="true" class="flow-step">03</span><span class="flow-label" data-i18n="flow_output_label">PLAYER FEEDBACK</span><strong data-i18n="flow3">Interface and feedback</strong><p data-i18n="flow3_desc">Visible information and visual feedback</p><div class="flow-details"><span data-i18n="flow_ui">UI and player information</span><span data-i18n="flow_feedback">Visual feedback</span></div></li></ol><p class="note flow-note" data-i18n="flow_loop">Conceptual relationship: player actions affect the game state, which is communicated through the interface and feedback.</p></section></section><section aria-labelledby="tools-title" class="section" id="tools" tabindex="-1"><p class="eyebrow" data-i18n="tools_section">07 / PRODUCTION TOOLS</p>
+<h2 data-i18n="tools_h2" id="tools-title">Tools used</h2>
+<div class="grid tools-grid">
+<article class="card tool"><div class="tool-media"><img alt="" decoding="async" loading="lazy" src="Unity Logo.png"/></div><strong>Unity</strong></article>
+<article class="card tool"><div class="tool-media"><img alt="" decoding="async" loading="lazy" src="Visual Studio Logo.png"/></div><strong>Visual Studio</strong></article>
+<article class="card tool"><div class="tool-media"><img alt="" decoding="async" loading="lazy" src="GitHub Logo.png"/></div><strong>GitHub</strong></article>
+<article class="card tool"><div class="tool-media"><img alt="" decoding="async" loading="lazy" src="Git LFS Logo.png"/></div><strong>Git LFS</strong></article>
+<article class="card tool"><div class="tool-media"><img alt="" decoding="async" loading="lazy" src="Canva Logo.png"/></div><strong>Canva</strong><small data-i18n="canva_small">Visual design support</small></article>
+</div>
+</section><section aria-labelledby="related-title" class="section" id="related"><div class="section-heading"><p class="eyebrow" data-i18n="related_section">08 / MORE GAME PROJECTS</p><h2 data-i18n="related_title" id="related-title">Explore other game projects</h2><p data-i18n="related_intro">Continue exploring the game programming case studies.</p></div>
+<div class="project-nav"><a aria-label="Previous project: OSS Mask Protocol" class="project-link" data-i18n-aria="prev_aria" href="https://scardozoprogramming.github.io/Videogames/OSSMaskProtocol/ossmaskprotocol.html"><div class="media"><img alt="" decoding="async" loading="lazy" src="../OSSMaskProtocol/Ilustración_OSS MASK PROTOCOL.png"/></div><div class="project-link-meta"><small data-i18n="previous">Previous project</small><strong>OSS Mask Protocol</strong></div></a><article aria-current="page" aria-label="Current project: LOBSTAR!" class="project-link current" data-i18n-aria="current_aria"><div class="media"><img alt="" decoding="async" loading="lazy" src="lobstar-poster.PNG"/></div><div class="project-link-meta"><small data-i18n="current">Current project</small><strong>LOBSTAR!</strong></div></article><a aria-label="Next project: Smack That Rooster" class="project-link" data-i18n-aria="next_aria" href="https://scardozoprogramming.github.io/Videogames/SmackThatRooster/smackthatrooster.html"><div class="media"><img alt="" decoding="async" loading="lazy" src="../SmackThatRooster/SmackThatRooster.PNG"/></div><div class="project-link-meta"><small data-i18n="next">Next project</small><strong>Smack That Rooster</strong></div></a></div></section></main>
+<footer class="footer"><div class="container"><a aria-label="SCARDOZO PROGRAMMING — homepage" data-i18n-aria="footer_aria" href="../../index.html"><img alt="" class="footer-logo" decoding="async" height="418" loading="lazy" src="../../Picture/Isologo_scardozo_programming_transparente.png" width="1051"/><span class="footer-fallback" hidden="">SCARDOZO PROGRAMMING</span></a><p>© <span id="year">2026</span> Santiago Cardozo Botero · SCARDOZO PROGRAMMING</p></div></footer>
+<dialog aria-labelledby="dialogTitle" class="image-dialog" id="imageDialog"><div class="dialog-bar"><h2 data-i18n="zoom_title" id="dialogTitle">LOBSTAR! — original poster</h2><button autofocus="" class="button" data-i18n="close" id="closeDialog" type="button">Close</button></div><img alt="LOBSTAR! project poster" class="dialog-image" data-i18n-alt="hero_alt" decoding="async" hidden="" id="dialogImage"/><p data-i18n="image_loading" hidden="" id="viewerLoading" role="status">Loading poster…</p><p data-i18n="image_missing" hidden="" id="dialogError" role="status">Image unavailable.</p><div class="dialog-actions"><a data-i18n="open_original" href="lobstar-poster.PNG" rel="noopener noreferrer" target="_blank">Open original poster ↗</a></div></dialog><script src="../shared/project-data.js"></script><script>(()=>{'use strict';
+const fallback={
+  "en": {
+    "award1_h": "Public vote",
+    "award1_p": "Best Game recognition by public vote.",
+    "award2_h": "Jury recognition",
+    "award2_p": "Best Game recognition by the jury.",
+    "award3_h": "Portfolio value",
+    "award3_p": "External recognition complements the project evidence.",
+    "award_h2": "Florida GameFest 2025",
+    "award_kicker": "02 / TEAM RECOGNITION",
+    "award_p": "Team production and recognition at Florida GameFest.",
+    "back_link": "Back to projects",
+    "brand_aria": "SCARDOZO PROGRAMMING — back to projects",
+    "canva_small": "Visual design support",
+    "close": "Close",
+    "contribution1_h": "Gameplay programming",
+    "contribution1_p": "Implemented and adjusted mechanics, responsiveness and player control.",
+    "contribution2_h": "UI systems",
+    "contribution2_p": "Worked on menus, buttons and interface behaviour.",
+    "contribution3_h": "Feedback and polish",
+    "contribution3_p": "Added clearer, more reactive player feedback.",
+    "contribution4_h": "Unity integration",
+    "contribution4_p": "Integrated assets, scripts and systems in an organised Unity project.",
+    "current": "Current project",
+    "current_aria": "Current project: LOBSTAR!",
+    "doc_button": "View project PDF ↗",
+    "doc_h2": "Project PDF",
+    "doc_p": "Supporting material about the game, production and presentation.",
+    "doc_section": "04 / PROJECT DOCUMENTATION",
+    "flow1": "Player interaction",
+    "flow1_desc": "Controls and mechanics",
+    "flow2": "Gameplay and game state",
+    "flow2_desc": "Events, victory/defeat and transitions",
+    "flow3": "Interface and feedback",
+    "flow3_desc": "Visible information and visual feedback",
+    "flow_intro": "Based on the documented gameplay, UI and feedback contributions, not a reconstruction of game source code.",
+    "flow_title": "Gameplay systems — conceptual flow",
+    "footer_aria": "SCARDOZO PROGRAMMING — homepage",
+    "hero_alt": "LOBSTAR! project poster",
+    "hero_badge": "GAME PROGRAMMING · UNITY ARCADE ACTION",
+    "hero_caption": "Original LOBSTAR! project poster.",
+    "hero_cta_role": "My contribution",
+    "hero_cta_trailer": "Watch trailer",
+    "hero_lead": "Unity arcade action game. My contribution: gameplay, UI, feedback and integration.",
+    "hero_stat1_p": "Team members",
+    "hero_stat2_p": "Game engine",
+    "hero_stat3_p": "Development period",
+    "image_loading": "Loading poster…",
+    "image_missing": "Image unavailable.",
+    "info1_h": "Role",
+    "info1_p": "Game Programmer",
+    "info2_h": "Focus",
+    "info2_p": "Gameplay, UI and Unity integration",
+    "info3_h": "Evidence",
+    "info3_p": "Trailer and project PDF",
+    "info4_h": "Result",
+    "info4_p": "Florida GameFest winner",
+    "info_h2": "Project at a glance",
+    "info_kicker": "01 / PROJECT INFO",
+    "meta_description": "LOBSTAR! Unity arcade action case study: gameplay, UI, feedback and Florida GameFest 2025 recognition.",
+    "motionLabel": "Pause background animation",
+    "motionResume": "Resume background animation",
+    "nav_aria": "Project navigation",
+    "nav_doc": "PDF",
+    "nav_role": "Contribution",
+    "nav_technical": "Technical",
+    "next": "Next project",
+    "next_aria": "Next project: Smack That Rooster",
+    "open_original": "Open original poster ↗",
+    "overview_fact1_h": "Arcade action",
+    "overview_fact1_p": "Genre",
+    "overview_fact2_h": "Award winner",
+    "overview_fact2_p": "Florida GameFest 2025",
+    "overview_h2": "Project overview",
+    "overview_p": "Unity arcade action game focused on dynamic gameplay, clear player feedback and a polished presentation.",
+    "prev_aria": "Previous project: OSS Mask Protocol",
+    "previous": "Previous project",
+    "related_section": "08 / MORE GAME PROJECTS",
+    "related_title": "Explore other game projects",
+    "role_h2": "My role in the project",
+    "role_kicker": "05 / MY CONTRIBUTION",
+    "role_label": "Game Programmer",
+    "role_p": "My programming work covered gameplay, UI, technical implementation and integration in Unity.",
+    "section_overview": "PROJECT OVERVIEW",
+    "skip_link": "Skip to content",
+    "subtitle": "Florida GameFest 2025 — Best Game, public vote and jury.",
+    "tech_feedback_h2": "Game feel and feedback",
+    "tech_feedback_li1": "Visual feedback for player actions.",
+    "tech_feedback_li2": "State updates tied to gameplay events.",
+    "tech_feedback_li3": "Polish for clarity and responsiveness.",
+    "tech_gameplay_h2": "Gameplay programming",
+    "tech_gameplay_li1": "Core systems and player interactions.",
+    "tech_gameplay_li2": "Game flow, victory/defeat and scene transitions.",
+    "tech_gameplay_li3": "Mechanics integrated with UI, feedback and game states.",
+    "tech_ui_h2": "UI and interaction",
+    "tech_ui_li1": "Interactive buttons and menu navigation.",
+    "tech_ui_li2": "Adaptive UI connected to gameplay.",
+    "tech_ui_li3": "Clear player information and actions.",
+    "technical_h2": "Technical implementation",
+    "technical_kicker": "06 / TECHNICAL DETAILS",
+    "title": "LOBSTAR! — Game Programming | SCARDOZO PROGRAMMING",
+    "tools_h2": "Tools used",
+    "tools_section": "07 / PRODUCTION TOOLS",
+    "trailer_caption": "Arcade gameplay, player feedback and final presentation.",
+    "trailer_h2": "Gameplay trailer",
+    "trailer_kicker": "03 / GAMEPLAY EVIDENCE",
+    "trailer_link": "Trailer",
+    "video_aria": "LOBSTAR! gameplay trailer",
+    "video_error": "Trailer unavailable in this browser. Try opening the original file.",
+    "video_fallback": "Your browser does not support embedded video.",
+    "video_link": "Open original trailer ↗",
+    "zoom": "Enlarge poster",
+    "zoom_aria": "Enlarge poster: LOBSTAR!",
+    "zoom_title": "LOBSTAR! — original poster",
+    "hero_pdf": "Project PDF",
+    "hero_award_label": "Team recognition",
+    "evidence_intro": "Watch the original trailer or consult the project documentation.",
+    "flow_input_label": "PLAYER INPUT",
+    "flow_state_label": "GAME STATE",
+    "flow_output_label": "PLAYER FEEDBACK",
+    "flow_controls": "Mechanics and controls",
+    "flow_states": "Game flow · victory / defeat",
+    "flow_scenes": "Scene transitions",
+    "flow_ui": "UI and player information",
+    "flow_feedback": "Visual feedback",
+    "flow_loop": "Conceptual relationship: player actions affect the game state, which is communicated through the interface and feedback.",
+    "related_intro": "Continue exploring the game programming case studies."
+  },
+  "es": {
+    "award1_h": "Voto del público",
+    "award1_p": "Reconocimiento a mejor juego por voto del público.",
+    "award2_h": "Reconocimiento del jurado",
+    "award2_p": "Reconocimiento a mejor juego por el jurado.",
+    "award3_h": "Valor para el portafolio",
+    "award3_p": "El reconocimiento externo complementa las evidencias del proyecto.",
+    "award_h2": "Florida GameFest 2025",
+    "award_kicker": "02 / RECONOCIMIENTO DEL EQUIPO",
+    "award_p": "Producción en equipo y reconocimiento en Florida GameFest.",
+    "back_link": "Volver a proyectos",
+    "brand_aria": "SCARDOZO PROGRAMMING — volver a proyectos",
+    "canva_small": "Apoyo en diseño visual",
+    "close": "Cerrar",
+    "contribution1_h": "Programación de gameplay",
+    "contribution1_p": "Implementé y ajusté mecánicas, respuesta y control del jugador.",
+    "contribution2_h": "Sistemas de interfaz",
+    "contribution2_p": "Trabajé en menús, botones y comportamiento de la interfaz.",
+    "contribution3_h": "Respuesta y pulido",
+    "contribution3_p": "Añadí elementos de respuesta más claros y reactivos.",
+    "contribution4_h": "Integración en Unity",
+    "contribution4_p": "Integré recursos, scripts y sistemas en una estructura organizada de Unity.",
+    "current": "Proyecto actual",
+    "current_aria": "Proyecto actual: LOBSTAR!",
+    "doc_button": "Ver PDF del proyecto ↗",
+    "doc_h2": "PDF del proyecto",
+    "doc_p": "Material de apoyo sobre el juego, la producción y la presentación.",
+    "doc_section": "04 / DOCUMENTACIÓN DEL PROYECTO",
+    "flow1": "Interacción del jugador",
+    "flow1_desc": "Controles y mecánicas",
+    "flow2": "Gameplay y estado del juego",
+    "flow2_desc": "Eventos, victoria/derrota y transiciones",
+    "flow3": "Interfaz y respuesta",
+    "flow3_desc": "Información visible y respuesta visual",
+    "flow_intro": "Basado en las aportaciones documentadas de gameplay, interfaz y respuesta, no en una reconstrucción del código del juego.",
+    "flow_title": "Sistemas de gameplay — flujo conceptual",
+    "footer_aria": "SCARDOZO PROGRAMMING — inicio",
+    "hero_alt": "Póster del proyecto LOBSTAR!",
+    "hero_badge": "PROGRAMACIÓN DE VIDEOJUEGOS · ARCADE EN UNITY",
+    "hero_caption": "Póster original del proyecto LOBSTAR!",
+    "hero_cta_role": "Mi aportación",
+    "hero_cta_trailer": "Ver tráiler",
+    "hero_lead": "Arcade de acción en Unity. Mi aportación: gameplay, interfaz, respuesta e integración.",
+    "hero_stat1_p": "Integrantes del equipo",
+    "hero_stat2_p": "Motor del juego",
+    "hero_stat3_p": "Periodo de desarrollo",
+    "image_loading": "Cargando póster…",
+    "image_missing": "Imagen no disponible.",
+    "info1_h": "Rol",
+    "info1_p": "Programador de videojuegos",
+    "info2_h": "Enfoque",
+    "info2_p": "Gameplay, interfaz e integración en Unity",
+    "info3_h": "Evidencia",
+    "info3_p": "Tráiler y PDF del proyecto",
+    "info4_h": "Resultado",
+    "info4_p": "Ganador en Florida GameFest",
+    "info_h2": "El proyecto de un vistazo",
+    "info_kicker": "01 / FICHA DEL PROYECTO",
+    "meta_description": "Caso de estudio LOBSTAR!: arcade de acción en Unity, jugabilidad, interfaz, respuesta y reconocimiento en Florida GameFest 2025.",
+    "motionLabel": "Pausar animación del fondo",
+    "motionResume": "Reanudar animación del fondo",
+    "nav_aria": "Navegación del proyecto",
+    "nav_doc": "PDF",
+    "nav_role": "Aportación",
+    "nav_technical": "Desarrollo",
+    "next": "Proyecto siguiente",
+    "next_aria": "Proyecto siguiente: Smack That Rooster",
+    "open_original": "Abrir póster original ↗",
+    "overview_fact1_h": "Arcade de acción",
+    "overview_fact1_p": "Género",
+    "overview_fact2_h": "Juego ganador",
+    "overview_fact2_p": "Florida GameFest 2025",
+    "overview_h2": "Resumen del proyecto",
+    "overview_p": "Arcade de acción en Unity centrado en jugabilidad dinámica, respuesta clara y presentación cuidada.",
+    "prev_aria": "Proyecto anterior: OSS Mask Protocol",
+    "previous": "Proyecto anterior",
+    "related_section": "08 / MÁS VIDEOJUEGOS",
+    "related_title": "Explora otros videojuegos",
+    "role_h2": "Mi rol en el proyecto",
+    "role_kicker": "05 / MI APORTACIÓN",
+    "role_label": "Programador de videojuegos",
+    "role_p": "Mi trabajo de programación abarcó gameplay, interfaz, implementación técnica e integración en Unity.",
+    "section_overview": "RESUMEN DEL PROYECTO",
+    "skip_link": "Saltar al contenido",
+    "subtitle": "Florida GameFest 2025 — Mejor juego, voto del público y jurado.",
+    "tech_feedback_h2": "Sensación de juego y respuesta",
+    "tech_feedback_li1": "Respuesta visual a las acciones del jugador.",
+    "tech_feedback_li2": "Actualización de estados vinculada a eventos de gameplay.",
+    "tech_feedback_li3": "Pulido para claridad y capacidad de respuesta.",
+    "tech_gameplay_h2": "Programación de gameplay",
+    "tech_gameplay_li1": "Sistemas principales e interacciones del jugador.",
+    "tech_gameplay_li2": "Flujo, victoria/derrota y transiciones entre escenas.",
+    "tech_gameplay_li3": "Mecánicas integradas con interfaz, respuesta y estados de juego.",
+    "tech_ui_h2": "Interfaz e interacción",
+    "tech_ui_li1": "Botones interactivos y navegación de menús.",
+    "tech_ui_li2": "Interfaz adaptable conectada al gameplay.",
+    "tech_ui_li3": "Información y acciones claras para el jugador.",
+    "technical_h2": "Implementación técnica",
+    "technical_kicker": "06 / DETALLES TÉCNICOS",
+    "title": "LOBSTAR! — Programación de videojuegos | SCARDOZO PROGRAMMING",
+    "tools_h2": "Herramientas utilizadas",
+    "tools_section": "07 / HERRAMIENTAS DE PRODUCCIÓN",
+    "trailer_caption": "Jugabilidad arcade, respuesta del jugador y presentación final.",
+    "trailer_h2": "Tráiler de gameplay",
+    "trailer_kicker": "03 / EVIDENCIA DE GAMEPLAY",
+    "trailer_link": "Tráiler",
+    "video_aria": "Tráiler de gameplay de LOBSTAR!",
+    "video_error": "Tráiler no disponible en este navegador. Intenta abrir el archivo original.",
+    "video_fallback": "Tu navegador no admite vídeo integrado.",
+    "video_link": "Abrir tráiler original ↗",
+    "zoom": "Ampliar póster",
+    "zoom_aria": "Ampliar póster: LOBSTAR!",
+    "zoom_title": "LOBSTAR! — póster original",
+    "hero_pdf": "PDF del proyecto",
+    "hero_award_label": "Reconocimiento del equipo",
+    "evidence_intro": "Consulta el tráiler original o la documentación del proyecto.",
+    "flow_input_label": "ENTRADA DEL JUGADOR",
+    "flow_state_label": "ESTADO DEL JUEGO",
+    "flow_output_label": "RESPUESTA AL JUGADOR",
+    "flow_controls": "Mecánicas y controles",
+    "flow_states": "Flujo · victoria / derrota",
+    "flow_scenes": "Transiciones entre escenas",
+    "flow_ui": "Interfaz e información del jugador",
+    "flow_feedback": "Respuesta visual",
+    "flow_loop": "Relación conceptual: las acciones del jugador afectan al estado del juego, que se comunica mediante la interfaz y la respuesta visual.",
+    "related_intro": "Continúa explorando los casos de estudio de programación de videojuegos."
+  }
+};
+const preserved=["award1_h", "award1_p", "award2_h", "award2_p", "award3_h", "award3_p", "canva_small", "contribution1_h", "contribution1_p", "contribution2_h", "contribution2_p", "contribution3_h", "contribution3_p", "contribution4_h", "contribution4_p", "doc_h2", "doc_p", "hero_stat1_p", "hero_stat2_p", "hero_stat3_p", "info1_h", "info1_p", "info2_h", "info2_p", "info3_h", "info4_h", "info4_p", "overview_fact1_h", "overview_fact1_p", "overview_fact2_h", "overview_fact2_p", "overview_h2", "overview_p", "role_h2", "role_label", "role_p", "subtitle", "tech_feedback_h2", "tech_feedback_li1", "tech_feedback_li2", "tech_feedback_li3", "tech_gameplay_h2", "tech_gameplay_li1", "tech_gameplay_li2", "tech_gameplay_li3", "tech_ui_h2", "tech_ui_li1", "tech_ui_li2", "tech_ui_li3", "technical_h2", "tools_h2", "trailer_caption", "trailer_h2"];
+const texts={};
+for(const lang of ['en','es']){
+ const local=window.portfolioProjectData?.lobstar?.translations?.[lang];
+ texts[lang]={...fallback[lang]};
+ for(const k of preserved){const value=local?.[k];if(typeof value==='string'&&value.trim()&&!/theflash48\.github\.io|playable (?:build|version|demo)|(?:versi[oó]n|demo|build) jugable|play now|jugar ahora/i.test(value))texts[lang][k]=value;}
+}
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const langKeys=['language','scardozo_case_lang'];let lang='en';
+try{lang=langKeys.map(k=>localStorage.getItem(k)).find(v=>v==='en'||v==='es')||'en';}catch{}
+const langBtn=$('#langToggle'),motionBtn=$('#motionToggle');
+function translate(){const t=texts[lang];document.documentElement.lang=lang;
+ for(const [attr,target] of [['data-i18n',null],['data-i18n-content','content'],['data-i18n-aria','aria-label'],['data-i18n-alt','alt']])for(const el of $$(`[${attr}]`)){const v=t[el.getAttribute(attr)];if(v===undefined)continue;if(target)el.setAttribute(target,v);else el.textContent=v;}
+ document.title=t.title;langBtn.textContent=lang==='en'?'Español':'English';langBtn.lang=lang==='en'?'es':'en';langBtn.setAttribute('aria-label',lang==='en'?'Cambiar idioma a español':'Change language to English');
+ $('meta[property="og:locale"]').content=lang==='en'?'en_US':'es_ES';$('meta[property="og:locale:alternate"]').content=lang==='en'?'es_ES':'en_US';
+ motionBtn.querySelector('span').textContent=motionBtn.dataset.paused==='true'?t.motionResume:t.motionLabel;
+ $$('.media-fallback').forEach(el=>el.textContent=t.image_missing);
+ $('.fact-grid').setAttribute('aria-label',lang==='en'?'Project facts':'Datos del proyecto');
+}
+langBtn.addEventListener('click',()=>{lang=lang==='en'?'es':'en';try{langKeys.forEach(k=>localStorage.setItem(k,lang));}catch{}translate();});
+for(const img of $$('img[src]')){const media=img.closest('.media'),footerFallback=img.closest('a')?.querySelector('.footer-fallback');
+ function fail(){img.hidden=true;if(media){let f=media.querySelector('.media-fallback');if(!f){f=document.createElement('span');f.className='media-fallback';media.append(f);}f.textContent=texts[lang].image_missing;f.hidden=false;}if(footerFallback)footerFallback.hidden=false;}
+ img.addEventListener('error',fail);img.addEventListener('load',()=>{img.hidden=false;if(media){const f=media.querySelector('.media-fallback');if(f)f.hidden=true;}if(footerFallback)footerFallback.hidden=true;});if(img.complete&&!img.naturalWidth)fail();}
+const dialog=$('#imageDialog'),cover=$('#zoomCover'),image=$('#dialogImage'),loading=$('#viewerLoading'),error=$('#dialogError');
+function finish(ok){loading.hidden=true;image.hidden=!ok;error.hidden=ok;}
+if(typeof dialog.showModal==='function'){cover.setAttribute('aria-haspopup','dialog');cover.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();image.hidden=true;error.hidden=true;loading.hidden=false;dialog.showModal();image.src=cover.href;if(image.complete)finish(!!image.naturalWidth);$('#closeDialog').focus();});image.addEventListener('load',()=>{if(dialog.open)finish(true);});image.addEventListener('error',()=>{if(dialog.open)finish(false);});$('#closeDialog').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{if(dialog.open)return;image.removeAttribute('src');image.hidden=true;loading.hidden=true;cover.focus({preventScroll:true});});dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});}
+const video=$('#trailerVideo'),videoError=$('#videoError');
+video.addEventListener('error',()=>videoError.hidden=false);video.querySelector('source').addEventListener('error',()=>videoError.hidden=false);video.addEventListener('loadedmetadata',()=>videoError.hidden=true);video.addEventListener('playing',()=>videoError.hidden=true);
+const header=$('.site-header'),links=$$('.header-actions a[href^="#"]'),sections=links.map(a=>$(a.getAttribute('href')));let pending=false;
+function updateNav(){pending=false;const threshold=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)+12;let active=-1;sections.forEach((s,i)=>{if(s.getBoundingClientRect().top<=threshold)active=i;});if(scrollY>0&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)active=sections.length-1;links.forEach((a,i)=>{if(i===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
+function scheduleNav(){if(!pending){pending=true;requestAnimationFrame(updateNav);}}
+function updateOffset(){const s=getComputedStyle(header),offset=s.position==='sticky'?Math.ceil(header.getBoundingClientRect().height+(parseFloat(s.top)||0)+18):16;document.documentElement.style.setProperty('--nav-offset',`${offset}px`);scheduleNav();}
+window.addEventListener('scroll',scheduleNav,{passive:true});window.addEventListener('resize',updateOffset,{passive:true});window.addEventListener('hashchange',scheduleNav);if('ResizeObserver'in window)new ResizeObserver(updateOffset).observe(header);
+$('#year').textContent=String(new Date().getFullYear());translate();langBtn.hidden=false;updateOffset();
+    function initBackground() {
+      const canvas = document.getElementById('binaryCanvas');
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      const motionToggle = document.getElementById('motionToggle');
+      const motionKey = 'scardozo_background_paused';
+      let manuallyPaused = false;
+      try { manuallyPaused = localStorage.getItem(motionKey) === 'true'; } catch {}
+      let particles = [], frame = null, lastFrame = 0;
+      const isPaused = () => manuallyPaused || motion.matches;
+      function draw(delta = 0) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.font = '15px monospace';
+        for (const particle of particles) {
+          if (delta) {
+            particle.y += particle.speed * delta;
+            if (particle.y > canvas.height + 15) particle.y = -15;
+          }
+          ctx.globalAlpha = particle.opacity;
+          ctx.fillStyle = particle.color;
+          ctx.fillText(particle.bit, particle.x, particle.y);
+        }
+        ctx.globalAlpha = 1;
+      }
+      function stop() {
+        if (frame !== null) clearTimeout(frame);
+        frame = null;
+        lastFrame = 0;
+      }
+      function tick() {
+        const now = performance.now();
+        if (isPaused()) { syncMotion(); return; }
+        if (document.hidden) { stop(); return; }
+        if (!lastFrame) lastFrame = now;
+        const elapsed = now - lastFrame;
+        draw(Math.min(elapsed, 100) / 50); lastFrame = now;
+        frame = setTimeout(tick, 50);
+      }
+      function syncMotion() {
+        stop();
+        motionToggle.hidden = motion.matches;
+        motionToggle.dataset.paused = String(isPaused());
+        motionToggle.querySelector('span').textContent = isPaused() ? texts[lang].motionResume : texts[lang].motionLabel;
+        if (document.hidden) return;
+        draw();
+        if (!isPaused()) frame = setTimeout(tick, 50);
+      }
+      motionToggle.addEventListener('click', () => {
+        manuallyPaused = !manuallyPaused;
+        try { localStorage.setItem(motionKey, String(manuallyPaused)); } catch {}
+        syncMotion();
+      });
+      function resizeCanvas() {
+        const width = Math.max(1, innerWidth), height = Math.max(1, innerHeight);
+        if (canvas.width === width && canvas.height === height && particles.length) return;
+        canvas.width = width;
+        canvas.height = height;
+        const count = Math.min(100, Math.max(28, Math.round(width * height / 16000)));
+        particles = Array.from({length:count}, (_, i) => ({
+          x:Math.random() * width, y:Math.random() * height,
+          bit:i % 2 ? '1' : '0', opacity:.25 + Math.random() * .5,
+          color:i % 3 === 0 ? '#ba9aff' : '#38ddf8', speed:.2 + Math.random() * .5
+        }));
+        syncMotion();
+      }
+      window.addEventListener('resize', resizeCanvas, {passive:true});
+      document.addEventListener('visibilitychange', syncMotion);
+      if (motion.addEventListener) motion.addEventListener('change', syncMotion);
+      else if (motion.addListener) motion.addListener(syncMotion);
+      resizeCanvas();
+    }
+    initBackground();
+})();</script></body>
 </html>

@@ -1,281 +1,680 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="title">BOO! I'm Inside Your Walls | Gameplay Programmer Portfolio Project</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Unity stealth puzzle project: gameplay abilities, level design and Unity integration." data-i18n-content="meta_description" name="description"/>
+<title data-i18n="title">BOO! I'm Inside Your Walls — Game Programming | SCARDOZO PROGRAMMING</title><meta content="#050a1a" name="theme-color"/><link href="../../Picture/SCARDOZO_avatar_con_detalles_transparente.png" rel="icon" type="image/png"/><link href="https://scardozoprogramming.github.io/Videogames/BooImInsideYourWall/BooImInsideYourWall.html" rel="canonical"/><meta content="article" property="og:type"/><meta content="https://scardozoprogramming.github.io/Videogames/BooImInsideYourWall/BooImInsideYourWall.html" property="og:url"/><meta content="BOO! I'm Inside Your Walls — Game Programming | SCARDOZO PROGRAMMING" data-i18n-content="title" property="og:title"/><meta content="Unity stealth puzzle project: gameplay abilities, level design and Unity integration." data-i18n-content="meta_description" property="og:description"/><meta content="https://scardozoprogramming.github.io/Videogames/BooImInsideYourWall/Poster_Boo.png" property="og:image"/><meta content="en_US" property="og:locale"/><meta content="es_ES" property="og:locale:alternate"/><meta content="summary_large_image" name="twitter:card"/><meta content="BOO! I'm Inside Your Walls — Game Programming | SCARDOZO PROGRAMMING" data-i18n-content="title" name="twitter:title"/><meta content="Unity stealth puzzle project: gameplay abilities, level design and Unity integration." data-i18n-content="meta_description" name="twitter:description"/><meta content="https://scardozoprogramming.github.io/Videogames/BooImInsideYourWall/Poster_Boo.png" name="twitter:image"/><style>
+:root { color-scheme: dark; --bg:#050a1a; --surface:#10192c; --text:#edf5ff;
+      --muted:#b7c8dc; --cyan:#38ddf8; --violet:#ba9aff; 
+      --line:#30405c; --max:1180px; --radius:18px; --focus:#ffe09a; --nav-offset:110px; }
+*,*::before,*::after { box-sizing:border-box }
+html { scroll-behavior:smooth;scroll-padding-top:var(--nav-offset) }
+body { margin:0;min-width:0;color:var(--text);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 10% 0%,#102d44 0,transparent 38%),radial-gradient(ellipse at 95% 70%,#1f1639 0,transparent 44%),var(--bg) }
+a { color:inherit;text-decoration:none }
+button { font:inherit;color:inherit;cursor:pointer }
+img { display:block;max-width:100% }
+h1,h2,h3,p,figure { margin:0 }
+p { color:var(--muted);overflow-wrap:anywhere }
+h1,h2,h3 { line-height:1.2;text-wrap:balance;overflow-wrap:anywhere }
+h1 { font-size:clamp(2.1rem,4vw,3.3rem);letter-spacing:-.045em;text-wrap:wrap }
+h2 { font-size:clamp(1.65rem,3vw,2.4rem);letter-spacing:-.025em }
+h3 { font-size:1.18rem }
+:focus-visible { outline:3px solid var(--focus);outline-offset:4px }
+[hidden] { display:none!important }
+.skip { position:fixed;top:.5rem;left:.5rem;clip-path:inset(50%);z-index:100;padding:.8rem;background:var(--surface);border:2px solid var(--focus);border-radius:8px }
+.skip:focus { clip-path:none }
+.container { width:min(100%,var(--max));margin-inline:auto;padding-inline:clamp(16px,3vw,32px) }
+.site-header { position:sticky;top:10px;z-index:5;width:calc(min(100%,var(--max)) - 2 * clamp(16px,3vw,32px));margin:20px auto 0;border:1px solid var(--line);border-radius:var(--radius);background:rgba(8,15,32,.97);box-shadow:0 12px 32px #0005 }
+.header-inner { display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px }
+.brand { display:flex;align-items:center;gap:10px;min-width:0;border-radius:8px }
+.brand img { width:52px;height:52px;object-fit:contain;flex:none }
+.brand strong { display:block;font-size:.92rem;line-height:1.25;letter-spacing:.035em }
+.brand small { display:block;font-size:.78rem;color:var(--muted) }
+.brand:hover strong { color:var(--violet) }
+.header-actions,.actions,.tags { display:flex;align-items:center;flex-wrap:wrap;gap:9px }
+.header-actions { gap:4px;justify-content:flex-end }
+.header-actions a { padding:8px 10px;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;color:var(--muted);font-size:.92rem;font-weight:650 }
+.header-actions a:hover,.header-actions a[aria-current="location"] { background:#1b2b44;color:var(--violet) }
+.header-actions a[aria-current="location"] { box-shadow:inset 0 -2px 0 var(--violet) }
+.button { display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:10px 16px;border:1px solid #536781;border-radius:10px;background:#172238;color:var(--text);font-size:.95rem;font-weight:650;line-height:1.4;transition:background .18s,border-color .18s }
+.button:hover { background:#223451;border-color:var(--violet) }
+.button.primary { background:var(--violet);border-color:var(--violet);color:#140a2b }
+.button.primary:hover { background:#ded0ff }
+.button.ghost { background:transparent }
+.button.ghost:hover { background:#223451 }
+.eyebrow { font-size:.82rem;font-weight:750;text-transform:uppercase;letter-spacing:.13em;color:var(--violet);margin-bottom:12px }
+.hero { display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:center;padding-top:clamp(32px,5vw,56px) }
+.hero-copy { min-width:0;padding:clamp(18px,2.6vw,28px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start }
+.hero-copy .lead { font-size:1.04rem;max-width:56ch;margin-top:12px }
+.hero-copy .actions { margin-top:16px }
+.tags { margin-top:16px;gap:8px }
+.tag { border:1px solid var(--line);border-radius:6px;padding:4px 10px;color:var(--text);background:#111b30;font-size:.84rem }
+.panel { background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden }
+.hero-image { align-self:center;display:flex;flex-direction:column;justify-content:center;padding:12px;box-shadow:0 18px 50px #0006;min-width:0 }
+.hero-image .shot { border-radius:11px;width:100%;flex:none }
+.hero-image figcaption { padding:10px 4px 2px;font-size:.84rem;color:var(--muted) }
+.section { margin-top:clamp(44px,6vw,72px) }
+.section-heading { margin-bottom:20px }
+.section-heading p:not(.eyebrow) { margin-top:12px;max-width:78ch }
+.micro { font-size:.8rem;font-weight:750;letter-spacing:.07em;color:var(--violet);text-transform:uppercase }
+.media { position:relative;display:grid;place-items:center;aspect-ratio:16/9;min-width:0;background:radial-gradient(ellipse at center,#1b2840,#080e1c 78%);overflow:hidden }
+.media img { position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center }
+.media-fallback { padding:16px;text-align:center;color:var(--muted);font-size:.9rem }
+.note { margin-top:16px;padding-left:14px;border-left:3px solid var(--violet);font-size:.88rem;color:var(--muted) }
+.footer { margin:clamp(44px,6vw,72px) auto 0;text-align:center }
+.footer .container { padding-block:32px 18px;border-top:1px solid var(--line);padding-inline:0 }
+.footer-logo { width:min(100%,510px);height:auto;max-height:220px;object-fit:contain;margin:0 auto 16px }
+.footer p { font-size:.87rem }
+.footer-fallback { font-weight:750;letter-spacing:.06em;margin-bottom:16px }
+#binaryCanvas { position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.36 }
+main.container,.footer { position:relative;z-index:1 }
+.motion-control { display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:12px;padding:5px 0;border:0;background:transparent;color:var(--muted);font-size:.84rem;text-align:left;text-decoration:underline;text-underline-offset:3px }
+.motion-control:hover { color:var(--violet) }
+.motion-control::before { content:"";width:8px;height:8px;border-radius:50%;border:1px solid currentColor;flex:none }
+.header-actions a.button { border-color:transparent;background:transparent }
+.header-actions a.button:hover { background:#1b2b44 }
+.hero-subtitle { font-size:clamp(1.1rem,2.1vw,1.5rem);color:var(--violet);font-weight:650;margin-top:8px;line-height:1.35 }
+.hero-copy .motion-control { align-self:flex-start }
 
-  <meta
-    name="description"
-    data-i18n-content="meta_description"
-    content="Unity stealth puzzle game portfolio project by Santiago Cardozo Botero.">
-  <meta property="og:title" content="BOO! I'm Inside Your Walls">
-  <meta property="og:description" content="Unity stealth puzzle game portfolio project by Santiago Cardozo Botero.">
-  <meta property="og:image" content="Poster_Boo.png">
-  <meta property="og:type" content="website">
+/* BOO! V3 — portfolio V12 / Game Programming. */
+.fact-grid,.grid,.overview-facts,.project-nav{display:grid;gap:16px;min-width:0}.fact-grid,.grid-3,.project-nav{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}.overview-facts{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}.fact-grid{margin-top:24px}.card,.fact{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;overflow-wrap:anywhere}.fact{border-top:3px solid var(--violet)}.fact strong{display:block;color:var(--violet);font-size:clamp(1.2rem,2.4vw,1.8rem);line-height:1.3}.fact span,.overview-fact span{display:block;color:var(--muted);font-size:.92rem;margin-top:8px}.overview-fact strong{display:block;color:var(--violet);font-size:.92rem}.section>.muted{margin-top:12px;max-width:78ch}.section>.grid,.section>.overview-facts{margin-top:20px}.card h3{margin-bottom:10px}.contribution>span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:#0b1425;color:var(--violet);font-weight:750;margin-bottom:12px}.card ul{margin:0;padding-left:1.15rem;color:var(--muted)}.card li+li{margin-top:8px}.hero-image .shot{aspect-ratio:auto;min-height:180px;display:flex;align-items:center;justify-content:center}.hero-image .shot img{position:static;width:auto;height:auto;max-width:100%;max-height:min(520px,65vh);object-fit:contain}.hero-image figcaption{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.zoom-link{font-size:.88rem}.video-shell{margin-top:20px;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#080e1c}.video-shell video{display:block;width:100%;height:auto;max-height:72vh;aspect-ratio:16/9;object-fit:contain;background:#080e1c}.video-actions{margin-top:12px}.media-caption{margin-top:12px}.tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tool{text-align:center;display:flex;align-items:center;flex-direction:column;gap:8px}.tool .tool-media{width:72px;height:64px;display:grid;place-items:center}.tool img{max-width:100%;max-height:64px;object-fit:contain}.project-nav{align-items:stretch}.project-link{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);min-width:0;overflow-wrap:anywhere}.project-link:hover{border-color:var(--violet)}.project-link.current{border-color:var(--violet);background:#171c35}.project-link .media{aspect-ratio:16/10;border-radius:8px}.project-link strong{font-size:1rem}.project-link small{color:var(--muted);font-size:.8rem}.project-link .media img{padding:4px}.flow-step{color:var(--violet);font-weight:750;font-size:.82rem}.footer{width:min(100%,var(--max));padding-inline:clamp(16px,3vw,32px)}.footer a{display:block;width:fit-content;max-width:100%;margin:auto;border-radius:8px}.motion-control[data-paused=false]::before{background:var(--violet)}.image-dialog{color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;width:min(96vw,1280px);max-width:96vw;max-height:92dvh;overflow:auto;box-shadow:0 20px 70px #000a}.image-dialog::backdrop{background:#030712e8}.dialog-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.dialog-bar h2{font-size:clamp(1rem,2.5vw,1.4rem);min-width:0;overflow-wrap:anywhere}.dialog-bar .button{flex:none}.dialog-image{display:block;max-width:100%;width:auto;height:auto;max-height:70dvh;object-fit:contain;margin:0 auto;border-radius:8px}.dialog-actions{display:flex;justify-content:flex-end;margin-top:12px}.dialog-actions a{color:var(--violet);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}body:has(.image-dialog[open]){overflow:hidden}#viewerLoading{padding:12px;text-align:center}
+@media(max-width:980px){.header-inner{flex-wrap:wrap}.header-actions{flex:1 1 100%;justify-content:center;border-top:1px solid var(--line);padding-top:6px}:root{--nav-offset:160px}.hero{grid-template-columns:1fr}.hero-image{max-width:800px;width:100%;justify-self:center}.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}.tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.site-header{position:relative;top:auto;margin-top:10px}:root{--nav-offset:16px}.header-inner{gap:8px;padding:10px}.header-actions{justify-content:flex-start}.header-actions a{font-size:.88rem;padding:8px 6px;flex:1 1 auto}.header-actions #langToggle{flex:1 1 auto}.brand img{width:39px;height:39px}.hero{padding-top:30px;gap:22px}.hero-copy{padding:20px}.grid-3,.project-nav{grid-template-columns:1fr}.footer-logo{width:min(100%,340px)}}
+@media(max-width:520px){.actions{width:100%}.actions .button{flex:1 1 100%}.brand strong{font-size:.8rem}.grid-4,.fact-grid,.overview-facts{grid-template-columns:1fr}.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card,.fact{padding:16px}.image-dialog{padding:12px}.dialog-bar .button{padding:8px 10px}}
+@media(max-height:500px){.site-header{position:relative;top:auto}:root{--nav-offset:16px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+/* Game Programming case study — evidence and reusable project navigation. */
+.hero{grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:clamp(16px,2.4vw,28px)}
 
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="../shared/project-theme.css">
-</head>
+.hero-copy .actions{gap:8px}.hero-copy .actions .button{padding-inline:12px}.hero-copy .tags{margin-top:12px}.hero-copy .motion-control{margin-top:6px}.hero-image figcaption{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}.hero-image figcaption span{flex:1 1 190px}.hero-image figcaption .button{flex:none}
+.overview-compact{margin-top:24px;padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}.overview-compact .overview-facts{margin-top:14px}.overview-compact .overview-fact{padding:14px;background:#0b1425}.overview-compact .eyebrow{margin-bottom:6px}.overview-compact h2{font-size:clamp(1.35rem,2.4vw,1.8rem)}
+.contribution-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.evidence-intro{margin-top:10px}.video-shell{max-width:960px;margin-inline:auto}.video-shell video{max-height:70vh}.contribution{border-top:3px solid var(--violet)}
+.flow-step{display:grid;place-items:center;width:34px;height:34px;background:#211e39;border:1px solid var(--line);border-radius:8px}
+.project-link-meta{display:grid;gap:4px;padding:3px 4px}.project-link.current .project-link-meta small{color:var(--violet)}
+@media(max-width:980px){.hero{grid-template-columns:1fr}.hero-image .shot img{max-height:min(520px,65vh)}}
+@media(max-width:760px){.section{margin-top:40px}.hero{padding-top:22px;gap:16px}.hero-copy{padding:18px}.hero-copy .lead{font-size:.96rem;margin-top:8px}.hero-image .shot img{max-height:min(440px,65vh)}.overview-compact{margin-top:18px}.project-nav{gap:10px}.project-link{display:grid;grid-template-columns:minmax(76px,112px) minmax(0,1fr);align-items:center;gap:12px}.project-link .media{aspect-ratio:4/3}.project-link .media img{padding:3px}}
+@media(max-width:520px){.hero-copy .actions{display:grid;grid-template-columns:1fr 1fr}.hero-copy .actions .button:first-child{grid-column:1/-1}.hero-copy .actions .button{padding:9px 8px;font-size:.88rem}.hero-copy .eyebrow{font-size:.75rem;margin-bottom:8px}.hero-copy .tags{gap:5px}.tag{font-size:.77rem;padding:3px 7px}.hero-image .shot img{max-height:360px}.contribution-grid{grid-template-columns:1fr}.fact-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:16px}.fact{padding:10px 7px}.fact strong{font-size:clamp(.85rem,3.8vw,1.15rem)}.fact span{font-size:.76rem;margin-top:5px}.overview-compact{padding:15px}.hero-image figcaption .button{flex:1 1 100%}}
 
+/* Project facts and tools. */
+.fact strong{overflow-wrap:normal}.fact:last-child strong{font-size:clamp(1rem,2vw,1.35rem)}
+
+@media(max-width:520px){.fact:last-child strong{font-size:.84rem;overflow-wrap:anywhere}.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Compact case-study layout. */
+.hero-copy{padding:clamp(16px,2.4vw,26px)}.hero-copy .lead{margin-top:8px}.hero-copy .actions{margin-top:12px}.hero-copy .tags{margin-top:10px}.hero-image .shot{min-height:120px}.hero-image figcaption{padding-top:8px}
+.info-compact .grid{gap:10px}.info-compact .card{padding:14px}.overview-compact .overview-facts{gap:10px}.overview-compact .overview-fact{padding:12px}
+.evidence-section .video-actions{justify-content:center}.contribution{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:start;gap:12px}.contribution>span{margin:0}.step-copy{min-width:0}.step-copy h3{margin:0 0 6px}.step-copy p{font-size:.94rem}
+.gameplay-compact{padding:clamp(16px,2.5vw,24px)}.gameplay-compact .tags{gap:6px;margin-top:10px}
+@media(max-width:760px){.hero{padding-top:18px;gap:12px}.hero-copy{padding:16px}.section{margin-top:32px}.section-heading{margin-bottom:14px}.section>.grid,.section>.overview-facts{margin-top:12px}.eyebrow{margin-bottom:8px}.card{padding:14px}.info-compact .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.overview-compact{margin-top:18px}.overview-compact .overview-facts{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}.step-copy h3{font-size:1.03rem;margin-bottom:4px}.step-copy p{font-size:.88rem}.contribution-grid{gap:10px}.contribution{padding:12px}.video-shell{margin-top:12px}.evidence-section .video-actions{gap:8px}.gameplay-compact{padding:14px}.tool .tool-media{width:56px;height:48px}.tool img{max-height:48px}.tool{padding:10px;font-size:.84rem}.tools-grid{gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}.footer{margin-top:32px}}
+@media(max-width:520px){.hero-copy .actions .button{min-height:44px}.hero-copy .eyebrow{font-size:.71rem}.hero-copy .motion-control{font-size:.79rem;margin-top:2px}.hero-copy .tags{margin-top:8px}.hero-image{padding:8px}.info-compact .card,.overview-compact .overview-fact{padding:10px}.overview-fact strong{font-size:.86rem}.overview-fact span{font-size:.84rem;margin-top:4px}.evidence-section .video-actions .button{flex:1 1 100%}.tool strong{overflow-wrap:anywhere}.tool .tool-media{width:44px;height:40px}.tool img{max-height:40px}.hero-image figcaption{font-size:.8rem}}
+
+/* BOO! — ability cards, conceptual loop and status */
+.flow-panel{margin-top:18px;padding:16px;background:#0b1425}.flow-panel>p{margin-top:8px;font-size:.88rem}.flow-grid{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.flow-grid li{position:relative;display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);min-width:0}.flow-grid li:not(:last-child)::after{content:"→";position:absolute;right:-19px;top:50%;color:var(--violet)}.flow-grid p{font-size:.87rem}.hero-copy .tag{overflow-wrap:anywhere;max-width:100%}.fact:last-child strong{overflow-wrap:anywhere}
+@media(max-width:760px){.flow-grid{grid-template-columns:1fr;gap:20px}.flow-grid li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-21px}.flow-panel{padding:12px}}
+
+/* BOO! V3 — equally weighted abilities, concise evidence and technical relationships. */
+.hero{gap:clamp(14px,2.1vw,26px);padding-top:clamp(24px,4vw,44px)}
+.hero-copy .lead{max-width:49ch}.hero-copy .actions{margin-top:12px}.hero-copy .tags{margin-top:9px}
+.hero-image .shot img{max-height:min(480px,65vh)}
+.summary-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.status-panel{margin-top:14px;padding:12px 16px;border:1px solid var(--line);border-left:3px solid var(--violet);border-radius:8px;background:#0b1425}
+.status-panel h3{font-size:.96rem;color:var(--text);margin-bottom:4px}.status-panel p{font-size:.87rem}
+.ability-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.ability-card{grid-column:span 2;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:16px;border-top-width:2px}
+.ability-card:nth-child(4){grid-column:2/span 2}.ability-card:nth-child(5){grid-column:4/span 2}
+.ability-marker{display:grid;justify-items:center;align-content:center;gap:4px;width:44px;min-height:55px;border-radius:9px;border:1px solid var(--line);background:#211e39;color:var(--violet)}
+.ability-index{font-size:.68rem;font-weight:700;line-height:1}.ability-card h3{font-size:1.04rem}
+.discipline{color:var(--violet);font-size:.72rem!important;line-height:1.35;font-weight:750;margin-bottom:6px;letter-spacing:.025em}
+.ability-system{padding:16px;margin-top:16px}.ability-system .system-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.system-grid li{align-content:start;grid-template-columns:30px minmax(0,1fr);align-items:center;padding:10px;gap:8px;font-size:.88rem}.system-grid .flow-step{width:30px;height:30px}
+#gameplay .flow-grid li{grid-template-columns:34px minmax(0,1fr);align-items:start;gap:10px}.loop-copy{min-width:0}.loop-copy p{margin-top:4px}.flow-grid li:not(:last-child)::after{transform:translateY(-50%);line-height:1}
+@media(max-width:980px){.ability-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.ability-card:nth-child(4){grid-column:span 2}.ability-card:nth-child(5){grid-column:2/span 2}.ability-system .system-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.system-grid li:not(:last-child)::after{display:none}}
+@media(max-width:760px){.hero{padding-top:16px;gap:10px}.hero-image .shot img{max-height:min(400px,60vh)}.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.summary-grid .card:last-child{grid-column:1/-1}.ability-grid{grid-template-columns:1fr;gap:8px}.ability-card,.ability-card:nth-child(4),.ability-card:nth-child(5){grid-column:auto;padding:12px;gap:10px}.ability-system .system-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.system-grid li{padding:9px;gap:6px;grid-template-columns:26px minmax(0,1fr);overflow-wrap:anywhere}.system-grid .flow-step{width:26px;height:26px}.flow-grid li:not(:last-child)::after{left:50%;bottom:-17px;transform:translateX(-50%);font-size:14px}.flow-grid{gap:16px}.flow-grid li{padding:10px}.ability-system{padding:12px}.status-panel{padding:10px 12px}.hero-copy .motion-control{margin-top:2px}.section{margin-top:30px}}
+@media(max-width:520px){.hero h1{font-size:clamp(1.9rem,8vw,2.25rem)}.hero-copy .actions .button{min-width:0}.hero-copy .tags{margin-top:7px}.hero-image .shot img{max-height:340px}.ability-marker{min-height:48px}.ability-card h3{font-size:1rem}.flow-grid li p{font-size:.87rem}.summary-grid .card{padding:10px}}
+@media(max-width:359px){.ability-system .system-grid{grid-template-columns:1fr}}
+</style></head>
 <body data-project="boo-im-inside-your-wall">
-  <a class="skip-link" href="#mainContent" data-i18n="skip_link">Skip to content</a>
-  <canvas id="projectCanvas" aria-hidden="true"></canvas>
+<a class="skip" data-i18n="skip_link" href="#mainContent">Skip to content</a>
+<canvas aria-hidden="true" id="binaryCanvas"></canvas>
+<header class="site-header"><div class="container header-inner"><a aria-label="SCARDOZO PROGRAMMING — back to projects" class="brand" data-i18n-aria="brand_aria" href="../../index.html#projects"><img alt="" height="56" src="../../Picture/SCARDOZO_avatar_con_detalles_transparente.png" width="56"/><span><strong>SCARDOZO PROGRAMMING</strong><small>Santiago Cardozo Botero</small></span></a><nav aria-label="Project navigation" class="header-actions" data-i18n-aria="nav_aria"><a class="button ghost" data-i18n="back_link" href="../../index.html#projects">Back to projects</a><a data-i18n="trailer_link" href="#trailer-boo">Trailer</a><a data-i18n="nav_abilities" href="#abilities">Abilities</a><a data-i18n="nav_role" href="#role">Contribution</a><a data-i18n="nav_technical" href="#technical">Technical</a><a data-i18n="nav_gameplay" href="#gameplay">Game loop</a><button aria-label="Cambiar idioma a español" class="button" hidden="" id="langToggle" lang="es" type="button">Español</button></nav></div></header>
+<main class="container" id="mainContent" tabindex="-1"><section aria-labelledby="page-title" class="hero">
+<div class="panel hero-copy">
+<span class="eyebrow" data-i18n="hero_badge">GAME PROGRAMMING · UNITY STEALTH PUZZLE</span>
+<h1 id="page-title">BOO! I'm Inside Your Walls</h1>
+<p class="hero-subtitle" data-i18n="subtitle">Stealth puzzle game</p><p class="lead" data-i18n="hero_lead">I programmed player abilities and gameplay systems, designed levels and integrated assets in Unity.</p>
+<div class="actions">
+<a class="button primary" data-i18n="hero_cta_trailer" href="#trailer-boo">Watch trailer</a>
+<a class="button ghost" data-i18n="hero_cta_role" href="#role">My contribution</a>
+<a class="button ghost" data-i18n="hero_abilities" href="#abilities">Explore abilities</a></div>
+<div class="tags"><span class="tag" data-i18n="role_label">Gameplay Programmer &amp; Game Designer</span><span class="tag">Unity</span><span class="tag">Gameplay · Level Design</span></div><button class="motion-control" data-paused="false" hidden="" id="motionToggle" type="button"><span data-i18n="motionLabel">Pause background animation</span></button></div>
+<figure class="panel hero-image"><div class="media shot"><img alt="BOO! I'm Inside Your Walls project poster" data-i18n-alt="hero_alt" decoding="async" fetchpriority="high" src="Poster_Boo.png"/></div><figcaption><span data-i18n="hero_caption">Original project artwork.</span><a aria-label="Enlarge poster: BOO! I'm Inside Your Walls" class="button ghost zoom-link" data-i18n="zoom" data-i18n-aria="zoom_aria" href="Poster_Boo.png" id="zoomCover">Enlarge poster</a></figcaption></figure></section><div aria-label="Project facts" class="fact-grid" role="group">
+<article class="fact"><strong>9</strong><span data-i18n="hero_stat1_p">Team members</span></article>
+<article class="fact"><strong>Unity</strong><span data-i18n="hero_stat2_p">Game engine</span></article>
+<article class="fact"><strong data-i18n="period">Sep 2025 – May 2026</strong><span data-i18n="hero_stat3_p">Academic production</span></article>
+</div><section aria-labelledby="project-info-title" class="section info-compact" id="project-info" tabindex="-1">
+<p class="eyebrow" data-i18n="info_kicker">01 / PROJECT INFO</p><h2 data-i18n="info_h2" id="project-info-title">Project at a glance</h2>
+<div class="grid grid-3 summary-grid">
+<article class="card overview-fact">
+<strong data-i18n="info1_h">Role</strong>
+<span data-i18n="info1_p">Gameplay Programmer &amp; Game Designer</span>
+</article>
+<article class="card overview-fact">
+<strong data-i18n="info2_h">Focus</strong>
+<span data-i18n="info2_p">Abilities, stealth and level design</span>
+</article>
+<article class="card overview-fact">
+<strong data-i18n="info3_h">Evidence</strong>
+<span data-i18n="info3_p">Trailer and ability breakdown</span>
+</article>
 
-  <div class="wrap">
-    <header class="site-header">
-      <a class="brand" href="../../index.html">
-        <span class="logo">SCB</span>
-        <span>
-          <strong>Santiago Cardozo Botero</strong>
-          <small data-i18n="role_label">Gameplay Programmer & Game Designer</small>
-        </span>
-      </a>
-
-      <nav class="nav-actions" aria-label="Project navigation">
-        <a class="btn" href="../../index.html" data-i18n="back_link">← Back</a>
-        <a class="btn" href="#trailer-boo" data-i18n="trailer_link">Trailer</a>
-        <a class="btn" href="#role" data-i18n="role_link">Role</a>
-        <button class="btn btn-primary" id="langToggle" type="button">Español</button>
-      </nav>
-    </header>
-
-    <main id="mainContent">
-      <section class="hero panel">
-        <div>
-          <span class="eyebrow" data-i18n="hero_badge">Unity Stealth Puzzle Project</span>
-          <h1>BOO! <span>I'm Inside Your Walls</span></h1>
-          <p class="subtitle" data-i18n="subtitle"></p>
-
-          <div class="actions">
-            <a class="btn btn-primary" href="#trailer-boo" data-i18n="hero_cta_trailer">Watch Trailer</a>
-            <a class="btn" href="#role" data-i18n="hero_cta_role">See My Role</a>
-          </div>
-        </div>
-
-        <div class="stats">
-          <article class="card"><strong>9</strong><span data-i18n="hero_stat1_p"></span></article>
-          <article class="card"><strong>Unity</strong><span data-i18n="hero_stat2_p"></span></article>
-          <article class="card"><strong>Sep 2025 - May 2026</strong><span data-i18n="hero_stat3_p"></span></article>
-        </div>
-      </section>
-
-      <section class="panel project-info" id="project-info">
-        <span class="kicker" data-i18n="info_kicker"></span>
-        <h2 data-i18n="info_h2"></h2>
-
-        <div class="grid grid-4">
-          <article class="card overview-fact">
-            <strong data-i18n="info1_h"></strong>
-            <span data-i18n="info1_p"></span>
-          </article>
-          <article class="card overview-fact">
-            <strong data-i18n="info2_h"></strong>
-            <span data-i18n="info2_p"></span>
-          </article>
-          <article class="card overview-fact">
-            <strong data-i18n="info3_h"></strong>
-            <span data-i18n="info3_p"></span>
-          </article>
-          <article class="card overview-fact">
-            <strong data-i18n="info4_h"></strong>
-            <span data-i18n="info4_p"></span>
-          </article>
-        </div>
-      </section>
-
-      <section class="carousel" data-carousel aria-label="Other portfolio projects">
-        <button
-          class="carousel-card side"
-          type="button"
-          data-url="https://scardozoprogramming.github.io/Videogames/SmackThatRooster/smackthatrooster.html"
-          aria-label="Open previous project">
-          <img src="../SmackThatRooster/SmackThatRooster.PNG" alt="Preview of previous project">
-        </button>
-
-        <article class="carousel-card active" aria-label="Current project: BOO! I'm Inside Your Walls">
-          <img src="Poster_Boo.png" alt="BOO! I'm Inside Your Walls project cover">
-        </article>
-
-        <button
-          class="carousel-card side"
-          type="button"
-          data-url="https://scardozoprogramming.github.io/Videogames/OSSMaskProtocol/ossmaskprotocol.html"
-          aria-label="Open next project">
-          <img src="../OSSMaskProtocol/Ilustración_OSS MASK PROTOCOL.png" alt="Preview of next project">
-        </button>
-      </section>
-
-      <section class="panel">
-        <h2 data-i18n="trailer_h2"></h2>
-        <div class="video-shell">
-          <video id="trailer-boo" controls preload="metadata">
-            <source src="Trailer_Boo.mp4" type="video/mp4">
-          </video>
-        </div>
-        <p class="muted media-caption" data-i18n="trailer_caption"></p>
-        <p class="muted center" data-i18n="playable_note"></p>
-      </section>
-
-      <section class="panel" id="play">
-        <span class="kicker" data-i18n="play_kicker"></span>
-        <h2 data-i18n="play_h2"></h2>
-        <div class="play-button-wrap">
-          <span class="btn btn-primary play-button" data-i18n="play_button"></span>
-        </div>
-      </section>
-
-      <section class="panel" id="overview">
-        <h2 data-i18n="overview_h2"></h2>
-        <p class="muted" data-i18n="overview_p"></p>
-
-        <div class="overview-facts">
-          <article class="card overview-fact">
-            <strong data-i18n="overview_fact1_h"></strong>
-            <span data-i18n="overview_fact1_p"></span>
-          </article>
-          <article class="card overview-fact">
-            <strong data-i18n="overview_fact2_h"></strong>
-            <span data-i18n="overview_fact2_p"></span>
-          </article>
-        </div>
-      </section>
-
-      <section class="panel" id="abilities">
-        <span class="kicker" data-i18n="abilities_kicker"></span>
-        <h2 data-i18n="abilities_h2"></h2>
-        <p class="muted" data-i18n="abilities_p"></p>
-
-        <div class="grid grid-3">
-          <article class="card">
-            <h3 data-i18n="ability1_h"></h3>
-            <p class="muted" data-i18n="ability1_p"></p>
-          </article>
-          <article class="card">
-            <h3 data-i18n="ability2_h"></h3>
-            <p class="muted" data-i18n="ability2_p"></p>
-          </article>
-          <article class="card">
-            <h3 data-i18n="ability3_h"></h3>
-            <p class="muted" data-i18n="ability3_p"></p>
-          </article>
-          <article class="card">
-            <h3 data-i18n="ability4_h"></h3>
-            <p class="muted" data-i18n="ability4_p"></p>
-          </article>
-          <article class="card">
-            <h3 data-i18n="ability5_h"></h3>
-            <p class="muted" data-i18n="ability5_p"></p>
-          </article>
-        </div>
-      </section>
-
-      <section class="panel" id="role">
-        <span class="kicker" data-i18n="role_kicker"></span>
-        <h2 data-i18n="role_h2"></h2>
-        <p class="muted" data-i18n="role_p"></p>
-
-        <div class="grid grid-4">
-          <article class="card contribution">
-            <span>01</span>
-            <h3 data-i18n="contribution1_h"></h3>
-            <p class="muted" data-i18n="contribution1_p"></p>
-          </article>
-          <article class="card contribution">
-            <span>02</span>
-            <h3 data-i18n="contribution2_h"></h3>
-            <p class="muted" data-i18n="contribution2_p"></p>
-          </article>
-          <article class="card contribution">
-            <span>03</span>
-            <h3 data-i18n="contribution3_h"></h3>
-            <p class="muted" data-i18n="contribution3_p"></p>
-          </article>
-          <article class="card contribution">
-            <span>04</span>
-            <h3 data-i18n="contribution4_h"></h3>
-            <p class="muted" data-i18n="contribution4_p"></p>
-          </article>
-        </div>
-      </section>
-
-      <section class="panel" id="technical">
-        <span class="kicker" data-i18n="technical_kicker"></span>
-        <h2 data-i18n="technical_h2"></h2>
-
-        <div class="grid grid-3">
-          <article class="card">
-            <h3 data-i18n="tech_abilities_h2"></h3>
-            <ul>
-              <li data-i18n="tech_abilities_li1"></li>
-              <li data-i18n="tech_abilities_li2"></li>
-              <li data-i18n="tech_abilities_li3"></li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3 data-i18n="tech_design_h2"></h3>
-            <ul>
-              <li data-i18n="tech_design_li1"></li>
-              <li data-i18n="tech_design_li2"></li>
-              <li data-i18n="tech_design_li3"></li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3 data-i18n="tech_integration_h2"></h3>
-            <ul>
-              <li data-i18n="tech_integration_li1"></li>
-              <li data-i18n="tech_integration_li2"></li>
-              <li data-i18n="tech_integration_li3"></li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <section class="panel" id="gameplay">
-        <h2 data-i18n="gameplay_h2"></h2>
-        <p class="muted" data-i18n="gameplay_p"></p>
-
-        <div class="tags">
-          <span class="tag" data-i18n="tag1"></span>
-          <span class="tag" data-i18n="tag2"></span>
-          <span class="tag" data-i18n="tag3"></span>
-          <span class="tag" data-i18n="tag4"></span>
-          <span class="tag" data-i18n="tag5"></span>
-          <span class="tag" data-i18n="tag6"></span>
-          <span class="tag" data-i18n="tag7"></span>
-          <span class="tag" data-i18n="tag8"></span>
-        </div>
-      </section>
-
-      <section class="panel" id="art">
-        <h2 data-i18n="art_h2"></h2>
-        <p class="muted" data-i18n="art_p"></p>
-      </section>
-
-      <section class="panel" id="tools">
-        <h2 data-i18n="tools_h2"></h2>
-
-        <div class="grid tools-grid">
-          <article class="card tool"><img src="Unity Logo.png" alt="Unity"><strong>Unity</strong></article>
-          <article class="card tool"><img src="Visual Studio Logo.png" alt="Visual Studio"><strong>Visual Studio</strong></article>
-          <article class="card tool"><img src="GitHub Logo.png" alt="GitHub"><strong>GitHub</strong></article>
-          <article class="card tool"><img src="Git LFS Logo.png" alt="Git LFS"><strong>Git LFS</strong></article>
-          <article class="card tool"><img src="Canva Logo.png" alt="Canva"><strong>Canva</strong><small data-i18n="canva_small"></small></article>
-          <article class="card tool"><img src="Blender Logo.png" alt="Blender"><strong>Blender</strong></article>
-        </div>
-      </section>
-    </main>
-
-    <footer>© <span id="year"></span> Santiago Cardozo Botero</footer>
-  </div>
-
-  <script src="../shared/project-data.js"></script>
-  <script src="../shared/i18n.js"></script>
-  <script src="../shared/carousel.js"></script>
-  <script src="../shared/project.js"></script>
-</body>
+</div>
+</section><section aria-labelledby="overview-title" class="section overview-compact" id="overview" tabindex="-1">
+<p class="eyebrow" data-i18n="section_overview">PROJECT OVERVIEW</p><h2 data-i18n="overview_h2" id="overview-title">Game overview</h2>
+<p class="muted" data-i18n="overview_p">Bunyo, a small ghost, sneaks into homes, possesses objects, creates illusions and frightens residents before a ghost hunter arrives.</p>
+<div class="overview-facts">
+<article class="card overview-fact">
+<strong data-i18n="overview_fact1_h">Stealth puzzle</strong>
+<span data-i18n="overview_fact1_p">Game genre</span>
+</article>
+<article class="card overview-fact">
+<strong data-i18n="overview_fact2_h">Possession</strong>
+<span data-i18n="overview_fact2_p">Core mechanic</span>
+</article>
+</div>
+</section><section aria-labelledby="trailer-title" class="section evidence-section" id="trailer-boo" tabindex="-1"><p class="eyebrow" data-i18n="trailer_kicker">02 / GAMEPLAY EVIDENCE</p>
+<h2 data-i18n="trailer_h2" id="trailer-title">Gameplay trailer</h2><p class="evidence-intro" data-i18n="evidence_intro">Original project trailer.</p>
+<div class="video-shell">
+<video aria-describedby="gameplayCaption" aria-label="BOO! I'm Inside Your Walls gameplay trailer" controls="" data-i18n-aria="video_aria" id="trailerVideo" playsinline="" poster="Poster_Boo.png" preload="none"><source src="Trailer_Boo.mp4" type="video/mp4"/><span data-i18n="video_fallback">Your browser does not support embedded video.</span></video>
+</div>
+<p class="muted media-caption" data-i18n="trailer_caption" id="gameplayCaption">The trailer illustrates house exploration, stealth and scare interactions.</p>
+<p class="note" data-i18n="video_error" hidden="" id="videoError" role="status">Video unavailable. Try opening the original file.</p><div class="actions video-actions"><a class="button ghost" data-i18n="video_link" href="Trailer_Boo.mp4" rel="noopener noreferrer" target="_blank">Open original trailer ↗</a></div><aside aria-labelledby="play-title" class="status-panel" id="play" tabindex="-1"><h3 data-i18n="play_h2" id="play-title">Playable build status</h3><p data-i18n="playable_note">No playable link is provided in this case study. The original project announced a future itch.io build.</p></aside></section><section aria-labelledby="abilities-title" class="section" id="abilities" tabindex="-1">
+<p class="eyebrow" data-i18n="abilities_kicker">03 / GAMEPLAY DESIGN</p><h2 data-i18n="abilities_h2" id="abilities-title">Ability breakdown</h2>
+<p class="muted" data-i18n="abilities_p">Five abilities shape Bunyo’s stealth gameplay.</p>
+<div class="grid ability-grid">
+<article class="card contribution ability-card"><div aria-hidden="true" class="ability-marker"><svg aria-hidden="true" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="24"><path d="M13 2 4 14h7l-1 8 10-12h-7z"></path></svg><span aria-hidden="true" class="ability-index">01</span></div>
+<div class="step-copy"><h3 data-i18n="ability1_h">Super Speed</h3><p class="muted" data-i18n="ability1_p">Rapid repositioning and timing choices during stealth.</p></div></article>
+<article class="card contribution ability-card"><div aria-hidden="true" class="ability-marker"><svg aria-hidden="true" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="24"><circle cx="5" cy="12" r="3"></circle><circle cx="19" cy="12" r="3"></circle><path d="M8 12h8m-3-3 3 3-3 3"></path></svg><span aria-hidden="true" class="ability-index">02</span></div>
+<div class="step-copy"><h3 data-i18n="ability2_h">Teleportation</h3><p class="muted" data-i18n="ability2_p">Plan routes, escape danger and travel between rooms.</p></div></article>
+<article class="card contribution ability-card"><div aria-hidden="true" class="ability-marker"><svg aria-hidden="true" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle><path d="M4 3v3M2 5h4m12 13v3m-2-1h4"></path></svg><span aria-hidden="true" class="ability-index">03</span></div>
+<div class="step-copy"><h3 data-i18n="ability3_h">NPC X-Ray Vision</h3><p class="muted" data-i18n="ability3_p">Read resident positions to anticipate surprises.</p></div></article>
+<article class="card contribution ability-card"><div aria-hidden="true" class="ability-marker"><svg aria-hidden="true" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="24"><path d="M5 8a7 7 0 0 1 14 0v5a4 4 0 0 1-4 4h-3l-4 4v-4a4 4 0 0 1-3-4zM9 10h6m-6 3h4"></path></svg><span aria-hidden="true" class="ability-index">04</span></div>
+<div class="step-copy"><h3 data-i18n="ability4_h">Telepathy</h3><p class="muted" data-i18n="ability4_p">Read or influence resident behaviour for stealth planning.</p></div></article>
+<article class="card contribution ability-card"><div aria-hidden="true" class="ability-marker"><svg aria-hidden="true" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="24"><path d="m3 3 18 18M10 10a3 3 0 0 0 4 4M6 6a15 15 0 0 0-4 6s4 7 10 7a10 10 0 0 0 5-1m-7-13h2c6 0 10 7 10 7a14 14 0 0 1-3 4"></path></svg><span aria-hidden="true" class="ability-index">05</span></div>
+<div class="step-copy"><h3 data-i18n="ability5_h">Invisibility</h3><p class="muted" data-i18n="ability5_p">Manage risk when escaping, repositioning or approaching scare opportunities.</p></div></article>
+</div>
+</section><section aria-labelledby="role-title" class="section" id="role" tabindex="-1">
+<p class="eyebrow" data-i18n="role_kicker">04 / MY CONTRIBUTION</p><h2 data-i18n="role_h2" id="role-title">My role in the project</h2>
+<p class="muted" data-i18n="role_p">My work covered abilities, gameplay logic, level layouts and Unity scenes.</p>
+<div class="grid contribution-grid">
+<article class="card contribution">
+<span aria-hidden="true">01</span>
+<div class="step-copy"><p class="discipline" data-i18n="discipline_programming">Gameplay Programming</p><h3 data-i18n="contribution1_h">Player abilities</h3><p class="muted" data-i18n="contribution1_p">Programmed speed, teleportation, NPC X-ray vision, telepathy and invisibility.</p></div></article>
+<article class="card contribution">
+<span aria-hidden="true">02</span>
+<div class="step-copy"><p class="discipline" data-i18n="discipline_programming">Gameplay Programming</p><h3 data-i18n="contribution2_h">Gameplay systems</h3><p class="muted" data-i18n="contribution2_p">Implemented input, cooldowns and state integration for player actions.</p></div></article>
+<article class="card contribution">
+<span aria-hidden="true">03</span>
+<div class="step-copy"><p class="discipline" data-i18n="discipline_design">Game Design</p><h3 data-i18n="contribution3_h">Level design</h3><p class="muted" data-i18n="contribution3_p">Designed house and room layouts and progression across levels.</p></div></article>
+<article class="card contribution">
+<span aria-hidden="true">04</span>
+<div class="step-copy"><p class="discipline" data-i18n="discipline_integration">Unity Integration</p><h3 data-i18n="contribution4_h">Unity integration</h3><p class="muted" data-i18n="contribution4_p">Integrated prefabs, textures and environments, with scene organization and consistent physics.</p></div></article>
+</div>
+</section><section aria-labelledby="technical-title" class="section" id="technical" tabindex="-1">
+<p class="eyebrow" data-i18n="technical_kicker">05 / TECHNICAL DETAILS</p><h2 data-i18n="technical_h2" id="technical-title">Technical implementation</h2>
+<div class="grid grid-3">
+<article class="card">
+<h3 data-i18n="tech_abilities_h2">Ability programming</h3>
+<ul>
+<li data-i18n="tech_abilities_li1">Player input and cooldown logic.</li>
+<li data-i18n="tech_abilities_li2">Stealth, movement and interaction states.</li>
+<li data-i18n="tech_abilities_li3">Feedback for ability use and timing.</li>
+</ul>
+</article>
+<article class="card">
+<h3 data-i18n="tech_design_h2">Game design</h3>
+<ul>
+<li data-i18n="tech_design_li1">House layouts for stealth routes and scares.</li>
+<li data-i18n="tech_design_li2">Ability progression across levels.</li>
+<li data-i18n="tech_design_li3">Short sessions with pressure and clarity.</li>
+</ul>
+</article>
+<article class="card">
+<h3 data-i18n="tech_integration_h2">Unity workflow</h3>
+<ul>
+<li data-i18n="tech_integration_li1">Scene and prefab organization.</li>
+<li data-i18n="tech_integration_li2">Rigidbody, scale and physics adjustments.</li>
+<li data-i18n="tech_integration_li3">Integration of art, textures and environment assets.</li>
+</ul>
+</article>
+</div>
+<section aria-labelledby="ability-system-title" class="panel flow-panel ability-system"><h3 data-i18n="ability_system_title" id="ability-system-title">Ability programming — conceptual relationships</h3><p data-i18n="ability_system_note">Conceptual relationships between documented systems, not the actual execution order or Unity source code.</p><ol class="flow-grid system-grid" role="list"><li><span aria-hidden="true" class="flow-step">01</span><strong data-i18n="ability_system_input">Player input</strong></li><li><span aria-hidden="true" class="flow-step">02</span><strong data-i18n="ability_system_state">Cooldowns and states</strong></li><li><span aria-hidden="true" class="flow-step">03</span><strong data-i18n="ability_system_action">Ability use</strong></li><li><span aria-hidden="true" class="flow-step">04</span><strong data-i18n="ability_system_feedback">Player feedback</strong></li></ol></section></section><section aria-labelledby="gameplay-title" class="section panel gameplay-compact" id="gameplay" tabindex="-1">
+<p class="eyebrow" data-i18n="gameplay_section">06 / CORE GAMEPLAY</p><h2 data-i18n="gameplay_h2" id="gameplay-title">Core gameplay</h2>
+<p class="muted" data-i18n="gameplay_p">Infiltrate a house, observe residents, possess objects, create illusions, raise fear and escape before the ghost hunter arrives.</p>
+<div class="tags">
+<span class="tag" data-i18n="tag1">Stealth</span>
+<span class="tag" data-i18n="tag2">Puzzle</span>
+<span class="tag" data-i18n="tag3">Object possession</span>
+<span class="tag" data-i18n="tag4">Illusions</span>
+<span class="tag" data-i18n="tag5">Gameplay abilities</span>
+<span class="tag" data-i18n="tag6">Unity engine</span>
+<span class="tag" data-i18n="tag7">Level design</span>
+<span class="tag" data-i18n="tag8">Game design</span>
+</div>
+<section aria-labelledby="loop-title" class="panel flow-panel"><h3 data-i18n="flow_title" id="loop-title">Stealth loop — conceptual view</h3><p data-i18n="flow_intro">Conceptual illustration of the documented stealth loop, not Unity source code.</p><ol class="flow-grid" role="list"><li><span aria-hidden="true" class="flow-step">01</span><div class="loop-copy"><strong data-i18n="loop1">Infiltrate and observe</strong><p data-i18n="loop1_p">Enter the house and read resident positions.</p></div></li><li><span aria-hidden="true" class="flow-step">02</span><div class="loop-copy"><strong data-i18n="loop2">Possess objects and create illusions</strong><p data-i18n="loop2_p">Use interactions to create scare opportunities.</p></div></li><li><span aria-hidden="true" class="flow-step">03</span><div class="loop-copy"><strong data-i18n="loop3">Raise fear and escape</strong><p data-i18n="loop3_p">Leave before the ghost hunter arrives.</p></div></li></ol></section></section><section aria-labelledby="art-title" class="section panel gameplay-compact" id="art" tabindex="-1">
+<p class="eyebrow" data-i18n="art_section">07 / ART DIRECTION</p><h2 data-i18n="art_h2" id="art-title">Art direction</h2>
+<p class="muted" data-i18n="art_p">Exaggerated proportions, distorted shapes and hand-painted textures give the game a playful, eerie red-and-black look.</p>
+</section><section aria-labelledby="tools-title" class="section" id="tools" tabindex="-1">
+<p class="eyebrow" data-i18n="tools_section">08 / PRODUCTION TOOLS</p><h2 data-i18n="tools_h2" id="tools-title">Tools used</h2>
+<div class="grid tools-grid">
+<article class="card tool"><div class="tool-media"><img alt="" decoding="async" loading="lazy" src="Unity Logo.png"/></div><strong>Unity</strong></article>
+<article class="card tool"><div class="tool-media"><img alt="" decoding="async" loading="lazy" src="Visual Studio Logo.png"/></div><strong>Visual Studio</strong></article>
+<article class="card tool"><div class="tool-media"><img alt="" decoding="async" loading="lazy" src="GitHub Logo.png"/></div><strong>GitHub</strong></article>
+<article class="card tool"><div class="tool-media"><img alt="" decoding="async" loading="lazy" src="Git LFS Logo.png"/></div><strong>Git LFS</strong></article>
+<article class="card tool"><div class="tool-media"><img alt="" decoding="async" loading="lazy" src="Canva Logo.png"/></div><strong>Canva</strong><small data-i18n="canva_small">Level layout planning</small></article>
+<article class="card tool"><div class="tool-media"><img alt="" decoding="async" loading="lazy" src="Blender Logo.png"/></div><strong>Blender</strong></article>
+</div>
+</section><section aria-labelledby="related-title" class="section" id="related"><div class="section-heading"><p class="eyebrow" data-i18n="related_section">09 / MORE GAME PROJECTS</p><h2 data-i18n="related_title" id="related-title">Explore other game projects</h2><p data-i18n="related_intro">Continue exploring the game programming case studies.</p></div>
+<nav aria-labelledby="related-title" class="project-nav"><a aria-label="Previous project: Smack That Rooster" class="project-link" data-i18n-aria="prev_aria" href="https://scardozoprogramming.github.io/Videogames/SmackThatRooster/smackthatrooster.html"><div class="media"><img alt="" decoding="async" loading="lazy" src="../SmackThatRooster/SmackThatRooster.PNG"/></div><div class="project-link-meta"><small data-i18n="previous">Previous project</small><strong>Smack That Rooster</strong></div></a><article aria-current="page" aria-label="Current project: BOO! I'm Inside Your Walls" class="project-link current" data-i18n-aria="current_aria"><div class="media"><img alt="" decoding="async" loading="lazy" src="Poster_Boo.png"/></div><div class="project-link-meta"><small data-i18n="current">Current project</small><strong>BOO! I'm Inside Your Walls</strong></div></article><a aria-label="Next project: OSS Mask Protocol" class="project-link" data-i18n-aria="next_aria" href="https://scardozoprogramming.github.io/Videogames/OSSMaskProtocol/ossmaskprotocol.html"><div class="media"><img alt="" decoding="async" loading="lazy" src="../OSSMaskProtocol/Ilustración_OSS MASK PROTOCOL.png"/></div><div class="project-link-meta"><small data-i18n="next">Next project</small><strong>OSS Mask Protocol</strong></div></a></nav></section></main>
+<footer class="footer"><div class="container"><a aria-label="SCARDOZO PROGRAMMING — homepage" data-i18n-aria="footer_aria" href="../../index.html"><img alt="" class="footer-logo" decoding="async" height="418" loading="lazy" src="../../Picture/Isologo_scardozo_programming_transparente.png" width="1051"/><span class="footer-fallback" hidden="">SCARDOZO PROGRAMMING</span></a><p>© <span id="year">2026</span> Santiago Cardozo Botero · SCARDOZO PROGRAMMING</p></div></footer>
+<dialog aria-labelledby="dialogTitle" class="image-dialog" id="imageDialog"><div class="dialog-bar"><h2 data-i18n="zoom_title" id="dialogTitle">BOO! I'm Inside Your Walls — original poster</h2><button autofocus="" class="button" data-i18n="close" id="closeDialog" type="button">Close</button></div><img alt="BOO! I'm Inside Your Walls project poster" class="dialog-image" data-i18n-alt="hero_alt" decoding="async" hidden="" id="dialogImage"/><p data-i18n="image_loading" hidden="" id="viewerLoading" role="status">Loading poster…</p><p data-i18n="image_missing" hidden="" id="dialogError" role="status">Image unavailable.</p><div class="dialog-actions"><a data-i18n="open_original" href="Poster_Boo.png" rel="noopener noreferrer" target="_blank">Open original poster ↗</a></div></dialog><script src="../shared/project-data.js"></script><script>(()=>{'use strict';
+const fallback={
+  "en": {
+    "back_link": "Back to projects",
+    "brand_aria": "SCARDOZO PROGRAMMING — back to projects",
+    "close": "Close",
+    "current": "Current project",
+    "current_aria": "Current project: BOO! I'm Inside Your Walls",
+    "footer_aria": "SCARDOZO PROGRAMMING — homepage",
+    "hero_cta_role": "My contribution",
+    "hero_stat1_p": "Team members",
+    "hero_stat2_p": "Game engine",
+    "hero_stat3_p": "Academic production",
+    "image_loading": "Loading poster…",
+    "image_missing": "Image unavailable.",
+    "info1_h": "Role",
+    "info1_p": "Gameplay Programmer & Game Designer",
+    "info2_h": "Focus",
+    "info3_h": "Evidence",
+    "info_h2": "Project at a glance",
+    "info_kicker": "01 / PROJECT INFO",
+    "motionLabel": "Pause background animation",
+    "motionResume": "Resume background animation",
+    "nav_aria": "Project navigation",
+    "nav_role": "Contribution",
+    "nav_technical": "Technical",
+    "next": "Next project",
+    "next_aria": "Next project: OSS Mask Protocol",
+    "open_original": "Open original poster ↗",
+    "prev_aria": "Previous project: Smack That Rooster",
+    "previous": "Previous project",
+    "related_intro": "Continue exploring the game programming case studies.",
+    "related_section": "09 / MORE GAME PROJECTS",
+    "related_title": "Explore other game projects",
+    "role_h2": "My role in the project",
+    "role_kicker": "04 / MY CONTRIBUTION",
+    "role_label": "Gameplay Programmer & Game Designer",
+    "section_overview": "PROJECT OVERVIEW",
+    "skip_link": "Skip to content",
+    "technical_h2": "Technical implementation",
+    "technical_kicker": "05 / TECHNICAL DETAILS",
+    "tools_h2": "Tools used",
+    "tools_section": "08 / PRODUCTION TOOLS",
+    "trailer_kicker": "02 / GAMEPLAY EVIDENCE",
+    "trailer_link": "Trailer",
+    "video_error": "Video unavailable. Try opening the original file.",
+    "video_fallback": "Your browser does not support embedded video.",
+    "video_link": "Open original trailer ↗",
+    "zoom": "Enlarge poster",
+    "zoom_aria": "Enlarge poster: BOO! I'm Inside Your Walls",
+    "zoom_title": "BOO! I'm Inside Your Walls — original poster",
+    "title": "BOO! I'm Inside Your Walls — Game Programming | SCARDOZO PROGRAMMING",
+    "meta_description": "Unity stealth puzzle project: gameplay abilities, level design and Unity integration.",
+    "hero_badge": "GAME PROGRAMMING · UNITY STEALTH PUZZLE",
+    "subtitle": "Stealth puzzle game",
+    "hero_lead": "I programmed player abilities and gameplay systems, designed levels and integrated assets in Unity.",
+    "hero_cta_trailer": "Watch trailer",
+    "hero_alt": "BOO! I'm Inside Your Walls project poster",
+    "hero_caption": "Original project artwork.",
+    "period": "Sep 2025 – May 2026",
+    "info2_p": "Abilities, stealth and level design",
+    "info3_p": "Trailer and ability breakdown",
+    "overview_h2": "Game overview",
+    "overview_p": "Bunyo, a small ghost, sneaks into homes, possesses objects, creates illusions and frightens residents before a ghost hunter arrives.",
+    "overview_fact1_h": "Stealth puzzle",
+    "overview_fact1_p": "Game genre",
+    "overview_fact2_h": "Possession",
+    "overview_fact2_p": "Core mechanic",
+    "trailer_h2": "Gameplay trailer",
+    "trailer_caption": "The trailer illustrates house exploration, stealth and scare interactions.",
+    "video_aria": "BOO! I'm Inside Your Walls gameplay trailer",
+    "evidence_intro": "Original project trailer.",
+    "role_p": "My work covered abilities, gameplay logic, level layouts and Unity scenes.",
+    "contribution1_h": "Player abilities",
+    "contribution1_p": "Programmed speed, teleportation, NPC X-ray vision, telepathy and invisibility.",
+    "contribution2_h": "Gameplay systems",
+    "contribution2_p": "Implemented input, cooldowns and state integration for player actions.",
+    "contribution3_h": "Level design",
+    "contribution3_p": "Designed house and room layouts and progression across levels.",
+    "contribution4_h": "Unity integration",
+    "contribution4_p": "Integrated prefabs, textures and environments, with scene organization and consistent physics.",
+    "gameplay_h2": "Core gameplay",
+    "gameplay_p": "Infiltrate a house, observe residents, possess objects, create illusions, raise fear and escape before the ghost hunter arrives.",
+    "tag1": "Stealth",
+    "tag2": "Puzzle",
+    "tag3": "Object possession",
+    "tag4": "Illusions",
+    "tag5": "Gameplay abilities",
+    "tag6": "Unity engine",
+    "gameplay_section": "06 / CORE GAMEPLAY",
+    "hero_abilities": "Explore abilities",
+    "play_h2": "Playable build status",
+    "playable_note": "No playable link is provided in this case study. The original project announced a future itch.io build.",
+    "abilities_kicker": "03 / GAMEPLAY DESIGN",
+    "abilities_h2": "Ability breakdown",
+    "abilities_p": "Five abilities shape Bunyo’s stealth gameplay.",
+    "ability1_h": "Super Speed",
+    "ability1_p": "Rapid repositioning and timing choices during stealth.",
+    "ability2_h": "Teleportation",
+    "ability2_p": "Plan routes, escape danger and travel between rooms.",
+    "ability3_h": "NPC X-Ray Vision",
+    "ability3_p": "Read resident positions to anticipate surprises.",
+    "ability4_h": "Telepathy",
+    "ability4_p": "Read or influence resident behaviour for stealth planning.",
+    "ability5_h": "Invisibility",
+    "ability5_p": "Manage risk when escaping, repositioning or approaching scare opportunities.",
+    "tech_abilities_h2": "Ability programming",
+    "tech_abilities_li1": "Player input and cooldown logic.",
+    "tech_abilities_li2": "Stealth, movement and interaction states.",
+    "tech_abilities_li3": "Feedback for ability use and timing.",
+    "tech_design_h2": "Game design",
+    "tech_design_li1": "House layouts for stealth routes and scares.",
+    "tech_design_li2": "Ability progression across levels.",
+    "tech_design_li3": "Short sessions with pressure and clarity.",
+    "tech_integration_h2": "Unity workflow",
+    "tech_integration_li1": "Scene and prefab organization.",
+    "tech_integration_li2": "Rigidbody, scale and physics adjustments.",
+    "tech_integration_li3": "Integration of art, textures and environment assets.",
+    "art_h2": "Art direction",
+    "art_p": "Exaggerated proportions, distorted shapes and hand-painted textures give the game a playful, eerie red-and-black look.",
+    "canva_small": "Level layout planning",
+    "nav_abilities": "Abilities",
+    "nav_gameplay": "Game loop",
+    "art_section": "07 / ART DIRECTION",
+    "flow_title": "Stealth loop — conceptual view",
+    "flow_intro": "Conceptual illustration of the documented stealth loop, not Unity source code.",
+    "loop1": "Infiltrate and observe",
+    "loop2": "Possess objects and create illusions",
+    "loop3": "Raise fear and escape",
+    "loop1_p": "Enter the house and read resident positions.",
+    "loop2_p": "Use interactions to create scare opportunities.",
+    "loop3_p": "Leave before the ghost hunter arrives.",
+    "tag7": "Level design",
+    "tag8": "Game design",
+    "discipline_programming": "Gameplay Programming",
+    "discipline_design": "Game Design",
+    "discipline_integration": "Unity Integration",
+    "ability_system_title": "Ability programming — conceptual relationships",
+    "ability_system_note": "Conceptual relationships between documented systems, not the actual execution order or Unity source code.",
+    "ability_system_input": "Player input",
+    "ability_system_state": "Cooldowns and states",
+    "ability_system_action": "Ability use",
+    "ability_system_feedback": "Player feedback"
+  },
+  "es": {
+    "back_link": "Volver a proyectos",
+    "brand_aria": "SCARDOZO PROGRAMMING — volver a proyectos",
+    "close": "Cerrar",
+    "current": "Proyecto actual",
+    "current_aria": "Proyecto actual: BOO! I'm Inside Your Walls",
+    "footer_aria": "SCARDOZO PROGRAMMING — inicio",
+    "hero_cta_role": "Mi aportación",
+    "hero_stat1_p": "Integrantes del equipo",
+    "hero_stat2_p": "Motor del juego",
+    "hero_stat3_p": "Producción académica",
+    "image_loading": "Cargando póster…",
+    "image_missing": "Imagen no disponible.",
+    "info1_h": "Rol",
+    "info1_p": "Programador de gameplay y diseñador de juego",
+    "info2_h": "Enfoque",
+    "info3_h": "Evidencia",
+    "info_h2": "El proyecto de un vistazo",
+    "info_kicker": "01 / FICHA DEL PROYECTO",
+    "motionLabel": "Pausar animación del fondo",
+    "motionResume": "Reanudar animación del fondo",
+    "nav_aria": "Navegación del proyecto",
+    "nav_role": "Aportación",
+    "nav_technical": "Desarrollo",
+    "next": "Proyecto siguiente",
+    "next_aria": "Proyecto siguiente: OSS Mask Protocol",
+    "open_original": "Abrir póster original ↗",
+    "prev_aria": "Proyecto anterior: Smack That Rooster",
+    "previous": "Proyecto anterior",
+    "related_intro": "Continúa explorando los casos de estudio de programación de videojuegos.",
+    "related_section": "09 / MÁS VIDEOJUEGOS",
+    "related_title": "Explora otros videojuegos",
+    "role_h2": "Mi rol en el proyecto",
+    "role_kicker": "04 / MI APORTACIÓN",
+    "role_label": "Programador de gameplay y diseñador de juego",
+    "section_overview": "RESUMEN DEL PROYECTO",
+    "skip_link": "Saltar al contenido",
+    "technical_h2": "Implementación técnica",
+    "technical_kicker": "05 / DETALLES TÉCNICOS",
+    "tools_h2": "Herramientas utilizadas",
+    "tools_section": "08 / HERRAMIENTAS DE PRODUCCIÓN",
+    "trailer_kicker": "02 / EVIDENCIA DE GAMEPLAY",
+    "trailer_link": "Tráiler",
+    "video_error": "Vídeo no disponible. Intenta abrir el archivo original.",
+    "video_fallback": "Tu navegador no admite vídeo integrado.",
+    "video_link": "Abrir tráiler original ↗",
+    "zoom": "Ampliar póster",
+    "zoom_aria": "Ampliar póster: BOO! I'm Inside Your Walls",
+    "zoom_title": "BOO! I'm Inside Your Walls — póster original",
+    "title": "BOO! I'm Inside Your Walls — Programación de videojuegos | SCARDOZO PROGRAMMING",
+    "meta_description": "Proyecto de sigilo y puzles en Unity: habilidades, diseño de niveles e integración.",
+    "hero_badge": "PROGRAMACIÓN DE VIDEOJUEGOS · SIGILO Y PUZLES EN UNITY",
+    "subtitle": "Videojuego de sigilo y puzles",
+    "hero_lead": "Programé habilidades y sistemas de gameplay, diseñé niveles e integré recursos en Unity.",
+    "hero_cta_trailer": "Ver tráiler",
+    "hero_alt": "Póster de BOO! I'm Inside Your Walls",
+    "hero_caption": "Material gráfico original del proyecto.",
+    "period": "Sep 2025 – May 2026",
+    "info2_p": "Habilidades, sigilo y diseño de niveles",
+    "info3_p": "Tráiler y desglose de habilidades",
+    "overview_h2": "Resumen del juego",
+    "overview_p": "Bunyo, un pequeño fantasma, se infiltra en casas, posee objetos, crea ilusiones y asusta a residentes antes de que llegue el cazafantasmas.",
+    "overview_fact1_h": "Sigilo y puzles",
+    "overview_fact1_p": "Género del juego",
+    "overview_fact2_h": "Posesión",
+    "overview_fact2_p": "Mecánica central",
+    "trailer_h2": "Tráiler de gameplay",
+    "trailer_caption": "El tráiler presenta la exploración de casas, el sigilo y las interacciones de susto.",
+    "video_aria": "Tráiler de gameplay de BOO! I'm Inside Your Walls",
+    "evidence_intro": "Tráiler original del proyecto.",
+    "role_p": "Mi trabajo abarcó habilidades, lógica de gameplay, diseño de niveles y escenas de Unity.",
+    "contribution1_h": "Habilidades del jugador",
+    "contribution1_p": "Programé supervelocidad, teletransporte, visión de rayos X para NPCs, telepatía e invisibilidad.",
+    "contribution2_h": "Sistemas de gameplay",
+    "contribution2_p": "Implementé gestión de entradas, recargas e integración de estados para acciones del jugador.",
+    "contribution3_h": "Diseño de niveles",
+    "contribution3_p": "Diseñé distribuciones de casas, habitaciones y progresión entre niveles.",
+    "contribution4_h": "Integración en Unity",
+    "contribution4_p": "Integré prefabs, texturas y entornos, organizando escenas y cuidando la consistencia física.",
+    "gameplay_h2": "Jugabilidad principal",
+    "gameplay_p": "Infiltrarse en una casa, observar residentes, poseer objetos, crear ilusiones, aumentar el miedo y escapar antes de que llegue el cazafantasmas.",
+    "tag1": "Sigilo",
+    "tag2": "Puzle",
+    "tag3": "Posesión de objetos",
+    "tag4": "Ilusiones",
+    "tag5": "Habilidades de gameplay",
+    "tag6": "Motor Unity",
+    "gameplay_section": "06 / JUGABILIDAD PRINCIPAL",
+    "hero_abilities": "Ver habilidades",
+    "play_h2": "Estado de la versión jugable",
+    "playable_note": "Este caso de estudio no ofrece un enlace jugable. El proyecto original anunciaba una futura versión en itch.io.",
+    "abilities_kicker": "03 / DISEÑO DE GAMEPLAY",
+    "abilities_h2": "Desglose de habilidades",
+    "abilities_p": "Cinco habilidades definen el sigilo de Bunyo.",
+    "ability1_h": "Supervelocidad",
+    "ability1_p": "Reposicionamiento rápido y decisiones de tiempo durante el sigilo.",
+    "ability2_h": "Teletransporte",
+    "ability2_p": "Planificar rutas, escapar del peligro y desplazarse entre habitaciones.",
+    "ability3_h": "Visión de rayos X para NPCs",
+    "ability3_p": "Conocer las posiciones de los residentes para anticipar sorpresas.",
+    "ability4_h": "Telepatía",
+    "ability4_p": "Leer o influir en el comportamiento de residentes para planificar el sigilo.",
+    "ability5_h": "Invisibilidad",
+    "ability5_p": "Gestionar riesgos al escapar, reposicionarse o aprovechar oportunidades de susto.",
+    "tech_abilities_h2": "Programación de habilidades",
+    "tech_abilities_li1": "Entrada del jugador y lógica de recarga.",
+    "tech_abilities_li2": "Estados de sigilo, movimiento e interacción.",
+    "tech_abilities_li3": "Respuesta al uso y tiempos de las habilidades.",
+    "tech_design_h2": "Diseño de juego",
+    "tech_design_li1": "Diseño de casas para rutas de sigilo y sustos.",
+    "tech_design_li2": "Progresión de habilidades entre niveles.",
+    "tech_design_li3": "Sesiones cortas con presión y claridad.",
+    "tech_integration_h2": "Flujo en Unity",
+    "tech_integration_li1": "Organización de escenas y prefabs.",
+    "tech_integration_li2": "Ajustes de Rigidbody, escala y físicas.",
+    "tech_integration_li3": "Integración de arte, texturas y recursos de entorno.",
+    "art_h2": "Dirección de arte",
+    "art_p": "Proporciones exageradas, formas retorcidas y texturas pintadas a mano crean una estética roja y negra, inquietante y juguetona.",
+    "canva_small": "Planificación de niveles",
+    "nav_abilities": "Habilidades",
+    "nav_gameplay": "Ciclo de juego",
+    "art_section": "07 / DIRECCIÓN DE ARTE",
+    "flow_title": "Ciclo de sigilo — vista conceptual",
+    "flow_intro": "Esquema conceptual del ciclo de sigilo documentado, no del código de Unity.",
+    "loop1": "Infiltrarse y observar",
+    "loop2": "Poseer objetos y crear ilusiones",
+    "loop3": "Aumentar el miedo y escapar",
+    "loop1_p": "Entrar en la casa y observar a los residentes.",
+    "loop2_p": "Utilizar interacciones para crear oportunidades de susto.",
+    "loop3_p": "Salir antes de que llegue el cazafantasmas.",
+    "tag7": "Diseño de niveles",
+    "tag8": "Diseño de juego",
+    "discipline_programming": "Programación de gameplay",
+    "discipline_design": "Diseño de videojuegos",
+    "discipline_integration": "Integración en Unity",
+    "ability_system_title": "Programación de habilidades — relaciones conceptuales",
+    "ability_system_note": "Relaciones entre los sistemas documentados, no el orden real de ejecución ni el código de Unity.",
+    "ability_system_input": "Entrada del jugador",
+    "ability_system_state": "Recargas y estados",
+    "ability_system_action": "Uso de habilidad",
+    "ability_system_feedback": "Respuesta al jugador"
+  }
+};
+const preserved=["abilities_h2", "abilities_p", "ability1_h", "ability1_p", "ability2_h", "ability2_p", "ability3_h", "ability3_p", "ability4_h", "ability4_p", "ability5_h", "ability5_p", "art_h2", "art_p", "canva_small", "contribution1_h", "contribution1_p", "contribution2_h", "contribution2_p", "contribution3_h", "contribution3_p", "contribution4_h", "contribution4_p", "gameplay_h2", "gameplay_p", "hero_stat1_p", "hero_stat2_p", "hero_stat3_p", "info1_h", "info1_p", "info2_h", "info2_p", "info3_h", "info3_p", "info_h2", "overview_fact1_h", "overview_fact1_p", "overview_fact2_h", "overview_fact2_p", "overview_h2", "overview_p", "role_h2", "role_label", "role_p", "tag1", "tag2", "tag3", "tag4", "tag5", "tag6", "tag7", "tag8", "tech_abilities_h2", "tech_abilities_li1", "tech_abilities_li2", "tech_abilities_li3", "tech_design_h2", "tech_design_li1", "tech_design_li2", "tech_design_li3", "tech_integration_h2", "tech_integration_li1", "tech_integration_li2", "tech_integration_li3", "technical_h2", "tools_h2", "trailer_caption", "trailer_h2"];
+const texts={};
+for(const lang of ['en','es']){
+ const local=window.portfolioProjectData?.["boo-im-inside-your-wall"]?.translations?.[lang];
+ texts[lang]={...fallback[lang]};
+ for(const k of preserved){const value=local?.[k];if(typeof value==='string'&&value.trim())texts[lang][k]=value;}
+}
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const langKeys=['language','scardozo_case_lang'];let lang='en';
+try{lang=langKeys.map(k=>localStorage.getItem(k)).find(v=>v==='en'||v==='es')||'en';}catch{}
+const langBtn=$('#langToggle'),motionBtn=$('#motionToggle');
+const translationTargets=[['data-i18n',null],['data-i18n-content','content'],['data-i18n-aria','aria-label'],['data-i18n-alt','alt']].flatMap(([attr,target])=>$$(`[${attr}]`).map(el=>({el,key:el.getAttribute(attr),target})));
+function translate(){const t=texts[lang];document.documentElement.lang=lang;
+ for(const {el,key,target} of translationTargets){const v=t[key];if(v===undefined)continue;if(target)el.setAttribute(target,v);else el.textContent=v;}
+ document.title=t.title;langBtn.textContent=lang==='en'?'Español':'English';langBtn.lang=lang==='en'?'es':'en';langBtn.setAttribute('aria-label',lang==='en'?'Cambiar idioma a español':'Change language to English');
+ $('meta[property="og:locale"]').content=lang==='en'?'en_US':'es_ES';$('meta[property="og:locale:alternate"]').content=lang==='en'?'es_ES':'en_US';
+ motionBtn.querySelector('span').textContent=motionBtn.dataset.paused==='true'?t.motionResume:t.motionLabel;
+ $$('.media-fallback').forEach(el=>el.textContent=t.image_missing);
+ $('.fact-grid').setAttribute('aria-label',lang==='en'?'Project facts':'Datos del proyecto');
+}
+langBtn.addEventListener('click',()=>{lang=lang==='en'?'es':'en';try{langKeys.forEach(k=>localStorage.setItem(k,lang));}catch{}translate();});
+for(const img of $$('img[src]')){const media=img.closest('.media'),toolMedia=img.closest('.tool-media'),footerFallback=img.closest('a')?.querySelector('.footer-fallback');
+ function fail(){img.hidden=true;if(toolMedia)toolMedia.hidden=true;if(media){let f=media.querySelector('.media-fallback');if(!f){f=document.createElement('span');f.className='media-fallback';media.append(f);}f.textContent=texts[lang].image_missing;f.hidden=false;}if(footerFallback)footerFallback.hidden=false;}
+ img.addEventListener('error',fail);img.addEventListener('load',()=>{img.hidden=false;if(toolMedia)toolMedia.hidden=false;if(media){const f=media.querySelector('.media-fallback');if(f)f.hidden=true;}if(footerFallback)footerFallback.hidden=true;});if(img.complete&&!img.naturalWidth)fail();}
+const dialog=$('#imageDialog'),cover=$('#zoomCover'),image=$('#dialogImage'),loading=$('#viewerLoading'),error=$('#dialogError');
+function finish(ok){loading.hidden=true;image.hidden=!ok;error.hidden=ok;}
+if(typeof dialog.showModal==='function'){cover.setAttribute('aria-haspopup','dialog');cover.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();image.hidden=true;error.hidden=true;loading.hidden=false;dialog.showModal();image.src=cover.href;if(image.complete)finish(!!image.naturalWidth);$('#closeDialog').focus();});image.addEventListener('load',()=>{if(dialog.open)finish(true);});image.addEventListener('error',()=>{if(dialog.open)finish(false);});$('#closeDialog').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{if(dialog.open)return;image.removeAttribute('src');image.hidden=true;loading.hidden=true;error.hidden=true;cover.focus({preventScroll:true});});dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});}
+const video=$('#trailerVideo'),videoError=$('#videoError');
+const showVideoError=()=>{videoError.hidden=false;};const clearVideoError=()=>{videoError.hidden=true;};
+video.addEventListener('error',showVideoError);video.querySelector('source').addEventListener('error',showVideoError);
+for(const event of ['loadedmetadata','playing'])video.addEventListener(event,clearVideoError);
+const header=$('.site-header'),links=$$('.header-actions a[href^="#"]'),sections=links.map(a=>$(a.getAttribute('href')));let pending=false;
+function updateNav(){pending=false;const threshold=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)+12;let active=-1;sections.forEach((s,i)=>{if(s.getBoundingClientRect().top<=threshold)active=i;});if(scrollY>0&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)active=sections.length-1;links.forEach((a,i)=>{if(i===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
+function scheduleNav(){if(!pending){pending=true;requestAnimationFrame(updateNav);}}
+function updateOffset(){const s=getComputedStyle(header),offset=s.position==='sticky'?Math.ceil(header.getBoundingClientRect().height+(parseFloat(s.top)||0)+18):16;document.documentElement.style.setProperty('--nav-offset',`${offset}px`);scheduleNav();}
+window.addEventListener('scroll',scheduleNav,{passive:true});window.addEventListener('resize',updateOffset,{passive:true});window.addEventListener('hashchange',scheduleNav);if('ResizeObserver'in window){new ResizeObserver(updateOffset).observe(header);new ResizeObserver(scheduleNav).observe($('main'));}
+$('#year').textContent=String(new Date().getFullYear());translate();langBtn.hidden=false;updateOffset();
+    function initBackground() {
+      const canvas = document.getElementById('binaryCanvas');
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      const motionToggle = document.getElementById('motionToggle');
+      const motionKey = 'scardozo_background_paused';
+      let manuallyPaused = false;
+      try { manuallyPaused = localStorage.getItem(motionKey) === 'true'; } catch {}
+      let particles = [], frame = null, lastFrame = 0;
+      const isPaused = () => manuallyPaused || motion.matches;
+      function draw(delta = 0) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.font = '15px monospace';
+        for (const particle of particles) {
+          if (delta) {
+            particle.y += particle.speed * delta;
+            if (particle.y > canvas.height + 15) particle.y = -15;
+          }
+          ctx.globalAlpha = particle.opacity;
+          ctx.fillStyle = particle.color;
+          ctx.fillText(particle.bit, particle.x, particle.y);
+        }
+        ctx.globalAlpha = 1;
+      }
+      function stop() {
+        if (frame !== null) clearTimeout(frame);
+        frame = null;
+        lastFrame = 0;
+      }
+      function tick() {
+        const now = performance.now();
+        if (isPaused()) { syncMotion(); return; }
+        if (document.hidden) { stop(); return; }
+        if (!lastFrame) lastFrame = now;
+        const elapsed = now - lastFrame;
+        draw(Math.min(elapsed, 100) / 50); lastFrame = now;
+        frame = setTimeout(tick, 50);
+      }
+      function syncMotion() {
+        stop();
+        motionToggle.hidden = motion.matches;
+        motionToggle.dataset.paused = String(isPaused());
+        motionToggle.querySelector('span').textContent = isPaused() ? texts[lang].motionResume : texts[lang].motionLabel;
+        if (document.hidden) return;
+        draw();
+        if (!isPaused()) frame = setTimeout(tick, 50);
+      }
+      motionToggle.addEventListener('click', () => {
+        manuallyPaused = !manuallyPaused;
+        try { localStorage.setItem(motionKey, String(manuallyPaused)); } catch {}
+        syncMotion();
+      });
+      function resizeCanvas() {
+        const width = Math.max(1, innerWidth), height = Math.max(1, innerHeight);
+        if (canvas.width === width && canvas.height === height && particles.length) return;
+        canvas.width = width;
+        canvas.height = height;
+        const count = Math.min(100, Math.max(28, Math.round(width * height / 16000)));
+        particles = Array.from({length:count}, (_, i) => ({
+          x:Math.random() * width, y:Math.random() * height,
+          bit:i % 2 ? '1' : '0', opacity:.25 + Math.random() * .5,
+          color:i % 3 === 0 ? '#ba9aff' : '#38ddf8', speed:.2 + Math.random() * .5
+        }));
+        syncMotion();
+      }
+      window.addEventListener('resize', resizeCanvas, {passive:true});
+      document.addEventListener('visibilitychange', syncMotion);
+      if (motion.addEventListener) motion.addEventListener('change', syncMotion);
+      else if (motion.addListener) motion.addListener(syncMotion);
+      resizeCanvas();
+    }
+    initBackground();
+})();</script></body>
 </html>

@@ -1,293 +1,540 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="title">Final Project — Computer Graphics | Portfolio Project</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Interactive 3D diorama with lighting, shading and atmospheric effects using JavaScript, WebGL and GLSL." data-i18n-content="meta_description" name="description"/>
+<title data-i18n="title">Computer Graphics Final Project | SCARDOZO PROGRAMMING</title><meta content="#050a1a" name="theme-color"/><link href="../../Picture/SCARDOZO_avatar_con_detalles_transparente.png" rel="icon" type="image/png"/><link href="https://scardozoprogramming.github.io/Websites/ProyectoFinalGraficosComputacion/proyectofinalgraficos.html" rel="canonical"/><meta content="article" property="og:type"/><meta content="https://scardozoprogramming.github.io/Websites/ProyectoFinalGraficosComputacion/proyectofinalgraficos.html" property="og:url"/><meta content="Computer Graphics Final Project | SCARDOZO PROGRAMMING" data-i18n-content="title" property="og:title"/><meta content="Interactive 3D diorama with lighting, shading and atmospheric effects using JavaScript, WebGL and GLSL." data-i18n-content="meta_description" property="og:description"/><meta content="https://scardozoprogramming.github.io/Websites/ProyectoFinalGraficosComputacion/CapturaPantallaInicial.png" property="og:image"/><meta content="en_US" property="og:locale"/><meta content="es_ES" property="og:locale:alternate"/><meta content="summary_large_image" name="twitter:card"/><meta content="Computer Graphics Final Project | SCARDOZO PROGRAMMING" data-i18n-content="title" name="twitter:title"/><meta content="Interactive 3D diorama with lighting, shading and atmospheric effects using JavaScript, WebGL and GLSL." data-i18n-content="meta_description" name="twitter:description"/><meta content="https://scardozoprogramming.github.io/Websites/ProyectoFinalGraficosComputacion/CapturaPantallaInicial.png" name="twitter:image"/><style>:root { color-scheme: dark; --bg:#050a1a; --surface:#10192c; --text:#edf5ff;
+      --muted:#b7c8dc; --cyan:#38ddf8; --violet:#ba9aff; 
+      --line:#30405c; --max:1180px; --radius:18px; --focus:#ffe09a; --nav-offset:110px; }
+*,*::before,*::after { box-sizing:border-box }
+html { scroll-behavior:smooth;scroll-padding-top:var(--nav-offset) }
+body { margin:0;min-width:0;color:var(--text);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 10% 0%,#102d44 0,transparent 38%),radial-gradient(ellipse at 95% 70%,#1f1639 0,transparent 44%),var(--bg) }
+a { color:inherit;text-decoration:none }
+button { font:inherit;color:inherit;cursor:pointer }
+img { display:block;max-width:100% }
+h1,h2,h3,p,figure { margin:0 }
+p { color:var(--muted);overflow-wrap:anywhere }
+h1,h2,h3 { line-height:1.2;text-wrap:balance;overflow-wrap:anywhere }
+h1 { font-size:clamp(2.1rem,4vw,3.3rem);letter-spacing:-.045em;text-wrap:wrap }
+h2 { font-size:clamp(1.65rem,3vw,2.4rem);letter-spacing:-.025em }
+h3 { font-size:1.18rem }
+:focus-visible { outline:3px solid var(--focus);outline-offset:4px }
+[hidden] { display:none!important }
+.skip { position:fixed;top:.5rem;left:.5rem;clip-path:inset(50%);z-index:100;padding:.8rem;background:var(--surface);border:2px solid var(--focus);border-radius:8px }
+.skip:focus { clip-path:none }
+.container { width:min(100%,var(--max));margin-inline:auto;padding-inline:clamp(16px,3vw,32px) }
+.site-header { position:sticky;top:10px;z-index:5;width:calc(min(100%,var(--max)) - 2 * clamp(16px,3vw,32px));margin:20px auto 0;border:1px solid var(--line);border-radius:var(--radius);background:rgba(8,15,32,.97);box-shadow:0 12px 32px #0005 }
+.header-inner { display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px }
+.brand { display:flex;align-items:center;gap:10px;min-width:0;border-radius:8px }
+.brand img { width:52px;height:52px;object-fit:contain;flex:none }
+.brand strong { display:block;font-size:.92rem;line-height:1.25;letter-spacing:.035em }
+.brand small { display:block;font-size:.78rem;color:var(--muted) }
+.brand:hover strong { color:var(--violet) }
+.header-actions,.actions,.tags { display:flex;align-items:center;flex-wrap:wrap;gap:9px }
+.header-actions { gap:4px;justify-content:flex-end }
+.header-actions a { padding:8px 10px;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;color:var(--muted);font-size:.92rem;font-weight:650 }
+.header-actions a:hover,.header-actions a[aria-current="location"] { background:#1b2b44;color:var(--violet) }
+.header-actions a[aria-current="location"] { box-shadow:inset 0 -2px 0 var(--violet) }
+.button { display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:10px 16px;border:1px solid #536781;border-radius:10px;background:#172238;color:var(--text);font-size:.95rem;font-weight:650;line-height:1.4;transition:background .18s,border-color .18s }
+.button:hover { background:#223451;border-color:var(--violet) }
+.button.primary { background:linear-gradient(110deg,var(--cyan),var(--violet));border-color:var(--cyan);color:#071524 }
+.button.primary:hover { background:#d7f6ff }
+.button.ghost { background:transparent }
+.button.ghost:hover { background:#223451 }
+.eyebrow { font-size:.82rem;font-weight:750;text-transform:uppercase;letter-spacing:.13em;color:var(--violet);margin-bottom:12px }
+.hero { display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr) }
+.hero-copy { min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start }
+.hero-copy .lead { font-size:1.04rem; }
 
-  <meta
-    name="description"
-    data-i18n-content="meta_description"
-    content="Computer graphics portfolio project by Santiago Cardozo Botero.">
-  <meta property="og:title" content="Final Project — Computer Graphics">
-  <meta property="og:description" content="Computer graphics project exploring lighting, shading models, fog and interactive scene presentation.">
-  <meta property="og:image" content="CapturaPantallaInicial.png">
-  <meta property="og:type" content="website">
+.tags { margin-top:16px;gap:8px }
+.tag { border:1px solid var(--line);border-radius:6px;padding:4px 10px;color:var(--text);background:#111b30;font-size:.84rem }
+.panel { background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden }
+.hero-image { display:flex;flex-direction:column;justify-content:center;padding:12px;box-shadow:0 18px 50px #0006;min-width:0 }
+.hero-image .shot { border-radius:11px;width:100% }
+.hero-image figcaption { padding:10px 4px 2px;font-size:.84rem;color:var(--muted) }
+.section { margin-top:clamp(44px,6vw,72px) }
+.section-heading { margin-bottom:20px }
+.section-heading p:not(.eyebrow) { margin-top:12px;max-width:78ch }
+.media { position:relative;display:grid;place-items:center;aspect-ratio:16/9;min-width:0;background:radial-gradient(ellipse at center,#1b2840,#080e1c 78%);overflow:hidden }
+.media img { position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center }
+.media-fallback { padding:16px;text-align:center;color:var(--muted);font-size:.9rem }
+.note { margin-top:16px;padding-left:14px;border-left:3px solid var(--violet);font-size:.88rem;color:var(--muted) }
+.footer { margin:clamp(44px,6vw,72px) auto 0;text-align:center }
+.footer .container { padding-block:32px 18px;border-top:1px solid var(--line);padding-inline:0 }
+.footer-logo { width:min(100%,510px);height:auto;max-height:220px;object-fit:contain;margin:0 auto 16px }
+.footer p { font-size:.87rem }
+.footer-fallback { font-weight:750;letter-spacing:.06em;margin-bottom:16px }
+#binaryCanvas { position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.36 }
+main.container,.footer { position:relative;z-index:1 }
+.motion-control { display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:12px;padding:5px 0;border:0;background:transparent;color:var(--muted);font-size:.84rem;text-align:left;text-decoration:underline;text-underline-offset:3px }
+.motion-control:hover { color:var(--violet) }
+.motion-control::before { content:"";width:8px;height:8px;border-radius:50%;border:1px solid currentColor;flex:none }
+.header-actions a.button { border-color:transparent;background:transparent }
+.header-actions a.button:hover { background:#1b2b44 }
+.hero-subtitle { font-size:clamp(1.1rem,2.1vw,1.5rem);color:var(--violet);font-weight:650;margin-top:8px;line-height:1.35 }
+.hero-copy .motion-control { align-self:flex-start }
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+/* V3: hybrid identity, cyan interaction and violet graphics. */
+.hero{align-items:stretch;gap:clamp(16px,2.4vw,28px);padding-top:clamp(24px,4vw,44px)}
+.hero-copy{padding:clamp(16px,2.5vw,28px)}.hero-copy .lead{max-width:49ch;margin-top:8px}.hero-copy .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;margin-top:14px}.hero-copy .actions .button:first-child{grid-column:1/-1}.hero-copy .actions .button{min-width:0}.hero-copy .tags{margin-top:10px}.hero-copy .motion-control{margin-top:6px}.hero-image{align-self:stretch}.hero-image .shot{flex:1;min-height:180px;aspect-ratio:16/10}.hero-image figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.hero-image figcaption span{flex:1 1 150px}.hero-image .shot img{padding:6px}.hero-subtitle{color:var(--cyan)}.brand:hover strong{color:var(--cyan)}.header-actions a[aria-current="location"]{color:var(--cyan);box-shadow:inset 0 -2px 0 var(--cyan)}
+.fact-grid,.grid,.overview-facts{display:grid;gap:14px;min-width:0}.fact-grid,.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}.fact-grid{margin-top:20px}.card,.fact{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;overflow-wrap:anywhere}.fact{border-top:3px solid var(--cyan)}.fact:nth-child(3){border-top-color:var(--violet)}.fact strong{display:block;color:var(--cyan);font-size:clamp(1.1rem,2.4vw,1.8rem);line-height:1.3}.fact:nth-child(3) strong{color:var(--violet)}.fact span,.overview-fact span{display:block;color:var(--muted);font-size:.92rem;margin-top:6px}.overview-fact strong{display:block;color:var(--cyan);font-size:.92rem}.section>.muted{margin-top:10px;max-width:78ch}.section>.grid{margin-top:16px}.card h3{margin-bottom:8px}.card ul{margin:0;padding-left:1.1rem;color:var(--muted)}.card li+li{margin-top:7px}.overview-compact,.demo-panel{padding:clamp(16px,2.5vw,24px);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}.overview-compact .overview-facts{margin-top:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.overview-compact .overview-fact{background:#0b1425}.case-layout{margin-top:16px}.case-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.case-steps .card{padding:14px}.demo-panel .actions{margin-top:14px}.demo-panel{border-left:3px solid var(--cyan)}.contribution-grid,.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.contribution,.render-card{display:grid;grid-template-columns:34px minmax(0,1fr);align-content:start;align-items:start;gap:12px;border-top:3px solid var(--violet)}.contribution:nth-child(even),.render-card:nth-child(even){border-top-color:var(--cyan)}.contribution>span,.number{display:grid;place-items:center;width:34px;height:34px;color:var(--violet);background:#211e39;border:1px solid var(--line);border-radius:8px;font-weight:750}.step-copy{min-width:0}.step-copy h3{margin:0 0 6px}.step-copy p{font-size:.94rem}.concept-flow{margin-top:16px;padding:16px;background:#0b1425}.concept-flow>p{margin-top:8px;font-size:.88rem}.flow-layout{margin-top:14px;display:grid;gap:6px;text-align:center}.flow-layout .card{padding:12px}.flow-input,.flow-output{width:min(100%,520px);justify-self:center}.flow-input{border-color:var(--cyan)}.flow-output{border-color:var(--violet)}.flow-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gif-card{min-width:0;display:flex;flex-direction:column}.gif-media{aspect-ratio:16/10}.gif-placeholder{display:grid;justify-items:center;gap:10px;color:var(--cyan);padding:16px;text-align:center}.gif-card figcaption{padding:16px;display:flex;flex-direction:column;flex:1;gap:8px}.gif-card figcaption p{font-size:.9rem}.gif-actions{margin-top:auto;padding-top:6px}.gif-actions .button{font-size:.88rem;min-width:0}.control-list{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:10px;margin:16px 0 0}.key-card{display:flex;gap:10px;align-items:center;padding:12px}.key-card dt,.key-card dd{margin:0;min-width:0}.key-card dt{flex:none}kbd{display:grid;place-items:center;min-width:34px;height:34px;border:1px solid var(--line);border-bottom:3px solid var(--violet);border-radius:7px;background:#0b1425;color:var(--cyan);font:700 1rem monospace}.tools-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.tool{text-align:center;display:grid;place-items:center;padding:15px}.footer{width:min(100%,var(--max));padding-inline:clamp(16px,3vw,32px)}.footer a{display:block;width:fit-content;max-width:100%;margin:auto;border-radius:8px}.motion-control[data-paused=false]::before{background:var(--violet)}.image-dialog{color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;width:min(96vw,1280px);max-width:96vw;max-height:92dvh;overflow:auto;box-shadow:0 20px 70px #000a}.image-dialog::backdrop{background:#030712e8}.dialog-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.dialog-bar h2{font-size:clamp(1rem,2.5vw,1.4rem);min-width:0;overflow-wrap:anywhere}.dialog-bar .button{flex:none}.dialog-image{display:block;max-width:100%;width:auto;height:auto;max-height:70dvh;object-fit:contain;margin:0 auto;border-radius:8px}.dialog-actions{display:flex;justify-content:flex-end;margin-top:12px}.dialog-actions a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}body:has(.image-dialog[open]){overflow:hidden}#viewerLoading{padding:12px;text-align:center}
+@media(max-width:980px){.header-inner{flex-wrap:wrap}.header-actions{flex:1 1 100%;justify-content:center;border-top:1px solid var(--line);padding-top:6px}:root{--nav-offset:160px}.hero{grid-template-columns:1fr}.hero-image{max-width:800px;width:100%;justify-self:center}.hero-image .shot{flex:none}.grid-4,.control-list{grid-template-columns:repeat(2,minmax(0,1fr))}.tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.site-header{position:relative;top:auto;margin-top:10px}:root{--nav-offset:16px}.header-inner{gap:8px;padding:10px}.header-actions{justify-content:flex-start}.header-actions a{font-size:.88rem;padding:8px 6px;flex:1 1 auto}.header-actions #langToggle{flex:1 1 auto}.brand img{width:39px;height:39px}.hero{padding-top:16px;gap:12px}.hero-copy{padding:16px}.hero-copy .lead{font-size:.96rem}.hero-image{padding:8px}.section{margin-top:32px}.grid-3,.gallery-grid,.case-layout{grid-template-columns:1fr}.card{padding:14px}.footer-logo{width:min(100%,340px)}.section>.grid{margin-top:12px}.overview-compact,.demo-panel{padding:14px}.step-copy h3{font-size:1.04rem}.step-copy p{font-size:.88rem}.gif-card figcaption{padding:12px}.footer{margin-top:32px}}
+@media(max-width:520px){.hero h1{font-size:clamp(1.9rem,8vw,2.3rem)}.hero-copy .actions .button{font-size:.88rem;padding:9px 8px}.hero-copy .eyebrow{font-size:.73rem}.hero-copy .tags{gap:6px}.tag{font-size:.78rem;padding:3px 7px}.brand strong{font-size:.8rem}.hero-image .shot{min-height:0}.hero-image figcaption .button{flex:1 1 100%}.fact-grid{gap:7px;margin-top:14px}.fact{padding:10px 7px}.fact strong{font-size:clamp(.85rem,3.8vw,1.15rem)}.fact span{font-size:.76rem}.contribution-grid{grid-template-columns:1fr;gap:10px}.info-compact .grid{gap:8px}.info-compact .card,.overview-compact .overview-fact{padding:10px}.overview-fact span{font-size:.84rem}.overview-fact strong{font-size:.86rem}.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tool:last-child{grid-column:1/-1}.key-card{padding:9px;gap:8px;font-size:.85rem}.demo-panel .actions .button,.gif-actions .button{flex:1 1 100%}.image-dialog{padding:12px}.dialog-bar .button{padding:8px 10px}}
+@media(max-height:500px){.site-header{position:relative;top:auto}:root{--nav-offset:16px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="../../Videogames/shared/project-theme.css">
-</head>
-
+/* V3: compact case study and conceptual rendering diagrams. */
+.hero-copy .actions{gap:8px;margin-top:10px}.hero-copy .tags{margin-top:8px}.hero-copy .motion-control{margin-top:2px}.hero-image figcaption{padding-top:8px}
+.render-grid .render-card{grid-template-rows:auto 1fr}.diagram-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(var(--diagram-cols),minmax(0,1fr));gap:8px;align-items:stretch;margin-top:2px}.diagram-cell{min-width:0;background:#0b1425;border:1px solid var(--line);border-radius:8px;padding:8px;display:grid;justify-items:center;align-content:start;gap:4px;text-align:center}.diagram-cell svg{display:block;width:min(100%,112px);height:auto}.diagram-cell span{font-size:.78rem;color:var(--muted);line-height:1.35;overflow-wrap:anywhere}.role-card>span{width:44px;height:auto;min-height:44px;padding:4px;gap:1px;font-size:.72rem}.role-card{grid-template-columns:44px minmax(0,1fr)}.role-card:nth-child(even)>span{color:var(--cyan);background:#10263b}.flow-connector{display:flex;justify-content:center;color:var(--violet);height:30px}.flow-connector:first-of-type{color:var(--cyan)}.flow-connector svg{width:100%;max-width:300px;height:30px}.flow-pair .card{border-top:2px solid var(--violet)}.flow-pair .card:nth-child(2){border-top-color:var(--cyan)}.flow-pair p{font-size:.85rem;margin-top:6px}.flow-output{background:#211e39}
+.gif-media{aspect-ratio:auto;min-height:108px;transition:none}.gif-card[data-state="gif_running"] .gif-media{aspect-ratio:16/10}.gif-placeholder{gap:4px;padding:10px;font-size:.82rem}.gif-placeholder svg{width:34px;height:34px}.gif-card figcaption{gap:6px}.gif-card [role=status]{min-height:1.5em;color:var(--muted)}.gif-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.gif-actions .button{width:100%;padding-inline:10px}.gif-card [data-gif-stop]{border-color:var(--cyan)}
+#controls{margin-top:14px;border-left-color:var(--violet)}.control-group{min-width:0;display:grid;align-content:start;gap:8px}.control-group h3{font-size:.95rem;color:var(--cyan)}.key-group{margin:0;display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.control-group:not(:first-child) .key-group{grid-template-columns:1fr}.key-card{min-height:54px}.key-card dd{overflow-wrap:anywhere}
+@media(max-width:980px){.hero-image .shot{min-height:0}.control-list{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:760px){.section{margin-top:30px}.hero-copy .lead{margin-top:6px}.hero-copy .actions{margin-top:10px}.case-steps{grid-template-columns:1fr;gap:8px}.case-steps .card{padding:12px}.control-list{grid-template-columns:repeat(2,minmax(0,1fr))}.control-group:first-child{grid-column:1/-1}.gif-media{min-height:92px}.gif-card figcaption{padding:12px}.diagram-cell{padding:6px}.diagram-cell svg{max-width:90px}}
+@media(max-width:520px){.hero-copy .actions .button{min-height:44px}.hero-copy .tags{margin-top:6px}.hero-copy .motion-control{font-size:.8rem;margin-top:0}.hero-copy .eyebrow{margin-bottom:8px}.diagram-cell span{font-size:.73rem}.diagram-grid{gap:5px}.flow-pair{gap:7px}.flow-layout .card{padding:10px}.flow-pair p{font-size:.8rem}.gif-actions .button{padding-inline:8px}.key-group{gap:6px}.key-card{gap:6px;padding:8px}.control-list{gap:8px}}
+</style></head>
 <body data-project="computer-graphics">
-  <a class="skip-link" href="#mainContent" data-i18n="skip_link">Skip to content</a>
-  <canvas id="projectCanvas" aria-hidden="true"></canvas>
-
-  <div class="wrap">
-    <header class="site-header">
-      <a class="brand" href="../../index.html">
-        <span class="logo">SCB</span>
-        <span>
-          <strong>Santiago Cardozo Botero</strong>
-          <small data-i18n="role_label">Game Programmer</small>
-        </span>
-      </a>
-
-      <nav class="nav-actions" aria-label="Project navigation">
-        <a class="btn" href="../../index.html" data-i18n="back_link">← Back</a>
-        <a class="btn" href="#demo" data-i18n="demo_link">Demo</a>
-        <a class="btn" href="#gallery" data-i18n="gallery_link">Gallery</a>
-        <button class="btn btn-primary" id="langToggle" type="button">Español</button>
-      </nav>
-    </header>
-
-    <main id="mainContent">
-      <section class="hero panel">
-        <div>
-          <span class="eyebrow" data-i18n="hero_badge">Computer Graphics Project</span>
-          <h1>Computer <span>Graphics</span></h1>
-          <p class="subtitle" data-i18n="subtitle"></p>
-
-          <div class="actions">
-            <a class="btn btn-primary" href="#demo" data-i18n="hero_cta_demo">Open Demo</a>
-            <a class="btn" href="#technical" data-i18n="hero_cta_technical">Technical Details</a>
-          </div>
-        </div>
-
-        <aside class="technical-hero-media">
-          <img src="CapturaPantallaInicial.png" alt="Computer graphics scene preview" loading="eager" decoding="async">
-          <div class="stats">
-            <article class="card"><strong>3D</strong><span data-i18n="hero_stat1_p"></span></article>
-            <article class="card"><strong>JS</strong><span data-i18n="hero_stat2_p"></span></article>
-            <article class="card"><strong>Lighting</strong><span data-i18n="hero_stat3_p"></span></article>
-          </div>
-        </aside>
-      </section>
-
-      <section class="panel project-info" id="project-info">
-        <span class="kicker" data-i18n="info_kicker"></span>
-        <h2 data-i18n="info_h2"></h2>
-
-        <div class="grid grid-4">
-          <article class="card overview-fact">
-            <strong data-i18n="info1_h"></strong>
-            <span data-i18n="info1_p"></span>
-          </article>
-          <article class="card overview-fact">
-            <strong data-i18n="info2_h"></strong>
-            <span data-i18n="info2_p"></span>
-          </article>
-          <article class="card overview-fact">
-            <strong data-i18n="info3_h"></strong>
-            <span data-i18n="info3_p"></span>
-          </article>
-          <article class="card overview-fact">
-            <strong data-i18n="info4_h"></strong>
-            <span data-i18n="info4_p"></span>
-          </article>
-        </div>
-      </section>
-
-      <section class="panel technical-showcase" id="case-study">
-        <div class="showcase-copy">
-          <span class="kicker" data-i18n="case_kicker"></span>
-          <h2 data-i18n="case_h2"></h2>
-          <p class="muted" data-i18n="case_p"></p>
-
-          <div class="case-steps">
-            <article class="case-step">
-              <strong data-i18n="case_problem_h"></strong>
-              <span data-i18n="case_problem_p"></span>
-            </article>
-            <article class="case-step">
-              <strong data-i18n="case_solution_h"></strong>
-              <span data-i18n="case_solution_p"></span>
-            </article>
-            <article class="case-step">
-              <strong data-i18n="case_result_h"></strong>
-              <span data-i18n="case_result_p"></span>
-            </article>
-          </div>
-        </div>
-
-        <figure class="browser-mock scene-mock">
-          <div class="browser-bar">
-            <span class="browser-dot"></span>
-            <span class="browser-dot"></span>
-            <span class="browser-dot"></span>
-            <span class="browser-title" data-i18n="preview_h2"></span>
-          </div>
-          <img class="feature-image" src="CapturaPantallaInicial.png" alt="Initial screenshot of the computer graphics project" loading="lazy" decoding="async">
-          <figcaption data-i18n="preview_caption"></figcaption>
-        </figure>
-      </section>
-
-      <section class="panel" id="demo">
-        <span class="kicker" data-i18n="demo_kicker"></span>
-        <h2 data-i18n="demo_h2"></h2>
-        <p class="muted" data-i18n="demo_p"></p>
-        <div class="play-button-wrap">
-          <a
-            class="btn btn-primary play-button"
-            href="ProyectFinalSantiagoCardozo.html"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-i18n="demo_button">
-            Open Interactive Demo
-          </a>
-        </div>
-      </section>
-
-      <section class="panel" id="overview">
-        <h2 data-i18n="overview_h2"></h2>
-        <p class="muted" data-i18n="overview_p"></p>
-
-        <div class="overview-facts">
-          <article class="card overview-fact">
-            <strong data-i18n="overview_fact1_h"></strong>
-            <span data-i18n="overview_fact1_p"></span>
-          </article>
-          <article class="card overview-fact">
-            <strong data-i18n="overview_fact2_h"></strong>
-            <span data-i18n="overview_fact2_p"></span>
-          </article>
-        </div>
-      </section>
-
-      <section class="panel" id="render-comparisons">
-        <span class="kicker" data-i18n="render_kicker"></span>
-        <h2 data-i18n="render_h2"></h2>
-        <p class="muted" data-i18n="render_p"></p>
-
-        <div class="grid grid-4">
-          <article class="card">
-            <h3 data-i18n="render1_h"></h3>
-            <p class="muted" data-i18n="render1_p"></p>
-          </article>
-          <article class="card">
-            <h3 data-i18n="render2_h"></h3>
-            <p class="muted" data-i18n="render2_p"></p>
-          </article>
-          <article class="card">
-            <h3 data-i18n="render3_h"></h3>
-            <p class="muted" data-i18n="render3_p"></p>
-          </article>
-          <article class="card">
-            <h3 data-i18n="render4_h"></h3>
-            <p class="muted" data-i18n="render4_p"></p>
-          </article>
-        </div>
-      </section>
-
-      <section class="panel" id="role">
-        <span class="kicker" data-i18n="role_kicker"></span>
-        <h2 data-i18n="role_h2"></h2>
-        <p class="muted" data-i18n="role_p"></p>
-
-        <div class="grid grid-4">
-          <article class="card contribution">
-            <span>01</span>
-            <h3 data-i18n="contribution1_h"></h3>
-            <p class="muted" data-i18n="contribution1_p"></p>
-          </article>
-          <article class="card contribution">
-            <span>02</span>
-            <h3 data-i18n="contribution2_h"></h3>
-            <p class="muted" data-i18n="contribution2_p"></p>
-          </article>
-          <article class="card contribution">
-            <span>03</span>
-            <h3 data-i18n="contribution3_h"></h3>
-            <p class="muted" data-i18n="contribution3_p"></p>
-          </article>
-          <article class="card contribution">
-            <span>04</span>
-            <h3 data-i18n="contribution4_h"></h3>
-            <p class="muted" data-i18n="contribution4_p"></p>
-          </article>
-        </div>
-      </section>
-
-      <section class="panel" id="technical">
-        <span class="kicker" data-i18n="technical_kicker"></span>
-        <h2 data-i18n="technical_h2"></h2>
-
-        <div class="grid grid-3">
-          <article class="card">
-            <h3 data-i18n="tech_lighting_h2"></h3>
-            <ul>
-              <li data-i18n="tech_lighting_li1"></li>
-              <li data-i18n="tech_lighting_li2"></li>
-              <li data-i18n="tech_lighting_li3"></li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3 data-i18n="tech_shading_h2"></h3>
-            <ul>
-              <li data-i18n="tech_shading_li1"></li>
-              <li data-i18n="tech_shading_li2"></li>
-              <li data-i18n="tech_shading_li3"></li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3 data-i18n="tech_scene_h2"></h3>
-            <ul>
-              <li data-i18n="tech_scene_li1"></li>
-              <li data-i18n="tech_scene_li2"></li>
-              <li data-i18n="tech_scene_li3"></li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <section class="panel" id="gallery">
-        <h2 data-i18n="gallery_h2"></h2>
-        <div class="media-grid">
-          <figure class="media-item">
-            <img src="GrabacionParte1.gif" alt="Lighting and shading demonstration" loading="lazy" decoding="async">
-            <figcaption data-i18n="gallery_caption1"></figcaption>
-          </figure>
-          <figure class="media-item">
-            <img src="GrabacionParte2.gif" alt="Toon and fog comparison" loading="lazy" decoding="async">
-            <figcaption data-i18n="gallery_caption2"></figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="panel" id="controls">
-        <h2 data-i18n="controls_h2"></h2>
-        <div class="control-list">
-          <span><kbd>1</kbd> Gouraud</span>
-          <span><kbd>2</kbd> Phong</span>
-          <span><kbd>3</kbd> Blinn-Phong</span>
-          <span><kbd>4</kbd> Spotlight</span>
-          <span><kbd>5</kbd> Fog</span>
-          <span><kbd>6</kbd> Toon</span>
-          <span><kbd>P</kbd> Projection</span>
-        </div>
-      </section>
-
-      <section class="panel" id="tools">
-        <h2 data-i18n="tools_h2"></h2>
-
-        <div class="grid tools-grid text-tools">
-          <article class="card tool"><strong>JavaScript</strong></article>
-          <article class="card tool"><strong>WebGL</strong></article>
-          <article class="card tool"><strong>GLSL</strong></article>
-          <article class="card tool"><strong>Lighting Models</strong></article>
-          <article class="card tool"><strong>Interactive Scene</strong></article>
-        </div>
-      </section>
-    </main>
-
-    <footer>© <span id="year"></span> Santiago Cardozo Botero</footer>
-  </div>
-
-  <script src="../../Videogames/shared/project-data.js"></script>
-  <script src="../../Videogames/shared/i18n.js"></script>
-  <script src="../../Videogames/shared/project.js"></script>
-</body>
+<a class="skip" data-i18n="skip_link" href="#mainContent">Skip to content</a>
+<canvas aria-hidden="true" id="binaryCanvas"></canvas>
+<header class="site-header"><div class="container header-inner"><a aria-label="SCARDOZO PROGRAMMING — back to projects" class="brand" data-i18n-aria="brand_aria" href="../../index.html#projects"><img alt="" height="56" src="../../Picture/SCARDOZO_avatar_con_detalles_transparente.png" width="56"/><span><strong>SCARDOZO PROGRAMMING</strong><small>Santiago Cardozo Botero</small></span></a><nav aria-label="Project navigation" class="header-actions" data-i18n-aria="nav_aria"><a class="button ghost" data-i18n="back_link" href="../../index.html#projects">Back to projects</a><a data-i18n="demo_link" href="#demo">Demo</a><a data-i18n="nav_controls" href="#controls">Controls</a><a data-i18n="nav_render" href="#render-comparisons">Rendering</a><a data-i18n="nav_technical" href="#technical">Technical</a><a data-i18n="gallery_link" href="#gallery">Gallery</a><button aria-label="Cambiar idioma a español" class="button" hidden="" id="langToggle" lang="es" type="button">Español</button></nav></div></header>
+<main class="container" id="mainContent" tabindex="-1"><section aria-labelledby="page-title" class="hero"><div class="panel hero-copy"><span class="eyebrow" data-i18n="hero_badge">COMPUTER GRAPHICS · WEB &amp; GAME PROGRAMMING</span><h1 id="page-title">Computer Graphics Final Project</h1><p class="hero-subtitle" data-i18n="subtitle">Graphics Programmer</p><p class="lead" data-i18n="hero_lead">An interactive 3D diorama for comparing lighting, shading and atmospheric effects.</p><div class="actions"><a class="button primary" data-i18n="hero_cta_demo" href="#demo">Explore demo</a><a class="button ghost" data-i18n="hero_cta_technical" href="#technical">Technical details</a><a class="button ghost" data-i18n="hero_cta_gallery" href="#gallery">Visual evidence</a></div><div class="tags"><span class="tag">JavaScript</span><span class="tag">WebGL</span><span class="tag">GLSL</span></div><button class="motion-control" data-paused="false" hidden="" id="motionToggle" type="button"><span data-i18n="motionLabel">Pause background animation</span></button></div><figure class="panel hero-image"><div class="media shot"><img alt="Initial computer graphics scene" data-i18n-alt="hero_alt" decoding="async" fetchpriority="high" src="CapturaPantallaInicial.png"/></div><figcaption><span data-i18n="preview_caption">Initial scene for comparing lighting, shading and atmosphere.</span><a aria-label="Enlarge screenshot: Computer Graphics" class="button ghost zoom-link" data-i18n="zoom" data-i18n-aria="zoom_aria" href="CapturaPantallaInicial.png" id="zoomCover">Enlarge screenshot</a></figcaption></figure></section><div aria-label="Project facts" class="fact-grid" role="group"><article class="fact"><strong>3D</strong><span data-i18n="hero_stat1_p">Interactive scene</span></article><article class="fact"><strong>JS</strong><span data-i18n="hero_stat2_p">Implementation</span></article><article class="fact"><strong data-i18n="stat_lighting">Lighting</strong><span data-i18n="hero_stat3_p">Main focus</span></article></div><section aria-labelledby="project-info-title" class="section info-compact" id="project-info" tabindex="-1"><p class="eyebrow" data-i18n="info_kicker">01 / PROJECT INFO</p><h2 data-i18n="info_h2" id="project-info-title">Project at a glance</h2><div class="grid grid-4"><article class="card overview-fact"><strong data-i18n="info1_h">Role</strong><span data-i18n="info1_p">Graphics Programmer</span></article><article class="card overview-fact"><strong data-i18n="info2_h">Focus</strong><span data-i18n="info2_p">Lighting, shading and fog</span></article><article class="card overview-fact"><strong data-i18n="info3_h">Evidence</strong><span data-i18n="info3_p">Interactive demo and GIF recordings</span></article><article class="card overview-fact"><strong data-i18n="info4_h">Technology</strong><span data-i18n="info4_p">JavaScript / WebGL / GLSL</span></article></div></section><section aria-labelledby="case-study-title" class="section" id="case-study" tabindex="-1"><p class="eyebrow" data-i18n="case_kicker">02 / TECHNICAL CASE STUDY</p><h2 data-i18n="case_h2" id="case-study-title">Rendering techniques in an interactive scene</h2><p class="muted" data-i18n="case_p">The academic project uses a 3D diorama to explore how rendering choices affect the scene.</p><div class="case-layout"><div class="case-steps"><article class="card overview-fact"><strong data-i18n="case_problem_h">Objective</strong><span data-i18n="case_problem_p">Compare lighting, shading and atmospheric effects within one interactive scene.</span></article><article class="card overview-fact"><strong data-i18n="case_solution_h">Implementation</strong><span data-i18n="case_solution_p">Use the documented lighting and shading modes, fog, spotlight and projection controls.</span></article><article class="card overview-fact"><strong data-i18n="case_result_h">Evidence</strong><span data-i18n="case_result_p">The original demo, scene screenshot and two recordings illustrate the techniques explored.</span></article></div></div><p class="note" data-i18n="case_context">Portfolio context: the earlier carousel presented the scene as a game showcase. This case study instead foregrounds the graphics programming techniques.</p></section><section aria-labelledby="demo-title" class="section panel demo-panel" id="demo" tabindex="-1"><p class="eyebrow" data-i18n="demo_kicker">03 / INTERACTIVE DEMO</p><h2 data-i18n="demo_h2" id="demo-title">Explore the original 3D scene</h2><p class="muted" data-i18n="demo_p">The original project opens separately with its own rendering controls.</p><p class="note" data-i18n="demo_note">Opens in a separate tab. Use the keyboard reference immediately below.</p><div class="actions"><a class="button primary" data-i18n="demo_button" href="ProyectFinalSantiagoCardozo.html" rel="noopener noreferrer" target="_blank">Open interactive demo ↗</a><a class="button ghost" data-i18n="nav_controls" href="#controls">Controls</a></div></section><section aria-labelledby="controls-title" class="section panel demo-panel" id="controls" tabindex="-1"><p class="eyebrow" data-i18n="controls_kicker">04 / DEMO REFERENCE</p><h2 data-i18n="controls_h2" id="controls-title">Keyboard controls</h2><p class="muted" data-i18n="controls_note">These keys belong to the separate interactive demo, not this case study.</p><div class="control-list"><div class="control-group"><h3 data-i18n="control_group_shading">Shading modes</h3><dl class="key-group"><div class="card key-card"><dt><kbd>1</kbd></dt><dd>Gouraud</dd></div><div class="card key-card"><dt><kbd>2</kbd></dt><dd>Phong</dd></div><div class="card key-card"><dt><kbd>3</kbd></dt><dd>Blinn-Phong</dd></div><div class="card key-card"><dt><kbd>6</kbd></dt><dd>Toon</dd></div></dl></div><div class="control-group"><h3 data-i18n="control_group_effects">Lighting and atmosphere</h3><dl class="key-group"><div class="card key-card"><dt><kbd>4</kbd></dt><dd><span data-i18n="control4">Spotlight</span></dd></div><div class="card key-card"><dt><kbd>5</kbd></dt><dd><span data-i18n="control5">Fog</span></dd></div></dl></div><div class="control-group"><h3 data-i18n="control_group_projection">Projection</h3><dl class="key-group"><div class="card key-card"><dt><kbd>P</kbd></dt><dd><span data-i18n="controlP">Projection</span></dd></div></dl></div></div></section><section aria-labelledby="overview-title" class="section overview-compact" id="overview" tabindex="-1"><p class="eyebrow" data-i18n="section_overview">PROJECT OVERVIEW</p><h2 data-i18n="overview_h2" id="overview-title">Project overview</h2><p class="muted" data-i18n="overview_p">Academic 3D diorama exploring illumination, fog and shading through an interactive scene.</p><div class="overview-facts"><article class="card overview-fact"><strong data-i18n="overview_fact1_h">Lighting</strong><span data-i18n="overview_fact1_p">Core technical topic</span></article><article class="card overview-fact"><strong data-i18n="overview_fact2_h">Shading</strong><span data-i18n="overview_fact2_p">Main comparison</span></article></div></section><section aria-labelledby="render-comparisons-title" class="section" id="render-comparisons" tabindex="-1"><p class="eyebrow" data-i18n="render_kicker">05 / RENDERING CONCEPTS</p><h2 data-i18n="render_h2" id="render-comparisons-title">Rendering comparisons</h2><p class="muted" data-i18n="render_p">Four groups of visual comparisons documented in the project.</p><div class="grid contribution-grid render-grid"><article class="card render-card"><span aria-hidden="true" class="number">01</span><div class="step-copy"><h3 data-i18n="render1_h">Gouraud vs Phong</h3><p class="muted" data-i18n="render1_p">Vertex-based versus fragment-based shading; differences in highlight detail and smoothness.</p></div><div class="diagram-grid" style="--diagram-cols:2"><div class="diagram-cell"><svg aria-hidden="true" fill="none" focusable="false" viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg"><path d="M50 8 9 62H91Z" fill="#111d33" stroke="#71829d" stroke-width="1.5"></path><circle cx="50" cy="8" fill="#38ddf8" r="4"></circle><circle cx="9" cy="62" fill="#38ddf8" r="4"></circle><circle cx="91" cy="62" fill="#38ddf8" r="4"></circle><path d="M50 8 50 62M9 62 70 35M91 62 30 35" opacity=".55" stroke="#38ddf8" stroke-dasharray="3 3"></path></svg><span data-i18n="diag_vertex">Vertex lighting · interpolate colors</span></div><div class="diagram-cell"><svg aria-hidden="true" fill="none" focusable="false" viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg"><path d="M50 8 9 62H91Z" fill="#111d33" stroke="#71829d" stroke-width="1.5"></path><circle cx="42" cy="20" fill="#ba9aff" r="2"></circle><circle cx="50" cy="20" fill="#ba9aff" r="2"></circle><circle cx="58" cy="20" fill="#ba9aff" r="2"></circle><circle cx="42" cy="28" fill="#ba9aff" r="2"></circle><circle cx="50" cy="28" fill="#ba9aff" r="2"></circle><circle cx="58" cy="28" fill="#ba9aff" r="2"></circle><circle cx="34" cy="36" fill="#ba9aff" r="2"></circle><circle cx="42" cy="36" fill="#ba9aff" r="2"></circle><circle cx="50" cy="36" fill="#ba9aff" r="2"></circle><circle cx="58" cy="36" fill="#ba9aff" r="2"></circle><circle cx="66" cy="36" fill="#ba9aff" r="2"></circle><circle cx="26" cy="44" fill="#ba9aff" r="2"></circle><circle cx="34" cy="44" fill="#ba9aff" r="2"></circle><circle cx="42" cy="44" fill="#ba9aff" r="2"></circle><circle cx="50" cy="44" fill="#ba9aff" r="2"></circle><circle cx="58" cy="44" fill="#ba9aff" r="2"></circle><circle cx="66" cy="44" fill="#ba9aff" r="2"></circle><circle cx="74" cy="44" fill="#ba9aff" r="2"></circle><circle cx="26" cy="52" fill="#ba9aff" r="2"></circle><circle cx="34" cy="52" fill="#ba9aff" r="2"></circle><circle cx="42" cy="52" fill="#ba9aff" r="2"></circle><circle cx="50" cy="52" fill="#ba9aff" r="2"></circle><circle cx="58" cy="52" fill="#ba9aff" r="2"></circle><circle cx="66" cy="52" fill="#ba9aff" r="2"></circle><circle cx="74" cy="52" fill="#ba9aff" r="2"></circle></svg><span data-i18n="diag_fragment">Interpolate normals · fragment lighting</span></div></div></article><article class="card render-card"><span aria-hidden="true" class="number">02</span><div class="step-copy"><h3 data-i18n="render2_h">Phong vs Blinn-Phong</h3><p class="muted" data-i18n="render2_p">Compare specular response in the two lighting models.</p></div><div class="diagram-grid" style="--diagram-cols:2"><div class="diagram-cell"><svg aria-hidden="true" fill="none" focusable="false" viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg"><path d="M9 59H91" stroke="#71829d" stroke-width="2"></path><path d="M50 59V8" stroke="#b7c8dc" stroke-dasharray="3 3"></path><circle cx="50" cy="59" fill="#edf5ff" r="3"></circle><path d="M50 59L20 29" stroke="#38ddf8" stroke-width="2"></path><circle cx="20" cy="29" fill="#38ddf8" r="2.5"></circle><text fill="#38ddf8" font-size="9" text-anchor="middle" x="20" y="25">L</text><path d="M50 59L90 41" stroke="#edf5ff" stroke-width="2"></path><circle cx="90" cy="41" fill="#edf5ff" r="2.5"></circle><text fill="#edf5ff" font-size="9" text-anchor="middle" x="90" y="37">V</text><text fill="#b7c8dc" font-size="9" text-anchor="middle" x="50" y="7">N</text><path d="M50 59L80 29" stroke="#ba9aff" stroke-width="2"></path><circle cx="80" cy="29" fill="#ba9aff" r="2.5"></circle><text fill="#ba9aff" font-size="9" text-anchor="middle" x="80" y="25">R</text></svg><span data-i18n="diag_reflection">Reflection vector R and view V</span></div><div class="diagram-cell"><svg aria-hidden="true" fill="none" focusable="false" viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg"><path d="M9 59H91" stroke="#71829d" stroke-width="2"></path><path d="M50 59V8" stroke="#b7c8dc" stroke-dasharray="3 3"></path><circle cx="50" cy="59" fill="#edf5ff" r="3"></circle><path d="M50 59L20 29" stroke="#38ddf8" stroke-width="2"></path><circle cx="20" cy="29" fill="#38ddf8" r="2.5"></circle><text fill="#38ddf8" font-size="9" text-anchor="middle" x="20" y="25">L</text><path d="M50 59L90 41" stroke="#edf5ff" stroke-width="2"></path><circle cx="90" cy="41" fill="#edf5ff" r="2.5"></circle><text fill="#edf5ff" font-size="9" text-anchor="middle" x="90" y="37">V</text><text fill="#b7c8dc" font-size="9" text-anchor="middle" x="50" y="7">N</text><path d="M50 59L57 15" stroke="#ba9aff" stroke-width="2"></path><circle cx="57" cy="15" fill="#ba9aff" r="2.5"></circle><text fill="#ba9aff" font-size="9" text-anchor="middle" x="57" y="11">H</text></svg><span data-i18n="diag_half">Halfway vector H and normal N</span></div></div></article><article class="card render-card"><span aria-hidden="true" class="number">03</span><div class="step-copy"><h3 data-i18n="render3_h">Fog and spotlight</h3><p class="muted" data-i18n="render3_p">Atmospheric depth and spotlight attenuation affect visibility and mood.</p></div><div class="diagram-grid" style="--diagram-cols:2"><div class="diagram-cell"><svg aria-hidden="true" fill="none" focusable="false" viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg"><path d="M8 58H94" stroke="#71829d"></path><rect fill="#38ddf8" height="44" opacity="1" rx="2" width="24" x="10" y="14"></rect><rect fill="#38ddf8" height="35" opacity="0.6" rx="2" width="18" x="42" y="23"></rect><rect fill="#38ddf8" height="26" opacity="0.35" rx="2" width="12" x="67" y="32"></rect><rect fill="#38ddf8" height="18" opacity="0.18" rx="2" width="7" x="86" y="40"></rect></svg><span data-i18n="diag_fog">Fog · distance</span></div><div class="diagram-cell"><svg aria-hidden="true" fill="none" focusable="false" viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="10" fill="#ba9aff" r="5"></circle><path d="M50 10 12 62H88Z" fill="#ba9aff" fill-opacity=".15" stroke="#ba9aff" stroke-dasharray="3 3"></path><path d="M50 10V62" stroke="#ba9aff" stroke-dasharray="2 4"></path><path d="M5 62H95" stroke="#71829d"></path></svg><span data-i18n="diag_spot">Spotlight · cone</span></div></div></article><article class="card render-card"><span aria-hidden="true" class="number">04</span><div class="step-copy"><h3 data-i18n="render4_h">Flat, smooth and toon</h3><p class="muted" data-i18n="render4_p">Different surface treatments change the appearance of the same scene.</p></div><div class="diagram-grid" style="--diagram-cols:3"><div class="diagram-cell"><svg aria-hidden="true" fill="none" focusable="false" viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg"><path d="M50 8 82 25 82 49 50 65 18 49 18 25Z" fill="#32445e" stroke="#71829d"></path><path d="M50 8 18 25 50 41Z" fill="#38ddf8"></path><path d="M50 8 82 25 50 41Z" fill="#6385a8"></path><path d="M18 25 18 49 50 65 50 41Z" fill="#395673"></path><path d="M50 41 82 25 82 49 50 65Z" fill="#23364e"></path></svg><span data-i18n="diag_flat">Flat · face</span></div><div class="diagram-cell"><svg aria-hidden="true" fill="none" focusable="false" viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg"><path d="M19 54Q26 10 50 10T81 54" stroke="#38ddf8" stroke-width="3"></path><path d="M27 33 12 20M50 10V1M73 33 88 20" stroke="#ba9aff" stroke-width="2"></path><circle cx="27" cy="33" fill="#edf5ff" r="2"></circle><circle cx="50" cy="10" fill="#edf5ff" r="2"></circle><circle cx="73" cy="33" fill="#edf5ff" r="2"></circle></svg><span data-i18n="diag_smooth">Smooth · interpolated normals</span></div><div class="diagram-cell"><svg aria-hidden="true" fill="none" focusable="false" viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg"><rect fill="#24213e" height="42" width="20" x="10" y="15"></rect><rect fill="#554579" height="42" width="20" x="30" y="15"></rect><rect fill="#8f76c3" height="42" width="20" x="50" y="15"></rect><rect fill="#c8b3ff" height="42" width="20" x="70" y="15"></rect></svg><span data-i18n="diag_toon">Toon · discrete bands</span></div></div></article></div><p class="note" data-i18n="diagram_note">Educational diagrams: simplified concepts, not screenshots, measured results or the actual shaders.</p></section><section aria-labelledby="role-title" class="section" id="role" tabindex="-1"><p class="eyebrow" data-i18n="role_kicker">06 / MY CONTRIBUTION</p><h2 data-i18n="role_h2" id="role-title">My role in the project</h2><p class="muted" data-i18n="role_p">I implemented graphics features and controls for comparing rendering modes.</p><div class="grid contribution-grid"><article class="card contribution role-card"><span aria-hidden="true">01<svg aria-hidden="true" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24" width="22"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"></path></svg></span><div class="step-copy"><h3 data-i18n="contribution1_h">Lighting models</h3><p class="muted" data-i18n="contribution1_p">Explored spotlight, attenuation and light setup.</p></div></article><article class="card contribution role-card"><span aria-hidden="true">02<svg aria-hidden="true" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24" width="22"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"></path></svg></span><div class="step-copy"><h3 data-i18n="contribution2_h">Shading comparison</h3><p class="muted" data-i18n="contribution2_p">Compared Gouraud, Phong, Blinn-Phong, flat, smooth and toon.</p></div></article><article class="card contribution role-card"><span aria-hidden="true">03<svg aria-hidden="true" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24" width="22"><path d="M3 8h13a3 3 0 1 0-3-3M2 12h18M4 16h10a3 3 0 1 1-3 3"></path></svg></span><div class="step-copy"><h3 data-i18n="contribution3_h">Atmosphere</h3><p class="muted" data-i18n="contribution3_p">Integrated fog and scene presentation for readability and mood.</p></div></article><article class="card contribution role-card"><span aria-hidden="true">04<svg aria-hidden="true" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24" width="22"><rect height="14" rx="2" width="20" x="2" y="5"></rect><path d="M6 9h1m4 0h1m4 0h1M6 13h1m4 0h1m4 0h1M7 16h10"></path></svg></span><div class="step-copy"><h3 data-i18n="contribution4_h">Interaction</h3><p class="muted" data-i18n="contribution4_p">Created keyboard controls for rendering modes and projection.</p></div></article></div></section><section aria-labelledby="technical-title" class="section" id="technical" tabindex="-1"><p class="eyebrow" data-i18n="technical_kicker">07 / TECHNICAL DETAILS</p><h2 data-i18n="technical_h2" id="technical-title">Technical implementation</h2><div class="grid grid-3"><article class="card"><h3 data-i18n="tech_lighting_h2">Lighting</h3><ul><li data-i18n="tech_lighting_li1">Spotlight attenuation and light direction.</li><li data-i18n="tech_lighting_li2">Scene setup for illumination comparisons.</li><li data-i18n="tech_lighting_li3">Lighting, atmosphere and readability.</li></ul></article><article class="card"><h3 data-i18n="tech_shading_h2">Shading models</h3><ul><li data-i18n="tech_shading_li1">Gouraud and Phong comparison.</li><li data-i18n="tech_shading_li2">Classic Phong and Blinn-Phong comparison.</li><li data-i18n="tech_shading_li3">Flat, smooth and toon modes.</li></ul></article><article class="card"><h3 data-i18n="tech_scene_h2">Scene presentation</h3><ul><li data-i18n="tech_scene_li1">Fog and atmosphere controls.</li><li data-i18n="tech_scene_li2">Projection switching.</li><li data-i18n="tech_scene_li3">GIF recordings of interaction and visual states.</li></ul></article></div><section aria-labelledby="flow-title" class="panel concept-flow"><h3 data-i18n="flow_title" id="flow-title">Rendering features — conceptual view</h3><p class="muted" data-i18n="flow_intro">Conceptual grouping of documented features, not the shader execution pipeline.</p><div class="flow-layout"><div class="card flow-input"><strong data-i18n="flow_input">Keyboard controls</strong></div><div aria-hidden="true" class="flow-connector"><svg aria-hidden="true" fill="none" focusable="false" height="30" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 300 30" width="300"><path d="M150 0V12H75V27M150 12H225V27M70 22l5 5 5-5M220 22l5 5 5-5"></path></svg></div><div class="flow-pair"><div class="card"><strong data-i18n="flow_lighting">Lighting &amp; shading</strong><p data-i18n="flow_lighting_detail">Gouraud · Phong · Blinn-Phong · Flat · Smooth · Toon · Spotlight</p></div><div class="card"><strong data-i18n="flow_atmosphere">Fog &amp; projection</strong><p data-i18n="flow_atmosphere_detail">Atmosphere · projection switching</p></div></div><div aria-hidden="true" class="flow-connector"><svg aria-hidden="true" fill="none" focusable="false" height="30" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 300 30" width="300"><path d="M75 0V12H225V0M150 12V27M145 22l5 5 5-5"></path></svg></div><div class="card flow-output"><strong data-i18n="flow_output">Interactive scene</strong></div></div></section></section><section aria-labelledby="gallery-title" class="section" id="gallery" tabindex="-1"><p class="eyebrow" data-i18n="gallery_kicker">08 / VISUAL EVIDENCE</p><h2 data-i18n="gallery_h2" id="gallery-title">Original demo recordings</h2><p class="muted" data-i18n="gallery_intro">Load either original GIF to inspect the recorded scene. Stop removes the animation; load it again to review it.</p><div class="grid gallery-grid"><figure aria-labelledby="gifTitle1" class="panel gif-card" data-gif="1" data-state="gif_idle"><div class="gif-media media" id="gifMedia1"><div class="gif-placeholder"><svg aria-hidden="true" fill="none" height="44" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" width="44"><rect height="16" rx="3" width="18" x="3" y="4"></rect><path d="m10 8 6 4-6 4Z"></path></svg><span data-i18n="gif_placeholder">Animation on demand</span></div><img alt="Lighting and shading demonstration" data-gif-src="GrabacionParte1.gif" data-i18n-alt="gallery_alt1" decoding="async" hidden=""/></div><figcaption><h3 data-i18n="gallery_title1" id="gifTitle1">Lighting and shading</h3><p class="muted" data-i18n="gallery_caption1">Lighting and shading changes in motion.</p><p data-gif-status="" id="gifStatus1" role="status">Animation not loaded</p><div class="actions gif-actions"><button aria-controls="gifMedia1" aria-labelledby="gifStart1 gifTitle1" class="button primary" data-gif-start="" data-i18n="gif_start" hidden="" id="gifStart1" type="button">Load GIF</button><button aria-controls="gifMedia1" aria-labelledby="gifStop1 gifTitle1" class="button ghost" data-gif-stop="" data-i18n="gif_stop" hidden="" id="gifStop1" type="button">Stop GIF</button><a aria-labelledby="gifOriginal1 gifTitle1" class="button ghost" data-i18n="gif_original" href="GrabacionParte1.gif" id="gifOriginal1" rel="noopener noreferrer" target="_blank">Open original GIF ↗</a></div></figcaption></figure><figure aria-labelledby="gifTitle2" class="panel gif-card" data-gif="2" data-state="gif_idle"><div class="gif-media media" id="gifMedia2"><div class="gif-placeholder"><svg aria-hidden="true" fill="none" height="44" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" width="44"><rect height="16" rx="3" width="18" x="3" y="4"></rect><path d="m10 8 6 4-6 4Z"></path></svg><span data-i18n="gif_placeholder">Animation on demand</span></div><img alt="Toon and fog comparison" data-gif-src="GrabacionParte2.gif" data-i18n-alt="gallery_alt2" decoding="async" hidden=""/></div><figcaption><h3 data-i18n="gallery_title2" id="gifTitle2">Toon and fog</h3><p class="muted" data-i18n="gallery_caption2">Toon, fog and surface styles captured from the scene.</p><p data-gif-status="" id="gifStatus2" role="status">Animation not loaded</p><div class="actions gif-actions"><button aria-controls="gifMedia2" aria-labelledby="gifStart2 gifTitle2" class="button primary" data-gif-start="" data-i18n="gif_start" hidden="" id="gifStart2" type="button">Load GIF</button><button aria-controls="gifMedia2" aria-labelledby="gifStop2 gifTitle2" class="button ghost" data-gif-stop="" data-i18n="gif_stop" hidden="" id="gifStop2" type="button">Stop GIF</button><a aria-labelledby="gifOriginal2 gifTitle2" class="button ghost" data-i18n="gif_original" href="GrabacionParte2.gif" id="gifOriginal2" rel="noopener noreferrer" target="_blank">Open original GIF ↗</a></div></figcaption></figure></div></section><section aria-labelledby="tools-title" class="section" id="tools" tabindex="-1"><p class="eyebrow" data-i18n="tools_section">09 / TECHNOLOGY</p><h2 data-i18n="tools_h2" id="tools-title">Tools used</h2><div class="grid tools-grid"><article class="card tool"><strong>JavaScript</strong></article><article class="card tool"><strong>WebGL</strong></article><article class="card tool"><strong>GLSL</strong></article><article class="card tool"><strong><span data-i18n="tool_lighting">Lighting models</span></strong></article><article class="card tool"><strong><span data-i18n="tool_scene">Interactive scene</span></strong></article></div></section></main>
+<footer class="footer"><div class="container"><a aria-label="SCARDOZO PROGRAMMING — homepage" data-i18n-aria="footer_aria" href="../../index.html"><img alt="" class="footer-logo" decoding="async" height="418" loading="lazy" src="../../Picture/Isologo_scardozo_programming_transparente.png" width="1051"/><span class="footer-fallback" hidden="">SCARDOZO PROGRAMMING</span></a><p>© <span id="year">2026</span> Santiago Cardozo Botero · SCARDOZO PROGRAMMING</p></div></footer>
+<dialog aria-labelledby="dialogTitle" class="image-dialog" id="imageDialog"><div class="dialog-bar"><h2 data-i18n="zoom_title" id="dialogTitle">Original scene screenshot</h2><button autofocus="" class="button" data-i18n="close" id="closeDialog" type="button">Close</button></div><img alt="Initial computer graphics scene" class="dialog-image" data-i18n-alt="hero_alt" decoding="async" hidden="" id="dialogImage"/><p data-i18n="image_loading" hidden="" id="viewerLoading" role="status">Loading image…</p><p data-i18n="image_missing" hidden="" id="dialogError" role="status">Image unavailable.</p><div class="dialog-actions"><a data-i18n="open_original" href="CapturaPantallaInicial.png" rel="noopener noreferrer" target="_blank">Open original screenshot ↗</a></div></dialog><script src="../../Videogames/shared/project-data.js"></script><script>(()=>{'use strict';
+const fallback={
+  "en": {
+    "back_link": "Back to projects",
+    "brand_aria": "SCARDOZO PROGRAMMING — back to projects",
+    "close": "Close",
+    "footer_aria": "SCARDOZO PROGRAMMING — homepage",
+    "hero_stat1_p": "Interactive scene",
+    "hero_stat2_p": "Implementation",
+    "hero_stat3_p": "Main focus",
+    "image_loading": "Loading image…",
+    "image_missing": "Image unavailable.",
+    "info1_h": "Role",
+    "info1_p": "Graphics Programmer",
+    "info2_h": "Focus",
+    "info3_h": "Evidence",
+    "info_h2": "Project at a glance",
+    "info_kicker": "01 / PROJECT INFO",
+    "motionLabel": "Pause background animation",
+    "motionResume": "Resume background animation",
+    "nav_aria": "Project navigation",
+    "nav_technical": "Technical",
+    "open_original": "Open original screenshot ↗",
+    "role_h2": "My role in the project",
+    "role_kicker": "06 / MY CONTRIBUTION",
+    "role_label": "Graphics Programmer",
+    "section_overview": "PROJECT OVERVIEW",
+    "skip_link": "Skip to content",
+    "technical_h2": "Technical implementation",
+    "technical_kicker": "07 / TECHNICAL DETAILS",
+    "tools_h2": "Tools used",
+    "tools_section": "09 / TECHNOLOGY",
+    "zoom": "Enlarge screenshot",
+    "zoom_aria": "Enlarge screenshot: Computer Graphics",
+    "zoom_title": "Original scene screenshot",
+    "title": "Computer Graphics Final Project | SCARDOZO PROGRAMMING",
+    "meta_description": "Interactive 3D diorama with lighting, shading and atmospheric effects using JavaScript, WebGL and GLSL.",
+    "hero_badge": "COMPUTER GRAPHICS · WEB & GAME PROGRAMMING",
+    "subtitle": "Graphics Programmer",
+    "hero_lead": "An interactive 3D diorama for comparing lighting, shading and atmospheric effects.",
+    "hero_alt": "Initial computer graphics scene",
+    "hero_caption": "Original scene screenshot.",
+    "info2_p": "Lighting, shading and fog",
+    "info3_p": "Interactive demo and GIF recordings",
+    "overview_h2": "Project overview",
+    "overview_p": "Academic 3D diorama exploring illumination, fog and shading through an interactive scene.",
+    "overview_fact1_h": "Lighting",
+    "overview_fact1_p": "Core technical topic",
+    "overview_fact2_h": "Shading",
+    "overview_fact2_p": "Main comparison",
+    "role_p": "I implemented graphics features and controls for comparing rendering modes.",
+    "contribution1_h": "Lighting models",
+    "contribution1_p": "Explored spotlight, attenuation and light setup.",
+    "contribution2_h": "Shading comparison",
+    "contribution2_p": "Compared Gouraud, Phong, Blinn-Phong, flat, smooth and toon.",
+    "contribution3_h": "Atmosphere",
+    "contribution3_p": "Integrated fog and scene presentation for readability and mood.",
+    "contribution4_h": "Interaction",
+    "contribution4_p": "Created keyboard controls for rendering modes and projection.",
+    "flow_title": "Rendering features — conceptual view",
+    "flow_intro": "Conceptual grouping of documented features, not the shader execution pipeline.",
+    "info4_h": "Technology",
+    "info4_p": "JavaScript / WebGL / GLSL",
+    "hero_cta_demo": "Explore demo",
+    "hero_cta_technical": "Technical details",
+    "hero_cta_gallery": "Visual evidence",
+    "stat_lighting": "Lighting",
+    "case_kicker": "02 / TECHNICAL CASE STUDY",
+    "case_h2": "Rendering techniques in an interactive scene",
+    "case_p": "The academic project uses a 3D diorama to explore how rendering choices affect the scene.",
+    "case_problem_h": "Objective",
+    "case_problem_p": "Compare lighting, shading and atmospheric effects within one interactive scene.",
+    "case_solution_h": "Implementation",
+    "case_solution_p": "Use the documented lighting and shading modes, fog, spotlight and projection controls.",
+    "case_result_h": "Evidence",
+    "case_result_p": "The original demo, scene screenshot and two recordings illustrate the techniques explored.",
+    "preview_h2": "Scene preview",
+    "preview_caption": "Initial scene for comparing lighting, shading and atmosphere.",
+    "demo_kicker": "03 / INTERACTIVE DEMO",
+    "demo_h2": "Explore the original 3D scene",
+    "demo_p": "The original project opens separately with its own rendering controls.",
+    "demo_button": "Open interactive demo ↗",
+    "demo_note": "Opens in a separate tab. Use the keyboard reference immediately below.",
+    "demo_link": "Demo",
+    "gallery_link": "Gallery",
+    "nav_render": "Rendering",
+    "nav_controls": "Controls",
+    "render_kicker": "05 / RENDERING CONCEPTS",
+    "render_h2": "Rendering comparisons",
+    "render_p": "Four groups of visual comparisons documented in the project.",
+    "render1_h": "Gouraud vs Phong",
+    "render1_p": "Vertex-based versus fragment-based shading; differences in highlight detail and smoothness.",
+    "render2_h": "Phong vs Blinn-Phong",
+    "render2_p": "Compare specular response in the two lighting models.",
+    "render3_h": "Fog and spotlight",
+    "render3_p": "Atmospheric depth and spotlight attenuation affect visibility and mood.",
+    "render4_h": "Flat, smooth and toon",
+    "render4_p": "Different surface treatments change the appearance of the same scene.",
+    "tech_lighting_h2": "Lighting",
+    "tech_lighting_li1": "Spotlight attenuation and light direction.",
+    "tech_lighting_li2": "Scene setup for illumination comparisons.",
+    "tech_lighting_li3": "Lighting, atmosphere and readability.",
+    "tech_shading_h2": "Shading models",
+    "tech_shading_li1": "Gouraud and Phong comparison.",
+    "tech_shading_li2": "Classic Phong and Blinn-Phong comparison.",
+    "tech_shading_li3": "Flat, smooth and toon modes.",
+    "tech_scene_h2": "Scene presentation",
+    "tech_scene_li1": "Fog and atmosphere controls.",
+    "tech_scene_li2": "Projection switching.",
+    "tech_scene_li3": "GIF recordings of interaction and visual states.",
+    "flow_input": "Keyboard controls",
+    "flow_lighting": "Lighting & shading",
+    "flow_atmosphere": "Fog & projection",
+    "flow_output": "Interactive scene",
+    "gallery_h2": "Original demo recordings",
+    "gallery_kicker": "08 / VISUAL EVIDENCE",
+    "gallery_caption1": "Lighting and shading changes in motion.",
+    "gallery_caption2": "Toon, fog and surface styles captured from the scene.",
+    "gallery_intro": "Load either original GIF to inspect the recorded scene. Stop removes the animation; load it again to review it.",
+    "gallery_title1": "Lighting and shading",
+    "gallery_title2": "Toon and fog",
+    "gallery_alt1": "Lighting and shading demonstration",
+    "gallery_alt2": "Toon and fog comparison",
+    "gif_idle": "Animation not loaded",
+    "gif_loading": "Loading recording…",
+    "gif_running": "Recording loaded",
+    "gif_error": "Recording unavailable. Try opening the original.",
+    "gif_start": "Load GIF",
+    "gif_stop": "Stop GIF",
+    "gif_original": "Open original GIF ↗",
+    "controls_h2": "Keyboard controls",
+    "controls_kicker": "04 / DEMO REFERENCE",
+    "controls_note": "These keys belong to the separate interactive demo, not this case study.",
+    "control4": "Spotlight",
+    "control5": "Fog",
+    "controlP": "Projection",
+    "tool_lighting": "Lighting models",
+    "tool_scene": "Interactive scene",
+    "case_context": "Portfolio context: the earlier carousel presented the scene as a game showcase. This case study instead foregrounds the graphics programming techniques.",
+    "gif_wait": "The recording is taking longer than expected. You can stop or open the original GIF.",
+    "gif_placeholder": "Animation on demand",
+    "diagram_note": "Educational diagrams: simplified concepts, not screenshots, measured results or the actual shaders.",
+    "diag_vertex": "Vertex lighting · interpolate colors",
+    "diag_fragment": "Interpolate normals · fragment lighting",
+    "diag_reflection": "Reflection vector R and view V",
+    "diag_half": "Halfway vector H and normal N",
+    "diag_fog": "Fog · distance",
+    "diag_spot": "Spotlight · cone",
+    "diag_flat": "Flat · face",
+    "diag_smooth": "Smooth · interpolated normals",
+    "diag_toon": "Toon · discrete bands",
+    "flow_lighting_detail": "Gouraud · Phong · Blinn-Phong · Flat · Smooth · Toon · Spotlight",
+    "flow_atmosphere_detail": "Atmosphere · projection switching",
+    "control_group_shading": "Shading modes",
+    "control_group_effects": "Lighting and atmosphere",
+    "control_group_projection": "Projection"
+  },
+  "es": {
+    "back_link": "Volver a proyectos",
+    "brand_aria": "SCARDOZO PROGRAMMING — volver a proyectos",
+    "close": "Cerrar",
+    "footer_aria": "SCARDOZO PROGRAMMING — inicio",
+    "hero_stat1_p": "Escena interactiva",
+    "hero_stat2_p": "Implementación",
+    "hero_stat3_p": "Enfoque principal",
+    "image_loading": "Cargando imagen…",
+    "image_missing": "Imagen no disponible.",
+    "info1_h": "Rol",
+    "info1_p": "Programador de gráficos",
+    "info2_h": "Enfoque",
+    "info3_h": "Evidencia",
+    "info_h2": "El proyecto de un vistazo",
+    "info_kicker": "01 / FICHA DEL PROYECTO",
+    "motionLabel": "Pausar animación del fondo",
+    "motionResume": "Reanudar animación del fondo",
+    "nav_aria": "Navegación del proyecto",
+    "nav_technical": "Desarrollo",
+    "open_original": "Abrir captura original ↗",
+    "role_h2": "Mi rol en el proyecto",
+    "role_kicker": "06 / MI APORTACIÓN",
+    "role_label": "Programador de gráficos",
+    "section_overview": "RESUMEN DEL PROYECTO",
+    "skip_link": "Saltar al contenido",
+    "technical_h2": "Implementación técnica",
+    "technical_kicker": "07 / DETALLES TÉCNICOS",
+    "tools_h2": "Herramientas utilizadas",
+    "tools_section": "09 / TECNOLOGÍA",
+    "zoom": "Ampliar captura",
+    "zoom_aria": "Ampliar captura: gráficos por ordenador",
+    "zoom_title": "Captura original de la escena",
+    "title": "Proyecto final de gráficos por ordenador | SCARDOZO PROGRAMMING",
+    "meta_description": "Diorama 3D interactivo con iluminación, sombreado y efectos atmosféricos mediante JavaScript, WebGL y GLSL.",
+    "hero_badge": "GRÁFICOS POR ORDENADOR · WEB Y VIDEOJUEGOS",
+    "subtitle": "Programador de gráficos",
+    "hero_lead": "Diorama 3D interactivo para comparar iluminación, sombreado y efectos atmosféricos.",
+    "hero_alt": "Escena inicial de gráficos por ordenador",
+    "hero_caption": "Captura original de la escena.",
+    "info2_p": "Iluminación, sombreado y niebla",
+    "info3_p": "Demo interactiva y grabaciones GIF",
+    "overview_h2": "Resumen del proyecto",
+    "overview_p": "Diorama 3D académico que explora iluminación, niebla y sombreado mediante una escena interactiva.",
+    "overview_fact1_h": "Iluminación",
+    "overview_fact1_p": "Tema técnico central",
+    "overview_fact2_h": "Sombreado",
+    "overview_fact2_p": "Comparación principal",
+    "role_p": "Implementé las funcionalidades gráficas y los controles para comparar modos de renderizado.",
+    "contribution1_h": "Modelos de iluminación",
+    "contribution1_p": "Exploré el foco, la atenuación y la configuración de luces.",
+    "contribution2_h": "Comparación de sombreado",
+    "contribution2_p": "Comparé Gouraud, Phong, Blinn-Phong, flat, smooth y toon.",
+    "contribution3_h": "Atmósfera",
+    "contribution3_p": "Integré niebla y elementos de presentación para la legibilidad y el ambiente.",
+    "contribution4_h": "Interacción",
+    "contribution4_p": "Creé controles de teclado para los modos de renderizado y la proyección.",
+    "flow_title": "Funciones gráficas — vista conceptual",
+    "flow_intro": "Agrupación conceptual de las funciones documentadas, no del pipeline real de shaders.",
+    "info4_h": "Tecnología",
+    "info4_p": "JavaScript / WebGL / GLSL",
+    "hero_cta_demo": "Ver demo",
+    "hero_cta_technical": "Detalles técnicos",
+    "hero_cta_gallery": "Evidencias visuales",
+    "stat_lighting": "Iluminación",
+    "case_kicker": "02 / CASO TÉCNICO",
+    "case_h2": "Técnicas de renderizado en una escena interactiva",
+    "case_p": "El proyecto académico utiliza un diorama 3D para explorar cómo las técnicas de renderizado afectan a la escena.",
+    "case_problem_h": "Objetivo",
+    "case_problem_p": "Comparar la iluminación, el sombreado y los efectos atmosféricos en una misma escena interactiva.",
+    "case_solution_h": "Implementación",
+    "case_solution_p": "Utilizar los modos documentados de iluminación y sombreado, niebla, foco y controles de proyección.",
+    "case_result_h": "Evidencia",
+    "case_result_p": "La demo original, la captura de la escena y las dos grabaciones ilustran las técnicas exploradas.",
+    "preview_h2": "Vista de la escena",
+    "preview_caption": "Escena inicial para comparar iluminación, sombreado y atmósfera.",
+    "demo_kicker": "03 / DEMO INTERACTIVA",
+    "demo_h2": "Explora la escena 3D original",
+    "demo_p": "El proyecto original se abre por separado con sus propios controles de renderizado.",
+    "demo_button": "Abrir demo interactiva ↗",
+    "demo_note": "Se abre en otra pestaña. Utiliza la referencia de teclado que aparece justo debajo.",
+    "demo_link": "Demo",
+    "gallery_link": "Galería",
+    "nav_render": "Renderizado",
+    "nav_controls": "Controles",
+    "render_kicker": "05 / CONCEPTOS DE RENDERIZADO",
+    "render_h2": "Comparaciones de renderizado",
+    "render_p": "Cuatro grupos de comparaciones visuales documentadas en el proyecto.",
+    "render1_h": "Gouraud vs Phong",
+    "render1_p": "Sombreado por vértice frente a sombreado por fragmento: diferencias en detalle y suavidad de los brillos.",
+    "render2_h": "Phong vs Blinn-Phong",
+    "render2_p": "Comparación de la respuesta especular de ambos modelos de iluminación.",
+    "render3_h": "Niebla y foco de luz",
+    "render3_p": "La profundidad atmosférica y la atenuación del foco afectan a la visibilidad y el ambiente.",
+    "render4_h": "Flat, smooth y toon",
+    "render4_p": "Distintos tratamientos de superficie cambian la apariencia de la misma escena.",
+    "tech_lighting_h2": "Iluminación",
+    "tech_lighting_li1": "Atenuación del foco y dirección de la luz.",
+    "tech_lighting_li2": "Configuración de escena para comparar iluminación.",
+    "tech_lighting_li3": "Iluminación, atmósfera y legibilidad.",
+    "tech_shading_h2": "Modelos de sombreado",
+    "tech_shading_li1": "Comparación Gouraud y Phong.",
+    "tech_shading_li2": "Comparación Phong clásico y Blinn-Phong.",
+    "tech_shading_li3": "Modos flat, smooth y toon.",
+    "tech_scene_h2": "Presentación de escena",
+    "tech_scene_li1": "Controles de niebla y atmósfera.",
+    "tech_scene_li2": "Cambio de proyección.",
+    "tech_scene_li3": "Grabaciones GIF de interacción y estados visuales.",
+    "flow_input": "Controles de teclado",
+    "flow_lighting": "Iluminación y sombreado",
+    "flow_atmosphere": "Niebla y proyección",
+    "flow_output": "Escena interactiva",
+    "gallery_h2": "Grabaciones originales de la demo",
+    "gallery_kicker": "08 / EVIDENCIA VISUAL",
+    "gallery_caption1": "Cambios de iluminación y sombreado en movimiento.",
+    "gallery_caption2": "Toon, niebla y estilos de superficie capturados de la escena.",
+    "gallery_intro": "Carga cualquiera de los GIF originales para examinar la escena grabada. Detener retira la animación; puedes volver a cargarla.",
+    "gallery_title1": "Iluminación y sombreado",
+    "gallery_title2": "Toon y niebla",
+    "gallery_alt1": "Demostración de iluminación y sombreado",
+    "gallery_alt2": "Comparación de toon y niebla",
+    "gif_idle": "Animación sin cargar",
+    "gif_loading": "Cargando grabación…",
+    "gif_running": "Grabación cargada",
+    "gif_error": "Grabación no disponible. Intenta abrir el original.",
+    "gif_start": "Cargar GIF",
+    "gif_stop": "Detener GIF",
+    "gif_original": "Abrir GIF original ↗",
+    "controls_h2": "Controles de teclado",
+    "controls_kicker": "04 / REFERENCIA DE DEMO",
+    "controls_note": "Estas teclas corresponden a la demo interactiva, no a este caso de estudio.",
+    "control4": "Foco",
+    "control5": "Niebla",
+    "controlP": "Proyección",
+    "tool_lighting": "Modelos de iluminación",
+    "tool_scene": "Escena interactiva",
+    "case_context": "Contexto del portafolio: el carrusel anterior presentaba la escena como una muestra de videojuego. Este caso de estudio prioriza las técnicas de programación gráfica.",
+    "gif_wait": "La grabación tarda más de lo esperado. Puedes detenerla o abrir el GIF original.",
+    "gif_placeholder": "Animación bajo demanda",
+    "diagram_note": "Esquemas educativos: conceptos simplificados, no capturas, resultados medidos ni los shaders reales.",
+    "diag_vertex": "Iluminación en vértices · interpolar colores",
+    "diag_fragment": "Interpolar normales · iluminación por fragmento",
+    "diag_reflection": "Vector reflejado R y vista V",
+    "diag_half": "Vector medio H y normal N",
+    "diag_fog": "Niebla · distancia",
+    "diag_spot": "Foco · cono",
+    "diag_flat": "Flat · cara",
+    "diag_smooth": "Smooth · normales interpoladas",
+    "diag_toon": "Toon · bandas discretas",
+    "flow_lighting_detail": "Gouraud · Phong · Blinn-Phong · Flat · Smooth · Toon · Foco",
+    "flow_atmosphere_detail": "Atmósfera · cambio de proyección",
+    "control_group_shading": "Modos de sombreado",
+    "control_group_effects": "Iluminación y atmósfera",
+    "control_group_projection": "Proyección"
+  }
+};
+const preserved=["contribution1_h", "contribution1_p", "contribution2_h", "contribution2_p", "contribution3_h", "contribution3_p", "contribution4_h", "contribution4_p", "controls_h2", "demo_h2", "demo_link", "demo_p", "gallery_caption1", "gallery_caption2", "gallery_link", "hero_stat1_p", "hero_stat2_p", "hero_stat3_p", "info1_h", "info1_p", "info2_h", "info2_p", "info3_h", "info3_p", "info4_h", "info4_p", "info_h2", "overview_fact1_h", "overview_fact1_p", "overview_fact2_h", "overview_fact2_p", "overview_h2", "overview_p", "preview_caption", "preview_h2", "render1_h", "render1_p", "render2_h", "render2_p", "render3_h", "render3_p", "render4_h", "render4_p", "render_h2", "render_p", "role_h2", "role_label", "role_p", "tech_lighting_h2", "tech_lighting_li1", "tech_lighting_li2", "tech_lighting_li3", "tech_scene_h2", "tech_scene_li1", "tech_scene_li2", "tech_scene_li3", "tech_shading_h2", "tech_shading_li1", "tech_shading_li2", "tech_shading_li3", "technical_h2", "tools_h2"];
+const texts={};
+for(const lang of ['en','es']){
+ const local=window.portfolioProjectData?.["computer-graphics"]?.translations?.[lang];
+ texts[lang]={...fallback[lang]};
+ for(const k of preserved){const value=local?.[k];if(typeof value==='string'&&value.trim())texts[lang][k]=value;}
+}
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const langKeys=['language','scardozo_case_lang'];let lang='en';
+try{lang=langKeys.map(k=>localStorage.getItem(k)).find(v=>v==='en'||v==='es')||'en';}catch{}
+const langBtn=$('#langToggle'),motionBtn=$('#motionToggle');
+const translationTargets=[['data-i18n',null],['data-i18n-content','content'],['data-i18n-aria','aria-label'],['data-i18n-alt','alt'],['data-i18n-title','title']].flatMap(([attr,target])=>$$(`[${attr}]`).map(el=>({el,key:el.getAttribute(attr),target})));
+function translate(){const t=texts[lang];document.documentElement.lang=lang;
+ for(const {el,key,target} of translationTargets){const v=t[key];if(v===undefined)continue;if(target)el.setAttribute(target,v);else el.textContent=v;}
+ document.title=t.title;langBtn.textContent=lang==='en'?'Español':'English';langBtn.lang=lang==='en'?'es':'en';langBtn.setAttribute('aria-label',lang==='en'?'Cambiar idioma a español':'Change language to English');
+ $('meta[property="og:locale"]').content=lang==='en'?'en_US':'es_ES';$('meta[property="og:locale:alternate"]').content=lang==='en'?'es_ES':'en_US';
+ motionBtn.querySelector('span').textContent=motionBtn.dataset.paused==='true'?t.motionResume:t.motionLabel;
+ $$('.media-fallback').forEach(el=>el.textContent=t.image_missing);
+ $('.fact-grid').setAttribute('aria-label',lang==='en'?'Project facts':'Datos del proyecto');
+}
+langBtn.addEventListener('click',()=>{lang=lang==='en'?'es':'en';try{langKeys.forEach(k=>localStorage.setItem(k,lang));}catch{}translate();refreshGifs();});
+for(const img of $$('img[src]')){const media=img.closest('.media'),toolMedia=img.closest('.tool-media'),footerFallback=img.closest('a')?.querySelector('.footer-fallback');
+ function fail(){img.hidden=true;if(toolMedia)toolMedia.hidden=true;if(media){let f=media.querySelector('.media-fallback');if(!f){f=document.createElement('span');f.className='media-fallback';media.append(f);}f.textContent=texts[lang].image_missing;f.hidden=false;}if(footerFallback)footerFallback.hidden=false;}
+ img.addEventListener('error',fail);img.addEventListener('load',()=>{img.hidden=false;if(toolMedia)toolMedia.hidden=false;if(media){const f=media.querySelector('.media-fallback');if(f)f.hidden=true;}if(footerFallback)footerFallback.hidden=true;});if(img.complete&&!img.naturalWidth)fail();}
+const dialog=$('#imageDialog'),cover=$('#zoomCover'),image=$('#dialogImage'),loading=$('#viewerLoading'),error=$('#dialogError');
+function finish(ok){loading.hidden=true;image.hidden=!ok;error.hidden=ok;}
+if(typeof dialog.showModal==='function'){cover.setAttribute('aria-haspopup','dialog');cover.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();image.hidden=true;error.hidden=true;loading.hidden=false;dialog.showModal();image.src=cover.href;if(image.complete)finish(!!image.naturalWidth);$('#closeDialog').focus();});image.addEventListener('load',()=>{if(dialog.open)finish(true);});image.addEventListener('error',()=>{if(dialog.open)finish(false);});$('#closeDialog').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{if(dialog.open)return;image.removeAttribute('src');image.hidden=true;loading.hidden=true;error.hidden=true;cover.focus({preventScroll:true});});dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});}
+const gifCards=$$('[data-gif]');
+function refreshGifs(){for(const card of gifCards)card.querySelector('[data-gif-status]').textContent=texts[lang][card.dataset.state||'gif_idle'];}
+for(const card of gifCards){
+ const start=card.querySelector('[data-gif-start]'),stop=card.querySelector('[data-gif-stop]'),placeholder=card.querySelector('.gif-placeholder'),status=card.querySelector('[data-gif-status]');
+ let img=card.querySelector('img'),timer=null;start.hidden=false;
+ function clearWait(){if(timer!==null){clearTimeout(timer);timer=null;}}
+ function state(key){card.dataset.state=key;status.textContent=texts[lang][key];}
+ function resetImage(){const fresh=img.cloneNode(false);fresh.removeAttribute('src');fresh.hidden=true;img.replaceWith(fresh);img=fresh;return fresh;}
+ start.addEventListener('click',()=>{
+  clearWait();const fresh=resetImage();start.hidden=true;stop.hidden=false;placeholder.hidden=false;state('gif_loading');
+  fresh.addEventListener('load',()=>{if(img!==fresh)return;clearWait();fresh.hidden=false;placeholder.hidden=true;state('gif_running');},{once:true});
+  fresh.addEventListener('error',()=>{if(img!==fresh)return;clearWait();resetImage();placeholder.hidden=false;start.hidden=false;stop.hidden=true;state('gif_error');if(document.activeElement===stop||document.activeElement===document.body)start.focus({preventScroll:true});},{once:true});
+  timer=setTimeout(()=>{if(img===fresh&&card.dataset.state==='gif_loading')state('gif_wait');timer=null;},8000);
+  fresh.src=fresh.dataset.gifSrc;stop.focus({preventScroll:true});
+ });
+ stop.addEventListener('click',()=>{clearWait();resetImage();placeholder.hidden=false;stop.hidden=true;start.hidden=false;state('gif_idle');start.focus({preventScroll:true});});
+}
+const header=$('.site-header'),links=$$('.header-actions a[href^="#"]'),sections=links.map(a=>$(a.getAttribute('href')));let pending=false;
+function updateNav(){pending=false;const threshold=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)+12;let active=-1;sections.forEach((s,i)=>{if(s.getBoundingClientRect().top<=threshold)active=i;});if(scrollY>0&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)active=sections.length-1;links.forEach((a,i)=>{if(i===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
+function scheduleNav(){if(!pending){pending=true;requestAnimationFrame(updateNav);}}
+function updateOffset(){const s=getComputedStyle(header),offset=s.position==='sticky'?Math.ceil(header.getBoundingClientRect().height+(parseFloat(s.top)||0)+18):16;document.documentElement.style.setProperty('--nav-offset',`${offset}px`);scheduleNav();}
+window.addEventListener('scroll',scheduleNav,{passive:true});window.addEventListener('resize',updateOffset,{passive:true});window.addEventListener('hashchange',scheduleNav);if('ResizeObserver'in window){new ResizeObserver(updateOffset).observe(header);new ResizeObserver(scheduleNav).observe($('main'));}
+$('#year').textContent=String(new Date().getFullYear());translate();refreshGifs();langBtn.hidden=false;updateOffset();
+    function initBackground() {
+      const canvas = document.getElementById('binaryCanvas');
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      const motionToggle = document.getElementById('motionToggle');
+      const motionKey = 'scardozo_background_paused';
+      let manuallyPaused = false;
+      try { manuallyPaused = localStorage.getItem(motionKey) === 'true'; } catch {}
+      let particles = [], frame = null, lastFrame = 0;
+      const isPaused = () => manuallyPaused || motion.matches;
+      function draw(delta = 0) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.font = '15px monospace';
+        for (const particle of particles) {
+          if (delta) {
+            particle.y += particle.speed * delta;
+            if (particle.y > canvas.height + 15) particle.y = -15;
+          }
+          ctx.globalAlpha = particle.opacity;
+          ctx.fillStyle = particle.color;
+          ctx.fillText(particle.bit, particle.x, particle.y);
+        }
+        ctx.globalAlpha = 1;
+      }
+      function stop() {
+        if (frame !== null) clearTimeout(frame);
+        frame = null;
+        lastFrame = 0;
+      }
+      function tick() {
+        const now = performance.now();
+        if (isPaused()) { syncMotion(); return; }
+        if (document.hidden) { stop(); return; }
+        if (!lastFrame) lastFrame = now;
+        const elapsed = now - lastFrame;
+        draw(Math.min(elapsed, 100) / 50); lastFrame = now;
+        frame = setTimeout(tick, 50);
+      }
+      function syncMotion() {
+        stop();
+        motionToggle.hidden = motion.matches;
+        motionToggle.dataset.paused = String(isPaused());
+        motionToggle.querySelector('span').textContent = isPaused() ? texts[lang].motionResume : texts[lang].motionLabel;
+        if (document.hidden) return;
+        draw();
+        if (!isPaused()) frame = setTimeout(tick, 50);
+      }
+      motionToggle.addEventListener('click', () => {
+        manuallyPaused = !manuallyPaused;
+        try { localStorage.setItem(motionKey, String(manuallyPaused)); } catch {}
+        syncMotion();
+      });
+      function resizeCanvas() {
+        const width = Math.max(1, innerWidth), height = Math.max(1, innerHeight);
+        if (canvas.width === width && canvas.height === height && particles.length) return;
+        canvas.width = width;
+        canvas.height = height;
+        const count = Math.min(100, Math.max(28, Math.round(width * height / 16000)));
+        particles = Array.from({length:count}, (_, i) => ({
+          x:Math.random() * width, y:Math.random() * height,
+          bit:i % 2 ? '1' : '0', opacity:.25 + Math.random() * .5,
+          color:i % 3 === 0 ? '#ba9aff' : '#38ddf8', speed:.2 + Math.random() * .5
+        }));
+        syncMotion();
+      }
+      window.addEventListener('resize', resizeCanvas, {passive:true});
+      document.addEventListener('visibilitychange', syncMotion);
+      if (motion.addEventListener) motion.addEventListener('change', syncMotion);
+      else if (motion.addListener) motion.addListener(syncMotion);
+      resizeCanvas();
+    }
+    initBackground();
+})();</script></body>
 </html>

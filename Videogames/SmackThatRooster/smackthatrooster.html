@@ -1,273 +1,633 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="title">Smack That Rooster | Game Programmer Portfolio Project</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Unity multiplayer combat prototype: health, timer, victory logic and results flow." data-i18n-content="meta_description" name="description"/>
+<title data-i18n="title">Smack That Rooster — Game Programming | SCARDOZO PROGRAMMING</title><meta content="#050a1a" name="theme-color"/><link href="../../Picture/SCARDOZO_avatar_con_detalles_transparente.png" rel="icon" type="image/png"/><link href="https://scardozoprogramming.github.io/Videogames/SmackThatRooster/smackthatrooster.html" rel="canonical"/><meta content="article" property="og:type"/><meta content="https://scardozoprogramming.github.io/Videogames/SmackThatRooster/smackthatrooster.html" property="og:url"/><meta content="Smack That Rooster — Game Programming | SCARDOZO PROGRAMMING" data-i18n-content="title" property="og:title"/><meta content="Unity multiplayer combat prototype: health, timer, victory logic and results flow." data-i18n-content="meta_description" property="og:description"/><meta content="https://scardozoprogramming.github.io/Videogames/SmackThatRooster/SmackThatRooster.PNG" property="og:image"/><meta content="en_US" property="og:locale"/><meta content="es_ES" property="og:locale:alternate"/><meta content="summary_large_image" name="twitter:card"/><meta content="Smack That Rooster — Game Programming | SCARDOZO PROGRAMMING" data-i18n-content="title" name="twitter:title"/><meta content="Unity multiplayer combat prototype: health, timer, victory logic and results flow." data-i18n-content="meta_description" name="twitter:description"/><meta content="https://scardozoprogramming.github.io/Videogames/SmackThatRooster/SmackThatRooster.PNG" name="twitter:image"/><style>
+:root { color-scheme: dark; --bg:#050a1a; --surface:#10192c; --text:#edf5ff;
+      --muted:#b7c8dc; --cyan:#38ddf8; --violet:#ba9aff; 
+      --line:#30405c; --max:1180px; --radius:18px; --focus:#ffe09a; --nav-offset:110px; }
+*,*::before,*::after { box-sizing:border-box }
+html { scroll-behavior:smooth;scroll-padding-top:var(--nav-offset) }
+body { margin:0;min-width:0;color:var(--text);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 10% 0%,#102d44 0,transparent 38%),radial-gradient(ellipse at 95% 70%,#1f1639 0,transparent 44%),var(--bg) }
+a { color:inherit;text-decoration:none }
+button { font:inherit;color:inherit;cursor:pointer }
+img { display:block;max-width:100% }
+h1,h2,h3,p,figure { margin:0 }
+p { color:var(--muted);overflow-wrap:anywhere }
+h1,h2,h3 { line-height:1.2;text-wrap:balance;overflow-wrap:anywhere }
+h1 { font-size:clamp(2.1rem,4vw,3.3rem);letter-spacing:-.045em;text-wrap:wrap }
+h2 { font-size:clamp(1.65rem,3vw,2.4rem);letter-spacing:-.025em }
+h3 { font-size:1.18rem }
+:focus-visible { outline:3px solid var(--focus);outline-offset:4px }
+[hidden] { display:none!important }
+.skip { position:fixed;top:.5rem;left:.5rem;transform:translateY(-150%);z-index:100;padding:.8rem;background:var(--surface);border:2px solid var(--focus);border-radius:8px }
+.skip:focus { transform:none }
+.container { width:min(100%,var(--max));margin-inline:auto;padding-inline:clamp(16px,3vw,32px) }
+.site-header { position:sticky;top:10px;z-index:5;width:calc(min(100%,var(--max)) - 2 * clamp(16px,3vw,32px));margin:20px auto 0;border:1px solid var(--line);border-radius:var(--radius);background:rgba(8,15,32,.97);box-shadow:0 12px 32px #0005 }
+.header-inner { display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px }
+.brand { display:flex;align-items:center;gap:10px;min-width:0;border-radius:8px }
+.brand img { width:52px;height:52px;object-fit:contain;flex:none }
+.brand strong { display:block;font-size:.92rem;line-height:1.25;letter-spacing:.035em }
+.brand small { display:block;font-size:.78rem;color:var(--muted) }
+.brand:hover strong { color:var(--violet) }
+.header-actions,.actions,.tags { display:flex;align-items:center;flex-wrap:wrap;gap:9px }
+.header-actions { gap:4px;justify-content:flex-end }
+.header-actions a { padding:8px 10px;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;color:var(--muted);font-size:.92rem;font-weight:650 }
+.header-actions a:hover,.header-actions a[aria-current="location"] { background:#1b2b44;color:var(--violet) }
+.header-actions a[aria-current="location"] { box-shadow:inset 0 -2px 0 var(--violet) }
+.button { display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:10px 16px;border:1px solid #536781;border-radius:10px;background:#172238;color:var(--text);font-size:.95rem;font-weight:650;line-height:1.4;transition:background .18s,border-color .18s }
+.button:hover { background:#223451;border-color:var(--violet) }
+.button.primary { background:var(--violet);border-color:var(--violet);color:#140a2b }
+.button.primary:hover { background:#ded0ff }
+.button.ghost { background:transparent }
+.button.ghost:hover { background:#223451 }
+.eyebrow { font-size:.82rem;font-weight:750;text-transform:uppercase;letter-spacing:.13em;color:var(--violet);margin-bottom:12px }
+.hero { display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:center;padding-top:clamp(32px,5vw,56px) }
+.hero-copy { min-width:0;padding:clamp(18px,2.6vw,28px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start }
+.hero-copy .lead { font-size:1.04rem;max-width:56ch;margin-top:12px }
+.hero-copy .actions { margin-top:16px }
+.tags { margin-top:16px;gap:8px }
+.tag { border:1px solid var(--line);border-radius:6px;padding:4px 10px;color:var(--text);background:#111b30;font-size:.84rem }
+.panel { background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden }
+.hero-image { align-self:center;display:flex;flex-direction:column;justify-content:center;padding:12px;box-shadow:0 18px 50px #0006;min-width:0 }
+.hero-image .shot { border-radius:11px;width:100%;flex:none }
+.hero-image figcaption { padding:10px 4px 2px;font-size:.84rem;color:var(--muted) }
+.section { margin-top:clamp(44px,6vw,72px) }
+.section-heading { margin-bottom:20px }
+.section-heading p:not(.eyebrow) { margin-top:12px;max-width:78ch }
+.micro { font-size:.8rem;font-weight:750;letter-spacing:.07em;color:var(--violet);text-transform:uppercase }
+.media { position:relative;display:grid;place-items:center;aspect-ratio:16/9;min-width:0;background:radial-gradient(ellipse at center,#1b2840,#080e1c 78%);overflow:hidden }
+.media img { position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center }
+.media-fallback { padding:16px;text-align:center;color:var(--muted);font-size:.9rem }
+.note { margin-top:16px;padding-left:14px;border-left:3px solid var(--violet);font-size:.88rem;color:var(--muted) }
+.footer { margin:clamp(44px,6vw,72px) auto 0;text-align:center }
+.footer .container { padding-block:32px 18px;border-top:1px solid var(--line);padding-inline:0 }
+.footer-logo { width:min(100%,510px);height:auto;max-height:220px;object-fit:contain;margin:0 auto 16px }
+.footer p { font-size:.87rem }
+.footer-fallback { font-weight:750;letter-spacing:.06em;margin-bottom:16px }
+#binaryCanvas { position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.36 }
+main.container,.footer { position:relative;z-index:1 }
+.motion-control { display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:12px;padding:5px 0;border:0;background:transparent;color:var(--muted);font-size:.84rem;text-align:left;text-decoration:underline;text-underline-offset:3px }
+.motion-control:hover { color:var(--violet) }
+.motion-control::before { content:"";width:8px;height:8px;border-radius:50%;border:1px solid currentColor;flex:none }
+.header-actions a.button { border-color:transparent;background:transparent }
+.header-actions a.button:hover { background:#1b2b44 }
+.hero-subtitle { font-size:clamp(1.1rem,2.1vw,1.5rem);color:var(--violet);font-weight:650;margin-top:8px;line-height:1.35 }
+.hero-copy .motion-control { align-self:flex-start }
 
-  <meta
-    name="description"
-    data-i18n-content="meta_description"
-    content="Multiplayer combat game portfolio project by Santiago Cardozo Botero.">
-  <meta property="og:title" content="Smack That Rooster">
-  <meta property="og:description" content="Multiplayer combat game portfolio project by Santiago Cardozo Botero.">
-  <meta property="og:image" content="SmackThatRooster.PNG">
-  <meta property="og:type" content="website">
+/* Smack That Rooster V3 — portfolio V12 / Game Programming. */
+.fact-grid,.grid,.overview-facts,.project-nav{display:grid;gap:16px;min-width:0}.fact-grid,.grid-3,.project-nav{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}.overview-facts{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}.fact-grid{margin-top:24px}.card,.fact{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;overflow-wrap:anywhere}.fact{border-top:3px solid var(--violet)}.fact strong{display:block;color:var(--violet);font-size:clamp(1.2rem,2.4vw,1.8rem);line-height:1.3}.fact span,.overview-fact span{display:block;color:var(--muted);font-size:.92rem;margin-top:8px}.overview-fact strong{display:block;color:var(--violet);font-size:.92rem}.section>.muted{margin-top:12px;max-width:78ch}.section>.grid,.section>.overview-facts{margin-top:20px}.card h3{margin-bottom:10px}.contribution>span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:#0b1425;color:var(--violet);font-weight:750;margin-bottom:12px}.card ul{margin:0;padding-left:1.15rem;color:var(--muted)}.card li+li{margin-top:8px}.hero-image .shot{aspect-ratio:auto;min-height:180px;display:flex;align-items:center;justify-content:center}.hero-image .shot img{position:static;width:auto;height:auto;max-width:100%;max-height:min(520px,65vh);object-fit:contain}.hero-image figcaption{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.zoom-link{font-size:.88rem}.video-shell{margin-top:20px;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#080e1c}.video-shell video{display:block;width:100%;height:auto;max-height:72vh;aspect-ratio:16/9;object-fit:contain;background:#080e1c}.video-actions{margin-top:12px}.media-caption{margin-top:12px}.doc-panel{padding:clamp(20px,4vw,32px);border-top:3px solid var(--violet)}.doc-panel p{margin:12px 0 18px}.tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tool{text-align:center;display:flex;align-items:center;flex-direction:column;gap:8px}.tool .tool-media{width:72px;height:64px;display:grid;place-items:center}.tool img{max-width:100%;max-height:64px;object-fit:contain}.project-nav{align-items:stretch}.project-link{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);min-width:0;overflow-wrap:anywhere}.project-link:hover{border-color:var(--violet)}.project-link.current{border-color:var(--violet);background:#171c35}.project-link .media{aspect-ratio:16/10;border-radius:8px}.project-link strong{font-size:1rem}.project-link small{color:var(--muted);font-size:.8rem}.project-link .media img{padding:4px}.flow-step{color:var(--violet);font-weight:750;font-size:.82rem}.footer{width:min(100%,var(--max));padding-inline:clamp(16px,3vw,32px)}.footer a{display:block;width:fit-content;max-width:100%;margin:auto;border-radius:8px}.motion-control[data-paused=false]::before{background:var(--violet)}.image-dialog{color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;width:min(96vw,1280px);max-width:96vw;max-height:92dvh;overflow:auto;box-shadow:0 20px 70px #000a}.image-dialog::backdrop{background:#030712e8}.dialog-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.dialog-bar h2{font-size:clamp(1rem,2.5vw,1.4rem);min-width:0;overflow-wrap:anywhere}.dialog-bar .button{flex:none}.dialog-image{display:block;max-width:100%;width:auto;height:auto;max-height:70dvh;object-fit:contain;margin:0 auto;border-radius:8px}.dialog-actions{display:flex;justify-content:flex-end;margin-top:12px}.dialog-actions a{color:var(--violet);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}body:has(.image-dialog[open]){overflow:hidden}#viewerLoading{padding:12px;text-align:center}
+@media(max-width:980px){.header-inner{flex-wrap:wrap}.header-actions{flex:1 1 100%;justify-content:center;border-top:1px solid var(--line);padding-top:6px}:root{--nav-offset:160px}.hero{grid-template-columns:1fr}.hero-image{max-width:800px;width:100%;justify-self:center}.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}.tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.site-header{position:relative;top:auto;margin-top:10px}:root{--nav-offset:16px}.header-inner{gap:8px;padding:10px}.header-actions{justify-content:flex-start}.header-actions a{font-size:.88rem;padding:8px 6px;flex:1 1 auto}.header-actions #langToggle{flex:1 1 auto}.brand img{width:39px;height:39px}.hero{padding-top:30px;gap:22px}.hero-copy{padding:20px}.grid-3,.project-nav{grid-template-columns:1fr}.footer-logo{width:min(100%,340px)}}
+@media(max-width:520px){.actions{width:100%}.actions .button{flex:1 1 100%}.brand strong{font-size:.8rem}.grid-4,.fact-grid,.overview-facts{grid-template-columns:1fr}.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card,.fact{padding:16px}.image-dialog{padding:12px}.dialog-bar .button{padding:8px 10px}}
+@media(max-height:500px){.site-header{position:relative;top:auto}:root{--nav-offset:16px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+/* Game Programming case study — evidence and reusable project navigation. */
+.hero{grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:clamp(16px,2.4vw,28px)}
 
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="../shared/project-theme.css">
-</head>
+.hero-copy .actions{gap:8px}.hero-copy .actions .button{padding-inline:12px}.hero-copy .tags{margin-top:12px}.hero-copy .motion-control{margin-top:6px}.hero-image figcaption{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}.hero-image figcaption span{flex:1 1 190px}.hero-image figcaption .button{flex:none}
+.overview-compact{margin-top:24px;padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}.overview-compact .overview-facts{margin-top:14px}.overview-compact .overview-fact{padding:14px;background:#0b1425}.overview-compact .eyebrow{margin-bottom:6px}.overview-compact h2{font-size:clamp(1.35rem,2.4vw,1.8rem)}
+.contribution-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.evidence-intro{margin-top:10px}.video-shell{max-width:960px;margin-inline:auto}.video-shell video{max-height:70vh}.evidence-doc{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 20px}.evidence-doc .eyebrow,.evidence-doc h2,.evidence-doc p{grid-column:1}.evidence-doc .eyebrow,.evidence-doc p{margin:0}.evidence-doc .button{grid-column:2;grid-row:1/4;max-width:100%}.contribution{border-top:3px solid var(--violet)}
+.flow-step{display:grid;place-items:center;width:34px;height:34px;background:#211e39;border:1px solid var(--line);border-radius:8px}
+.project-link-meta{display:grid;gap:4px;padding:3px 4px}.project-link.current .project-link-meta small{color:var(--violet)}
+@media(max-width:980px){.hero{grid-template-columns:1fr}.hero-image .shot img{max-height:min(520px,65vh)}}
+@media(max-width:760px){.section{margin-top:40px}.hero{padding-top:22px;gap:16px}.hero-copy{padding:18px}.hero-copy .lead{font-size:.96rem;margin-top:8px}.hero-image .shot img{max-height:min(440px,65vh)}.overview-compact,.evidence-doc{margin-top:18px}.evidence-doc{grid-template-columns:1fr}.evidence-doc .button{grid-column:1;grid-row:auto;justify-self:start;margin-top:6px}.project-nav{gap:10px}.project-link{display:grid;grid-template-columns:minmax(76px,112px) minmax(0,1fr);align-items:center;gap:12px}.project-link .media{aspect-ratio:4/3}.project-link .media img{padding:3px}}
+@media(max-width:520px){.hero-copy .actions{display:grid;grid-template-columns:1fr 1fr}.hero-copy .actions .button:first-child{grid-column:1/-1}.hero-copy .actions .button{padding:9px 8px;font-size:.88rem}.hero-copy .eyebrow{font-size:.75rem;margin-bottom:8px}.hero-copy .tags{gap:5px}.tag{font-size:.77rem;padding:3px 7px}.hero-image .shot img{max-height:360px}.contribution-grid{grid-template-columns:1fr}.evidence-doc .button{width:100%}.fact-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:16px}.fact{padding:10px 7px}.fact strong{font-size:clamp(.85rem,3.8vw,1.15rem)}.fact span{font-size:.76rem;margin-top:5px}.overview-compact{padding:15px}.hero-image figcaption .button{flex:1 1 100%}}
 
+/* Match-flow architecture */
+.match-diagram{margin-top:20px;padding:clamp(16px,3vw,26px)}.phase{border:1px solid var(--line);border-radius:14px;padding:14px;background:#0b1425}.phase>.micro{margin-bottom:10px}.phase>.card{max-width:560px;margin-inline:auto}.match-step{border-top:3px solid var(--violet);padding:16px}.match-arrow{text-align:center;color:var(--violet);font-size:1.55rem;font-weight:750;padding:4px}.resolution-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.active-phase{border-color:var(--violet)}.tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.fact strong{overflow-wrap:normal}.fact:last-child strong{font-size:clamp(1rem,2vw,1.35rem)}
+@media(max-width:760px){.resolution-grid{grid-template-columns:1fr}.match-diagram{padding:12px}.phase{padding:10px}}
+@media(max-width:520px){.fact:last-child strong{font-size:.84rem;overflow-wrap:anywhere}.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-copy .actions{grid-template-columns:1fr 1fr}.hero-image .shot{min-height:120px}}
+
+/* V3: compact evidence and systems presentation. */
+.hero-copy{padding:clamp(16px,2.4vw,26px)}.hero-copy .lead{margin-top:8px}.hero-copy .actions{margin-top:12px}.hero-copy .tags{margin-top:10px}.hero-image .shot{min-height:120px}.hero-image figcaption{padding-top:8px}
+.info-compact .grid{gap:10px}.info-compact .card{padding:14px}.overview-compact .overview-facts{gap:10px}.overview-compact .overview-fact{padding:12px}
+.evidence-section .video-actions{justify-content:center}.contribution,.match-step{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:start;gap:12px}.contribution>span{margin:0}.step-copy{min-width:0}.step-copy h3{margin:0 0 6px}.step-copy p{font-size:.94rem}
+.match-diagram{padding:clamp(12px,2.4vw,22px)}.phase{padding:12px}.phase>.micro{margin-bottom:8px}.phase>.card{max-width:620px}.match-step{padding:12px;border-top-width:2px}.match-arrow{padding:0;line-height:1.3}.active-systems{gap:10px}.systems-heading{font-size:1rem;margin:0 0 10px}.systems-relation{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#172238;font-size:.87rem}.active-phase>.note{margin-top:8px;font-size:.82rem}.resolution-sequence{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:8px;align-items:stretch}.resolution-arrow{align-self:center;text-align:center;color:var(--violet);font-size:1.35rem;font-weight:750}.phase-caption{font-size:.84rem;margin-top:8px}.match-diagram>.note{margin-top:10px}.gameplay-compact{padding:clamp(16px,2.5vw,24px)}.gameplay-compact .tags{gap:6px;margin-top:10px}
+@media(max-width:760px){.hero{padding-top:18px;gap:12px}.hero-copy{padding:16px}.section{margin-top:32px}.section-heading{margin-bottom:14px}.section>.grid,.section>.overview-facts{margin-top:12px}.eyebrow{margin-bottom:8px}.card{padding:14px}.info-compact .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.overview-compact{margin-top:18px}.overview-compact .overview-facts{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}.match-diagram{margin-top:12px;padding:10px}.phase{padding:10px}.active-systems{grid-template-columns:1fr;gap:8px}.match-step{padding:10px;gap:9px;grid-template-columns:30px minmax(0,1fr)}.match-step .flow-step{width:30px;height:30px}.step-copy h3{font-size:1.03rem;margin-bottom:4px}.step-copy p{font-size:.88rem}.resolution-sequence{grid-template-columns:1fr;gap:4px}.resolution-arrow{transform:rotate(90deg);line-height:1.1}.contribution-grid{gap:10px}.contribution{padding:12px}.systems-relation{padding:8px;font-size:.83rem}.match-diagram>.note{font-size:.82rem}.phase-caption{font-size:.82rem}.video-shell{margin-top:12px}.evidence-doc{margin-top:16px}.evidence-section .video-actions{gap:8px}.gameplay-compact{padding:14px}.tool .tool-media{width:56px;height:48px}.tool img{max-height:48px}.tool{padding:10px;font-size:.84rem}.tools-grid{gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}.footer{margin-top:32px}}
+@media(max-width:520px){.hero-copy .actions .button{min-height:44px}.hero-copy .eyebrow{font-size:.71rem}.hero-copy .motion-control{font-size:.79rem;margin-top:2px}.hero-copy .tags{margin-top:8px}.hero-image{padding:8px}.info-compact .card,.overview-compact .overview-fact{padding:10px}.overview-fact strong{font-size:.86rem}.overview-fact span{font-size:.84rem;margin-top:4px}.evidence-section .video-actions .button{flex:1 1 100%}.tool strong{overflow-wrap:anywhere}.tool .tool-media{width:44px;height:40px}.tool img{max-height:40px}.match-step{grid-template-columns:28px minmax(0,1fr)}.match-step .flow-step{width:28px;height:28px}.hero-image figcaption{font-size:.8rem}}
+</style></head>
 <body data-project="smack-that-rooster">
-  <a class="skip-link" href="#mainContent" data-i18n="skip_link">Skip to content</a>
-  <canvas id="projectCanvas" aria-hidden="true"></canvas>
+<a class="skip" data-i18n="skip_link" href="#mainContent">Skip to content</a>
+<canvas aria-hidden="true" id="binaryCanvas"></canvas>
+<header class="site-header"><div class="container header-inner"><a aria-label="SCARDOZO PROGRAMMING — back to projects" class="brand" data-i18n-aria="brand_aria" href="../../index.html#projects"><img alt="" height="56" src="../../Picture/SCARDOZO_avatar_con_detalles_transparente.png" width="56"/><span><strong>SCARDOZO PROGRAMMING</strong><small>Santiago Cardozo Botero</small></span></a><nav aria-label="Project navigation" class="header-actions" data-i18n-aria="nav_aria"><a class="button ghost" data-i18n="back_link" href="../../index.html#projects">Back to projects</a><a data-i18n="trailer_link" href="#trailer-smack">Gameplay</a><a data-i18n="nav_doc" href="#documentation">PDF</a><a data-i18n="nav_role" href="#role">Contribution</a><a data-i18n="nav_flow" href="#match-flow">Match flow</a><a data-i18n="nav_technical" href="#technical">Technical</a><button aria-label="Cambiar idioma a español" class="button" hidden="" id="langToggle" lang="es" type="button">Español</button></nav></div></header>
+<main class="container" id="mainContent" tabindex="-1"><section aria-labelledby="page-title" class="hero">
+<div class="panel hero-copy">
+<span class="eyebrow" data-i18n="hero_badge">GAME PROGRAMMING · UNITY MULTIPLAYER COMBAT</span>
+<h1 id="page-title">Smack That Rooster</h1>
+<p class="hero-subtitle" data-i18n="subtitle">Multiplayer combat prototype</p><p class="lead" data-i18n="hero_lead">I programmed player health, match timing, victory logic and results UI.</p>
+<div class="actions">
+<a class="button primary" data-i18n="hero_cta_trailer" href="#trailer-smack">Watch gameplay</a>
+<a class="button ghost" data-i18n="hero_cta_role" href="#role">My contribution</a>
+<a class="button ghost" data-i18n="hero_pdf" href="#documentation">Project PDF</a></div>
+<div class="tags"><span class="tag" data-i18n="role_label">Game Programmer</span><span class="tag">Unity</span><span class="tag">Gameplay · UI</span></div><button class="motion-control" data-paused="false" hidden="" id="motionToggle" type="button"><span data-i18n="motionLabel">Pause background animation</span></button></div>
+<figure class="panel hero-image"><div class="media shot"><img alt="Smack That Rooster project cover" data-i18n-alt="hero_alt" decoding="async" fetchpriority="high" src="SmackThatRooster.PNG"/></div><figcaption><span data-i18n="hero_caption">Original project artwork.</span><a aria-label="Enlarge poster: Smack That Rooster" class="button ghost zoom-link" data-i18n="zoom" data-i18n-aria="zoom_aria" href="SmackThatRooster.PNG" id="zoomCover">Enlarge poster</a></figcaption></figure></section><div aria-label="Project facts" class="fact-grid" role="group">
+<article class="fact"><strong>3</strong><span data-i18n="hero_stat1_p">Team members</span></article>
+<article class="fact"><strong>Unity</strong><span data-i18n="hero_stat2_p">Game engine</span></article>
+<article class="fact"><strong data-i18n="period">Sep 2025 – Jan 2026</strong><span data-i18n="hero_stat3_p">Development period</span></article>
+</div><section aria-labelledby="project-info-title" class="section info-compact" id="project-info" tabindex="-1">
+<p class="eyebrow" data-i18n="info_kicker">01 / PROJECT INFO</p><h2 data-i18n="info_h2" id="project-info-title">Project at a glance</h2>
+<div class="grid grid-4">
+<article class="card overview-fact">
+<strong data-i18n="info1_h">Role</strong>
+<span data-i18n="info1_p">Game Programmer</span>
+</article>
+<article class="card overview-fact">
+<strong data-i18n="info2_h">Focus</strong>
+<span data-i18n="info2_p">Health, timer and victory logic</span>
+</article>
+<article class="card overview-fact">
+<strong data-i18n="info3_h">Evidence</strong>
+<span data-i18n="info3_p">Gameplay video, PDF and systems breakdown</span>
+</article>
+<article class="card overview-fact">
+<strong data-i18n="info4_h">Game type</strong>
+<span data-i18n="info4_p">Multiplayer combat prototype</span>
+</article>
+</div>
+</section><section aria-labelledby="overview-title" class="section overview-compact" id="overview" tabindex="-1">
+<p class="eyebrow" data-i18n="section_overview">PROJECT OVERVIEW</p><h2 data-i18n="overview_h2" id="overview-title">Project overview</h2>
+<p class="muted" data-i18n="overview_p">Fast-paced multiplayer arena combat with short rounds, health management and time pressure.</p>
+<div class="overview-facts">
+<article class="card overview-fact">
+<strong data-i18n="overview_fact1_h">Multiplayer</strong>
+<span data-i18n="overview_fact1_p">Game mode</span>
+</article>
+<article class="card overview-fact">
+<strong data-i18n="overview_fact2_h">Combat</strong>
+<span data-i18n="overview_fact2_p">Main focus</span>
+</article>
+</div>
+</section><section aria-labelledby="trailer-title" class="section evidence-section" id="trailer-smack" tabindex="-1"><p class="eyebrow" data-i18n="trailer_kicker">02 / GAMEPLAY EVIDENCE</p>
+<h2 data-i18n="trailer_h2" id="trailer-title">Gameplay video</h2><p class="evidence-intro" data-i18n="evidence_intro">Original gameplay recording and project documentation.</p>
+<div class="video-shell">
+<video aria-describedby="gameplayCaption" aria-label="Smack That Rooster gameplay video" controls="" data-i18n-aria="video_aria" id="trailerVideo" playsinline="" poster="SmackThatRooster.PNG" preload="none"><source src="SmackThatRoosterGameplay.mp4" type="video/mp4"/><span data-i18n="video_fallback">Your browser does not support embedded video.</span></video>
+</div>
+<p class="muted media-caption" data-i18n="trailer_caption" id="gameplayCaption">Combat readability, round pacing and end-of-round feedback.</p>
+<p class="note" data-i18n="video_error" hidden="" id="videoError" role="status">Video unavailable. Try opening the original file.</p><div class="actions video-actions"><a class="button ghost" data-i18n="video_link" href="SmackThatRoosterGameplay.mp4" rel="noopener noreferrer" target="_blank">Open original video ↗</a><a class="button ghost" data-i18n="evidence_pdf" href="#documentation">Project PDF</a></div></section><section aria-labelledby="documentation-title" class="section panel doc-panel evidence-doc" id="documentation" tabindex="-1">
+<p class="eyebrow" data-i18n="doc_section">03 / PROJECT DOCUMENTATION</p><h2 data-i18n="doc_h2" id="documentation-title">Project PDF</h2>
+<p class="muted" data-i18n="doc_p">Combat prototype and production context.</p>
+<a class="button primary" data-i18n="doc_button" href="Smack That Rooster.pdf" rel="noopener noreferrer" target="_blank">View project PDF ↗</a>
+</section><section aria-labelledby="role-title" class="section" id="role" tabindex="-1">
+<p class="eyebrow" data-i18n="role_kicker">04 / MY CONTRIBUTION</p><h2 data-i18n="role_h2" id="role-title">My role in the project</h2>
+<p class="muted" data-i18n="role_p">I worked on health, timing, victory conditions, game data and results feedback.</p>
+<div class="grid contribution-grid">
+<article class="card contribution">
+<span aria-hidden="true">01</span>
 
-  <div class="wrap">
-    <header class="site-header">
-      <a class="brand" href="../../index.html">
-        <span class="logo">SCB</span>
-        <span>
-          <strong>Santiago Cardozo Botero</strong>
-          <small data-i18n="role_label">Game Programmer</small>
-        </span>
-      </a>
 
-      <nav class="nav-actions" aria-label="Project navigation">
-        <a class="btn" href="../../index.html" data-i18n="back_link">← Back</a>
-        <a class="btn" href="#trailer-smack" data-i18n="trailer_link">Gameplay</a>
-        <a class="btn" href="#role" data-i18n="role_link">Role</a>
-        <button class="btn btn-primary" id="langToggle" type="button">Español</button>
-      </nav>
-    </header>
+<div class="step-copy"><h3 data-i18n="contribution1_h">Player health system</h3><p class="muted" data-i18n="contribution1_p">Designed and implemented combat health logic.</p></div></article>
+<article class="card contribution">
+<span aria-hidden="true">02</span>
 
-    <main id="mainContent">
-      <section class="hero panel">
-        <div>
-          <span class="eyebrow" data-i18n="hero_badge">Unity Multiplayer Combat Project</span>
-          <h1>Smack That <span>Rooster</span></h1>
-          <p class="subtitle" data-i18n="subtitle"></p>
 
-          <div class="actions">
-            <a class="btn btn-primary" href="#trailer-smack" data-i18n="hero_cta_trailer">Watch Gameplay</a>
-            <a class="btn" href="#role" data-i18n="hero_cta_role">See My Role</a>
-          </div>
-        </div>
+<div class="step-copy"><h3 data-i18n="contribution2_h">Match timer</h3><p class="muted" data-i18n="contribution2_p">Built timing and round progression.</p></div></article>
+<article class="card contribution">
+<span aria-hidden="true">03</span>
 
-        <div class="stats">
-          <article class="card"><strong>3</strong><span data-i18n="hero_stat1_p"></span></article>
-          <article class="card"><strong>Unity</strong><span data-i18n="hero_stat2_p"></span></article>
-          <article class="card"><strong>Sep 2025 - Jan 2026</strong><span data-i18n="hero_stat3_p"></span></article>
-        </div>
-      </section>
 
-      <section class="panel project-info" id="project-info">
-        <span class="kicker" data-i18n="info_kicker"></span>
-        <h2 data-i18n="info_h2"></h2>
+<div class="step-copy"><h3 data-i18n="contribution3_h">Victory conditions</h3><p class="muted" data-i18n="contribution3_p">Implemented match-end logic based on gameplay state.</p></div></article>
+<article class="card contribution">
+<span aria-hidden="true">04</span>
 
-        <div class="grid grid-4">
-          <article class="card overview-fact">
-            <strong data-i18n="info1_h"></strong>
-            <span data-i18n="info1_p"></span>
-          </article>
-          <article class="card overview-fact">
-            <strong data-i18n="info2_h"></strong>
-            <span data-i18n="info2_p"></span>
-          </article>
-          <article class="card overview-fact">
-            <strong data-i18n="info3_h"></strong>
-            <span data-i18n="info3_p"></span>
-          </article>
-          <article class="card overview-fact">
-            <strong data-i18n="info4_h"></strong>
-            <span data-i18n="info4_p"></span>
-          </article>
-        </div>
-      </section>
 
-      <section class="carousel" data-carousel aria-label="Other portfolio projects">
-        <button
-          class="carousel-card side"
-          type="button"
-          data-url="https://scardozoprogramming.github.io/Videogames/Lobstar/lobstar.html"
-          aria-label="Open previous project">
-          <img src="../Lobstar/lobstar-poster.PNG" alt="Preview of previous project">
-        </button>
-
-        <article class="carousel-card active" aria-label="Current project: Smack That Rooster">
-          <img src="SmackThatRooster.PNG" alt="Smack That Rooster project cover">
-        </article>
-
-        <button
-          class="carousel-card side"
-          type="button"
-          data-url="https://scardozoprogramming.github.io/Videogames/BooImInsideYourWall/BooImInsideYourWall.html"
-          aria-label="Open next project">
-          <img src="../BooImInsideYourWall/Poster_Boo.png" alt="Preview of next project">
-        </button>
-      </section>
-
-      <section class="panel">
-        <h2 data-i18n="trailer_h2"></h2>
-        <div class="video-shell">
-          <video id="trailer-smack" controls preload="metadata" poster="SmackThatRooster.PNG">
-            <source src="SmackThatRoosterGameplay.mp4" type="video/mp4">
-          </video>
-        </div>
-        <p class="muted media-caption" data-i18n="trailer_caption"></p>
-      </section>
-
-      <section class="panel" id="documentation">
-        <span class="kicker" data-i18n="doc_kicker"></span>
-        <h2 data-i18n="doc_h2"></h2>
-        <p class="muted" data-i18n="doc_p"></p>
-        <a class="btn btn-primary" href="Smack That Rooster.pdf" target="_blank" rel="noopener noreferrer" data-i18n="doc_button"></a>
-      </section>
-
-      <section class="panel" id="overview">
-        <h2 data-i18n="overview_h2"></h2>
-        <p class="muted" data-i18n="overview_p"></p>
-
-        <div class="overview-facts">
-          <article class="card overview-fact">
-            <strong data-i18n="overview_fact1_h"></strong>
-            <span data-i18n="overview_fact1_p"></span>
-          </article>
-          <article class="card overview-fact">
-            <strong data-i18n="overview_fact2_h"></strong>
-            <span data-i18n="overview_fact2_p"></span>
-          </article>
-        </div>
-      </section>
-
-      <section class="panel" id="match-flow">
-        <span class="kicker" data-i18n="flow_kicker"></span>
-        <h2 data-i18n="flow_h2"></h2>
-        <p class="muted" data-i18n="flow_p"></p>
-
-        <div class="grid grid-3">
-          <article class="card">
-            <h3 data-i18n="flow1_h"></h3>
-            <p class="muted" data-i18n="flow1_p"></p>
-          </article>
-          <article class="card">
-            <h3 data-i18n="flow2_h"></h3>
-            <p class="muted" data-i18n="flow2_p"></p>
-          </article>
-          <article class="card">
-            <h3 data-i18n="flow3_h"></h3>
-            <p class="muted" data-i18n="flow3_p"></p>
-          </article>
-          <article class="card">
-            <h3 data-i18n="flow4_h"></h3>
-            <p class="muted" data-i18n="flow4_p"></p>
-          </article>
-          <article class="card">
-            <h3 data-i18n="flow5_h"></h3>
-            <p class="muted" data-i18n="flow5_p"></p>
-          </article>
-          <article class="card">
-            <h3 data-i18n="flow6_h"></h3>
-            <p class="muted" data-i18n="flow6_p"></p>
-          </article>
-        </div>
-      </section>
-
-      <section class="panel" id="role">
-        <span class="kicker" data-i18n="role_kicker"></span>
-        <h2 data-i18n="role_h2"></h2>
-        <p class="muted" data-i18n="role_p"></p>
-
-        <div class="grid grid-4">
-          <article class="card contribution">
-            <span>01</span>
-            <h3 data-i18n="contribution1_h"></h3>
-            <p class="muted" data-i18n="contribution1_p"></p>
-          </article>
-          <article class="card contribution">
-            <span>02</span>
-            <h3 data-i18n="contribution2_h"></h3>
-            <p class="muted" data-i18n="contribution2_p"></p>
-          </article>
-          <article class="card contribution">
-            <span>03</span>
-            <h3 data-i18n="contribution3_h"></h3>
-            <p class="muted" data-i18n="contribution3_p"></p>
-          </article>
-          <article class="card contribution">
-            <span>04</span>
-            <h3 data-i18n="contribution4_h"></h3>
-            <p class="muted" data-i18n="contribution4_p"></p>
-          </article>
-        </div>
-      </section>
-
-      <section class="panel" id="technical">
-        <span class="kicker" data-i18n="technical_kicker"></span>
-        <h2 data-i18n="technical_h2"></h2>
-
-        <div class="grid grid-3">
-          <article class="card">
-            <h3 data-i18n="tech_gameplay_h2"></h3>
-            <ul>
-              <li data-i18n="tech_gameplay_li1"></li>
-              <li data-i18n="tech_gameplay_li2"></li>
-              <li data-i18n="tech_gameplay_li3"></li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3 data-i18n="tech_match_h2"></h3>
-            <ul>
-              <li data-i18n="tech_match_li1"></li>
-              <li data-i18n="tech_match_li2"></li>
-              <li data-i18n="tech_match_li3"></li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3 data-i18n="tech_ui_h2"></h3>
-            <ul>
-              <li data-i18n="tech_ui_li1"></li>
-              <li data-i18n="tech_ui_li2"></li>
-              <li data-i18n="tech_ui_li3"></li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <section class="panel" id="gameplay">
-        <h2 data-i18n="gameplay_h2"></h2>
-        <p class="muted" data-i18n="gameplay_p"></p>
-
-        <div class="tags">
-          <span class="tag" data-i18n="tag1"></span>
-          <span class="tag" data-i18n="tag2"></span>
-          <span class="tag" data-i18n="tag3"></span>
-          <span class="tag" data-i18n="tag4"></span>
-          <span class="tag" data-i18n="tag5"></span>
-          <span class="tag" data-i18n="tag6"></span>
-        </div>
-      </section>
-
-      <section class="panel" id="tools">
-        <h2 data-i18n="tools_h2"></h2>
-
-        <div class="grid tools-grid">
-          <article class="card tool"><img src="Unity Logo.png" alt="Unity"><strong>Unity</strong></article>
-          <article class="card tool"><img src="Visual Studio Logo.png" alt="Visual Studio"><strong>Visual Studio</strong></article>
-          <article class="card tool"><img src="GitHub Logo.png" alt="GitHub"><strong>GitHub</strong></article>
-        </div>
-      </section>
-    </main>
-
-    <footer>© <span id="year"></span> Santiago Cardozo Botero</footer>
-  </div>
-
-  <script src="../shared/project-data.js"></script>
-  <script src="../shared/i18n.js"></script>
-  <script src="../shared/carousel.js"></script>
-  <script src="../shared/project.js"></script>
-</body>
+<div class="step-copy"><h3 data-i18n="contribution4_h">UI and results flow</h3><p class="muted" data-i18n="contribution4_p">Connected game data to feedback and result screens.</p></div></article>
+</div>
+</section><section aria-labelledby="match-flow-title" class="section" id="match-flow" tabindex="-1">
+<p class="eyebrow" data-i18n="flow_kicker">05 / MATCH SYSTEMS</p><h2 data-i18n="flow_h2" id="match-flow-title">Match flow breakdown</h2>
+<p class="muted" data-i18n="flow_p">Conceptual view of the documented systems, not a reconstruction of Unity source code.</p>
+<div class="panel match-diagram"><div class="phase"><p class="micro" data-i18n="phase_start">ROUND SETUP</p><article class="card match-step"><span aria-hidden="true" class="flow-step">01</span><div class="step-copy"><h3 data-i18n="flow1_h">Start match</h3><p data-i18n="flow1_p">Initialize players and round state.</p></div></article></div><div aria-hidden="true" class="match-arrow">↓</div><section aria-labelledby="systemsHeading" class="phase active-phase"><p class="micro" data-i18n="phase_active">ACTIVE ROUND</p><h3 class="systems-heading" data-i18n="systems_label" id="systemsHeading">Combat systems map</h3><div class="grid grid-3 active-systems"><article class="card match-step"><span aria-hidden="true" class="flow-step">02</span><div class="step-copy"><h3 data-i18n="flow2_h">Timer</h3><p data-i18n="flow2_p">Track round time.</p></div></article><article class="card match-step"><span aria-hidden="true" class="flow-step">03</span><div class="step-copy"><h3 data-i18n="flow3_h">Combat</h3><p data-i18n="flow3_p">Resolve player interactions and damage.</p></div></article><article class="card match-step"><span aria-hidden="true" class="flow-step">04</span><div class="step-copy"><h3 data-i18n="flow4_h">Health</h3><p data-i18n="flow4_p">Update player state.</p></div></article></div><p class="systems-relation" data-i18n="systems_relation">Combat affects player health; time and player state inform match resolution.</p><p class="note" data-i18n="flow_parallel">During the round, timer, combat and health interact; this is not a fixed sequence of independent events.</p></section><div aria-hidden="true" class="match-arrow">↓</div><div class="phase"><p class="micro" data-i18n="phase_end">RESOLUTION</p><div class="grid resolution-grid resolution-sequence"><article class="card match-step"><span aria-hidden="true" class="flow-step">05</span><div class="step-copy"><h3 data-i18n="flow5_h">Victory</h3><p data-i18n="flow5_p">Evaluate match-ending conditions.</p></div></article><span aria-hidden="true" class="resolution-arrow">→</span><article class="card match-step"><span aria-hidden="true" class="flow-step">06</span><div class="step-copy"><h3 data-i18n="flow6_h">Results</h3><p data-i18n="flow6_p">Present match data through the UI.</p></div></article></div><p class="phase-caption" data-i18n="resolution_order">Resolve the match, then present its results.</p></div><p class="note" data-i18n="flow_note">The exact victory rules and tie-breaking behaviour are not specified here.</p></div></section><section aria-labelledby="technical-title" class="section" id="technical" tabindex="-1">
+<p class="eyebrow" data-i18n="technical_kicker">06 / TECHNICAL DETAILS</p><h2 data-i18n="technical_h2" id="technical-title">Technical implementation</h2>
+<div class="grid grid-3">
+<article class="card">
+<h3 data-i18n="tech_gameplay_h2">Gameplay systems</h3>
+<ul>
+<li data-i18n="tech_gameplay_li1">Player health in combat.</li>
+<li data-i18n="tech_gameplay_li2">Damage and match state.</li>
+<li data-i18n="tech_gameplay_li3">Readable player feedback.</li>
+</ul>
+</article>
+<article class="card">
+<h3 data-i18n="tech_match_h2">Match flow</h3>
+<ul>
+<li data-i18n="tech_match_li1">Round timer.</li>
+<li data-i18n="tech_match_li2">Victory and defeat evaluation.</li>
+<li data-i18n="tech_match_li3">Match closure and results.</li>
+</ul>
+</article>
+<article class="card">
+<h3 data-i18n="tech_ui_h2">UI and feedback</h3>
+<ul>
+<li data-i18n="tech_ui_li1">Results driven by game data.</li>
+<li data-i18n="tech_ui_li2">Player and match information.</li>
+<li data-i18n="tech_ui_li3">Visual result presentation.</li>
+</ul>
+</article>
+</div>
+</section><section aria-labelledby="gameplay-title" class="section panel gameplay-compact" id="gameplay" tabindex="-1">
+<p class="eyebrow" data-i18n="gameplay_section">07 / CORE GAMEPLAY</p><h2 data-i18n="gameplay_h2" id="gameplay-title">Core gameplay</h2>
+<p class="muted" data-i18n="gameplay_p">Enter the arena, fight, manage health and time, and aim for victory.</p>
+<div class="tags">
+<span class="tag" data-i18n="tag1">Chaotic multiplayer</span>
+<span class="tag" data-i18n="tag2">Fast matches</span>
+<span class="tag" data-i18n="tag3">Arcade combat</span>
+<span class="tag" data-i18n="tag4">Clear win conditions</span>
+<span class="tag" data-i18n="tag5">Readable UI feedback</span>
+<span class="tag" data-i18n="tag6">Game feel</span>
+</div>
+</section><section aria-labelledby="tools-title" class="section" id="tools" tabindex="-1">
+<p class="eyebrow" data-i18n="tools_section">08 / PRODUCTION TOOLS</p><h2 data-i18n="tools_h2" id="tools-title">Tools used</h2>
+<div class="grid tools-grid">
+<article class="card tool"><div class="tool-media"><img alt="" decoding="async" loading="lazy" src="Unity Logo.png"/></div><strong>Unity</strong></article>
+<article class="card tool"><div class="tool-media"><img alt="" decoding="async" loading="lazy" src="Visual Studio Logo.png"/></div><strong>Visual Studio</strong></article>
+<article class="card tool"><div class="tool-media"><img alt="" decoding="async" loading="lazy" src="GitHub Logo.png"/></div><strong>GitHub</strong></article>
+</div>
+</section><section aria-labelledby="related-title" class="section" id="related"><div class="section-heading"><p class="eyebrow" data-i18n="related_section">09 / MORE GAME PROJECTS</p><h2 data-i18n="related_title" id="related-title">Explore other game projects</h2><p data-i18n="related_intro">Continue exploring the game programming case studies.</p></div>
+<nav aria-labelledby="related-title" class="project-nav"><a aria-label="Previous project: LOBSTAR!" class="project-link" data-i18n-aria="prev_aria" href="https://scardozoprogramming.github.io/Videogames/Lobstar/lobstar.html"><div class="media"><img alt="" decoding="async" loading="lazy" src="../Lobstar/lobstar-poster.PNG"/></div><div class="project-link-meta"><small data-i18n="previous">Previous project</small><strong>LOBSTAR!</strong></div></a><article aria-current="page" aria-label="Current project: Smack That Rooster" class="project-link current" data-i18n-aria="current_aria"><div class="media"><img alt="" decoding="async" loading="lazy" src="SmackThatRooster.PNG"/></div><div class="project-link-meta"><small data-i18n="current">Current project</small><strong>Smack That Rooster</strong></div></article><a aria-label="Next project: BOO! I'm Inside Your Walls" class="project-link" data-i18n-aria="next_aria" href="https://scardozoprogramming.github.io/Videogames/BooImInsideYourWall/BooImInsideYourWall.html"><div class="media"><img alt="" decoding="async" loading="lazy" src="../BooImInsideYourWall/Poster_Boo.png"/></div><div class="project-link-meta"><small data-i18n="next">Next project</small><strong>BOO! I'm Inside Your Walls</strong></div></a></nav></section></main>
+<footer class="footer"><div class="container"><a aria-label="SCARDOZO PROGRAMMING — homepage" data-i18n-aria="footer_aria" href="../../index.html"><img alt="" class="footer-logo" decoding="async" height="418" loading="lazy" src="../../Picture/Isologo_scardozo_programming_transparente.png" width="1051"/><span class="footer-fallback" hidden="">SCARDOZO PROGRAMMING</span></a><p>© <span id="year">2026</span> Santiago Cardozo Botero · SCARDOZO PROGRAMMING</p></div></footer>
+<dialog aria-labelledby="dialogTitle" class="image-dialog" id="imageDialog"><div class="dialog-bar"><h2 data-i18n="zoom_title" id="dialogTitle">Smack That Rooster — original poster</h2><button autofocus="" class="button" data-i18n="close" id="closeDialog" type="button">Close</button></div><img alt="Smack That Rooster project cover" class="dialog-image" data-i18n-alt="hero_alt" decoding="async" hidden="" id="dialogImage"/><p data-i18n="image_loading" hidden="" id="viewerLoading" role="status">Loading poster…</p><p data-i18n="image_missing" hidden="" id="dialogError" role="status">Image unavailable.</p><div class="dialog-actions"><a data-i18n="open_original" href="SmackThatRooster.PNG" rel="noopener noreferrer" target="_blank">Open original poster ↗</a></div></dialog><script src="../shared/project-data.js"></script><script>(()=>{'use strict';
+const fallback={
+  "en": {
+    "back_link": "Back to projects",
+    "brand_aria": "SCARDOZO PROGRAMMING — back to projects",
+    "close": "Close",
+    "current": "Current project",
+    "current_aria": "Current project: Smack That Rooster",
+    "doc_button": "View project PDF ↗",
+    "doc_h2": "Project PDF",
+    "doc_section": "03 / PROJECT DOCUMENTATION",
+    "footer_aria": "SCARDOZO PROGRAMMING — homepage",
+    "hero_cta_role": "My contribution",
+    "hero_pdf": "Project PDF",
+    "hero_stat1_p": "Team members",
+    "hero_stat2_p": "Game engine",
+    "hero_stat3_p": "Development period",
+    "image_loading": "Loading poster…",
+    "image_missing": "Image unavailable.",
+    "info1_h": "Role",
+    "info1_p": "Game Programmer",
+    "info2_h": "Focus",
+    "info3_h": "Evidence",
+    "info4_h": "Game type",
+    "info_h2": "Project at a glance",
+    "info_kicker": "01 / PROJECT INFO",
+    "motionLabel": "Pause background animation",
+    "motionResume": "Resume background animation",
+    "nav_aria": "Project navigation",
+    "nav_doc": "PDF",
+    "nav_role": "Contribution",
+    "nav_technical": "Technical",
+    "next": "Next project",
+    "next_aria": "Next project: BOO! I'm Inside Your Walls",
+    "open_original": "Open original poster ↗",
+    "prev_aria": "Previous project: LOBSTAR!",
+    "previous": "Previous project",
+    "related_intro": "Continue exploring the game programming case studies.",
+    "related_section": "09 / MORE GAME PROJECTS",
+    "related_title": "Explore other game projects",
+    "role_h2": "My role in the project",
+    "role_kicker": "04 / MY CONTRIBUTION",
+    "role_label": "Game Programmer",
+    "section_overview": "PROJECT OVERVIEW",
+    "skip_link": "Skip to content",
+    "technical_h2": "Technical implementation",
+    "technical_kicker": "06 / TECHNICAL DETAILS",
+    "tools_h2": "Tools used",
+    "tools_section": "08 / PRODUCTION TOOLS",
+    "trailer_kicker": "02 / GAMEPLAY EVIDENCE",
+    "trailer_link": "Gameplay",
+    "video_error": "Video unavailable. Try opening the original file.",
+    "video_fallback": "Your browser does not support embedded video.",
+    "video_link": "Open original video ↗",
+    "zoom": "Enlarge poster",
+    "zoom_aria": "Enlarge poster: Smack That Rooster",
+    "zoom_title": "Smack That Rooster — original poster",
+    "title": "Smack That Rooster — Game Programming | SCARDOZO PROGRAMMING",
+    "meta_description": "Unity multiplayer combat prototype: health, timer, victory logic and results flow.",
+    "hero_badge": "GAME PROGRAMMING · UNITY MULTIPLAYER COMBAT",
+    "subtitle": "Multiplayer combat prototype",
+    "hero_lead": "I programmed player health, match timing, victory logic and results UI.",
+    "hero_cta_trailer": "Watch gameplay",
+    "hero_alt": "Smack That Rooster project cover",
+    "hero_caption": "Original project artwork.",
+    "period": "Sep 2025 – Jan 2026",
+    "info2_p": "Health, timer and victory logic",
+    "info3_p": "Gameplay video, PDF and systems breakdown",
+    "info4_p": "Multiplayer combat prototype",
+    "overview_h2": "Project overview",
+    "overview_p": "Fast-paced multiplayer arena combat with short rounds, health management and time pressure.",
+    "overview_fact1_h": "Multiplayer",
+    "overview_fact1_p": "Game mode",
+    "overview_fact2_h": "Combat",
+    "overview_fact2_p": "Main focus",
+    "trailer_h2": "Gameplay video",
+    "trailer_caption": "Combat readability, round pacing and end-of-round feedback.",
+    "video_aria": "Smack That Rooster gameplay video",
+    "evidence_intro": "Original gameplay recording and project documentation.",
+    "doc_p": "Combat prototype and production context.",
+    "role_p": "I worked on health, timing, victory conditions, game data and results feedback.",
+    "contribution1_h": "Player health system",
+    "contribution1_p": "Designed and implemented combat health logic.",
+    "contribution2_h": "Match timer",
+    "contribution2_p": "Built timing and round progression.",
+    "contribution3_h": "Victory conditions",
+    "contribution3_p": "Implemented match-end logic based on gameplay state.",
+    "contribution4_h": "UI and results flow",
+    "contribution4_p": "Connected game data to feedback and result screens.",
+    "flow_kicker": "05 / MATCH SYSTEMS",
+    "flow_h2": "Match flow breakdown",
+    "flow_p": "Conceptual view of the documented systems, not a reconstruction of Unity source code.",
+    "flow1_h": "Start match",
+    "flow1_p": "Initialize players and round state.",
+    "flow2_h": "Timer",
+    "flow2_p": "Track round time.",
+    "flow3_h": "Combat",
+    "flow3_p": "Resolve player interactions and damage.",
+    "flow4_h": "Health",
+    "flow4_p": "Update player state.",
+    "flow5_h": "Victory",
+    "flow5_p": "Evaluate match-ending conditions.",
+    "flow6_h": "Results",
+    "flow6_p": "Present match data through the UI.",
+    "flow_parallel": "During the round, timer, combat and health interact; this is not a fixed sequence of independent events.",
+    "flow_note": "The exact victory rules and tie-breaking behaviour are not specified here.",
+    "phase_start": "ROUND SETUP",
+    "phase_active": "ACTIVE ROUND",
+    "phase_end": "RESOLUTION",
+    "tech_gameplay_h2": "Gameplay systems",
+    "tech_gameplay_li1": "Player health in combat.",
+    "tech_gameplay_li2": "Damage and match state.",
+    "tech_gameplay_li3": "Readable player feedback.",
+    "tech_match_h2": "Match flow",
+    "tech_match_li1": "Round timer.",
+    "tech_match_li2": "Victory and defeat evaluation.",
+    "tech_match_li3": "Match closure and results.",
+    "tech_ui_h2": "UI and feedback",
+    "tech_ui_li1": "Results driven by game data.",
+    "tech_ui_li2": "Player and match information.",
+    "tech_ui_li3": "Visual result presentation.",
+    "gameplay_h2": "Core gameplay",
+    "gameplay_p": "Enter the arena, fight, manage health and time, and aim for victory.",
+    "tag1": "Chaotic multiplayer",
+    "tag2": "Fast matches",
+    "tag3": "Arcade combat",
+    "tag4": "Clear win conditions",
+    "tag5": "Readable UI feedback",
+    "tag6": "Game feel",
+    "nav_flow": "Match flow",
+    "gameplay_section": "07 / CORE GAMEPLAY",
+    "systems_label": "Combat systems map",
+    "systems_relation": "Combat affects player health; time and player state inform match resolution.",
+    "resolution_order": "Resolve the match, then present its results.",
+    "evidence_pdf": "Project PDF"
+  },
+  "es": {
+    "back_link": "Volver a proyectos",
+    "brand_aria": "SCARDOZO PROGRAMMING — volver a proyectos",
+    "close": "Cerrar",
+    "current": "Proyecto actual",
+    "current_aria": "Proyecto actual: Smack That Rooster",
+    "doc_button": "Ver PDF del proyecto ↗",
+    "doc_h2": "PDF del proyecto",
+    "doc_section": "03 / DOCUMENTACIÓN DEL PROYECTO",
+    "footer_aria": "SCARDOZO PROGRAMMING — inicio",
+    "hero_cta_role": "Mi aportación",
+    "hero_pdf": "PDF del proyecto",
+    "hero_stat1_p": "Integrantes del equipo",
+    "hero_stat2_p": "Motor del juego",
+    "hero_stat3_p": "Periodo de desarrollo",
+    "image_loading": "Cargando póster…",
+    "image_missing": "Imagen no disponible.",
+    "info1_h": "Rol",
+    "info1_p": "Programador de videojuegos",
+    "info2_h": "Enfoque",
+    "info3_h": "Evidencia",
+    "info4_h": "Tipo de juego",
+    "info_h2": "El proyecto de un vistazo",
+    "info_kicker": "01 / FICHA DEL PROYECTO",
+    "motionLabel": "Pausar animación del fondo",
+    "motionResume": "Reanudar animación del fondo",
+    "nav_aria": "Navegación del proyecto",
+    "nav_doc": "PDF",
+    "nav_role": "Aportación",
+    "nav_technical": "Desarrollo",
+    "next": "Proyecto siguiente",
+    "next_aria": "Proyecto siguiente: BOO! I'm Inside Your Walls",
+    "open_original": "Abrir póster original ↗",
+    "prev_aria": "Proyecto anterior: LOBSTAR!",
+    "previous": "Proyecto anterior",
+    "related_intro": "Continúa explorando los casos de estudio de programación de videojuegos.",
+    "related_section": "09 / MÁS VIDEOJUEGOS",
+    "related_title": "Explora otros videojuegos",
+    "role_h2": "Mi rol en el proyecto",
+    "role_kicker": "04 / MI APORTACIÓN",
+    "role_label": "Programador de videojuegos",
+    "section_overview": "RESUMEN DEL PROYECTO",
+    "skip_link": "Saltar al contenido",
+    "technical_h2": "Implementación técnica",
+    "technical_kicker": "06 / DETALLES TÉCNICOS",
+    "tools_h2": "Herramientas utilizadas",
+    "tools_section": "08 / HERRAMIENTAS DE PRODUCCIÓN",
+    "trailer_kicker": "02 / EVIDENCIA DE GAMEPLAY",
+    "trailer_link": "Gameplay",
+    "video_error": "Vídeo no disponible. Intenta abrir el archivo original.",
+    "video_fallback": "Tu navegador no admite vídeo integrado.",
+    "video_link": "Abrir vídeo original ↗",
+    "zoom": "Ampliar póster",
+    "zoom_aria": "Ampliar póster: Smack That Rooster",
+    "zoom_title": "Smack That Rooster — póster original",
+    "title": "Smack That Rooster — Programación de videojuegos | SCARDOZO PROGRAMMING",
+    "meta_description": "Prototipo de combate multijugador en Unity: vida, temporizador, victoria y resultados.",
+    "hero_badge": "PROGRAMACIÓN DE VIDEOJUEGOS · COMBATE MULTIJUGADOR EN UNITY",
+    "subtitle": "Prototipo de combate multijugador",
+    "hero_lead": "Programé la vida del jugador, el temporizador, la lógica de victoria y la interfaz de resultados.",
+    "hero_cta_trailer": "Ver gameplay",
+    "hero_alt": "Portada de Smack That Rooster",
+    "hero_caption": "Material gráfico original del proyecto.",
+    "period": "Sep 2025 – Ene 2026",
+    "info2_p": "Vida, temporizador y lógica de victoria",
+    "info3_p": "Vídeo de gameplay, PDF y desglose de sistemas",
+    "info4_p": "Prototipo de combate multijugador",
+    "overview_h2": "Resumen del proyecto",
+    "overview_p": "Combate multijugador en arena con rondas rápidas, gestión de vida y presión del tiempo.",
+    "overview_fact1_h": "Multijugador",
+    "overview_fact1_p": "Modo de juego",
+    "overview_fact2_h": "Combate",
+    "overview_fact2_p": "Enfoque principal",
+    "trailer_h2": "Vídeo de gameplay",
+    "trailer_caption": "Claridad del combate, ritmo de ronda y respuesta al final de partida.",
+    "video_aria": "Vídeo de gameplay de Smack That Rooster",
+    "evidence_intro": "Grabación original de gameplay y documentación del proyecto.",
+    "doc_p": "Contexto del prototipo de combate y su producción.",
+    "role_p": "Trabajé en vida, temporizador, condiciones de victoria, datos y respuesta de resultados.",
+    "contribution1_h": "Sistema de vida",
+    "contribution1_p": "Diseñé e implementé la lógica de vida del combate.",
+    "contribution2_h": "Temporizador de partida",
+    "contribution2_p": "Desarrollé el temporizador y el progreso de ronda.",
+    "contribution3_h": "Condiciones de victoria",
+    "contribution3_p": "Implementé el cierre de partida según el estado del juego.",
+    "contribution4_h": "Interfaz y resultados",
+    "contribution4_p": "Conecté datos con la respuesta visual y las pantallas de resultados.",
+    "flow_kicker": "05 / SISTEMAS DE PARTIDA",
+    "flow_h2": "Desglose del flujo de partida",
+    "flow_p": "Vista conceptual de los sistemas documentados, no una reconstrucción del código de Unity.",
+    "flow1_h": "Inicio de partida",
+    "flow1_p": "Inicializar jugadores y estado de ronda.",
+    "flow2_h": "Temporizador",
+    "flow2_p": "Controlar el tiempo de ronda.",
+    "flow3_h": "Combate",
+    "flow3_p": "Gestionar interacciones y daño.",
+    "flow4_h": "Vida",
+    "flow4_p": "Actualizar el estado del jugador.",
+    "flow5_h": "Victoria",
+    "flow5_p": "Evaluar condiciones de final de partida.",
+    "flow6_h": "Resultados",
+    "flow6_p": "Presentar los datos mediante la interfaz.",
+    "flow_parallel": "Durante la ronda, temporizador, combate y vida se relacionan; no son eventos independientes en una secuencia fija.",
+    "flow_note": "Aquí no se especifican las reglas exactas de victoria ni los desempates.",
+    "phase_start": "PREPARACIÓN",
+    "phase_active": "RONDA ACTIVA",
+    "phase_end": "RESOLUCIÓN",
+    "tech_gameplay_h2": "Sistemas de gameplay",
+    "tech_gameplay_li1": "Vida del jugador en combate.",
+    "tech_gameplay_li2": "Daño y estado de partida.",
+    "tech_gameplay_li3": "Respuesta clara para el jugador.",
+    "tech_match_h2": "Flujo de partida",
+    "tech_match_li1": "Temporizador de ronda.",
+    "tech_match_li2": "Evaluación de victoria y derrota.",
+    "tech_match_li3": "Cierre y resultados de partida.",
+    "tech_ui_h2": "Interfaz y respuesta",
+    "tech_ui_li1": "Resultados vinculados a datos de juego.",
+    "tech_ui_li2": "Información del jugador y la partida.",
+    "tech_ui_li3": "Presentación visual de resultados.",
+    "gameplay_h2": "Jugabilidad principal",
+    "gameplay_p": "Entrar a la arena, combatir, gestionar vida y tiempo y buscar la victoria.",
+    "tag1": "Multijugador caótico",
+    "tag2": "Partidas rápidas",
+    "tag3": "Combate arcade",
+    "tag4": "Condiciones de victoria claras",
+    "tag5": "Respuesta de interfaz legible",
+    "tag6": "Sensación de juego",
+    "nav_flow": "Flujo de partida",
+    "gameplay_section": "07 / JUGABILIDAD PRINCIPAL",
+    "systems_label": "Mapa de sistemas de combate",
+    "systems_relation": "El combate afecta a la vida; el tiempo y el estado del jugador intervienen en la resolución de la partida.",
+    "resolution_order": "Resolver la partida y después presentar sus resultados.",
+    "evidence_pdf": "PDF del proyecto"
+  }
+};
+const preserved=["contribution1_h", "contribution1_p", "contribution2_h", "contribution2_p", "contribution3_h", "contribution3_p", "contribution4_h", "contribution4_p", "doc_h2", "doc_p", "flow1_h", "flow1_p", "flow2_h", "flow2_p", "flow3_h", "flow3_p", "flow4_h", "flow4_p", "flow5_h", "flow5_p", "flow6_h", "flow6_p", "flow_h2", "gameplay_h2", "gameplay_p", "hero_stat1_p", "hero_stat2_p", "hero_stat3_p", "info1_h", "info1_p", "info2_h", "info2_p", "info3_h", "info3_p", "info4_h", "info4_p", "info_h2", "overview_fact1_h", "overview_fact1_p", "overview_fact2_h", "overview_fact2_p", "overview_h2", "overview_p", "role_h2", "role_label", "role_p", "tag1", "tag2", "tag3", "tag4", "tag5", "tag6", "tech_gameplay_h2", "tech_gameplay_li1", "tech_gameplay_li2", "tech_gameplay_li3", "tech_match_h2", "tech_match_li1", "tech_match_li2", "tech_match_li3", "tech_ui_h2", "tech_ui_li1", "tech_ui_li2", "tech_ui_li3", "technical_h2", "tools_h2", "trailer_caption", "trailer_h2"];
+const texts={};
+for(const lang of ['en','es']){
+ const local=window.portfolioProjectData?.["smack-that-rooster"]?.translations?.[lang];
+ texts[lang]={...fallback[lang]};
+ for(const k of preserved){const value=local?.[k];if(typeof value==='string'&&value.trim())texts[lang][k]=value;}
+}
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const langKeys=['language','scardozo_case_lang'];let lang='en';
+try{lang=langKeys.map(k=>localStorage.getItem(k)).find(v=>v==='en'||v==='es')||'en';}catch{}
+const langBtn=$('#langToggle'),motionBtn=$('#motionToggle');
+function translate(){const t=texts[lang];document.documentElement.lang=lang;
+ for(const [attr,target] of [['data-i18n',null],['data-i18n-content','content'],['data-i18n-aria','aria-label'],['data-i18n-alt','alt']])for(const el of $$(`[${attr}]`)){const v=t[el.getAttribute(attr)];if(v===undefined)continue;if(target)el.setAttribute(target,v);else el.textContent=v;}
+ document.title=t.title;langBtn.textContent=lang==='en'?'Español':'English';langBtn.lang=lang==='en'?'es':'en';langBtn.setAttribute('aria-label',lang==='en'?'Cambiar idioma a español':'Change language to English');
+ $('meta[property="og:locale"]').content=lang==='en'?'en_US':'es_ES';$('meta[property="og:locale:alternate"]').content=lang==='en'?'es_ES':'en_US';
+ motionBtn.querySelector('span').textContent=motionBtn.dataset.paused==='true'?t.motionResume:t.motionLabel;
+ $$('.media-fallback').forEach(el=>el.textContent=t.image_missing);
+ $('.fact-grid').setAttribute('aria-label',lang==='en'?'Project facts':'Datos del proyecto');
+}
+langBtn.addEventListener('click',()=>{lang=lang==='en'?'es':'en';try{langKeys.forEach(k=>localStorage.setItem(k,lang));}catch{}translate();});
+for(const img of $$('img[src]')){const media=img.closest('.media'),toolMedia=img.closest('.tool-media'),footerFallback=img.closest('a')?.querySelector('.footer-fallback');
+ function fail(){img.hidden=true;if(toolMedia)toolMedia.hidden=true;if(media){let f=media.querySelector('.media-fallback');if(!f){f=document.createElement('span');f.className='media-fallback';media.append(f);}f.textContent=texts[lang].image_missing;f.hidden=false;}if(footerFallback)footerFallback.hidden=false;}
+ img.addEventListener('error',fail);img.addEventListener('load',()=>{img.hidden=false;if(toolMedia)toolMedia.hidden=false;if(media){const f=media.querySelector('.media-fallback');if(f)f.hidden=true;}if(footerFallback)footerFallback.hidden=true;});if(img.complete&&!img.naturalWidth)fail();}
+const dialog=$('#imageDialog'),cover=$('#zoomCover'),image=$('#dialogImage'),loading=$('#viewerLoading'),error=$('#dialogError');
+function finish(ok){loading.hidden=true;image.hidden=!ok;error.hidden=ok;}
+if(typeof dialog.showModal==='function'){cover.setAttribute('aria-haspopup','dialog');cover.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();image.hidden=true;error.hidden=true;loading.hidden=false;dialog.showModal();image.src=cover.href;if(image.complete)finish(!!image.naturalWidth);$('#closeDialog').focus();});image.addEventListener('load',()=>{if(dialog.open)finish(true);});image.addEventListener('error',()=>{if(dialog.open)finish(false);});$('#closeDialog').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{if(dialog.open)return;image.removeAttribute('src');image.hidden=true;loading.hidden=true;cover.focus({preventScroll:true});});dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});}
+const video=$('#trailerVideo'),videoError=$('#videoError');
+const showVideoError=()=>{videoError.hidden=false;};const clearVideoError=()=>{videoError.hidden=true;};
+video.addEventListener('error',showVideoError);video.querySelector('source').addEventListener('error',showVideoError);
+for(const event of ['loadedmetadata','playing'])video.addEventListener(event,clearVideoError);
+const header=$('.site-header'),links=$$('.header-actions a[href^="#"]'),sections=links.map(a=>$(a.getAttribute('href')));let pending=false;
+function updateNav(){pending=false;const threshold=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)+12;let active=-1;sections.forEach((s,i)=>{if(s.getBoundingClientRect().top<=threshold)active=i;});if(scrollY>0&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)active=sections.length-1;links.forEach((a,i)=>{if(i===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
+function scheduleNav(){if(!pending){pending=true;requestAnimationFrame(updateNav);}}
+function updateOffset(){const s=getComputedStyle(header),offset=s.position==='sticky'?Math.ceil(header.getBoundingClientRect().height+(parseFloat(s.top)||0)+18):16;document.documentElement.style.setProperty('--nav-offset',`${offset}px`);scheduleNav();}
+window.addEventListener('scroll',scheduleNav,{passive:true});window.addEventListener('resize',updateOffset,{passive:true});window.addEventListener('hashchange',scheduleNav);if('ResizeObserver'in window)new ResizeObserver(updateOffset).observe(header);
+$('#year').textContent=String(new Date().getFullYear());translate();langBtn.hidden=false;updateOffset();
+    function initBackground() {
+      const canvas = document.getElementById('binaryCanvas');
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      const motionToggle = document.getElementById('motionToggle');
+      const motionKey = 'scardozo_background_paused';
+      let manuallyPaused = false;
+      try { manuallyPaused = localStorage.getItem(motionKey) === 'true'; } catch {}
+      let particles = [], frame = null, lastFrame = 0;
+      const isPaused = () => manuallyPaused || motion.matches;
+      function draw(delta = 0) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.font = '15px monospace';
+        for (const particle of particles) {
+          if (delta) {
+            particle.y += particle.speed * delta;
+            if (particle.y > canvas.height + 15) particle.y = -15;
+          }
+          ctx.globalAlpha = particle.opacity;
+          ctx.fillStyle = particle.color;
+          ctx.fillText(particle.bit, particle.x, particle.y);
+        }
+        ctx.globalAlpha = 1;
+      }
+      function stop() {
+        if (frame !== null) clearTimeout(frame);
+        frame = null;
+        lastFrame = 0;
+      }
+      function tick() {
+        const now = performance.now();
+        if (isPaused()) { syncMotion(); return; }
+        if (document.hidden) { stop(); return; }
+        if (!lastFrame) lastFrame = now;
+        const elapsed = now - lastFrame;
+        draw(Math.min(elapsed, 100) / 50); lastFrame = now;
+        frame = setTimeout(tick, 50);
+      }
+      function syncMotion() {
+        stop();
+        motionToggle.hidden = motion.matches;
+        motionToggle.dataset.paused = String(isPaused());
+        motionToggle.querySelector('span').textContent = isPaused() ? texts[lang].motionResume : texts[lang].motionLabel;
+        if (document.hidden) return;
+        draw();
+        if (!isPaused()) frame = setTimeout(tick, 50);
+      }
+      motionToggle.addEventListener('click', () => {
+        manuallyPaused = !manuallyPaused;
+        try { localStorage.setItem(motionKey, String(manuallyPaused)); } catch {}
+        syncMotion();
+      });
+      function resizeCanvas() {
+        const width = Math.max(1, innerWidth), height = Math.max(1, innerHeight);
+        if (canvas.width === width && canvas.height === height && particles.length) return;
+        canvas.width = width;
+        canvas.height = height;
+        const count = Math.min(100, Math.max(28, Math.round(width * height / 16000)));
+        particles = Array.from({length:count}, (_, i) => ({
+          x:Math.random() * width, y:Math.random() * height,
+          bit:i % 2 ? '1' : '0', opacity:.25 + Math.random() * .5,
+          color:i % 3 === 0 ? '#ba9aff' : '#38ddf8', speed:.2 + Math.random() * .5
+        }));
+        syncMotion();
+      }
+      window.addEventListener('resize', resizeCanvas, {passive:true});
+      document.addEventListener('visibilitychange', syncMotion);
+      if (motion.addEventListener) motion.addEventListener('change', syncMotion);
+      else if (motion.addListener) motion.addListener(syncMotion);
+      resizeCanvas();
+    }
+    initBackground();
+})();</script></body>
 </html>

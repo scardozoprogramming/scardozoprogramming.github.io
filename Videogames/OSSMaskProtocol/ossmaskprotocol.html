@@ -1,278 +1,852 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="title">OSS Mask Protocol | Programmer & Producer Portfolio Project</title>
-
-  <meta
-    name="description"
-    data-i18n-content="meta_description"
-    content="Unity game jam portfolio project by Santiago Cardozo Botero.">
-  <meta property="og:title" content="OSS Mask Protocol">
-  <meta property="og:description" content="Unity game jam portfolio project by Santiago Cardozo Botero.">
-  <meta property="og:image" content="Ilustración_OSS MASK PROTOCOL.png">
-  <meta property="og:type" content="website">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="../shared/project-theme.css">
-</head>
-
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="48-hour Unity game jam: programming, production coordination and final delivery." data-i18n-content="meta_description" name="description"/>
+<title data-i18n="title">OSS Mask Protocol — Game Programming | SCARDOZO PROGRAMMING</title><meta content="#050a1a" name="theme-color"/><link href="../../Picture/SCARDOZO_avatar_con_detalles_transparente.png" rel="icon" type="image/png"/><link href="https://scardozoprogramming.github.io/Videogames/OSSMaskProtocol/ossmaskprotocol.html" rel="canonical"/><meta content="article" property="og:type"/><meta content="https://scardozoprogramming.github.io/Videogames/OSSMaskProtocol/ossmaskprotocol.html" property="og:url"/><meta content="OSS Mask Protocol — Game Programming | SCARDOZO PROGRAMMING" data-i18n-content="title" property="og:title"/><meta content="48-hour Unity game jam: programming, production coordination and final delivery." data-i18n-content="meta_description" property="og:description"/><meta content="https://scardozoprogramming.github.io/Videogames/OSSMaskProtocol/Ilustraci%C3%B3n_OSS%20MASK%20PROTOCOL.png" property="og:image"/><meta content="en_US" property="og:locale"/><meta content="es_ES" property="og:locale:alternate"/><meta content="summary_large_image" name="twitter:card"/><meta content="OSS Mask Protocol — Game Programming | SCARDOZO PROGRAMMING" data-i18n-content="title" name="twitter:title"/><meta content="48-hour Unity game jam: programming, production coordination and final delivery." data-i18n-content="meta_description" name="twitter:description"/><meta content="https://scardozoprogramming.github.io/Videogames/OSSMaskProtocol/Ilustraci%C3%B3n_OSS%20MASK%20PROTOCOL.png" name="twitter:image"/><style>:root { color-scheme: dark; --bg:#050a1a; --surface:#10192c; --text:#edf5ff;
+      --muted:#b7c8dc; --cyan:#38ddf8; --violet:#ba9aff; 
+      --line:#30405c; --max:1180px; --radius:18px; --focus:#ffe09a; --nav-offset:110px; }
+*,*::before,*::after { box-sizing:border-box }
+html { scroll-behavior:smooth;scroll-padding-top:var(--nav-offset) }
+body { margin:0;min-width:0;color:var(--text);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 10% 0%,#102d44 0,transparent 38%),radial-gradient(ellipse at 95% 70%,#1f1639 0,transparent 44%),var(--bg) }
+a { color:inherit;text-decoration:none }
+button { font:inherit;color:inherit;cursor:pointer }
+img { display:block;max-width:100% }
+h1,h2,h3,p,figure { margin:0 }
+p { color:var(--muted);overflow-wrap:anywhere }
+h1,h2,h3 { line-height:1.2;text-wrap:balance;overflow-wrap:anywhere }
+h1 { font-size:clamp(2.1rem,4vw,3.3rem);letter-spacing:-.045em;text-wrap:wrap }
+h2 { font-size:clamp(1.65rem,3vw,2.4rem);letter-spacing:-.025em }
+h3 { font-size:1.18rem }
+:focus-visible { outline:3px solid var(--focus);outline-offset:4px }
+[hidden] { display:none!important }
+.skip { position:fixed;top:.5rem;left:.5rem;clip-path:inset(50%);z-index:100;padding:.8rem;background:var(--surface);border:2px solid var(--focus);border-radius:8px }
+.skip:focus { clip-path:none }
+.container { width:min(100%,var(--max));margin-inline:auto;padding-inline:clamp(16px,3vw,32px) }
+.site-header { position:sticky;top:10px;z-index:5;width:calc(min(100%,var(--max)) - 2 * clamp(16px,3vw,32px));margin:20px auto 0;border:1px solid var(--line);border-radius:var(--radius);background:rgba(8,15,32,.97);box-shadow:0 12px 32px #0005 }
+.header-inner { display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px }
+.brand { display:flex;align-items:center;gap:10px;min-width:0;border-radius:8px }
+.brand img { width:52px;height:52px;object-fit:contain;flex:none }
+.brand strong { display:block;font-size:.92rem;line-height:1.25;letter-spacing:.035em }
+.brand small { display:block;font-size:.78rem;color:var(--muted) }
+.brand:hover strong { color:var(--violet) }
+.header-actions,.actions,.tags { display:flex;align-items:center;flex-wrap:wrap;gap:9px }
+.header-actions { gap:4px;justify-content:flex-end }
+.header-actions a { padding:8px 10px;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;color:var(--muted);font-size:.92rem;font-weight:650 }
+.header-actions a:hover,.header-actions a[aria-current="location"] { background:#1b2b44;color:var(--violet) }
+.header-actions a[aria-current="location"] { box-shadow:inset 0 -2px 0 var(--violet) }
+.button { display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:10px 16px;border:1px solid #536781;border-radius:10px;background:#172238;color:var(--text);font-size:.95rem;font-weight:650;line-height:1.4;transition:background .18s,border-color .18s }
+.button:hover { background:#223451;border-color:var(--violet) }
+.button.primary { background:var(--violet);border-color:var(--violet);color:#140a2b }
+.button.primary:hover { background:#ded0ff }
+.button.ghost { background:transparent }
+.button.ghost:hover { background:#223451 }
+.eyebrow { font-size:.82rem;font-weight:750;text-transform:uppercase;letter-spacing:.13em;color:var(--violet);margin-bottom:12px }
+.hero { display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:center;padding-top:clamp(32px,5vw,56px) }
+.hero-copy { min-width:0;padding:clamp(18px,2.6vw,28px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start }
+.hero-copy .lead { font-size:1.04rem;max-width:56ch;margin-top:12px }
+.hero-copy .actions { margin-top:16px }
+.tags { margin-top:16px;gap:8px }
+.tag { border:1px solid var(--line);border-radius:6px;padding:4px 10px;color:var(--text);background:#111b30;font-size:.84rem }
+.panel { background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden }
+.hero-image { align-self:center;display:flex;flex-direction:column;justify-content:center;padding:12px;box-shadow:0 18px 50px #0006;min-width:0 }
+.hero-image .shot { border-radius:11px;width:100%;flex:none }
+.hero-image figcaption { padding:10px 4px 2px;font-size:.84rem;color:var(--muted) }
+.section { margin-top:clamp(44px,6vw,72px) }
+.section-heading { margin-bottom:20px }
+.section-heading p:not(.eyebrow) { margin-top:12px;max-width:78ch }
+.media { position:relative;display:grid;place-items:center;aspect-ratio:16/9;min-width:0;background:radial-gradient(ellipse at center,#1b2840,#080e1c 78%);overflow:hidden }
+.media img { position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center }
+.media-fallback { padding:16px;text-align:center;color:var(--muted);font-size:.9rem }
+.note { margin-top:16px;padding-left:14px;border-left:3px solid var(--violet);font-size:.88rem;color:var(--muted) }
+.footer { margin:clamp(44px,6vw,72px) auto 0;text-align:center }
+.footer .container { padding-block:32px 18px;border-top:1px solid var(--line);padding-inline:0 }
+.footer-logo { width:min(100%,510px);height:auto;max-height:220px;object-fit:contain;margin:0 auto 16px }
+.footer p { font-size:.87rem }
+.footer-fallback { font-weight:750;letter-spacing:.06em;margin-bottom:16px }
+#binaryCanvas { position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.36 }
+main.container,.footer { position:relative;z-index:1 }
+.motion-control { display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:12px;padding:5px 0;border:0;background:transparent;color:var(--muted);font-size:.84rem;text-align:left;text-decoration:underline;text-underline-offset:3px }
+.motion-control:hover { color:var(--violet) }
+.motion-control::before { content:"";width:8px;height:8px;border-radius:50%;border:1px solid currentColor;flex:none }
+.header-actions a.button { border-color:transparent;background:transparent }
+.header-actions a.button:hover { background:#1b2b44 }
+.hero-subtitle { font-size:clamp(1.1rem,2.1vw,1.5rem);color:var(--violet);font-weight:650;margin-top:8px;line-height:1.35 }
+.hero-copy .motion-control { align-self:flex-start }
+/* OSS Mask Protocol V3 — portfolio V12 / Game Programming. */
+.fact-grid,.grid,.overview-facts,.project-nav{display:grid;gap:16px;min-width:0}
+.fact-grid,.grid-3,.project-nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.overview-facts{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}
+.fact-grid{margin-top:24px}
+.card,.fact{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;overflow-wrap:anywhere}
+.fact{border-top:3px solid var(--violet)}
+.fact strong{display:block;color:var(--violet);font-size:clamp(1.2rem,2.4vw,1.8rem);line-height:1.3}
+.fact span,.overview-fact span{display:block;color:var(--muted);font-size:.92rem;margin-top:8px}
+.overview-fact strong{display:block;color:var(--violet);font-size:.92rem}
+.section>.muted{margin-top:12px;max-width:78ch}
+.section>.grid,.section>.overview-facts{margin-top:20px}
+.card h3{margin-bottom:10px}
+.contribution>span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:#0b1425;color:var(--violet);font-weight:750;margin-bottom:12px}
+.card ul{margin:0;padding-left:1.15rem;color:var(--muted)}
+.card li+li{margin-top:8px}
+.hero-image .shot{aspect-ratio:auto;min-height:180px;display:flex;align-items:center;justify-content:center}
+.hero-image .shot img{position:static;width:auto;height:auto;max-width:100%;max-height:min(520px,65vh);object-fit:contain}
+.hero-image figcaption{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.zoom-link{font-size:.88rem}
+.media-caption{margin-top:12px}
+.tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tool{text-align:center;display:flex;align-items:center;flex-direction:column;gap:8px}
+.tool .tool-media{width:72px;height:64px;display:grid;place-items:center}
+.tool img{max-width:100%;max-height:64px;object-fit:contain}
+.project-nav{align-items:stretch}
+.project-link{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);min-width:0;overflow-wrap:anywhere}
+.project-link:hover{border-color:var(--violet)}
+.project-link.current{border-color:var(--violet);background:#171c35}
+.project-link .media{aspect-ratio:16/10;border-radius:8px}
+.project-link strong{font-size:1rem}
+.project-link small{color:var(--muted);font-size:.8rem}
+.project-link .media img{padding:4px}
+.footer{width:min(100%,var(--max));padding-inline:clamp(16px,3vw,32px)}
+.footer a{display:block;width:fit-content;max-width:100%;margin:auto;border-radius:8px}
+.motion-control[data-paused=false]::before{background:var(--violet)}
+.image-dialog{color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;width:min(96vw,1280px);max-width:96vw;max-height:92dvh;overflow:auto;box-shadow:0 20px 70px #000a}
+.image-dialog::backdrop{background:#030712e8}
+.dialog-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.dialog-bar h2{font-size:clamp(1rem,2.5vw,1.4rem);min-width:0;overflow-wrap:anywhere}
+.dialog-bar .button{flex:none}
+.dialog-image{display:block;max-width:100%;width:auto;height:auto;max-height:70dvh;object-fit:contain;margin:0 auto;border-radius:8px}
+.dialog-actions{display:flex;justify-content:flex-end;margin-top:12px}
+.dialog-actions a{color:var(--violet);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+body:has(.image-dialog[open]){overflow:hidden}
+#viewerLoading{padding:12px;text-align:center}
+@media(max-width:980px){.header-inner{flex-wrap:wrap}
+.header-actions{flex:1 1 100%;justify-content:center;border-top:1px solid var(--line);padding-top:6px}
+:root{--nav-offset:160px}
+.hero{grid-template-columns:1fr}
+.hero-image{max-width:800px;width:100%;justify-self:center}
+.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.site-header{position:relative;top:auto;margin-top:10px}
+:root{--nav-offset:16px}
+.header-inner{gap:8px;padding:10px}
+.header-actions{justify-content:flex-start}
+.header-actions a{font-size:.88rem;padding:8px 6px;flex:1 1 auto}
+.header-actions #langToggle{flex:1 1 auto}
+.brand img{width:39px;height:39px}
+.hero{padding-top:30px;gap:22px}
+.hero-copy{padding:20px}
+.grid-3,.project-nav{grid-template-columns:1fr}
+.footer-logo{width:min(100%,340px)}}
+@media(max-width:520px){.actions{width:100%}
+.actions .button{flex:1 1 100%}
+.brand strong{font-size:.8rem}
+.grid-4,.fact-grid,.overview-facts{grid-template-columns:1fr}
+.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card,.fact{padding:16px}
+.image-dialog{padding:12px}
+.dialog-bar .button{padding:8px 10px}}
+@media(max-height:500px){.site-header{position:relative;top:auto}
+:root{--nav-offset:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
+*,*::before,*::after{transition:none!important;animation:none!important}}
+/* Game Programming case study — evidence and reusable project navigation. */
+.hero{grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:clamp(16px,2.4vw,28px)}
+.hero-copy .actions{gap:8px}
+.hero-copy .actions .button{padding-inline:12px}
+.hero-copy .tags{margin-top:12px}
+.hero-copy .motion-control{margin-top:6px}
+.hero-image figcaption{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.hero-image figcaption span{flex:1 1 190px}
+.hero-image figcaption .button{flex:none}
+.overview-compact{margin-top:24px;padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.overview-compact .overview-facts{margin-top:14px}
+.overview-compact .overview-fact{padding:14px;background:#0b1425}
+.overview-compact .eyebrow{margin-bottom:6px}
+.overview-compact h2{font-size:clamp(1.35rem,2.4vw,1.8rem)}
+.contribution-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.contribution{border-top:3px solid var(--violet)}
+.project-link-meta{display:grid;gap:4px;padding:3px 4px}
+.project-link.current .project-link-meta small{color:var(--violet)}
+@media(max-width:980px){.hero{grid-template-columns:1fr}
+.hero-image .shot img{max-height:min(520px,65vh)}}
+@media(max-width:760px){.section{margin-top:40px}
+.hero{padding-top:22px;gap:16px}
+.hero-copy{padding:18px}
+.hero-copy .lead{font-size:.96rem;margin-top:8px}
+.hero-image .shot img{max-height:min(440px,65vh)}
+.overview-compact{margin-top:18px}
+.project-nav{gap:10px}
+.project-link{display:grid;grid-template-columns:minmax(76px,112px) minmax(0,1fr);align-items:center;gap:12px}
+.project-link .media{aspect-ratio:4/3}
+.project-link .media img{padding:3px}}
+@media(max-width:520px){.hero-copy .actions{display:grid;grid-template-columns:1fr 1fr}
+.hero-copy .actions .button:first-child{grid-column:1/-1}
+.hero-copy .actions .button{padding:9px 8px;font-size:.88rem}
+.hero-copy .eyebrow{font-size:.75rem;margin-bottom:8px}
+.hero-copy .tags{gap:5px}
+.tag{font-size:.77rem;padding:3px 7px}
+.hero-image .shot img{max-height:360px}
+.contribution-grid{grid-template-columns:1fr}
+.fact-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:16px}
+.fact{padding:10px 7px}
+.fact strong{font-size:clamp(.85rem,3.8vw,1.15rem)}
+.fact span{font-size:.76rem;margin-top:5px}
+.overview-compact{padding:15px}
+.hero-image figcaption .button{flex:1 1 100%}}
+/* Project facts and tools. */
+.fact strong{overflow-wrap:normal}
+.fact:last-child strong{font-size:clamp(1rem,2vw,1.35rem)}
+@media(max-width:520px){.fact:last-child strong{font-size:.84rem;overflow-wrap:anywhere}
+.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Compact case-study layout. */
+.hero-copy{padding:clamp(16px,2.4vw,26px)}
+.hero-copy .lead{margin-top:8px}
+.hero-copy .actions{margin-top:12px}
+.hero-copy .tags{margin-top:10px}
+.hero-image .shot{min-height:120px}
+.hero-image figcaption{padding-top:8px}
+.info-compact .grid{gap:10px}
+.info-compact .card{padding:14px}
+.overview-compact .overview-facts{gap:10px}
+.overview-compact .overview-fact{padding:12px}
+.contribution{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:start;gap:12px}
+.contribution>span{margin:0}
+.step-copy{min-width:0}
+.step-copy h3{margin:0 0 6px}
+.step-copy p{font-size:.94rem}
+.gameplay-compact{padding:clamp(16px,2.5vw,24px)}
+.gameplay-compact .tags{gap:6px;margin-top:10px}
+@media(max-width:760px){.hero{padding-top:18px;gap:12px}
+.hero-copy{padding:16px}
+.section{margin-top:32px}
+.section-heading{margin-bottom:14px}
+.section>.grid,.section>.overview-facts{margin-top:12px}
+.eyebrow{margin-bottom:8px}
+.card{padding:14px}
+.info-compact .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.overview-compact{margin-top:18px}
+.overview-compact .overview-facts{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}
+.step-copy h3{font-size:1.03rem;margin-bottom:4px}
+.step-copy p{font-size:.88rem}
+.contribution-grid{gap:10px}
+.contribution{padding:12px}
+.gameplay-compact{padding:14px}
+.tool .tool-media{width:56px;height:48px}
+.tool img{max-height:48px}
+.tool{padding:10px;font-size:.84rem}
+.tools-grid{gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.footer{margin-top:32px}}
+@media(max-width:520px){.hero-copy .actions .button{min-height:44px}
+.hero-copy .eyebrow{font-size:.71rem}
+.hero-copy .motion-control{font-size:.79rem;margin-top:2px}
+.hero-copy .tags{margin-top:8px}
+.hero-image{padding:8px}
+.info-compact .card,.overview-compact .overview-fact{padding:10px}
+.overview-fact strong{font-size:.86rem}
+.overview-fact span{font-size:.84rem;margin-top:4px}
+.tool strong{overflow-wrap:anywhere}
+.tool .tool-media{width:44px;height:40px}
+.tool img{max-height:40px}
+.hero-image figcaption{font-size:.8rem}}
+/* OSS — production, build and on-demand presentation. */
+.play-panel{padding:clamp(16px,3vw,26px);border-left:3px solid var(--violet);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;align-items:center}
+.play-panel .eyebrow,.play-panel h2,.play-panel p{grid-column:1;margin:0}
+.play-panel a{grid-column:2;grid-row:1/4}
+.timeline-grid{list-style:none;padding:0;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.timeline-card{position:relative;display:grid;grid-template-columns:1fr;gap:10px;padding:16px}
+.timeline-card:not(:last-child)::after{content:"→";position:absolute;right:-16px;top:50%;color:var(--violet);font-weight:750}
+.discipline{color:var(--violet);font-size:.76rem!important;font-weight:750;margin-bottom:6px}
+.production-map{margin-top:16px;padding:16px;background:#0b1425}
+.production-map>p{margin-top:8px;font-size:.88rem}
+.production-lanes{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px;gap:10px}
+.production-lanes .card,.delivery-node{padding:14px}
+.production-lanes strong,.delivery-node strong{color:var(--violet)}
+.merge-arrow{text-align:center;color:var(--violet);font-size:1.5rem}
+.delivery-node{text-align:center;border-color:var(--violet);max-width:560px;margin-inline:auto}
+.pdf-actions{margin-top:16px}
+.pdf-shell{margin-top:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#080e1c}
+.pdf-shell iframe{display:block;width:100%;height:clamp(360px,70vh,780px);border:0}
+.hero-copy .tag{max-width:100%;overflow-wrap:anywhere}
+.fact strong{overflow-wrap:anywhere}
+.fact:last-child strong{font-size:clamp(1.2rem,2.4vw,1.8rem)}
+.project-link.current{cursor:default}
+.panel.play-panel{overflow:visible}
+@media(max-width:980px){.timeline-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.timeline-card:not(:last-child)::after{display:none}}
+@media(max-width:760px){.timeline-grid{grid-template-columns:1fr;gap:12px}
+.timeline-card{grid-template-columns:34px minmax(0,1fr);padding:12px}
+.timeline-card:not(:last-child)::after{display:block;content:"↓";right:auto;left:50%;top:auto;bottom:-16px}
+.play-panel{grid-template-columns:1fr}
+.play-panel a{grid-column:1;grid-row:auto;justify-self:start;margin-top:8px}
+.production-map{padding:12px}
+.production-lanes .card,.delivery-node{padding:10px}
+.pdf-shell iframe{height:clamp(300px,60vh,600px)}}
+@media(max-width:520px){.fact:last-child strong{font-size:clamp(.85rem,3.8vw,1.15rem)}
+.play-panel a{width:100%}
+.production-lanes{grid-template-columns:1fr}
+.pdf-actions .button{width:100%}
+.hero-copy .actions .button{min-width:0}}
+/* V3: responsive composition, narrative and production evidence. */
+.hero{align-items:stretch;gap:clamp(16px,2.4vw,28px);padding-top:clamp(24px,4vw,44px)}
+.hero-copy{justify-content:center}.hero-copy .lead{max-width:49ch}.hero-copy .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:8px}.hero-copy .actions .button:first-child{grid-column:1/-1}.hero-copy .actions .button{min-width:0;padding:10px 12px}.hero-image{align-self:stretch}.hero-image .shot{flex:1;min-height:120px}.hero-image .shot img{max-height:min(480px,65vh)}
+.concept-card{margin-top:14px;padding:16px;border:1px solid var(--line);border-left:3px solid var(--violet);border-radius:10px;background:#0b1425}.concept-card h3{margin-bottom:6px;color:var(--violet)}.overview-compact>.muted{margin-top:12px}.overview-compact .overview-facts{margin-top:12px}
+.play-panel{grid-template-columns:minmax(0,1fr) minmax(180px,auto);gap:8px 18px}.play-actions{grid-column:2;grid-row:1/4;display:grid;gap:10px;justify-items:stretch;align-self:center}.platforms{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.play-panel .play-actions a{grid-column:auto;grid-row:auto;margin:0;width:100%}.platforms .tag{font-weight:650}
+.timeline-grid{align-items:stretch;gap:18px}.timeline-card{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:34px 1fr;align-content:start;align-items:start;gap:12px;padding:16px}.timeline-card .step-copy{align-self:start}.timeline-card .step-copy h3{margin:0 0 6px}.timeline-card .timeline-number{margin:0}.timeline-card:not(:last-child)::after{top:29px;transform:translateY(-50%);line-height:1}.timeline-card .step-copy p{font-size:.94rem}
+.role-card{padding:18px;align-content:start}.role-card .discipline{font-size:.76rem!important;line-height:1.35;letter-spacing:.025em}.role-card .step-copy h3{margin-bottom:6px}
+.production-lanes{align-items:stretch;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.lane-card{border-top:2px solid var(--violet)}.lane-card strong{display:block;margin-bottom:5px}.merge-arrow{display:flex;align-items:center;justify-content:center;height:44px}.merge-arrow svg{width:100%;max-width:300px;height:44px}.delivery-node{max-width:560px;background:#211e39}.delivery-node strong{color:var(--text)}
+.pdf-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pdf-actions .button{min-width:0}.pdf-shell iframe{height:clamp(360px,70vh,780px)}#pdfStatus{min-height:1.5em;margin-top:12px}.pdf-shell{overflow:hidden}.pdf-shell iframe:focus-visible{outline-offset:-4px}
+@media(max-width:980px){.hero-image{align-self:center}.hero-image .shot{flex:none}.timeline-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.timeline-card{grid-template-columns:34px minmax(0,1fr);grid-template-rows:auto;gap:12px}.timeline-card:not(:last-child)::after{display:none}}
+@media(max-width:760px){.hero{padding-top:16px;gap:12px}.hero-copy{padding:16px}.hero-image .shot img{max-height:min(400px,60vh)}.section{margin-top:30px}.concept-card{padding:10px;margin-top:8px}.overview-compact>.muted{margin-top:8px}.play-panel{grid-template-columns:1fr;padding:14px}.play-actions{grid-column:1;grid-row:auto;gap:8px;margin-top:6px}.platforms{justify-content:flex-start}.timeline-grid{grid-template-columns:1fr;gap:12px}.timeline-card{grid-template-columns:34px minmax(0,1fr);padding:10px 12px;gap:10px}.timeline-card .step-copy h3{margin-bottom:4px}.timeline-card .step-copy p{font-size:.88rem}.timeline-card:not(:last-child)::after{display:block;top:auto;bottom:-13px;left:50%;right:auto;transform:translateX(-50%)}.role-card{padding:12px}.production-map{padding:12px}.production-lanes{gap:8px}.production-lanes .card,.delivery-node{padding:10px}.production-lanes p{font-size:.88rem}.pdf-shell iframe{height:clamp(300px,60vh,600px)}.pdf-actions{margin-top:12px}}
+@media(max-width:520px){.hero h1{font-size:clamp(1.9rem,8vw,2.25rem)}.hero-copy .actions .button{padding:9px 8px;font-size:.88rem}.hero-image .shot img{max-height:340px}.hero-copy .tags{margin-top:7px}.pdf-actions{grid-template-columns:1fr}.pdf-actions .button{width:100%}.production-lanes{grid-template-columns:repeat(2,minmax(0,1fr))}.lane-card strong{overflow-wrap:anywhere}}
+</style></head>
 <body data-project="oss-mask-protocol">
-  <a class="skip-link" href="#mainContent" data-i18n="skip_link">Skip to content</a>
-  <canvas id="projectCanvas" aria-hidden="true"></canvas>
-
-  <div class="wrap">
-    <header class="site-header">
-      <a class="brand" href="../../index.html">
-        <span class="logo">SCB</span>
-        <span>
-          <strong>Santiago Cardozo Botero</strong>
-          <small data-i18n="role_label">Programmer & Producer</small>
-        </span>
-      </a>
-
-      <nav class="nav-actions" aria-label="Project navigation">
-        <a class="btn" href="../../index.html" data-i18n="back_link">← Back</a>
-        <a class="btn" href="#play" data-i18n="play_link">Play</a>
-        <a class="btn" href="#presentation" data-i18n="presentation_link">Presentation</a>
-        <button class="btn btn-primary" id="langToggle" type="button">Español</button>
-      </nav>
-    </header>
-
-    <main id="mainContent">
-      <section class="hero panel">
-        <div>
-          <span class="eyebrow" data-i18n="hero_badge">Unity Game Jam Project</span>
-          <h1>OSS MASK <span>PROTOCOL</span></h1>
-          <p class="subtitle" data-i18n="subtitle"></p>
-
-          <div class="actions">
-            <a class="btn btn-primary" href="#play" data-i18n="hero_cta_play">Play on itch.io</a>
-            <a class="btn" href="#role" data-i18n="hero_cta_role">See My Role</a>
-          </div>
-        </div>
-
-        <div class="stats">
-          <article class="card"><strong>48h</strong><span data-i18n="hero_stat1_p"></span></article>
-          <article class="card"><strong>8</strong><span data-i18n="hero_stat2_p"></span></article>
-          <article class="card"><strong>Unity</strong><span data-i18n="hero_stat3_p"></span></article>
-        </div>
-      </section>
-
-      <section class="panel project-info" id="project-info">
-        <span class="kicker" data-i18n="info_kicker"></span>
-        <h2 data-i18n="info_h2"></h2>
-
-        <div class="grid grid-4">
-          <article class="card overview-fact">
-            <strong data-i18n="info1_h"></strong>
-            <span data-i18n="info1_p"></span>
-          </article>
-          <article class="card overview-fact">
-            <strong data-i18n="info2_h"></strong>
-            <span data-i18n="info2_p"></span>
-          </article>
-          <article class="card overview-fact">
-            <strong data-i18n="info3_h"></strong>
-            <span data-i18n="info3_p"></span>
-          </article>
-          <article class="card overview-fact">
-            <strong data-i18n="info4_h"></strong>
-            <span data-i18n="info4_p"></span>
-          </article>
-        </div>
-      </section>
-
-      <section class="carousel" data-carousel aria-label="Other portfolio projects">
-        <button
-          class="carousel-card side"
-          type="button"
-          data-url="https://scardozoprogramming.github.io/Videogames/BooImInsideYourWall/BooImInsideYourWall.html"
-          aria-label="Open previous project">
-          <img src="../BooImInsideYourWall/Poster_Boo.png" alt="Preview of previous project">
-        </button>
-
-        <article class="carousel-card active" aria-label="Current project: OSS Mask Protocol">
-          <img src="Ilustración_OSS MASK PROTOCOL.png" alt="OSS Mask Protocol project cover">
-        </article>
-
-        <button
-          class="carousel-card side"
-          type="button"
-          data-url="https://scardozoprogramming.github.io/Videogames/Lobstar/lobstar.html"
-          aria-label="Open next project">
-          <img src="../Lobstar/lobstar-poster.PNG" alt="Preview of next project">
-        </button>
-      </section>
-
-      <section class="panel" id="play">
-        <span class="kicker" data-i18n="play_kicker"></span>
-        <h2 data-i18n="play_h2"></h2>
-        <div class="play-button-wrap">
-          <a
-            class="btn btn-primary play-button"
-            href="https://scardozogamer.itch.io/oss-mask-protocol"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-i18n="play_button">
-            Play on itch.io
-          </a>
-        </div>
-      </section>
-
-      <section class="panel" id="overview">
-        <h2 data-i18n="overview_h2"></h2>
-        <p class="muted" data-i18n="overview_p"></p>
-
-        <div class="overview-facts">
-          <article class="card overview-fact">
-            <strong data-i18n="overview_fact1_h"></strong>
-            <span data-i18n="overview_fact1_p"></span>
-          </article>
-          <article class="card overview-fact">
-            <strong data-i18n="overview_fact2_h"></strong>
-            <span data-i18n="overview_fact2_p"></span>
-          </article>
-        </div>
-      </section>
-
-      <section class="panel" id="timeline">
-        <span class="kicker" data-i18n="timeline_kicker"></span>
-        <h2 data-i18n="timeline_h2"></h2>
-        <p class="muted" data-i18n="timeline_p"></p>
-
-        <div class="grid grid-4">
-          <article class="card contribution">
-            <span>01</span>
-            <h3 data-i18n="timeline1_h"></h3>
-            <p class="muted" data-i18n="timeline1_p"></p>
-          </article>
-          <article class="card contribution">
-            <span>02</span>
-            <h3 data-i18n="timeline2_h"></h3>
-            <p class="muted" data-i18n="timeline2_p"></p>
-          </article>
-          <article class="card contribution">
-            <span>03</span>
-            <h3 data-i18n="timeline3_h"></h3>
-            <p class="muted" data-i18n="timeline3_p"></p>
-          </article>
-          <article class="card contribution">
-            <span>04</span>
-            <h3 data-i18n="timeline4_h"></h3>
-            <p class="muted" data-i18n="timeline4_p"></p>
-          </article>
-        </div>
-      </section>
-
-      <section class="panel" id="role">
-        <span class="kicker" data-i18n="role_kicker"></span>
-        <h2 data-i18n="role_h2"></h2>
-        <p class="muted" data-i18n="role_p"></p>
-
-        <div class="grid grid-4">
-          <article class="card contribution">
-            <span>01</span>
-            <h3 data-i18n="contribution1_h"></h3>
-            <p class="muted" data-i18n="contribution1_p"></p>
-          </article>
-          <article class="card contribution">
-            <span>02</span>
-            <h3 data-i18n="contribution2_h"></h3>
-            <p class="muted" data-i18n="contribution2_p"></p>
-          </article>
-          <article class="card contribution">
-            <span>03</span>
-            <h3 data-i18n="contribution3_h"></h3>
-            <p class="muted" data-i18n="contribution3_p"></p>
-          </article>
-          <article class="card contribution">
-            <span>04</span>
-            <h3 data-i18n="contribution4_h"></h3>
-            <p class="muted" data-i18n="contribution4_p"></p>
-          </article>
-        </div>
-      </section>
-
-      <section class="panel" id="technical">
-        <span class="kicker" data-i18n="technical_kicker"></span>
-        <h2 data-i18n="technical_h2"></h2>
-
-        <div class="grid grid-3">
-          <article class="card">
-            <h3 data-i18n="tech_programming_h2"></h3>
-            <ul>
-              <li data-i18n="tech_programming_li1"></li>
-              <li data-i18n="tech_programming_li2"></li>
-              <li data-i18n="tech_programming_li3"></li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3 data-i18n="tech_production_h2"></h3>
-            <ul>
-              <li data-i18n="tech_production_li1"></li>
-              <li data-i18n="tech_production_li2"></li>
-              <li data-i18n="tech_production_li3"></li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3 data-i18n="tech_delivery_h2"></h3>
-            <ul>
-              <li data-i18n="tech_delivery_li1"></li>
-              <li data-i18n="tech_delivery_li2"></li>
-              <li data-i18n="tech_delivery_li3"></li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <section class="panel" id="gameplay">
-        <h2 data-i18n="gameplay_h2"></h2>
-        <p class="muted" data-i18n="gameplay_p"></p>
-
-        <div class="tags">
-          <span class="tag" data-i18n="tag1"></span>
-          <span class="tag" data-i18n="tag2"></span>
-          <span class="tag" data-i18n="tag3"></span>
-          <span class="tag" data-i18n="tag4"></span>
-          <span class="tag" data-i18n="tag5"></span>
-          <span class="tag" data-i18n="tag6"></span>
-        </div>
-      </section>
-
-      <section class="panel" id="presentation">
-        <h2 data-i18n="presentation_h2"></h2>
-        <p class="muted" data-i18n="presentation_p"></p>
-        <a class="btn btn-primary" href="OSS MASK PROTOCOL.pdf" target="_blank" rel="noopener noreferrer" data-i18n="pdf_link">View Full PDF</a>
-        <iframe src="OSS MASK PROTOCOL.pdf" title="OSS Mask Protocol presentation"></iframe>
-        <p class="muted media-caption" data-i18n="presentation_caption"></p>
-      </section>
-
-      <section class="panel" id="tools">
-        <h2 data-i18n="tools_h2"></h2>
-
-        <div class="grid tools-grid">
-          <article class="card tool"><img src="../Lobstar/Unity Logo.png" alt="Unity"><strong>Unity</strong></article>
-          <article class="card tool"><img src="../Lobstar/Visual Studio Logo.png" alt="Visual Studio"><strong>Visual Studio</strong></article>
-          <article class="card tool"><img src="../Lobstar/GitHub Logo.png" alt="GitHub"><strong>GitHub</strong></article>
-          <article class="card tool"><img src="../Lobstar/Git LFS Logo.png" alt="Git LFS"><strong>Git LFS</strong></article>
-          <article class="card tool"><img src="../Lobstar/Canva Logo.png" alt="Canva"><strong>Canva</strong></article>
-          <article class="card tool"><img src="../BooImInsideYourWall/Blender Logo.png" alt="Blender"><strong>Blender</strong></article>
-        </div>
-      </section>
-    </main>
-
-    <footer>© <span id="year"></span> Santiago Cardozo Botero</footer>
-  </div>
-
-  <script src="../shared/project-data.js"></script>
-  <script src="../shared/i18n.js"></script>
-  <script src="../shared/carousel.js"></script>
-  <script src="../shared/project.js"></script>
-</body>
+<a class="skip" data-i18n="skip_link" href="#mainContent">Skip to content</a>
+<canvas aria-hidden="true" id="binaryCanvas"></canvas>
+<header class="site-header"><div class="container header-inner"><a aria-label="SCARDOZO PROGRAMMING — back to projects" class="brand" data-i18n-aria="brand_aria" href="../../index.html#projects"><img alt="" height="56" src="../../Picture/SCARDOZO_avatar_con_detalles_transparente.png" width="56"/><span><strong>SCARDOZO PROGRAMMING</strong><small>Santiago Cardozo Botero</small></span></a><nav aria-label="Project navigation" class="header-actions" data-i18n-aria="nav_aria"><a class="button ghost" data-i18n="back_link" href="../../index.html#projects">Back to projects</a><a data-i18n="play_link" href="#play">Game</a><a data-i18n="nav_timeline" href="#timeline">48h timeline</a><a data-i18n="nav_role" href="#role">Contribution</a><a data-i18n="nav_technical" href="#technical">Technical</a><a data-i18n="presentation_link" href="#presentation">Presentation</a><button aria-label="Cambiar idioma a español" class="button" hidden="" id="langToggle" lang="es" type="button">Español</button></nav></div></header>
+<main class="container" id="mainContent" tabindex="-1"><section aria-labelledby="page-title" class="hero">
+<div class="panel hero-copy">
+<span class="eyebrow" data-i18n="hero_badge">GAME PROGRAMMING · UNITY GAME JAM</span>
+<h1 id="page-title">OSS Mask Protocol</h1>
+<p class="hero-subtitle" data-i18n="subtitle">Programmer &amp; Producer</p><p class="lead" data-i18n="hero_lead">I combined player input, interaction logic and NPC support with team coordination and delivery.</p>
+<div class="actions">
+<a class="button primary" data-i18n="hero_cta_play" href="#play">Game downloads</a>
+<a class="button ghost" data-i18n="hero_cta_role" href="#role">My contribution</a>
+<a class="button ghost" data-i18n="hero_cta_presentation" href="#presentation">Project PDF</a></div>
+<div class="tags"><span class="tag" data-i18n="role_label">Programmer &amp; Producer</span><span class="tag">Unity</span><span class="tag" data-i18n="hero_tag">Gameplay · Production</span></div><button class="motion-control" data-paused="false" hidden="" id="motionToggle" type="button"><span data-i18n="motionLabel">Pause background animation</span></button></div>
+<figure class="panel hero-image"><div class="media shot"><img alt="OSS Mask Protocol project cover" data-i18n-alt="hero_alt" decoding="async" fetchpriority="high" src="Ilustración_OSS MASK PROTOCOL.png"/></div><figcaption><span data-i18n="hero_caption">Original project artwork.</span><a aria-label="Enlarge poster: OSS Mask Protocol" class="button ghost zoom-link" data-i18n="zoom" data-i18n-aria="zoom_aria" href="Ilustración_OSS MASK PROTOCOL.png" id="zoomCover">Enlarge poster</a></figcaption></figure></section><div aria-label="Project facts" class="fact-grid" role="group">
+<article class="fact"><strong>48h</strong><span data-i18n="hero_stat1_p">Game jam duration</span></article>
+<article class="fact"><strong>8</strong><span data-i18n="hero_stat2_p">Team members</span></article>
+<article class="fact"><strong>Unity</strong><span data-i18n="hero_stat3_p">Game engine</span></article>
+</div><section aria-labelledby="project-info-title" class="section info-compact" id="project-info" tabindex="-1">
+<p class="eyebrow" data-i18n="info_kicker">01 / PROJECT INFO</p><h2 data-i18n="info_h2" id="project-info-title">Project at a glance</h2>
+<div class="grid grid-4">
+<article class="card overview-fact">
+<strong data-i18n="info1_h">Role</strong>
+<span data-i18n="info1_p">Programmer &amp; Producer</span>
+</article>
+<article class="card overview-fact">
+<strong data-i18n="info2_h">Focus</strong>
+<span data-i18n="info2_p">Rapid prototyping and delivery</span>
+</article>
+<article class="card overview-fact">
+<strong data-i18n="info3_h">Evidence</strong>
+<span data-i18n="info3_p">itch.io release, PDF and timeline</span>
+</article>
+<article class="card overview-fact">
+<strong data-i18n="info4_h">Production</strong>
+<span data-i18n="info4_p">Programming and team coordination</span>
+</article>
+</div>
+</section><section aria-labelledby="overview-title" class="section overview-compact" id="overview" tabindex="-1">
+<p class="eyebrow" data-i18n="section_overview">PROJECT OVERVIEW</p><h2 data-i18n="overview_h2" id="overview-title">Project overview</h2><div class="concept-card"><h3 data-i18n="concept_title">Eon and the masks</h3><p class="muted" data-i18n="game_context">Eon explores a post-apocalyptic world of robots, using animal-inspired masks with distinct powers to overcome obstacles and restore the Mother Gem’s energy.</p></div>
+<p class="muted" data-i18n="overview_p">Eight specialists developed this Unity prototype within a 48-hour game jam, balancing gameplay development and production coordination.</p>
+<div class="overview-facts">
+<article class="card overview-fact">
+<strong data-i18n="overview_fact1_h">48 hours</strong>
+<span data-i18n="overview_fact1_p">Development window</span>
+</article>
+<article class="card overview-fact">
+<strong data-i18n="overview_fact2_h">Game jam</strong>
+<span data-i18n="overview_fact2_p">Production format</span>
+</article>
+</div>
+</section><section aria-labelledby="play-title" class="section panel play-panel" id="play" tabindex="-1">
+<p class="eyebrow" data-i18n="play_kicker">02 / PLAYABLE BUILD</p><h2 data-i18n="play_h2" id="play-title">Get OSS Mask Protocol</h2>
+<p data-i18n="play_note">Downloadable release listed on itch.io. The game is not embedded in this portfolio.</p><div class="play-actions"><div aria-label="Listed platforms" class="platforms" data-i18n-aria="platforms_label" role="group"><span class="tag">Windows</span><span class="tag">macOS</span></div><a class="button primary" data-i18n="play_button" href="https://scardozogamer.itch.io/oss-mask-protocol" rel="noopener noreferrer" target="_blank">Open itch.io ↗</a></div></section><section aria-labelledby="timeline-title" class="section" id="timeline" tabindex="-1">
+<p class="eyebrow" data-i18n="timeline_kicker">03 / PRODUCTION</p><h2 data-i18n="timeline_h2" id="timeline-title">48-hour timeline</h2>
+<p class="muted" data-i18n="timeline_p">From concept to the submitted build.</p>
+<ol class="grid timeline-grid" role="list">
+<li class="card contribution timeline-card">
+<span aria-hidden="true" class="timeline-number">01</span>
+<div class="step-copy"><h3 data-i18n="timeline1_h">Concept</h3><p class="muted" data-i18n="timeline1_p">Agree on theme, playable idea and minimum scope.</p></div></li>
+<li class="card contribution timeline-card">
+<span aria-hidden="true" class="timeline-number">02</span>
+<div class="step-copy"><h3 data-i18n="timeline2_h">Prototype</h3><p class="muted" data-i18n="timeline2_p">Build input, interactions and basic NPC support.</p></div></li>
+<li class="card contribution timeline-card">
+<span aria-hidden="true" class="timeline-number">03</span>
+<div class="step-copy"><h3 data-i18n="timeline3_h">Integration</h3><p class="muted" data-i18n="timeline3_p">Coordinate art, music, modeling and animation toward the build.</p></div></li>
+<li class="card contribution timeline-card">
+<span aria-hidden="true" class="timeline-number">04</span>
+<div class="step-copy"><h3 data-i18n="timeline4_h">Delivery</h3><p class="muted" data-i18n="timeline4_p">Prepare presentation materials, build and submission.</p></div></li>
+</ol>
+<p class="note" data-i18n="timeline_note">The four stages describe the production process; no individual phase durations are documented here.</p></section><section aria-labelledby="role-title" class="section" id="role" tabindex="-1">
+<p class="eyebrow" data-i18n="role_kicker">04 / MY CONTRIBUTION</p><h2 data-i18n="role_h2" id="role-title">My role in the project</h2>
+<p class="muted" data-i18n="role_p">I combined development coordination with player input, interactions, NPC support, priorities and delivery.</p>
+<div class="grid contribution-grid">
+<article class="card contribution role-card">
+<span aria-hidden="true">01</span>
+<div class="step-copy"><p class="discipline" data-i18n="discipline_programming">Programming</p><h3 data-i18n="contribution1_h">Player input</h3><p class="muted" data-i18n="contribution1_p">Connected Unity Input System to core interactions.</p></div></article>
+<article class="card contribution role-card">
+<span aria-hidden="true">02</span>
+<div class="step-copy"><p class="discipline" data-i18n="discipline_programming">Programming</p><h3 data-i18n="contribution2_h">Interaction logic</h3><p class="muted" data-i18n="contribution2_p">Implemented player interactions and integrated gameplay features under jam constraints.</p></div></article>
+<article class="card contribution role-card">
+<span aria-hidden="true">03</span>
+<div class="step-copy"><p class="discipline" data-i18n="discipline_production">Production</p><h3 data-i18n="contribution3_h">Production</h3><p class="muted" data-i18n="contribution3_p">Coordinated art, music, modeling and animation during the jam.</p></div></article>
+<article class="card contribution role-card">
+<span aria-hidden="true">04</span>
+<div class="step-copy"><p class="discipline" data-i18n="discipline_production">Production</p><h3 data-i18n="contribution4_h">Final delivery</h3><p class="muted" data-i18n="contribution4_p">Prioritized tasks, produced presentation materials and prepared the final build.</p></div></article>
+</div>
+</section><section aria-labelledby="technical-title" class="section" id="technical" tabindex="-1">
+<p class="eyebrow" data-i18n="technical_kicker">05 / TECHNICAL DETAILS</p><h2 data-i18n="technical_h2" id="technical-title">Technical implementation</h2>
+<div class="grid grid-3">
+<article class="card">
+<h3 data-i18n="tech_programming_h2">Programming</h3>
+<ul>
+<li data-i18n="tech_programming_li1">Unity Input System for player control.</li>
+<li data-i18n="tech_programming_li2">Core interaction logic.</li>
+<li data-i18n="tech_programming_li3">NPC support and gameplay integration.</li>
+</ul>
+</article>
+<article class="card">
+<h3 data-i18n="tech_production_h2">Production</h3>
+<ul>
+<li data-i18n="tech_production_li1">Task prioritization within 48 hours.</li>
+<li data-i18n="tech_production_li2">Art, music, modeling and animation coordination.</li>
+<li data-i18n="tech_production_li3">Scope control.</li>
+</ul>
+</article>
+<article class="card">
+<h3 data-i18n="tech_delivery_h2">Delivery</h3>
+<ul>
+<li data-i18n="tech_delivery_li1">Presentation and gameplay video production.</li>
+<li data-i18n="tech_delivery_li2">Build preparation for submission.</li>
+<li data-i18n="tech_delivery_li3">Team communication on blockers and milestones.</li>
+</ul>
+</article>
+</div>
+<section aria-labelledby="production-map-title" class="panel production-map"><h3 data-i18n="flow_title" id="production-map-title">Programming and production — conceptual view</h3><p data-i18n="flow_intro">Programming and production both contribute to delivery. Conceptual relationships, not the Unity architecture.</p><div class="grid production-lanes"><div class="card lane-card" data-lane="programming"><strong data-i18n="discipline_programming">Programming</strong><p data-i18n="flow_programming">Input, interactions and NPC support</p></div><div class="card lane-card" data-lane="production"><strong data-i18n="discipline_production">Production</strong><p data-i18n="flow_production">Priorities, coordination and scope</p></div></div><div aria-hidden="true" class="merge-arrow"><svg aria-hidden="true" fill="none" focusable="false" height="44" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 300 44" width="300"><path d="M75 2v12h150V2M150 14v26m-6-6 6 6 6-6"></path></svg></div><div class="card delivery-node"><strong data-i18n="flow_delivery">Presentation and final build</strong></div></section></section><section aria-labelledby="gameplay-title" class="section panel gameplay-compact" id="gameplay" tabindex="-1">
+<p class="eyebrow" data-i18n="gameplay_section">06 / GAMEPLAY &amp; JAM</p><h2 data-i18n="gameplay_h2" id="gameplay-title">Core gameplay &amp; jam focus</h2>
+<p class="muted" data-i18n="gameplay_p">The goal was a playable loop with understandable interactions, NPC behavior and presentation polish within 48 hours.</p>
+<div class="tags">
+<span class="tag" data-i18n="tag1">Rapid prototyping</span>
+<span class="tag" data-i18n="tag2">Player interaction</span>
+<span class="tag" data-i18n="tag3">NPC behavior</span>
+<span class="tag" data-i18n="tag4">Production coordination</span>
+<span class="tag" data-i18n="tag5">Game jam scope</span>
+<span class="tag" data-i18n="tag6">Unity workflow</span>
+</div>
+</section><section aria-labelledby="presentation-title" class="section" id="presentation" tabindex="-1">
+<p class="eyebrow" data-i18n="presentation_kicker">07 / PROJECT EVIDENCE</p><h2 data-i18n="presentation_h2" id="presentation-title">Project presentation</h2>
+<p class="muted" data-i18n="presentation_p">The original description lists narrative, UI, sketches and team breakdown.</p>
+<div class="actions pdf-actions"><a class="button primary" data-i18n="pdf_link" href="OSS MASK PROTOCOL.pdf" rel="noopener noreferrer" target="_blank">Open full PDF ↗</a><button aria-controls="pdfShell" aria-expanded="false" class="button ghost" data-i18n="pdf_preview" hidden="" id="pdfLoad" type="button">Load PDF preview</button><button aria-controls="pdfShell" aria-expanded="true" class="button ghost" data-i18n="pdf_close" hidden="" id="pdfClose" type="button">Close preview</button></div><p class="note" hidden="" id="pdfStatus" role="status">Preview loads only when requested.</p>
+<div class="pdf-shell" hidden="" id="pdfShell"><iframe hidden="" id="pdfFrame" src="about:blank" title="OSS Mask Protocol presentation PDF"></iframe></div>
+<p class="muted media-caption" data-i18n="presentation_caption">Original production document. Some browsers, especially on mobile, may not support embedded PDFs.</p>
+</section><section aria-labelledby="tools-title" class="section" id="tools" tabindex="-1">
+<p class="eyebrow" data-i18n="tools_section">08 / PRODUCTION TOOLS</p><h2 data-i18n="tools_h2" id="tools-title">Tools used</h2>
+<div class="grid tools-grid">
+<article class="card tool"><div class="tool-media"><img alt="" decoding="async" loading="lazy" src="../Lobstar/Unity Logo.png"/></div><strong>Unity</strong></article>
+<article class="card tool"><div class="tool-media"><img alt="" decoding="async" loading="lazy" src="../Lobstar/Visual Studio Logo.png"/></div><strong>Visual Studio</strong></article>
+<article class="card tool"><div class="tool-media"><img alt="" decoding="async" loading="lazy" src="../Lobstar/GitHub Logo.png"/></div><strong>GitHub</strong></article>
+<article class="card tool"><div class="tool-media"><img alt="" decoding="async" loading="lazy" src="../Lobstar/Git LFS Logo.png"/></div><strong>Git LFS</strong></article>
+<article class="card tool"><div class="tool-media"><img alt="" decoding="async" loading="lazy" src="../Lobstar/Canva Logo.png"/></div><strong>Canva</strong></article>
+<article class="card tool"><div class="tool-media"><img alt="" decoding="async" loading="lazy" src="../BooImInsideYourWall/Blender Logo.png"/></div><strong>Blender</strong></article>
+</div>
+</section><section aria-labelledby="related-title" class="section" id="related"><div class="section-heading"><p class="eyebrow" data-i18n="related_section">09 / MORE GAME PROJECTS</p><h2 data-i18n="related_title" id="related-title">Explore other game projects</h2><p data-i18n="related_intro">Continue exploring the game programming case studies.</p></div>
+<nav aria-labelledby="related-title" class="project-nav"><a aria-label="Previous project: BOO! I'm Inside Your Walls" class="project-link" data-i18n-aria="prev_aria" href="https://scardozoprogramming.github.io/Videogames/BooImInsideYourWall/BooImInsideYourWall.html"><div class="media"><img alt="" decoding="async" loading="lazy" src="../BooImInsideYourWall/Poster_Boo.png"/></div><div class="project-link-meta"><small data-i18n="previous">Previous project</small><strong>BOO! I'm Inside Your Walls</strong></div></a><article aria-current="page" aria-label="Current project: OSS Mask Protocol" class="project-link current" data-i18n-aria="current_aria"><div class="media"><img alt="" decoding="async" loading="lazy" src="Ilustración_OSS MASK PROTOCOL.png"/></div><div class="project-link-meta"><small data-i18n="current">Current project</small><strong>OSS Mask Protocol</strong></div></article><a aria-label="Next project: LOBSTAR!" class="project-link" data-i18n-aria="next_aria" href="https://scardozoprogramming.github.io/Videogames/Lobstar/lobstar.html"><div class="media"><img alt="" decoding="async" loading="lazy" src="../Lobstar/lobstar-poster.PNG"/></div><div class="project-link-meta"><small data-i18n="next">Next project</small><strong>LOBSTAR!</strong></div></a></nav></section></main>
+<footer class="footer"><div class="container"><a aria-label="SCARDOZO PROGRAMMING — homepage" data-i18n-aria="footer_aria" href="../../index.html"><img alt="" class="footer-logo" decoding="async" height="418" loading="lazy" src="../../Picture/Isologo_scardozo_programming_transparente.png" width="1051"/><span class="footer-fallback" hidden="">SCARDOZO PROGRAMMING</span></a><p>© <span id="year">2026</span> Santiago Cardozo Botero · SCARDOZO PROGRAMMING</p></div></footer>
+<dialog aria-labelledby="dialogTitle" class="image-dialog" id="imageDialog"><div class="dialog-bar"><h2 data-i18n="zoom_title" id="dialogTitle">OSS Mask Protocol — original cover</h2><button autofocus="" class="button" data-i18n="close" id="closeDialog" type="button">Close</button></div><img alt="OSS Mask Protocol project cover" class="dialog-image" data-i18n-alt="hero_alt" decoding="async" hidden="" id="dialogImage"/><p data-i18n="image_loading" hidden="" id="viewerLoading" role="status">Loading poster…</p><p data-i18n="image_missing" hidden="" id="dialogError" role="status">Image unavailable.</p><div class="dialog-actions"><a data-i18n="open_original" href="Ilustración_OSS MASK PROTOCOL.png" rel="noopener noreferrer" target="_blank">Open original poster ↗</a></div></dialog><script src="../shared/project-data.js"></script><script>(()=>{'use strict';
+const fallback={
+  "en": {
+    "back_link": "Back to projects",
+    "brand_aria": "SCARDOZO PROGRAMMING — back to projects",
+    "close": "Close",
+    "current": "Current project",
+    "current_aria": "Current project: OSS Mask Protocol",
+    "footer_aria": "SCARDOZO PROGRAMMING — homepage",
+    "hero_cta_role": "My contribution",
+    "hero_stat1_p": "Game jam duration",
+    "hero_stat2_p": "Team members",
+    "hero_stat3_p": "Game engine",
+    "image_loading": "Loading poster…",
+    "image_missing": "Image unavailable.",
+    "info1_h": "Role",
+    "info1_p": "Programmer & Producer",
+    "info2_h": "Focus",
+    "info3_h": "Evidence",
+    "info_h2": "Project at a glance",
+    "info_kicker": "01 / PROJECT INFO",
+    "motionLabel": "Pause background animation",
+    "motionResume": "Resume background animation",
+    "nav_aria": "Project navigation",
+    "nav_role": "Contribution",
+    "nav_technical": "Technical",
+    "next": "Next project",
+    "next_aria": "Next project: LOBSTAR!",
+    "open_original": "Open original poster ↗",
+    "prev_aria": "Previous project: BOO! I'm Inside Your Walls",
+    "previous": "Previous project",
+    "related_intro": "Continue exploring the game programming case studies.",
+    "related_section": "09 / MORE GAME PROJECTS",
+    "related_title": "Explore other game projects",
+    "role_h2": "My role in the project",
+    "role_kicker": "04 / MY CONTRIBUTION",
+    "role_label": "Programmer & Producer",
+    "section_overview": "PROJECT OVERVIEW",
+    "skip_link": "Skip to content",
+    "technical_h2": "Technical implementation",
+    "technical_kicker": "05 / TECHNICAL DETAILS",
+    "tools_h2": "Tools used",
+    "tools_section": "08 / PRODUCTION TOOLS",
+    "zoom": "Enlarge poster",
+    "zoom_aria": "Enlarge poster: OSS Mask Protocol",
+    "zoom_title": "OSS Mask Protocol — original cover",
+    "title": "OSS Mask Protocol — Game Programming | SCARDOZO PROGRAMMING",
+    "meta_description": "48-hour Unity game jam: programming, production coordination and final delivery.",
+    "hero_badge": "GAME PROGRAMMING · UNITY GAME JAM",
+    "subtitle": "Programmer & Producer",
+    "hero_lead": "I combined player input, interaction logic and NPC support with team coordination and delivery.",
+    "hero_alt": "OSS Mask Protocol project cover",
+    "hero_caption": "Original project artwork.",
+    "info2_p": "Rapid prototyping and delivery",
+    "info3_p": "itch.io release, PDF and timeline",
+    "overview_h2": "Project overview",
+    "overview_p": "Eight specialists developed this Unity prototype within a 48-hour game jam, balancing gameplay development and production coordination.",
+    "overview_fact1_h": "48 hours",
+    "overview_fact1_p": "Development window",
+    "overview_fact2_h": "Game jam",
+    "overview_fact2_p": "Production format",
+    "role_p": "I combined development coordination with player input, interactions, NPC support, priorities and delivery.",
+    "contribution1_h": "Player input",
+    "contribution1_p": "Connected Unity Input System to core interactions.",
+    "contribution2_h": "Interaction logic",
+    "contribution2_p": "Implemented player interactions and integrated gameplay features under jam constraints.",
+    "contribution3_h": "Production",
+    "contribution3_p": "Coordinated art, music, modeling and animation during the jam.",
+    "contribution4_h": "Final delivery",
+    "contribution4_p": "Prioritized tasks, produced presentation materials and prepared the final build.",
+    "gameplay_h2": "Core gameplay & jam focus",
+    "gameplay_p": "The goal was a playable loop with understandable interactions, NPC behavior and presentation polish within 48 hours.",
+    "tag1": "Rapid prototyping",
+    "tag2": "Player interaction",
+    "tag3": "NPC behavior",
+    "tag4": "Production coordination",
+    "tag5": "Game jam scope",
+    "tag6": "Unity workflow",
+    "gameplay_section": "06 / GAMEPLAY & JAM",
+    "play_h2": "Get OSS Mask Protocol",
+    "flow_title": "Programming and production — conceptual view",
+    "flow_intro": "Programming and production both contribute to delivery. Conceptual relationships, not the Unity architecture.",
+    "discipline_programming": "Programming",
+    "hero_cta_play": "Game downloads",
+    "hero_cta_presentation": "Project PDF",
+    "info4_h": "Production",
+    "info4_p": "Programming and team coordination",
+    "game_context": "Eon explores a post-apocalyptic world of robots, using animal-inspired masks with distinct powers to overcome obstacles and restore the Mother Gem’s energy.",
+    "play_kicker": "02 / PLAYABLE BUILD",
+    "play_button": "Open itch.io ↗",
+    "play_note": "Downloadable release listed on itch.io. The game is not embedded in this portfolio.",
+    "play_link": "Game",
+    "presentation_link": "Presentation",
+    "nav_timeline": "48h timeline",
+    "timeline_kicker": "03 / PRODUCTION",
+    "timeline_h2": "48-hour timeline",
+    "timeline_p": "From concept to the submitted build.",
+    "timeline_note": "The four stages describe the production process; no individual phase durations are documented here.",
+    "timeline1_h": "Concept",
+    "timeline1_p": "Agree on theme, playable idea and minimum scope.",
+    "timeline2_h": "Prototype",
+    "timeline2_p": "Build input, interactions and basic NPC support.",
+    "timeline3_h": "Integration",
+    "timeline3_p": "Coordinate art, music, modeling and animation toward the build.",
+    "timeline4_h": "Delivery",
+    "timeline4_p": "Prepare presentation materials, build and submission.",
+    "discipline_production": "Production",
+    "tech_programming_h2": "Programming",
+    "tech_programming_li1": "Unity Input System for player control.",
+    "tech_programming_li2": "Core interaction logic.",
+    "tech_programming_li3": "NPC support and gameplay integration.",
+    "tech_production_h2": "Production",
+    "tech_production_li1": "Task prioritization within 48 hours.",
+    "tech_production_li2": "Art, music, modeling and animation coordination.",
+    "tech_production_li3": "Scope control.",
+    "tech_delivery_h2": "Delivery",
+    "tech_delivery_li1": "Presentation and gameplay video production.",
+    "tech_delivery_li2": "Build preparation for submission.",
+    "tech_delivery_li3": "Team communication on blockers and milestones.",
+    "presentation_kicker": "07 / PROJECT EVIDENCE",
+    "presentation_h2": "Project presentation",
+    "presentation_p": "The original description lists narrative, UI, sketches and team breakdown.",
+    "presentation_caption": "Original production document. Some browsers, especially on mobile, may not support embedded PDFs.",
+    "pdf_link": "Open full PDF ↗",
+    "pdf_preview": "Load PDF preview",
+    "pdf_close": "Close preview",
+    "pdf_idle": "Preview loads only when requested.",
+    "pdf_loaded": "Preview requested. If the PDF is not visible, open the original file.",
+    "pdf_loading": "Requesting preview… You can open the original PDF at any time.",
+    "pdf_frame": "OSS Mask Protocol presentation PDF",
+    "flow_programming": "Input, interactions and NPC support",
+    "flow_production": "Priorities, coordination and scope",
+    "flow_delivery": "Presentation and final build",
+    "concept_title": "Eon and the masks",
+    "platforms_label": "Listed platforms",
+    "pdf_wait": "The preview is taking longer than expected. Open the full PDF if it does not appear.",
+    "hero_tag": "Gameplay · Production"
+  },
+  "es": {
+    "back_link": "Volver a proyectos",
+    "brand_aria": "SCARDOZO PROGRAMMING — volver a proyectos",
+    "close": "Cerrar",
+    "current": "Proyecto actual",
+    "current_aria": "Proyecto actual: OSS Mask Protocol",
+    "footer_aria": "SCARDOZO PROGRAMMING — inicio",
+    "hero_cta_role": "Mi aportación",
+    "hero_stat1_p": "Duración de la jam",
+    "hero_stat2_p": "Integrantes del equipo",
+    "hero_stat3_p": "Motor del juego",
+    "image_loading": "Cargando póster…",
+    "image_missing": "Imagen no disponible.",
+    "info1_h": "Rol",
+    "info1_p": "Programador y productor",
+    "info2_h": "Enfoque",
+    "info3_h": "Evidencia",
+    "info_h2": "El proyecto de un vistazo",
+    "info_kicker": "01 / FICHA DEL PROYECTO",
+    "motionLabel": "Pausar animación del fondo",
+    "motionResume": "Reanudar animación del fondo",
+    "nav_aria": "Navegación del proyecto",
+    "nav_role": "Aportación",
+    "nav_technical": "Desarrollo",
+    "next": "Proyecto siguiente",
+    "next_aria": "Proyecto siguiente: LOBSTAR!",
+    "open_original": "Abrir póster original ↗",
+    "prev_aria": "Proyecto anterior: BOO! I'm Inside Your Walls",
+    "previous": "Proyecto anterior",
+    "related_intro": "Continúa explorando los casos de estudio de programación de videojuegos.",
+    "related_section": "09 / MÁS VIDEOJUEGOS",
+    "related_title": "Explora otros videojuegos",
+    "role_h2": "Mi rol en el proyecto",
+    "role_kicker": "04 / MI APORTACIÓN",
+    "role_label": "Programador y productor",
+    "section_overview": "RESUMEN DEL PROYECTO",
+    "skip_link": "Saltar al contenido",
+    "technical_h2": "Implementación técnica",
+    "technical_kicker": "05 / DETALLES TÉCNICOS",
+    "tools_h2": "Herramientas utilizadas",
+    "tools_section": "08 / HERRAMIENTAS DE PRODUCCIÓN",
+    "zoom": "Ampliar póster",
+    "zoom_aria": "Ampliar póster: OSS Mask Protocol",
+    "zoom_title": "OSS Mask Protocol — portada original",
+    "title": "OSS Mask Protocol — Programación de videojuegos | SCARDOZO PROGRAMMING",
+    "meta_description": "Game jam de 48 horas en Unity: programación, coordinación y entrega final.",
+    "hero_badge": "PROGRAMACIÓN DE VIDEOJUEGOS · GAME JAM EN UNITY",
+    "subtitle": "Programador y productor",
+    "hero_lead": "Combiné el control del jugador, las interacciones y el apoyo a NPCs con la coordinación y la entrega del equipo.",
+    "hero_alt": "Portada de OSS Mask Protocol",
+    "hero_caption": "Material gráfico original del proyecto.",
+    "info2_p": "Prototipado rápido y entrega",
+    "info3_p": "Versión en itch.io, PDF y cronología",
+    "overview_h2": "Resumen del proyecto",
+    "overview_p": "Ocho integrantes de distintas disciplinas desarrollaron este prototipo en Unity durante una jam de 48 horas, combinando gameplay y coordinación de producción.",
+    "overview_fact1_h": "48 horas",
+    "overview_fact1_p": "Ventana de desarrollo",
+    "overview_fact2_h": "Game jam",
+    "overview_fact2_p": "Formato de producción",
+    "role_p": "Combiné la coordinación del desarrollo con entradas, interacciones, apoyo a NPCs, prioridades y entrega.",
+    "contribution1_h": "Entrada del jugador",
+    "contribution1_p": "Conecté Unity Input System con las interacciones principales.",
+    "contribution2_h": "Lógica de interacción",
+    "contribution2_p": "Implementé interacciones del jugador e integré funciones bajo las limitaciones de la jam.",
+    "contribution3_h": "Producción",
+    "contribution3_p": "Coordiné arte, música, modelado y animación durante la jam.",
+    "contribution4_h": "Entrega final",
+    "contribution4_p": "Prioricé tareas, produje materiales de presentación y preparé la versión final.",
+    "gameplay_h2": "Gameplay principal y enfoque de jam",
+    "gameplay_p": "El objetivo fue un ciclo jugable con interacciones claras, comportamiento de NPCs y pulido para la presentación en 48 horas.",
+    "tag1": "Prototipado rápido",
+    "tag2": "Interacción del jugador",
+    "tag3": "Comportamiento de NPCs",
+    "tag4": "Coordinación de producción",
+    "tag5": "Alcance de game jam",
+    "tag6": "Flujo en Unity",
+    "gameplay_section": "06 / GAMEPLAY Y JAM",
+    "play_h2": "Descarga OSS Mask Protocol",
+    "flow_title": "Programación y producción — vista conceptual",
+    "flow_intro": "Programación y producción contribuyen a la entrega. Relaciones conceptuales, no la arquitectura de Unity.",
+    "discipline_programming": "Programación",
+    "hero_cta_play": "Descargas del juego",
+    "hero_cta_presentation": "PDF del proyecto",
+    "info4_h": "Producción",
+    "info4_p": "Programación y coordinación de equipo",
+    "game_context": "Eon explora un mundo posapocalíptico de robots y utiliza máscaras inspiradas en animales, con poderes distintos, para superar obstáculos y restaurar la energía de la Gema Madre.",
+    "play_kicker": "02 / VERSIÓN JUGABLE",
+    "play_button": "Abrir itch.io ↗",
+    "play_note": "Versión descargable anunciada en itch.io. El juego no está incrustado en este portafolio.",
+    "play_link": "Juego",
+    "presentation_link": "Presentación",
+    "nav_timeline": "Cronología 48 h",
+    "timeline_kicker": "03 / PRODUCCIÓN",
+    "timeline_h2": "Cronología de 48 horas",
+    "timeline_p": "Del concepto a la entrega.",
+    "timeline_note": "Las cuatro etapas describen la producción; no se especifica la duración de cada fase.",
+    "timeline1_h": "Concepto",
+    "timeline1_p": "Acordar temática, idea jugable y alcance mínimo.",
+    "timeline2_h": "Prototipo",
+    "timeline2_p": "Desarrollar entradas, interacciones y apoyo básico a NPCs.",
+    "timeline3_h": "Integración",
+    "timeline3_p": "Coordinar arte, música, modelado y animación para la versión.",
+    "timeline4_h": "Entrega",
+    "timeline4_p": "Preparar presentación, versión final y entrega.",
+    "discipline_production": "Producción",
+    "tech_programming_h2": "Programación",
+    "tech_programming_li1": "Unity Input System para el control del jugador.",
+    "tech_programming_li2": "Lógica de interacción principal.",
+    "tech_programming_li3": "Apoyo a NPCs e integración de gameplay.",
+    "tech_production_h2": "Producción",
+    "tech_production_li1": "Priorización de tareas en 48 horas.",
+    "tech_production_li2": "Coordinación de arte, música, modelado y animación.",
+    "tech_production_li3": "Control del alcance.",
+    "tech_delivery_h2": "Entrega",
+    "tech_delivery_li1": "Producción de presentación y vídeo de gameplay.",
+    "tech_delivery_li2": "Preparación de la versión para entrega.",
+    "tech_delivery_li3": "Comunicación del equipo sobre bloqueos e hitos.",
+    "presentation_kicker": "07 / EVIDENCIA DEL PROYECTO",
+    "presentation_h2": "Presentación del proyecto",
+    "presentation_p": "La descripción original indica narrativa, interfaz, bocetos y desglose del equipo.",
+    "presentation_caption": "Documento original de producción. Algunos navegadores, especialmente en móvil, pueden no admitir PDF incrustados.",
+    "pdf_link": "Abrir PDF completo ↗",
+    "pdf_preview": "Cargar vista previa del PDF",
+    "pdf_close": "Cerrar vista previa",
+    "pdf_idle": "La vista previa se carga solo al solicitarla.",
+    "pdf_loaded": "Vista previa solicitada. Si el PDF no es visible, abre el archivo original.",
+    "pdf_loading": "Solicitando vista previa… Puedes abrir el PDF original en cualquier momento.",
+    "pdf_frame": "Presentación PDF de OSS Mask Protocol",
+    "flow_programming": "Entradas, interacciones y apoyo a NPCs",
+    "flow_production": "Prioridades, coordinación y alcance",
+    "flow_delivery": "Presentación y versión final",
+    "concept_title": "Eon y las máscaras",
+    "platforms_label": "Plataformas indicadas",
+    "pdf_wait": "La vista previa tarda más de lo esperado. Abre el PDF completo si no aparece.",
+    "hero_tag": "Gameplay · Producción"
+  }
+};
+const preserved=["contribution1_h", "contribution1_p", "contribution2_h", "contribution2_p", "contribution3_h", "contribution3_p", "contribution4_h", "contribution4_p", "gameplay_h2", "gameplay_p", "hero_stat1_p", "hero_stat2_p", "hero_stat3_p", "info1_h", "info1_p", "info2_h", "info2_p", "info3_h", "info3_p", "info4_h", "info4_p", "info_h2", "overview_fact1_h", "overview_fact1_p", "overview_fact2_h", "overview_fact2_p", "overview_h2", "overview_p", "presentation_h2", "presentation_p", "role_h2", "role_label", "role_p", "tag1", "tag2", "tag3", "tag4", "tag5", "tag6", "tech_delivery_h2", "tech_delivery_li1", "tech_delivery_li2", "tech_delivery_li3", "tech_production_h2", "tech_production_li1", "tech_production_li2", "tech_production_li3", "tech_programming_h2", "tech_programming_li1", "tech_programming_li2", "tech_programming_li3", "technical_h2", "timeline1_h", "timeline1_p", "timeline2_h", "timeline2_p", "timeline3_h", "timeline3_p", "timeline4_h", "timeline4_p", "timeline_h2", "timeline_p", "tools_h2"];
+const texts={};
+for(const lang of ['en','es']){
+ const local=window.portfolioProjectData?.["oss-mask-protocol"]?.translations?.[lang];
+ texts[lang]={...fallback[lang]};
+ for(const k of preserved){const value=local?.[k];if(typeof value==='string'&&value.trim())texts[lang][k]=value;}
+}
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const langKeys=['language','scardozo_case_lang'];let lang='en';
+try{lang=langKeys.map(k=>localStorage.getItem(k)).find(v=>v==='en'||v==='es')||'en';}catch{}
+const langBtn=$('#langToggle'),motionBtn=$('#motionToggle');
+const translationTargets=[['data-i18n',null],['data-i18n-content','content'],['data-i18n-aria','aria-label'],['data-i18n-alt','alt'],['data-i18n-title','title']].flatMap(([attr,target])=>$$(`[${attr}]`).map(el=>({el,key:el.getAttribute(attr),target})));
+function translate(){const t=texts[lang];document.documentElement.lang=lang;
+ for(const {el,key,target} of translationTargets){const v=t[key];if(v===undefined)continue;if(target)el.setAttribute(target,v);else el.textContent=v;}
+ document.title=t.title;langBtn.textContent=lang==='en'?'Español':'English';langBtn.lang=lang==='en'?'es':'en';langBtn.setAttribute('aria-label',lang==='en'?'Cambiar idioma a español':'Change language to English');
+ $('meta[property="og:locale"]').content=lang==='en'?'en_US':'es_ES';$('meta[property="og:locale:alternate"]').content=lang==='en'?'es_ES':'en_US';
+ motionBtn.querySelector('span').textContent=motionBtn.dataset.paused==='true'?t.motionResume:t.motionLabel;
+ $$('.media-fallback').forEach(el=>el.textContent=t.image_missing);
+ $('.fact-grid').setAttribute('aria-label',lang==='en'?'Project facts':'Datos del proyecto');
+}
+langBtn.addEventListener('click',()=>{lang=lang==='en'?'es':'en';try{langKeys.forEach(k=>localStorage.setItem(k,lang));}catch{}translate();pdfFrame.title=texts[lang].pdf_frame;setPdfStatus(pdfState);});
+for(const img of $$('img[src]')){const media=img.closest('.media'),toolMedia=img.closest('.tool-media'),footerFallback=img.closest('a')?.querySelector('.footer-fallback');
+ function fail(){img.hidden=true;if(toolMedia)toolMedia.hidden=true;if(media){let f=media.querySelector('.media-fallback');if(!f){f=document.createElement('span');f.className='media-fallback';media.append(f);}f.textContent=texts[lang].image_missing;f.hidden=false;}if(footerFallback)footerFallback.hidden=false;}
+ img.addEventListener('error',fail);img.addEventListener('load',()=>{img.hidden=false;if(toolMedia)toolMedia.hidden=false;if(media){const f=media.querySelector('.media-fallback');if(f)f.hidden=true;}if(footerFallback)footerFallback.hidden=true;});if(img.complete&&!img.naturalWidth)fail();}
+const dialog=$('#imageDialog'),cover=$('#zoomCover'),image=$('#dialogImage'),loading=$('#viewerLoading'),error=$('#dialogError');
+function finish(ok){loading.hidden=true;image.hidden=!ok;error.hidden=ok;}
+if(typeof dialog.showModal==='function'){cover.setAttribute('aria-haspopup','dialog');cover.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();image.hidden=true;error.hidden=true;loading.hidden=false;dialog.showModal();image.src=cover.href;if(image.complete)finish(!!image.naturalWidth);$('#closeDialog').focus();});image.addEventListener('load',()=>{if(dialog.open)finish(true);});image.addEventListener('error',()=>{if(dialog.open)finish(false);});$('#closeDialog').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{if(dialog.open)return;image.removeAttribute('src');image.hidden=true;loading.hidden=true;error.hidden=true;cover.focus({preventScroll:true});});dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});}
+const pdfLoad=$('#pdfLoad'),pdfClose=$('#pdfClose'),pdfShell=$('#pdfShell'),pdfStatus=$('#pdfStatus');
+let pdfFrame=$('#pdfFrame'),pdfState='pdf_idle',pdfTimer=null;
+function setPdfStatus(key){pdfState=key;pdfStatus.textContent=texts[lang][key];}
+function changePdf(open){
+ if(pdfTimer!==null){clearTimeout(pdfTimer);pdfTimer=null;}
+ const fresh=pdfFrame.cloneNode(false);
+ fresh.src=open?$('#presentation a[data-i18n="pdf_link"]').href:'about:blank';
+ fresh.hidden=!open;fresh.title=texts[lang].pdf_frame;
+ if(open)fresh.addEventListener('load',()=>{
+  if(pdfFrame!==fresh||pdfShell.hidden)return;
+  if(pdfTimer!==null){clearTimeout(pdfTimer);pdfTimer=null;}
+  setPdfStatus('pdf_loaded');
+ },{once:true});
+ pdfFrame.replaceWith(fresh);pdfFrame=fresh;
+ pdfShell.hidden=!open;pdfLoad.hidden=open;pdfLoad.setAttribute('aria-expanded',String(open));pdfClose.hidden=!open;
+ setPdfStatus(open?'pdf_loading':'pdf_idle');
+ if(open)pdfTimer=setTimeout(()=>{if(pdfFrame===fresh&&!pdfShell.hidden&&pdfState==='pdf_loading')setPdfStatus('pdf_wait');pdfTimer=null;},8000);
+ (open?pdfClose:pdfLoad).focus({preventScroll:true});
+}
+pdfLoad.addEventListener('click',()=>changePdf(true));pdfClose.addEventListener('click',()=>changePdf(false));pdfLoad.hidden=false;pdfStatus.hidden=false;
+const header=$('.site-header'),links=$$('.header-actions a[href^="#"]'),sections=links.map(a=>$(a.getAttribute('href')));let pending=false;
+function updateNav(){pending=false;const threshold=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)+12;let active=-1;sections.forEach((s,i)=>{if(s.getBoundingClientRect().top<=threshold)active=i;});if(scrollY>0&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)active=sections.length-1;links.forEach((a,i)=>{if(i===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
+function scheduleNav(){if(!pending){pending=true;requestAnimationFrame(updateNav);}}
+function updateOffset(){const s=getComputedStyle(header),offset=s.position==='sticky'?Math.ceil(header.getBoundingClientRect().height+(parseFloat(s.top)||0)+18):16;document.documentElement.style.setProperty('--nav-offset',`${offset}px`);scheduleNav();}
+window.addEventListener('scroll',scheduleNav,{passive:true});window.addEventListener('resize',updateOffset,{passive:true});window.addEventListener('hashchange',scheduleNav);if('ResizeObserver'in window){new ResizeObserver(updateOffset).observe(header);new ResizeObserver(scheduleNav).observe($('main'));}
+$('#year').textContent=String(new Date().getFullYear());translate();pdfFrame.title=texts[lang].pdf_frame;setPdfStatus(pdfState);langBtn.hidden=false;updateOffset();
+    function initBackground() {
+      const canvas = document.getElementById('binaryCanvas');
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      const motionToggle = document.getElementById('motionToggle');
+      const motionKey = 'scardozo_background_paused';
+      let manuallyPaused = false;
+      try { manuallyPaused = localStorage.getItem(motionKey) === 'true'; } catch {}
+      let particles = [], frame = null, lastFrame = 0;
+      const isPaused = () => manuallyPaused || motion.matches;
+      function draw(delta = 0) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.font = '15px monospace';
+        for (const particle of particles) {
+          if (delta) {
+            particle.y += particle.speed * delta;
+            if (particle.y > canvas.height + 15) particle.y = -15;
+          }
+          ctx.globalAlpha = particle.opacity;
+          ctx.fillStyle = particle.color;
+          ctx.fillText(particle.bit, particle.x, particle.y);
+        }
+        ctx.globalAlpha = 1;
+      }
+      function stop() {
+        if (frame !== null) clearTimeout(frame);
+        frame = null;
+        lastFrame = 0;
+      }
+      function tick() {
+        const now = performance.now();
+        if (isPaused()) { syncMotion(); return; }
+        if (document.hidden) { stop(); return; }
+        if (!lastFrame) lastFrame = now;
+        const elapsed = now - lastFrame;
+        draw(Math.min(elapsed, 100) / 50); lastFrame = now;
+        frame = setTimeout(tick, 50);
+      }
+      function syncMotion() {
+        stop();
+        motionToggle.hidden = motion.matches;
+        motionToggle.dataset.paused = String(isPaused());
+        motionToggle.querySelector('span').textContent = isPaused() ? texts[lang].motionResume : texts[lang].motionLabel;
+        if (document.hidden) return;
+        draw();
+        if (!isPaused()) frame = setTimeout(tick, 50);
+      }
+      motionToggle.addEventListener('click', () => {
+        manuallyPaused = !manuallyPaused;
+        try { localStorage.setItem(motionKey, String(manuallyPaused)); } catch {}
+        syncMotion();
+      });
+      function resizeCanvas() {
+        const width = Math.max(1, innerWidth), height = Math.max(1, innerHeight);
+        if (canvas.width === width && canvas.height === height && particles.length) return;
+        canvas.width = width;
+        canvas.height = height;
+        const count = Math.min(100, Math.max(28, Math.round(width * height / 16000)));
+        particles = Array.from({length:count}, (_, i) => ({
+          x:Math.random() * width, y:Math.random() * height,
+          bit:i % 2 ? '1' : '0', opacity:.25 + Math.random() * .5,
+          color:i % 3 === 0 ? '#ba9aff' : '#38ddf8', speed:.2 + Math.random() * .5
+        }));
+        syncMotion();
+      }
+      window.addEventListener('resize', resizeCanvas, {passive:true});
+      document.addEventListener('visibilitychange', syncMotion);
+      if (motion.addEventListener) motion.addEventListener('change', syncMotion);
+      else if (motion.addListener) motion.addListener(syncMotion);
+      resizeCanvas();
+    }
+    initBackground();
+})();</script></body>
 </html>

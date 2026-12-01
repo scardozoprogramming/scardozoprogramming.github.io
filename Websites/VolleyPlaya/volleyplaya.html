@@ -1,919 +1,752 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Volley Beach Santi | Web Development Portfolio Project</title>
-  <meta
-    name="description"
-    data-i18n-content="metaDescription"
-    content="Web development portfolio project for Volley Beach Santi, a responsive beach volleyball training app with animated systems, tournament tools, and scoreboard logic.">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg: #04100d;
-      --panel: rgba(6, 20, 18, .88);
-      --card: rgba(255, 255, 255, .055);
-      --text: #eafff5;
-      --muted: #a6c7ba;
-      --accent: #00e676;
-      --accent-2: #32d8ff;
-      --accent-3: #ffcf4a;
-      --border: rgba(0, 230, 118, .22);
-      --shadow: 0 24px 70px rgba(0, 0, 0, .34);
-      --max: 1180px;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background:
-        linear-gradient(135deg, rgba(0, 230, 118, .16), transparent 34%),
-        linear-gradient(225deg, rgba(50, 216, 255, .13), transparent 38%),
-        linear-gradient(180deg, #071512 0%, #04100d 58%, #010504 100%);
-      color: var(--text);
-      font-family: Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-      line-height: 1.6;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background:
-        linear-gradient(rgba(255, 255, 255, .025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, .025) 1px, transparent 1px);
-      background-size: 42px 42px;
-      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, .72), transparent 86%);
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    .wrap {
-      position: relative;
-      z-index: 1;
-      width: min(100% - 32px, var(--max));
-      margin: 0 auto;
-      padding: 24px 0 42px;
-    }
-
-    .site-header,
-    .panel,
-    .metric,
-    .scope-list li,
-    .flow-list li,
-    .tech-card,
-    .browser-mock {
-      border: 1px solid var(--border);
-      background: var(--panel);
-      box-shadow: var(--shadow);
-    }
-
-    .site-header {
-      position: sticky;
-      top: 16px;
-      z-index: 20;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 14px;
-      border-radius: 18px;
-      backdrop-filter: blur(16px);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 900;
-    }
-
-    .brand-mark {
-      display: grid;
-      width: 46px;
-      height: 46px;
-      place-items: center;
-      border: 1px solid rgba(0, 230, 118, .48);
-      border-radius: 14px;
-      background: linear-gradient(135deg, rgba(0, 230, 118, .28), rgba(50, 216, 255, .14));
-      color: var(--accent);
-    }
-
-    .nav-actions,
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .btn {
-      display: inline-flex;
-      min-height: 42px;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid rgba(0, 230, 118, .34);
-      border-radius: 14px;
-      padding: 10px 14px;
-      background: rgba(255, 255, 255, .055);
-      color: var(--text);
-      font: inherit;
-      font-weight: 900;
-      cursor: pointer;
-      transition: .22s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      border-color: rgba(0, 230, 118, .68);
-      color: var(--accent);
-      box-shadow: 0 0 24px rgba(0, 230, 118, .18);
-    }
-
-    .btn-primary {
-      border-color: rgba(0, 230, 118, .70);
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #03120d;
-    }
-
-    .btn-primary:hover {
-      color: #03120d;
-      box-shadow: 0 16px 38px rgba(0, 230, 118, .28);
-    }
-
-    main {
-      padding-top: 28px;
-    }
-
-    section {
-      margin-top: 22px;
-      scroll-margin-top: 110px;
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(320px, 460px);
-      gap: 24px;
-      align-items: stretch;
-    }
-
-    .panel {
-      position: relative;
-      overflow: hidden;
-      border-radius: 24px;
-      padding: clamp(24px, 4vw, 42px);
-    }
-
-    .panel::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background:
-        linear-gradient(135deg, rgba(0, 230, 118, .10), transparent 45%),
-        linear-gradient(225deg, rgba(50, 216, 255, .10), transparent 46%);
-    }
-
-    .panel > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    .eyebrow {
-      margin: 0 0 12px;
-      color: var(--accent-2);
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-
-    h1,
-    h2,
-    h3,
-    p {
-      margin-top: 0;
-    }
-
-    h1 {
-      margin-bottom: 16px;
-      font-size: clamp(42px, 7vw, 78px);
-      line-height: .95;
-      letter-spacing: 0;
-      text-transform: uppercase;
-    }
-
-    h1 span,
-    .metric strong,
-    .flow-list strong,
-    .scope-list strong,
-    .tech-card strong {
-      color: var(--accent);
-    }
-
-    h2 {
-      font-size: clamp(24px, 3vw, 34px);
-      line-height: 1.1;
-    }
-
-    h2::after {
-      content: "";
-      display: block;
-      width: 56px;
-      height: 3px;
-      margin-top: 10px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-    }
-
-    .hero p,
-    .muted,
-    li,
-    figcaption {
-      color: var(--muted);
-    }
-
-    .hero-media {
-      display: grid;
-      gap: 12px;
-      padding: 14px;
-    }
-
-    .hero-media img {
-      width: 100%;
-      height: 100%;
-      min-height: 320px;
-      object-fit: cover;
-      border: 1px solid rgba(255, 255, 255, .08);
-      border-radius: 20px;
-      background: #03120d;
-    }
-
-    .stats,
-    .metrics,
-    .grid,
-    .showcase-grid {
-      display: grid;
-      gap: 14px;
-    }
-
-    .stats {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      margin-top: 24px;
-    }
-
-    .stat,
-    .metric {
-      border-radius: 16px;
-      padding: 16px;
-      background: rgba(255, 255, 255, .045);
-    }
-
-    .stat strong,
-    .metric strong {
-      display: block;
-      margin-bottom: 4px;
-      font-size: 18px;
-      font-weight: 900;
-    }
-
-    .metrics {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      margin-top: 22px;
-    }
-
-    .two-column {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-
-    .scope-list,
-    .flow-list {
-      display: grid;
-      gap: 12px;
-      padding: 0;
-      list-style: none;
-    }
-
-    .scope-list li,
-    .flow-list li {
-      border-radius: 16px;
-      padding: 15px;
-      background: rgba(255, 255, 255, .045);
-    }
-
-    .scope-list strong,
-    .flow-list strong {
-      display: block;
-      margin-bottom: 5px;
-    }
-
-    .grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .tech-card {
-      border-radius: 18px;
-      padding: 18px;
-      background: rgba(255, 255, 255, .045);
-    }
-
-    .showcase-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      margin-top: 18px;
-    }
-
-    .browser-mock {
-      overflow: hidden;
-      border-radius: 18px;
-      background: rgba(0, 0, 0, .28);
-    }
-
-    .browser-bar {
-      display: flex;
-      gap: 7px;
-      align-items: center;
-      border-bottom: 1px solid rgba(255, 255, 255, .08);
-      padding: 11px 13px;
-      background: rgba(0, 0, 0, .30);
-    }
-
-    .browser-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--accent);
-      opacity: .82;
-    }
-
-    .browser-title {
-      margin-left: 8px;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 900;
-      text-transform: uppercase;
-    }
-
-    .mock-body {
-      padding: 16px;
-    }
-
-    .mock-hero {
-      min-height: 210px;
-      display: grid;
-      align-content: end;
-      border-radius: 14px;
-      padding: 18px;
-      background:
-        linear-gradient(180deg, transparent, rgba(0, 0, 0, .72)),
-        url("site/assets/hero-beach-volley.png") center / cover;
-    }
-
-    .mock-hero strong,
-    .mock-card strong {
-      display: block;
-      margin-bottom: 8px;
-      color: var(--text);
-    }
-
-    .mock-card {
-      min-height: 210px;
-      border: 1px solid rgba(255, 255, 255, .08);
-      border-radius: 14px;
-      padding: 18px;
-      background: rgba(255, 255, 255, .045);
-    }
-
-    .mini-court {
-      position: relative;
-      height: 118px;
-      margin-top: 14px;
-      border: 2px solid rgba(255, 255, 255, .34);
-      background:
-        linear-gradient(90deg, transparent calc(50% - 1px), rgba(255,255,255,.55) calc(50% - 1px), rgba(255,255,255,.55) calc(50% + 1px), transparent calc(50% + 1px)),
-        rgba(0, 230, 118, .10);
-    }
-
-    .mini-court span {
-      position: absolute;
-      display: grid;
-      width: 28px;
-      height: 28px;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--accent-3);
-      color: #241500;
-      font-size: 12px;
-      font-weight: 900;
-    }
-
-    .mini-court span:nth-child(1) { left: 18%; top: 56%; }
-    .mini-court span:nth-child(2) { left: 37%; top: 28%; }
-    .mini-court span:nth-child(3) { right: 22%; top: 34%; background: var(--accent-2); color: #03120d; }
-
-    .status-panel {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    footer {
-      padding: 42px 0 14px;
-      color: var(--muted);
-      text-align: center;
-      font-size: 14px;
-    }
-
-    html {
-      color-scheme: dark;
-    }
-
-    h1,
-    h2,
-    h3,
-    .eyebrow,
-    .btn,
-    .browser-title {
-      letter-spacing: 0;
-    }
-
-    .btn:focus-visible,
-    .brand:focus-visible,
-    .browser-mock:focus-within {
-      outline: 3px solid var(--accent-2);
-      outline-offset: 4px;
-    }
-
-    .panel,
-    .stat,
-    .metric,
-    .tech-card,
-    .browser-mock,
-    .flow-list li,
-    .scope-list li {
-      transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease, background .24s ease;
-    }
-
-    .stat:hover,
-    .metric:hover,
-    .tech-card:hover,
-    .browser-mock:hover,
-    .flow-list li:hover,
-    .scope-list li:hover {
-      transform: translateY(-4px);
-      border-color: rgba(0, 230, 118, .52);
-      background: rgba(0, 230, 118, .075);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, .28), 0 0 24px rgba(0, 230, 118, .14);
-    }
-
-    .hero .panel {
-      border-color: rgba(0, 230, 118, .34);
-    }
-
-    .stats,
-    .metrics,
-    .grid,
-    .showcase-grid {
-      align-items: stretch;
-    }
-
-    .stat,
-    .metric,
-    .tech-card,
-    .browser-mock {
-      min-height: 100%;
-    }
-
-    footer {
-      border-top: 1px solid rgba(0, 230, 118, .18);
-      margin-top: 34px;
-    }
-
-    @media (max-width: 920px) {
-      .hero,
-      .two-column,
-      .grid,
-      .showcase-grid,
-      .metrics {
-        grid-template-columns: 1fr;
-      }
-
-      .site-header {
-        position: relative;
-        top: 0;
-      }
-    }
-
-    @media (max-width: 620px) {
-      .wrap {
-        width: min(100% - 20px, var(--max));
-      }
-
-      .nav-actions,
-      .btn-row,
-      .stats {
-        display: grid;
-        grid-template-columns: 1fr;
-        width: 100%;
-      }
-
-      .btn {
-        width: 100%;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050a1a">
+<title>Volley Beach Santi — Web Development Case Study | SCARDOZO PROGRAMMING</title>
+<meta name="description" data-i18n-content="metaDescription" content="Web development portfolio project for Volley Beach Santi, a responsive beach volleyball training app with animated systems, tournament tools, and scoreboard logic.">
+<link rel="icon" type="image/png" href="../../Picture/SCARDOZO_avatar_con_detalles_transparente.png">
+<link rel="canonical" href="https://scardozoprogramming.github.io/Websites/VolleyPlaya/volleyplaya.html">
+<meta property="og:type" content="article">
+<meta property="og:title" data-i18n-content="title" content="Volley Beach Santi — Web Development Case Study | SCARDOZO PROGRAMMING">
+<meta property="og:description" data-i18n-content="metaDescription" content="Web development portfolio project for Volley Beach Santi, a responsive beach volleyball training app with animated systems, tournament tools, and scoreboard logic.">
+<meta property="og:url" content="https://scardozoprogramming.github.io/Websites/VolleyPlaya/volleyplaya.html">
+<meta property="og:image" content="https://scardozoprogramming.github.io/Websites/VolleyPlaya/site/assets/hero-beach-volley.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" data-i18n-content="title" content="Volley Beach Santi — Web Development Case Study | SCARDOZO PROGRAMMING">
+<meta name="twitter:description" data-i18n-content="metaDescription" content="Web development portfolio project for Volley Beach Santi, a responsive beach volleyball training app with animated systems, tournament tools, and scoreboard logic.">
+<meta name="twitter:image" content="https://scardozoprogramming.github.io/Websites/VolleyPlaya/site/assets/hero-beach-volley.png">
+<style>
+:root { color-scheme: dark; --bg:#050a1a; --surface:#10192c; --text:#edf5ff;
+      --muted:#b7c8dc; --cyan:#38ddf8; --violet:#ba9aff; --ok:#52ed96;
+      --line:#30405c; --max:1180px; --radius:18px; --focus:#ffe09a; --nav-offset:110px; }
+*,*::before,*::after { box-sizing:border-box }
+html { scroll-behavior:smooth;scroll-padding-top:var(--nav-offset) }
+body { margin:0;min-width:0;color:var(--text);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 10% 0%,#102d44 0,transparent 38%),radial-gradient(ellipse at 95% 70%,#1f1639 0,transparent 44%),var(--bg) }
+a { color:inherit;text-decoration:none }
+button { font:inherit;color:inherit;cursor:pointer }
+img { display:block;max-width:100% }
+h1,h2,h3,p,figure { margin:0 }
+p { color:var(--muted);overflow-wrap:anywhere }
+h1,h2,h3 { line-height:1.2;text-wrap:balance;overflow-wrap:anywhere }
+h1 { font-size:clamp(2.1rem,4vw,3.3rem);letter-spacing:-.045em;text-wrap:wrap }
+h2 { font-size:clamp(1.65rem,3vw,2.4rem);letter-spacing:-.025em }
+h3 { font-size:1.18rem }
+:focus-visible { outline:3px solid var(--focus);outline-offset:4px }
+[hidden] { display:none!important }
+.skip { position:fixed;top:.5rem;left:.5rem;transform:translateY(-150%);z-index:100;padding:.8rem;background:var(--surface);border:2px solid var(--focus);border-radius:8px }
+.skip:focus { transform:none }
+.container { width:min(100%,var(--max));margin-inline:auto;padding-inline:clamp(16px,3vw,32px) }
+.site-header { position:sticky;top:10px;z-index:5;width:calc(min(100%,var(--max)) - 2 * clamp(16px,3vw,32px));margin:20px auto 0;border:1px solid var(--line);border-radius:var(--radius);background:rgba(8,15,32,.97);box-shadow:0 12px 32px #0005 }
+.header-inner { display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px }
+.brand { display:flex;align-items:center;gap:10px;min-width:0;border-radius:8px }
+.brand img { width:52px;height:52px;object-fit:contain;flex:none }
+.brand strong { display:block;font-size:.92rem;line-height:1.25;letter-spacing:.035em }
+.brand small { display:block;font-size:.78rem;color:var(--muted) }
+.brand:hover strong { color:var(--cyan) }
+.header-actions,.actions,.tags { display:flex;align-items:center;flex-wrap:wrap;gap:9px }
+.header-actions { gap:4px;justify-content:flex-end }
+.header-actions a { padding:8px 10px;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;color:var(--muted);font-size:.92rem;font-weight:650 }
+.header-actions a:hover,.header-actions a[aria-current="location"] { background:#1b2b44;color:var(--cyan) }
+.header-actions a[aria-current="location"] { box-shadow:inset 0 -2px 0 var(--cyan) }
+.button { display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:10px 16px;border:1px solid #536781;border-radius:10px;background:#172238;color:var(--text);font-size:.95rem;font-weight:650;line-height:1.4;transition:background .18s,border-color .18s }
+.button:hover { background:#223451;border-color:var(--cyan) }
+.button.primary { background:var(--cyan);border-color:var(--cyan);color:#061323 }
+.button.primary:hover { background:#94efff }
+.button.ghost { background:transparent }
+.button.ghost:hover { background:#223451 }
+.eyebrow { font-size:.82rem;font-weight:750;text-transform:uppercase;letter-spacing:.13em;color:var(--cyan);margin-bottom:12px }
+.hero { display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:center;padding-top:clamp(32px,5vw,56px) }
+.hero-copy { min-width:0;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start }
+.hero-copy .lead { font-size:1.04rem;max-width:59ch;margin-top:14px }
+.hero-copy .actions { margin-top:18px }
+.tags { margin-top:16px;gap:8px }
+.tag { border:1px solid var(--line);border-radius:6px;padding:4px 10px;color:var(--text);background:#111b30;font-size:.84rem }
+.panel { background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden }
+.hero-image { align-self:center;display:flex;flex-direction:column;justify-content:center;padding:12px;box-shadow:0 18px 50px #0006;min-width:0 }
+.hero-image .shot { border-radius:11px;aspect-ratio:16/10;width:100%;flex:none }
+.hero-image figcaption { padding:10px 4px 2px;font-size:.84rem;color:var(--muted) }
+.fact-grid { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px }
+.fact { padding:18px;border:1px solid var(--line);border-top:3px solid var(--cyan);border-radius:var(--radius);background:var(--surface);min-width:0 }
+.fact span { display:block;color:var(--muted);font-size:.95rem;overflow-wrap:anywhere }
+.section { margin-top:clamp(44px,6vw,72px) }
+.section-heading { margin-bottom:20px }
+.section-heading p:not(.eyebrow) { margin-top:12px;max-width:78ch }
+.two-up,.features,.steps,.visit-grid { display:grid;gap:16px }
+.content-card h3,.feature h3,.step h3 { margin:8px 0 10px }
+.micro { font-size:.8rem;font-weight:750;letter-spacing:.07em;color:var(--cyan);text-transform:uppercase }
+.media { position:relative;display:grid;place-items:center;aspect-ratio:16/9;min-width:0;background:radial-gradient(ellipse at center,#1b2840,#080e1c 78%);overflow:hidden }
+.media img { position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center }
+.media-fallback { padding:16px;text-align:center;color:var(--muted);font-size:.9rem }
+.note { margin-top:16px;padding-left:14px;border-left:3px solid var(--cyan);font-size:.88rem;color:var(--muted) }
+.visit-card { transition:background .18s,border-color .18s }
+.visit-card:hover,.visit-card:focus-visible { border-color:var(--cyan);background:#172238 }
+.footer { margin:clamp(44px,6vw,72px) auto 0;text-align:center }
+.footer .container { padding-block:32px 18px;border-top:1px solid var(--line);padding-inline:0 }
+.footer-logo { width:min(100%,510px);height:auto;max-height:220px;object-fit:contain;margin:0 auto 16px }
+.footer p { font-size:.87rem }
+.footer-fallback { font-weight:750;letter-spacing:.06em;margin-bottom:16px }
+#binaryCanvas { position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.36 }
+main.container,.footer { position:relative;z-index:1 }
+.motion-control { display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:12px;padding:5px 0;border:0;background:transparent;color:var(--muted);font-size:.84rem;text-align:left;text-decoration:underline;text-underline-offset:3px }
+.motion-control:hover { color:var(--cyan) }
+.motion-control::before { content:"";width:8px;height:8px;border-radius:50%;border:1px solid currentColor;flex:none }
+.header-actions a.button { border-color:transparent;background:transparent }
+.header-actions a.button:hover { background:#1b2b44 }
+.hero-subtitle { font-size:clamp(1.1rem,2.1vw,1.5rem);color:var(--cyan);font-weight:650;margin-top:8px;line-height:1.35 }
+.hero-copy .motion-control { align-self:flex-start }
+.functional-flow { margin-top:22px;padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface) }
+.functional-flow>p { margin-top:6px }
+.flow-grid li { position:relative;min-width:0;padding:14px;border:1px solid var(--line);border-radius:12px;background:#0b1425 }
+.flow-grid strong { display:block;overflow-wrap:anywhere }
+/* Volley Beach Santi V3 — source: volleyplaya(2).html (V2); portfolio V12 / Okiyama V4. */
+.fact strong { display:block;color:var(--cyan);font-size:1.55rem;line-height:1.25;margin-bottom:6px;overflow-wrap:anywhere }
+.two-up,.visit-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.features { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.steps,.case-grid { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.case-grid { display:grid;gap:16px }
+.content-card,.feature,.step,.visit-card { border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);min-width:0;padding:20px }
+.content-card,.feature,.step { overflow-wrap:anywhere }
+.case-grid .content-card:nth-child(2) { border-top:3px solid var(--cyan) }
+.visit-card { display:flex;flex-direction:column;border-top:3px solid var(--cyan);gap:8px }
+.visit-card p { flex:1 }
+.visit-card .open { color:var(--cyan);font-weight:750;display:flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px;margin-top:auto }
+.flow-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;padding:0;margin:12px 0 20px }
+.flow-grid:last-child { margin-bottom:0 }
+.flow-grid li { display:flex;align-items:center;justify-content:center;text-align:center;min-height:78px }
+.flow-grid li:not(:last-child)::after { content:"→";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--cyan);font-weight:750 }
+.flow-grid li strong { font-size:.92rem;margin:0 }
+.diagram-card { display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);min-width:0 }
+.diagram-card h3 { margin:0 }
+.diagram-card p { flex:1 }
+.diagram-visual { border:1px solid var(--line);border-radius:12px;background:#0b1425;padding:16px;min-height:160px;display:grid;place-items:center }
+.mini-court { position:relative;width:min(100%,320px);aspect-ratio:2/1;border:2px solid #91a5bd;background:linear-gradient(90deg,transparent calc(50% - 1px),#91a5bd calc(50% - 1px),#91a5bd calc(50% + 1px),transparent calc(50% + 1px)),#17304b;border-radius:4px }
+.mini-court span { position:absolute;display:grid;width:28px;height:28px;place-items:center;border-radius:50%;background:#ffe09a;color:#061323;font-size:12px;font-weight:750;transform:translate(-50%,-50%) }
+.mini-court span:nth-child(1) { left:18%;top:56% }
+.mini-court span:nth-child(2) { left:37%;top:28% }
+ .mini-court span:nth-child(3) { left:63%;top:28%;background:var(--cyan) }
+.mini-court span:nth-child(4) { left:82%;top:66%;background:var(--cyan) }
+.diagram-symbol { width:64px;height:64px;fill:none;stroke:var(--cyan);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round }
+.footer { width:min(100%,var(--max));padding-inline:clamp(16px,3vw,32px) }
+.footer a { display:block;width:fit-content;max-width:100%;margin:auto;border-radius:8px }
+@media(max-width:980px){.header-inner{flex-wrap:wrap}.header-actions{flex:1 1 100%;justify-content:center;border-top:1px solid var(--line);padding-top:6px}:root{--nav-offset:160px}.fact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.hero-image{max-width:760px;width:100%;justify-self:center}}
+@media(max-width:760px){.site-header{position:relative;top:auto;margin-top:10px}:root{--nav-offset:16px}.header-inner{gap:8px;padding:10px}.header-actions{justify-content:flex-start}.header-actions a{font-size:.88rem;padding:8px 6px;flex:1 1 auto}.header-actions #langToggle{flex:1 1 auto}.brand img{width:39px;height:39px}.hero{padding-top:30px;gap:22px}.hero-copy{padding:20px}.case-grid,.steps,.two-up,.visit-grid,.features{grid-template-columns:minmax(0,1fr)}.footer-logo{width:min(100%,340px)}}
+@media(max-width:520px){.fact-grid{gap:10px}.fact{padding:14px}.fact strong{font-size:1.3rem}.fact:last-child strong{font-size:clamp(.95rem,4vw,1.3rem)}.content-card,.feature,.step,.visit-card,.diagram-card,.functional-flow{padding:16px}.actions{width:100%}.actions .button{flex:1 1 100%}.flow-grid{grid-template-columns:1fr;gap:22px}.flow-grid li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-23px;transform:translateX(-50%)}.brand strong{font-size:.8rem}}
+@media(max-height:500px){.site-header{position:relative;top:auto}:root{--nav-offset:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+/* Shared case-study viewer and project-specific refinements. */
+.motion-control[data-paused="false"]::before {background:var(--cyan)}
+.hero-image figcaption {display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.zoom-link {font-size:.88rem;max-width:100%;overflow-wrap:anywhere}
+.court-legend {display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.88rem;color:var(--muted)}
+.court-legend span {display:flex;align-items:center;gap:8px}
+.court-legend span::before {content:"";width:11px;height:11px;border-radius:50%;background:#ffe09a}
+.court-legend .team-b::before {background:var(--cyan)}
+.visit-top {display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.visit-icon {display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:#0b1425;color:var(--cyan)}
+.visit-icon svg {width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.functional-flow h4 {margin:20px 0 0;font-size:1rem}
+.flow-note {font-size:.88rem;border-left:3px solid var(--cyan);padding-left:12px;margin-top:12px}
+.spaced-grid {margin-top:16px}.demo-actions {margin-top:20px}
+.image-dialog {color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;width:min(96vw,1280px);max-width:96vw;max-height:92dvh;overflow:auto;box-shadow:0 20px 70px #000a}
+.image-dialog::backdrop {background:#030712e8}
+.dialog-bar {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.dialog-bar h2 {font-size:clamp(1rem,2.5vw,1.4rem)}
+.dialog-bar .button {flex:none}
+.dialog-image {display:block;max-width:100%;width:auto;height:auto;max-height:70dvh;object-fit:contain;margin:0 auto;border-radius:8px}
+.dialog-actions {display:flex;justify-content:flex-end;margin-top:12px}
+.dialog-actions a {color:var(--cyan);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+body:has(.image-dialog[open]) {overflow:hidden}
+@media(max-width:520px){.image-dialog{padding:12px}.dialog-bar{gap:8px}.dialog-bar .button{padding:8px 10px}.mini-court span{width:24px;height:24px;font-size:10px}.hero-copy .motion-control{margin-top:8px}.hero-copy .lead{font-size:1rem}}
+</style>
 </head>
-
 <body>
-  <div class="wrap">
-    <header class="site-header">
-      <a class="brand" href="../../index.html">
-        <span class="brand-mark">VB</span>
-        <span>Volley Beach Santi</span>
-      </a>
-
-      <nav class="nav-actions" aria-label="Project navigation">
-        <a class="btn" href="../../index.html" data-i18n="backPortfolio">Back to portfolio</a>
-        <a class="btn" href="#case-study" data-i18n="readCaseStudy">Read case study</a>
-        <a class="btn" href="site/index.html" data-i18n="openPrototype">Open prototype</a>
-        <button class="btn btn-primary" id="langToggle" type="button">Español</button>
-      </nav>
-    </header>
-
-    <main>
-      <section class="hero">
-        <div class="panel">
-          <p class="eyebrow" data-i18n="heroEyebrow">Web Development Project</p>
-          <h1>Volley Beach <span>Santi</span></h1>
-          <p data-i18n="heroText">
-            A responsive beach volleyball training web app with animated 2v2 systems,
-            tactical calls, movement references, tournament generation, and scoreboard logic.
-          </p>
-          <div class="btn-row">
-            <a class="btn btn-primary" href="site/index.html" data-i18n="openTraining">Open training app</a>
-            <a class="btn" href="site/torneo.html" data-i18n="openTournament">Open tournament tools</a>
-          </div>
-          <div class="stats">
-            <div class="stat">
-              <strong data-i18n="statRoleTitle">Role</strong>
-              <span data-i18n="statRoleText">Web Developer</span>
-            </div>
-            <div class="stat">
-              <strong data-i18n="statStackTitle">Stack</strong>
-              <span>HTML · CSS · JavaScript</span>
-            </div>
-          </div>
-        </div>
-
-        <aside class="panel hero-media">
-          <img src="site/assets/hero-beach-volley.png" alt="Volley Beach Santi visual training interface">
-        </aside>
-      </section>
-
-      <section class="panel" id="case-study">
-        <p class="eyebrow" data-i18n="overviewEyebrow">Project Overview</p>
-        <h2 data-i18n="overviewTitle">Interactive Training and Match Tools</h2>
-        <p class="muted" data-i18n="overviewText">
-          The project combines a visual training guide for beach volleyball 2v2 with practical tournament and scoreboard tools.
-          It turns tactical knowledge into an interactive web experience.
-        </p>
-        <div class="metrics">
-          <div class="metric">
-            <strong>2</strong>
-            <span data-i18n="metricPages">Core pages</span>
-          </div>
-          <div class="metric">
-            <strong>12</strong>
-            <span data-i18n="metricLanguages">Tournament formats</span>
-          </div>
-          <div class="metric">
-            <strong>2v2</strong>
-            <span data-i18n="metricSystems">Training systems</span>
-          </div>
-          <div class="metric">
-            <strong data-i18n="metricTools">Tools</strong>
-            <span data-i18n="metricScoreboard">Tournament + scoreboard</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="two-column">
-        <article class="panel">
-          <p class="eyebrow" data-i18n="scopeEyebrow">Scope</p>
-          <h2 data-i18n="scopeTitle">What I Built</h2>
-          <ul class="scope-list">
-            <li>
-              <strong data-i18n="scope1Title">Animated training systems</strong>
-              <span data-i18n="scope1Text">Interactive court sequences for blocking signals, defense roles and setting calls.</span>
-            </li>
-            <li>
-              <strong data-i18n="scope2Title">Movement and call references</strong>
-              <span data-i18n="scope2Text">Structured callbook, movement phases and tactical descriptions for players.</span>
-            </li>
-            <li>
-              <strong data-i18n="scope3Title">Tournament organizer</strong>
-              <span data-i18n="scope3Text">Team setup, group generation, standings and knockout bracket simulation.</span>
-            </li>
-            <li>
-              <strong data-i18n="scope4Title">Match scoreboard</strong>
-              <span data-i18n="scope4Text">Live score controls with side-change reminders every seven total points.</span>
-            </li>
-          </ul>
-        </article>
-
-        <article class="panel">
-          <p class="eyebrow" data-i18n="caseEyebrow">Case Study</p>
-          <h2 data-i18n="caseTitle">Problem, Solution, Result</h2>
-          <ul class="flow-list">
-            <li>
-              <strong data-i18n="problemTitle">Problem</strong>
-              <span data-i18n="problemText">Beach volleyball tactics are difficult to explain with static notes because positioning changes quickly during each rally.</span>
-            </li>
-            <li>
-              <strong data-i18n="solutionTitle">Solution</strong>
-              <span data-i18n="solutionText">I built an interactive web app with animated court diagrams, practical training sessions, tournament generation and a live scoreboard.</span>
-            </li>
-            <li>
-              <strong data-i18n="resultTitle">Result</strong>
-              <span data-i18n="resultText">The project became a self-contained training and match-management tool that can be opened directly in the browser.</span>
-            </li>
-          </ul>
-        </article>
-      </section>
-
-      <section class="panel" id="technical">
-        <p class="eyebrow" data-i18n="technicalEyebrow">Technical Work</p>
-        <h2 data-i18n="technicalTitle">Front-End Implementation</h2>
-        <div class="grid">
-          <article class="tech-card">
-            <strong data-i18n="tech1Title">Stateful interactions</strong>
-            <p class="muted" data-i18n="tech1Text">JavaScript controls update animation steps, selected modes, tournament state and scoreboard state.</p>
-          </article>
-          <article class="tech-card">
-            <strong data-i18n="tech2Title">Responsive UI</strong>
-            <p class="muted" data-i18n="tech2Text">Layouts adapt training diagrams, controls, and tournament panels across desktop and mobile screens.</p>
-          </article>
-          <article class="tech-card">
-            <strong data-i18n="tech3Title">Multilingual content</strong>
-            <p class="muted" data-i18n="tech3Text">The Spanish guide presents theory step by step, practical training sessions and 12 tournament formats.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="panel">
-        <p class="eyebrow" data-i18n="evidenceEyebrow">Interface Evidence</p>
-        <h2 data-i18n="evidenceTitle">Training Flow Preview</h2>
-        <div class="showcase-grid">
-          <article class="browser-mock">
-            <div class="browser-bar">
-              <span class="browser-dot"></span>
-              <span class="browser-dot"></span>
-              <span class="browser-dot"></span>
-              <span class="browser-title" data-i18n="mockTrainingTitle">Training / Animated Court</span>
-            </div>
-            <div class="mock-body">
-              <div class="mock-hero">
-                <strong>Volley Beach Santi</strong>
-                <span data-i18n="mockTrainingText">Animated 2v2 positioning, calls and movement references.</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="browser-mock">
-            <div class="browser-bar">
-              <span class="browser-dot"></span>
-              <span class="browser-dot"></span>
-              <span class="browser-dot"></span>
-              <span class="browser-title" data-i18n="mockToolsTitle">Tournament / Scoreboard</span>
-            </div>
-            <div class="mock-body">
-              <div class="mock-card">
-                <strong data-i18n="mockToolsHeading">Match Tools</strong>
-                <span data-i18n="mockToolsText">Groups, brackets, score controls and side-change reminders.</span>
-                <div class="mini-court" aria-hidden="true">
-                  <span>A</span>
-                  <span>B</span>
-                  <span>R</span>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="panel status-panel">
-        <div>
-          <p class="eyebrow" data-i18n="statusEyebrow">Prototype Links</p>
-          <h2 data-i18n="statusTitle">Open the Working Project</h2>
-          <p class="muted" data-i18n="statusText">
-            The copied prototype is included inside the portfolio so the training app and tournament tools can be reviewed directly.
-          </p>
-        </div>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="site/index.html" data-i18n="openTraining">Open training app</a>
-          <a class="btn" href="site/torneo.html" data-i18n="openTournament">Open tournament tools</a>
-        </div>
-      </section>
-    </main>
-
-    <footer>© <span id="year"></span> Santiago Cardozo Botero</footer>
-  </div>
-
-  <script>
-    const texts = {
-      en: {
-        title: "Volley Beach Santi | Web Development Portfolio Project",
-        metaDescription: "Web development portfolio project for Volley Beach Santi, a responsive beach volleyball training app with animated systems, tournament tools, and scoreboard logic.",
-        backPortfolio: "Back to portfolio",
-        readCaseStudy: "Read case study",
-        openPrototype: "Open prototype",
-        heroEyebrow: "Web Development Project",
-        heroText: "A responsive beach volleyball training web app with animated 2v2 systems, tactical calls, movement references, tournament generation, and scoreboard logic.",
-        openTraining: "Open training app",
-        openTournament: "Open tournament tools",
-        statRoleTitle: "Role",
-        statRoleText: "Web Developer",
-        statStackTitle: "Stack",
-        overviewEyebrow: "Project Overview",
-        overviewTitle: "Interactive Training and Match Tools",
-        overviewText: "The project combines a visual training guide for beach volleyball 2v2 with practical tournament and scoreboard tools. It turns tactical knowledge into an interactive web experience.",
-        metricPages: "Core pages",
-        metricLanguages: "Tournament formats",
-        metricSystems: "Training systems",
-        metricTools: "Tools",
-        metricScoreboard: "Tournament + scoreboard",
-        scopeEyebrow: "Scope",
-        scopeTitle: "What I Built",
-        scope1Title: "Animated training systems",
-        scope1Text: "Interactive court sequences for blocking signals, defense roles and setting calls.",
-        scope2Title: "Movement and call references",
-        scope2Text: "Structured callbook, movement phases and tactical descriptions for players.",
-        scope3Title: "Tournament organizer",
-        scope3Text: "Team setup, group generation, standings and knockout bracket simulation.",
-        scope4Title: "Match scoreboard",
-        scope4Text: "Live score controls with side-change reminders every seven total points.",
-        caseEyebrow: "Case Study",
-        caseTitle: "Problem, Solution, Result",
-        problemTitle: "Problem",
-        problemText: "Beach volleyball tactics are difficult to explain with static notes because positioning changes quickly during each rally.",
-        solutionTitle: "Solution",
-        solutionText: "I built an interactive web app with animated court diagrams, practical training sessions, tournament generation and a live scoreboard.",
-        resultTitle: "Result",
-        resultText: "The project became a self-contained training and match-management tool that can be opened directly in the browser.",
-        technicalEyebrow: "Technical Work",
-        technicalTitle: "Front-End Implementation",
-        tech1Title: "Stateful interactions",
-        tech1Text: "JavaScript controls update animation steps, selected modes, tournament state and scoreboard state.",
-        tech2Title: "Responsive UI",
-        tech2Text: "Layouts adapt training diagrams, controls, and tournament panels across desktop and mobile screens.",
-        tech3Title: "Multilingual content",
-        tech3Text: "The Spanish guide presents theory step by step, practical training sessions and 12 tournament formats.",
-        evidenceEyebrow: "Interface Evidence",
-        evidenceTitle: "Training Flow Preview",
-        mockTrainingTitle: "Training / Animated Court",
-        mockTrainingText: "Animated 2v2 positioning, calls and movement references.",
-        mockToolsTitle: "Tournament / Scoreboard",
-        mockToolsHeading: "Match Tools",
-        mockToolsText: "Groups, brackets, score controls and side-change reminders.",
-        statusEyebrow: "Prototype Links",
-        statusTitle: "Open the Working Project",
-        statusText: "The copied prototype is included inside the portfolio so the training app and tournament tools can be reviewed directly."
-      },
-      es: {
-        title: "Volley Beach Santi | Proyecto de portafolio de desarrollo web",
-        metaDescription: "Proyecto de desarrollo web para Volley Beach Santi, una aplicación adaptable de entrenamiento de vóley playa con sistemas animados, herramientas de torneo y lógica de marcador.",
-        backPortfolio: "Volver al portafolio",
-        readCaseStudy: "Ver caso de estudio",
-        openPrototype: "Abrir prototipo",
-        heroEyebrow: "Proyecto de desarrollo web",
-        heroText: "Aplicación web adaptable de entrenamiento de vóley playa con sistemas 2v2 animados, llamadas tácticas, referencias de movimiento, generación de torneos y lógica de marcador.",
-        openTraining: "Abrir aplicación de entrenamiento",
-        openTournament: "Abrir herramientas de torneo",
-        statRoleTitle: "Rol",
-        statRoleText: "Desarrollador web",
-        statStackTitle: "Tecnologías",
-        overviewEyebrow: "Resumen del proyecto",
-        overviewTitle: "Entrenamiento interactivo y herramientas de partido",
-        overviewText: "El proyecto combina una guía visual de entrenamiento para vóley playa 2v2 con herramientas prácticas de torneo y marcador. Convierte conocimiento táctico en una experiencia web interactiva.",
-        metricPages: "Páginas principales",
-        metricLanguages: "Formatos de torneo",
-        metricSystems: "Sistemas de entrenamiento",
-        metricTools: "Herramientas",
-        metricScoreboard: "Torneo + marcador",
-        scopeEyebrow: "Alcance",
-        scopeTitle: "Qué construí",
-        scope1Title: "Sistemas de entrenamiento animados",
-        scope1Text: "Secuencias interactivas de pista para señales de bloqueo, roles de defensa y llamadas de colocación.",
-        scope2Title: "Referencias de movimiento y llamadas",
-        scope2Text: "Guía de llamadas, fases de movimiento y descripciones tácticas para jugadores.",
-        scope3Title: "Organizador de torneo",
-        scope3Text: "Configuración de equipos, generación de grupos, clasificación y simulación de eliminatorias.",
-        scope4Title: "Marcador de partido",
-        scope4Text: "Controles de marcador en vivo con recordatorios de cambio de lado cada siete puntos totales.",
-        caseEyebrow: "Caso de estudio",
-        caseTitle: "Problema, solución, resultado",
-        problemTitle: "Problema",
-        problemText: "Las tácticas de vóley playa son difíciles de explicar con notas estáticas porque el posicionamiento cambia rápido durante cada punto.",
-        solutionTitle: "Solución",
-        solutionText: "Construí una aplicación web interactiva con diagramas animados de pista, sesiones prácticas, generación de torneos y marcador en directo.",
-        resultTitle: "Resultado",
-        resultText: "El proyecto se convirtió en una herramienta autónoma de entrenamiento y gestión de partidos que se puede abrir directamente en el navegador.",
-        technicalEyebrow: "Trabajo técnico",
-        technicalTitle: "Implementación front-end",
-        tech1Title: "Interacciones con estado",
-        tech1Text: "Los controles de JavaScript actualizan pasos de animación, modos seleccionados, estado del torneo y estado del marcador.",
-        tech2Title: "Interfaz adaptable",
-        tech2Text: "El diseño adapta diagramas de entrenamiento, controles y paneles de torneo en escritorio y móvil.",
-        tech3Title: "Contenido multilingüe",
-        tech3Text: "La guía en español presenta teoría paso a paso, sesiones prácticas y 12 formatos de torneo.",
-        evidenceEyebrow: "Evidencia de interfaz",
-        evidenceTitle: "Vista del flujo de entrenamiento",
-        mockTrainingTitle: "Entrenamiento / pista animada",
-        mockTrainingText: "Posicionamiento 2v2 animado, llamadas tácticas y referencias de movimiento.",
-        mockToolsTitle: "Torneo / Marcador",
-        mockToolsHeading: "Herramientas de partido",
-        mockToolsText: "Grupos, eliminatorias, controles de puntuación y recordatorios de cambio de lado.",
-        statusEyebrow: "Enlaces del prototipo",
-        statusTitle: "Abrir el proyecto funcional",
-        statusText: "El prototipo está incluido dentro del portafolio para revisar directamente la aplicación de entrenamiento y las herramientas de torneo."
-      }
-    };
-
-    const DEFAULT_LANGUAGE = "en";
-    const STORAGE_KEY = "language";
-    const LANGUAGE_VERSION_KEY = "languageDefaultVersion";
-    const LANGUAGE_VERSION = "english-default-v3";
-    const langToggle = document.getElementById("langToggle");
-
-    if (localStorage.getItem(LANGUAGE_VERSION_KEY) !== LANGUAGE_VERSION) {
-      localStorage.setItem(STORAGE_KEY, DEFAULT_LANGUAGE);
-      localStorage.setItem(LANGUAGE_VERSION_KEY, LANGUAGE_VERSION);
-    }
-
-    let currentLang = texts[localStorage.getItem(STORAGE_KEY)] ? localStorage.getItem(STORAGE_KEY) : DEFAULT_LANGUAGE;
-
-    function applyTranslations() {
-      const dictionary = texts[currentLang] || texts[DEFAULT_LANGUAGE];
-      document.documentElement.lang = currentLang;
-      document.title = dictionary.title;
-
-      document.querySelectorAll("[data-i18n]").forEach((element) => {
-        const key = element.dataset.i18n;
-        if (Object.prototype.hasOwnProperty.call(dictionary, key)) {
-          element.textContent = dictionary[key];
+<canvas id="binaryCanvas" aria-hidden="true">
+</canvas>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header class="site-header">
+<div class="container header-inner">
+<a aria-label="SCARDOZO PROGRAMMING — back to portfolio" class="brand" data-i18n-aria="brandAria" href="../../index.html#projects">
+<img alt="" height="56" src="../../Picture/SCARDOZO_avatar_con_detalles_transparente.png" width="56"/>
+<span>
+<strong>SCARDOZO PROGRAMMING</strong>
+<small>Santiago Cardozo Botero</small>
+</span>
+</a>
+<nav aria-label="Case study navigation" class="header-actions" data-i18n-aria="navAria">
+<a class="button ghost" data-i18n="backPortfolio" href="../../index.html#projects">Back to projects</a>
+<a data-i18n="readCaseStudy" href="#case-study">Read case study</a>
+<a data-i18n="navTechnical" href="#technical">Technical</a>
+<a data-i18n="navPreview" href="#demo">Demo</a>
+<button aria-label="Cambiar idioma a español" class="button" hidden="" id="langToggle" lang="es" type="button">Español</button>
+</nav>
+</div>
+</header>
+<main id="main" class="container" tabindex="-1">
+<section class="hero" aria-labelledby="heroTitle">
+<div class="panel hero-copy">
+<p class="eyebrow" data-i18n="heroEyebrow" >WEB DEVELOPMENT · CASE STUDY</p>
+<h1 id="heroTitle">Volley Beach Santi</h1>
+<p class="hero-subtitle" data-i18n="heroSubtitle" >Interactive training and tournament tools</p>
+<p class="lead" data-i18n="heroText" >Beach volleyball 2v2 tactics, animated positioning, tournament generation and live scoring in a responsive web app.</p>
+<div class="actions">
+<a class="button primary" href="site/index.html" data-i18n="openTraining">Open training app</a>
+<a class="button ghost" href="site/torneo.html" data-i18n="openTournament">Open tournament tools</a>
+</div>
+<div class="tags">
+<span class="tag">
+<span data-i18n="statRoleTitle">Role</span>: <span data-i18n="statRoleText">Web Developer</span>
+</span>
+<span class="tag">
+<span data-i18n="statStackTitle">Stack</span>: HTML · CSS · JavaScript</span>
+</div>
+<button class="motion-control" id="motionToggle" type="button" data-paused="false" hidden>
+<span data-i18n="motionLabel">Pause background animation</span>
+</button>
+</div>
+<figure class="panel hero-image">
+<div class="shot media">
+<img src="site/assets/hero-beach-volley.png" alt="Original Volley Beach Santi project illustration" data-i18n-alt="heroAlt" fetchpriority="high" decoding="async">
+</div>
+<figcaption><span data-i18n="heroCaption">Original visual resource from the project.</span>
+<a class="button ghost zoom-link" id="zoomCover" href="site/assets/hero-beach-volley.png" data-i18n="zoomCover">Enlarge illustration</a></figcaption>
+</figure>
+</section>
+<section class="section" id="case-study" tabindex="-1" aria-labelledby="overviewTitle">
+<div class="section-heading">
+<p class="eyebrow" data-i18n="overviewEyebrow" >01 / PROJECT OVERVIEW</p>
+<h2 data-i18n="overviewTitle" id="overviewTitle">Interactive Training and Match Tools</h2>
+</div>
+<p data-i18n="overviewText" >The project combines a visual training guide for beach volleyball 2v2 with practical tournament and scoreboard tools. It turns tactical knowledge into an interactive web experience.</p>
+<div class="fact-grid">
+<div class="fact">
+<strong>2</strong>
+<span data-i18n="metricPages" >Core pages</span>
+</div>
+<div class="fact">
+<strong>12</strong>
+<span data-i18n="metricLanguages" >Tournament formats</span>
+</div>
+<div class="fact">
+<strong>2v2</strong>
+<span data-i18n="metricSystems" >Beach volleyball format</span>
+</div>
+<div class="fact">
+<strong data-i18n="metricTools" >Match tools</strong>
+<span data-i18n="metricScoreboard" >Tournament + scoreboard</span>
+</div>
+</div>
+<p class="note" data-i18n="metricNote" >Figures describe the scope stated in the original project, not measured usage or performance.</p>
+</section>
+<section class="section" id="context" tabindex="-1" aria-labelledby="caseTitle">
+<div class="section-heading">
+<p class="eyebrow" data-i18n="caseEyebrow" >02 / CASE STUDY</p>
+<h2 data-i18n="caseTitle" id="caseTitle">Problem, Solution, Result</h2>
+</div>
+<div class="case-grid">
+<article class="content-card">
+<h3 data-i18n="problemTitle" >Problem</h3>
+<p data-i18n="problemText" >Beach volleyball tactics are difficult to explain with static notes because positioning changes quickly during each rally.</p>
+</article>
+<article class="content-card">
+<h3 data-i18n="solutionTitle" >Solution</h3>
+<p data-i18n="solutionText" >I built an interactive web app with animated court diagrams, practical training sessions, tournament generation and a live scoreboard.</p>
+</article>
+<article class="content-card">
+<h3 data-i18n="resultTitle" >Result</h3>
+<p data-i18n="resultText" >The prototype combines training and match management in a browser-based experience.</p>
+</article>
+</div>
+</section>
+<section class="section" id="scope" tabindex="-1" aria-labelledby="scopeTitle">
+<div class="section-heading">
+<p class="eyebrow" data-i18n="scopeEyebrow" >03 / CONTRIBUTIONS</p>
+<h2 data-i18n="scopeTitle" id="scopeTitle">What I Built</h2>
+</div>
+<div class="features">
+<article class="feature">
+<span class="micro" aria-hidden="true">01</span>
+<h3 data-i18n="scope1Title" >Animated training systems</h3>
+<p data-i18n="scope1Text" >Interactive court sequences for blocking signals, defense roles and setting calls.</p>
+</article>
+<article class="feature">
+<span class="micro" aria-hidden="true">02</span>
+<h3 data-i18n="scope2Title" >Movement and call references</h3>
+<p data-i18n="scope2Text" >Structured callbook, movement phases and tactical descriptions for players.</p>
+</article>
+<article class="feature">
+<span class="micro" aria-hidden="true">03</span>
+<h3 data-i18n="scope3Title" >Tournament organizer</h3>
+<p data-i18n="scope3Text" >Team setup, group generation, standings and knockout bracket simulation.</p>
+</article>
+<article class="feature">
+<span class="micro" aria-hidden="true">04</span>
+<h3 data-i18n="scope4Title" >Match scoreboard</h3>
+<p data-i18n="scope4Text" >Live score controls with side-change reminders every seven total points.</p>
+</article>
+</div>
+</section>
+<section class="section" id="technical" tabindex="-1" aria-labelledby="technicalTitle">
+<div class="section-heading">
+<p class="eyebrow" data-i18n="technicalEyebrow" >04 / TECHNICAL WORK</p>
+<h2 data-i18n="technicalTitle" id="technicalTitle">Front-End Implementation</h2>
+</div>
+<div class="steps">
+<article class="step">
+<h3 data-i18n="tech1Title" >Stateful interactions</h3>
+<p data-i18n="tech1Text" >JavaScript controls update animation steps, selected modes, tournament state and scoreboard state.</p>
+</article>
+<article class="step">
+<h3 data-i18n="tech2Title" >Responsive UI</h3>
+<p data-i18n="tech2Text" >Layouts adapt training diagrams, controls, and tournament panels across desktop and mobile screens.</p>
+</article>
+<article class="step">
+<h3 data-i18n="tech3Title" >Training content</h3>
+<p data-i18n="tech3Text" >The Spanish guide presents step-by-step theory, practical training sessions and 12 tournament formats.</p>
+</article>
+</div>
+<section class="functional-flow" aria-labelledby="flowTitle">
+<h3 data-i18n="flowTitle" id="flowTitle">Functional flows</h3>
+<p data-i18n="flowIntro" >Conceptual overview of the documented interactions.</p>
+<h4 data-i18n="flowTraining" >Training</h4>
+<ol class="flow-grid">
+<li>
+<strong data-i18n="flowSelect" >Select tactical call</strong>
+</li>
+<li>
+<strong data-i18n="flowAnimate" >Review animation phases</strong>
+</li>
+<li>
+<strong data-i18n="flowPosition" >Review positioning</strong>
+</li>
+</ol>
+<h4 data-i18n="flowTournament" >Tournament tools</h4>
+<ol class="flow-grid">
+<li>
+<strong data-i18n="flowTeams" >Set up teams</strong>
+</li>
+<li>
+<strong data-i18n="flowGroups" >Generate groups</strong>
+</li>
+<li>
+<strong data-i18n="flowStandings" >Standings / brackets</strong>
+</li>
+</ol>
+<h4 data-i18n="flowScoreboard">Scoreboard</h4>
+<ol class="flow-grid">
+<li><strong data-i18n="flowPoint">Update team score</strong></li>
+<li><strong data-i18n="flowTotal">Calculate combined points</strong></li>
+<li><strong data-i18n="flowReminder">Check side-change reminder</strong></li>
+</ol>
+<p class="flow-note" data-i18n="scoreNote">The original project describes reminders every seven combined points. This diagram documents that behavior, not a complete competition ruleset.</p>
+</section>
+</section>
+<section class="section" id="evidence" tabindex="-1" aria-labelledby="evidenceTitle">
+<div class="section-heading">
+<p class="eyebrow" data-i18n="evidenceEyebrow" >05 / CONCEPTUAL PREVIEW</p>
+<h2 data-i18n="evidenceTitle" id="evidenceTitle">Training and match tools: illustrative overview</h2>
+</div>
+<p data-i18n="evidenceNote" >These diagrams explain the documented features; they are not application screenshots. Open the prototype to explore the actual interfaces.</p>
+<div class="two-up spaced-grid">
+<article class="diagram-card">
+<div class="diagram-visual">
+<div class="mini-court" aria-hidden="true">
+<span>A1</span>
+<span>A2</span>
+<span>B1</span>
+<span>B2</span>
+</div>
+</div>
+<div class="court-legend"><span class="team-a" data-i18n="teamA">Team A</span><span class="team-b" data-i18n="teamB">Team B</span></div>
+<span class="micro" data-i18n="mockCourtLabel">Illustrative 2v2 court</span>
+<h3 data-i18n="mockTrainingTitle" >Training / Animated Court</h3>
+<p data-i18n="mockTrainingText" >A conceptual view of two teams of two. The app describes animated positioning, tactical calls and movement references.</p>
+</article>
+<article class="diagram-card">
+<div class="diagram-visual">
+<svg class="diagram-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+<rect x="3" y="4" width="18" height="16" rx="2"/>
+<path d="M3 9h18M12 9v11M6 13h3M15 13h3M6 16h3M15 16h3"/>
+</svg>
+</div>
+<span class="micro" data-i18n="mockToolsTitle" >Tournament / Scoreboard</span>
+<h3 data-i18n="mockToolsHeading" >Match Tools</h3>
+<p data-i18n="mockToolsText" >Groups, brackets, score controls and side-change reminders.</p>
+</article>
+</div>
+</section>
+<section class="section" id="demo" tabindex="-1" aria-labelledby="demoTitle">
+<div class="section-heading">
+<p class="eyebrow" data-i18n="statusEyebrow" >06 / EXPLORE THE PROJECT</p>
+<h2 data-i18n="statusTitle" id="demoTitle">Explore the prototype</h2>
+</div>
+<p data-i18n="statusText" >Explore the two original prototype pages: training and tournament tools.</p>
+<div class="visit-grid spaced-grid">
+<a class="visit-card" href="site/index.html">
+<div class="visit-top" aria-hidden="true"><span class="visit-icon"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14"/><circle cx="7" cy="9" r="1"/><circle cx="9" cy="15" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="17" cy="15" r="1"/></svg></span><span class="micro">01</span></div>
+<h3 data-i18n="demoTrainingTitle" >Training application</h3>
+<p data-i18n="demoTrainingText" >Explore the tactical guide, movement phases and animated positioning.</p>
+<span class="open" data-i18n="openTraining" >Open training app</span>
+</a>
+<a class="visit-card" href="site/torneo.html">
+<div class="visit-top" aria-hidden="true"><span class="visit-icon"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M12 9v11M6 13h3M15 13h3M6 16h3M15 16h3"/></svg></span><span class="micro">02</span></div>
+<h3 data-i18n="demoTournamentTitle" >Tournament and scoreboard</h3>
+<p data-i18n="demoTournamentText" >Explore team setup, tournament generation and score controls.</p>
+<span class="open" data-i18n="openTournament" >Open tournament tools</span>
+</a>
+</div>
+<div class="actions demo-actions">
+<a class="button ghost" href="../../index.html#projects" data-i18n="backPortfolio">Back to projects</a>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="container">
+<a aria-label="SCARDOZO PROGRAMMING — homepage" data-i18n-aria="footerAria" href="../../index.html">
+<img alt="" class="footer-logo" decoding="async" height="418" loading="lazy" src="../../Picture/Isologo_scardozo_programming_transparente.png" width="1051"/>
+<span class="footer-fallback" hidden="">SCARDOZO PROGRAMMING</span>
+</a>
+<p>© <span id="year">2026</span> Santiago Cardozo Botero · SCARDOZO PROGRAMMING</p>
+</div>
+</footer>
+<dialog id="imageDialog" class="image-dialog" aria-labelledby="dialogTitle">
+  <div class="dialog-bar"><h2 id="dialogTitle" data-i18n="zoomTitle">Volley Beach Santi — original illustration</h2><button class="button" id="closeDialog" type="button" data-i18n="zoomClose" autofocus>Close</button></div>
+  <img id="dialogImage" class="dialog-image" alt="Original Volley Beach Santi project illustration" data-i18n-alt="heroAlt" decoding="async" hidden>
+  <p id="dialogError" data-i18n="imageMissing" role="status" hidden>Preview unavailable.</p>
+  <div class="dialog-actions"><a href="site/assets/hero-beach-volley.png" target="_blank" rel="noopener noreferrer" data-i18n="zoomOriginal">Open original image ↗</a></div>
+</dialog>
+<script>
+(() => {
+'use strict';
+const texts = {
+  "en": {
+    "title": "Volley Beach Santi — Web Development Case Study | SCARDOZO PROGRAMMING",
+    "metaDescription": "Web development portfolio project for Volley Beach Santi, a responsive beach volleyball training app with animated systems, tournament tools, and scoreboard logic.",
+    "backPortfolio": "Back to projects",
+    "readCaseStudy": "Read case study",
+    "heroEyebrow": "WEB DEVELOPMENT · CASE STUDY",
+    "heroText": "Beach volleyball 2v2 tactics, animated positioning, tournament generation and live scoring in a responsive web app.",
+    "openTraining": "Open training app",
+    "openTournament": "Open tournament tools",
+    "statRoleTitle": "Role",
+    "statRoleText": "Web Developer",
+    "statStackTitle": "Stack",
+    "overviewEyebrow": "01 / PROJECT OVERVIEW",
+    "overviewTitle": "Interactive Training and Match Tools",
+    "overviewText": "The project combines a visual training guide for beach volleyball 2v2 with practical tournament and scoreboard tools. It turns tactical knowledge into an interactive web experience.",
+    "metricPages": "Core pages",
+    "metricLanguages": "Tournament formats",
+    "metricSystems": "Beach volleyball format",
+    "metricTools": "Match tools",
+    "metricScoreboard": "Tournament + scoreboard",
+    "scopeEyebrow": "03 / CONTRIBUTIONS",
+    "scopeTitle": "What I Built",
+    "scope1Title": "Animated training systems",
+    "scope1Text": "Interactive court sequences for blocking signals, defense roles and setting calls.",
+    "scope2Title": "Movement and call references",
+    "scope2Text": "Structured callbook, movement phases and tactical descriptions for players.",
+    "scope3Title": "Tournament organizer",
+    "scope3Text": "Team setup, group generation, standings and knockout bracket simulation.",
+    "scope4Title": "Match scoreboard",
+    "scope4Text": "Live score controls with side-change reminders every seven total points.",
+    "caseEyebrow": "02 / CASE STUDY",
+    "caseTitle": "Problem, Solution, Result",
+    "problemTitle": "Problem",
+    "problemText": "Beach volleyball tactics are difficult to explain with static notes because positioning changes quickly during each rally.",
+    "solutionTitle": "Solution",
+    "solutionText": "I built an interactive web app with animated court diagrams, practical training sessions, tournament generation and a live scoreboard.",
+    "resultTitle": "Result",
+    "resultText": "The prototype combines training and match management in a browser-based experience.",
+    "technicalEyebrow": "04 / TECHNICAL WORK",
+    "technicalTitle": "Front-End Implementation",
+    "tech1Title": "Stateful interactions",
+    "tech1Text": "JavaScript controls update animation steps, selected modes, tournament state and scoreboard state.",
+    "tech2Title": "Responsive UI",
+    "tech2Text": "Layouts adapt training diagrams, controls, and tournament panels across desktop and mobile screens.",
+    "tech3Title": "Training content",
+    "tech3Text": "The Spanish guide presents step-by-step theory, practical training sessions and 12 tournament formats.",
+    "evidenceEyebrow": "05 / CONCEPTUAL PREVIEW",
+    "evidenceTitle": "Training and match tools: illustrative overview",
+    "mockTrainingTitle": "Training / Animated Court",
+    "mockTrainingText": "A conceptual view of two teams of two. The app describes animated positioning, tactical calls and movement references.",
+    "mockToolsTitle": "Tournament / Scoreboard",
+    "mockToolsHeading": "Match Tools",
+    "mockToolsText": "Groups, brackets, score controls and side-change reminders.",
+    "statusEyebrow": "06 / EXPLORE THE PROJECT",
+    "statusTitle": "Explore the prototype",
+    "statusText": "Explore the two original prototype pages: training and tournament tools.",
+    "heroSubtitle": "Interactive training and tournament tools",
+    "evidenceNote": "These diagrams explain the documented features; they are not application screenshots. Open the prototype to explore the actual interfaces.",
+    "metricNote": "Figures describe the scope stated in the original project, not measured usage or performance.",
+    "skip": "Skip to content",
+    "brandAria": "SCARDOZO PROGRAMMING — back to projects",
+    "navAria": "Case study navigation",
+    "navTechnical": "Technical",
+    "navPreview": "Demo",
+    "footerAria": "SCARDOZO PROGRAMMING — homepage",
+    "heroAlt": "Original Volley Beach Santi project illustration",
+    "heroCaption": "Original visual resource from the project.",
+    "motionLabel": "Pause background animation",
+    "motionResume": "Resume background animation",
+    "imageMissing": "Preview unavailable.",
+    "flowTitle": "Functional flows",
+    "flowIntro": "Conceptual overview of the documented interactions.",
+    "flowTraining": "Training",
+    "flowTournament": "Tournament tools",
+    "flowSelect": "Select tactical call",
+    "flowAnimate": "Review animation phases",
+    "flowPosition": "Review positioning",
+    "flowTeams": "Set up teams",
+    "flowGroups": "Generate groups",
+    "flowStandings": "Standings / brackets",
+    "mockCourtLabel": "Illustrative 2v2 court",
+    "demoTrainingTitle": "Training application",
+    "demoTournamentTitle": "Tournament and scoreboard",
+    "demoTrainingText": "Explore the tactical guide, movement phases and animated positioning.",
+    "demoTournamentText": "Explore team setup, tournament generation and score controls.",
+    "teamA": "Team A",
+    "teamB": "Team B",
+    "flowScoreboard": "Scoreboard",
+    "flowPoint": "Update team score",
+    "flowTotal": "Calculate combined points",
+    "flowReminder": "Check side-change reminder",
+    "scoreNote": "The original project describes reminders every seven combined points. This diagram documents that behavior, not a complete competition ruleset.",
+    "zoomCover": "Enlarge illustration",
+    "zoomTitle": "Volley Beach Santi — original illustration",
+    "zoomClose": "Close",
+    "zoomOriginal": "Open original image ↗"
+  },
+  "es": {
+    "title": "Volley Beach Santi — Caso de estudio de desarrollo web | SCARDOZO PROGRAMMING",
+    "metaDescription": "Proyecto de desarrollo web para Volley Beach Santi, una aplicación adaptable de entrenamiento de vóley playa con sistemas animados, herramientas de torneo y lógica de marcador.",
+    "backPortfolio": "Volver a proyectos",
+    "readCaseStudy": "Ver caso de estudio",
+    "heroEyebrow": "DESARROLLO WEB · CASO DE ESTUDIO",
+    "heroText": "Tácticas de vóley playa 2v2, posicionamiento animado, generación de torneos y marcador en directo en una aplicación web adaptable.",
+    "openTraining": "Abrir entrenamiento",
+    "openTournament": "Abrir torneos",
+    "statRoleTitle": "Rol",
+    "statRoleText": "Desarrollador web",
+    "statStackTitle": "Tecnologías",
+    "overviewEyebrow": "01 / RESUMEN DEL PROYECTO",
+    "overviewTitle": "Entrenamiento interactivo y herramientas de partido",
+    "overviewText": "El proyecto combina una guía visual de entrenamiento para vóley playa 2v2 con herramientas prácticas de torneo y marcador. Convierte conocimiento táctico en una experiencia web interactiva.",
+    "metricPages": "Páginas principales",
+    "metricLanguages": "Formatos de torneo",
+    "metricSystems": "Modalidad de vóley playa",
+    "metricTools": "Herramientas",
+    "metricScoreboard": "Torneo + marcador",
+    "scopeEyebrow": "03 / APORTACIONES",
+    "scopeTitle": "Mis aportaciones",
+    "scope1Title": "Sistemas de entrenamiento animados",
+    "scope1Text": "Secuencias interactivas de pista para señales de bloqueo, roles de defensa y llamadas de colocación.",
+    "scope2Title": "Referencias de movimiento y llamadas",
+    "scope2Text": "Guía de llamadas, fases de movimiento y descripciones tácticas para jugadores.",
+    "scope3Title": "Organizador de torneo",
+    "scope3Text": "Configuración de equipos, generación de grupos, clasificación y simulación de eliminatorias.",
+    "scope4Title": "Marcador de partido",
+    "scope4Text": "Controles de marcador en vivo con recordatorios de cambio de lado cada siete puntos totales.",
+    "caseEyebrow": "02 / CASO DE ESTUDIO",
+    "caseTitle": "Problema, solución, resultado",
+    "problemTitle": "Problema",
+    "problemText": "Las tácticas de vóley playa son difíciles de explicar con notas estáticas porque el posicionamiento cambia rápido durante cada punto.",
+    "solutionTitle": "Solución",
+    "solutionText": "Construí una aplicación web interactiva con diagramas animados de pista, sesiones prácticas, generación de torneos y marcador en directo.",
+    "resultTitle": "Resultado",
+    "resultText": "El prototipo reúne entrenamiento y gestión de partidos en una experiencia para navegador.",
+    "technicalEyebrow": "04 / TRABAJO TÉCNICO",
+    "technicalTitle": "Implementación front-end",
+    "tech1Title": "Interacciones con estado",
+    "tech1Text": "Los controles de JavaScript actualizan pasos de animación, modos seleccionados, estado del torneo y estado del marcador.",
+    "tech2Title": "Interfaz adaptable",
+    "tech2Text": "El diseño adapta diagramas de entrenamiento, controles y paneles de torneo en escritorio y móvil.",
+    "tech3Title": "Contenido de entrenamiento",
+    "tech3Text": "La guía en español presenta teoría paso a paso, sesiones prácticas y 12 formatos de torneo.",
+    "evidenceEyebrow": "05 / VISTA CONCEPTUAL",
+    "evidenceTitle": "Entrenamiento y gestión de partidos: esquema ilustrativo",
+    "mockTrainingTitle": "Entrenamiento / pista animada",
+    "mockTrainingText": "Representación conceptual de dos equipos de dos jugadores. La aplicación describe posicionamiento animado, llamadas tácticas y referencias de movimiento.",
+    "mockToolsTitle": "Torneo / Marcador",
+    "mockToolsHeading": "Herramientas de partido",
+    "mockToolsText": "Grupos, eliminatorias, controles de puntuación y recordatorios de cambio de lado.",
+    "statusEyebrow": "06 / EXPLORA EL PROYECTO",
+    "statusTitle": "Explora el prototipo",
+    "statusText": "Explora las dos páginas originales del prototipo: entrenamiento y herramientas de torneo.",
+    "heroSubtitle": "Entrenamiento interactivo y herramientas de torneo",
+    "evidenceNote": "Estos esquemas explican las funciones descritas; no son capturas de la aplicación. Abre el prototipo para consultar las interfaces reales.",
+    "metricNote": "Las cifras describen el alcance indicado en el proyecto original, no métricas de uso o rendimiento.",
+    "skip": "Saltar al contenido",
+    "brandAria": "SCARDOZO PROGRAMMING — volver a proyectos",
+    "navAria": "Navegación del caso de estudio",
+    "navTechnical": "Desarrollo",
+    "navPreview": "Demo",
+    "footerAria": "SCARDOZO PROGRAMMING — inicio",
+    "heroAlt": "Ilustración original del proyecto Volley Beach Santi",
+    "heroCaption": "Recurso visual original del proyecto.",
+    "motionLabel": "Pausar animación del fondo",
+    "motionResume": "Reanudar animación del fondo",
+    "imageMissing": "Vista previa no disponible.",
+    "flowTitle": "Flujos funcionales",
+    "flowIntro": "Esquema conceptual de las interacciones descritas.",
+    "flowTraining": "Entrenamiento",
+    "flowTournament": "Herramientas de torneo",
+    "flowSelect": "Seleccionar llamada táctica",
+    "flowAnimate": "Consultar fases de animación",
+    "flowPosition": "Consultar posicionamiento",
+    "flowTeams": "Configurar equipos",
+    "flowGroups": "Generar grupos",
+    "flowStandings": "Clasificación / eliminatorias",
+    "mockCourtLabel": "Esquema ilustrativo 2v2",
+    "demoTrainingTitle": "Aplicación de entrenamiento",
+    "demoTournamentTitle": "Torneo y marcador",
+    "demoTrainingText": "Explora la guía táctica, las fases de movimiento y el posicionamiento animado.",
+    "demoTournamentText": "Explora la configuración de equipos, la generación de torneos y los controles de marcador.",
+    "teamA": "Equipo A",
+    "teamB": "Equipo B",
+    "flowScoreboard": "Marcador",
+    "flowPoint": "Actualizar puntuación del equipo",
+    "flowTotal": "Calcular puntos totales",
+    "flowReminder": "Comprobar aviso de cambio de lado",
+    "scoreNote": "El proyecto original describe avisos cada siete puntos totales. Este esquema documenta ese comportamiento, no un reglamento completo de competición.",
+    "zoomCover": "Ampliar ilustración",
+    "zoomTitle": "Volley Beach Santi — ilustración original",
+    "zoomClose": "Cerrar",
+    "zoomOriginal": "Abrir imagen original ↗"
+  }
+};
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const langKeys = ['language','scardozo_case_lang'];
+const langBtn = $('#langToggle');
+let lang = 'en';
+try { lang = langKeys.map(k => localStorage.getItem(k)).find(v => v === 'en' || v === 'es') || 'en'; } catch {}
+function translate() {
+ const t = texts[lang]; document.documentElement.lang = lang; document.title = t.title;
+ for (const [attr,target] of [['data-i18n',null],['data-i18n-content','content'],['data-i18n-aria','aria-label'],['data-i18n-alt','alt']]) {
+  $$(`[${attr}]`).forEach(el => { const val = t[el.getAttribute(attr)]; if(val === undefined) return; if(target) el.setAttribute(target,val); else el.textContent = val; });
+ }
+ $('meta[property="og:locale"]').content = lang === 'es' ? 'es_ES' : 'en_US';
+ $('meta[property="og:locale:alternate"]').content = lang === 'es' ? 'en_US' : 'es_ES';
+ langBtn.textContent = lang === 'en' ? 'Español' : 'English'; langBtn.lang = lang === 'en' ? 'es' : 'en';
+ langBtn.setAttribute('aria-label',lang === 'en' ? 'Cambiar idioma a español' : 'Change language to English');
+ $$('.media-fallback').forEach(el => el.textContent = t.imageMissing);
+ const motionBtn = $('#motionToggle'); motionBtn.querySelector('span').textContent = motionBtn.dataset.paused === 'true' ? t.motionResume : t.motionLabel;
+}
+langBtn.addEventListener('click',()=> {lang = lang === 'en' ? 'es' : 'en';try {langKeys.forEach(k=>localStorage.setItem(k,lang));} catch {} translate();});
+for (const img of $$('img[src]')) {
+ const media = img.closest('.media'); const footerFallback = img.closest('a')?.querySelector('.footer-fallback');
+ const fail = () => { img.hidden = true; if(media){let fallback = media.querySelector('.media-fallback');if(!fallback){fallback=document.createElement('span');fallback.className='media-fallback';media.append(fallback);}fallback.hidden=false;fallback.textContent=texts[lang].imageMissing;} if(footerFallback) footerFallback.hidden=false; };
+ img.addEventListener('error',fail);img.addEventListener('load',()=>{img.hidden=false;if(media){const fallback=media.querySelector('.media-fallback');if(fallback)fallback.hidden=true;}if(footerFallback)footerFallback.hidden=true;});if(img.complete&&!img.naturalWidth)fail();
+}
+// Native image viewer; the original anchor remains available without JavaScript.
+const dialog = $('#imageDialog');
+const cover = $('#zoomCover');
+const dialogImage = $('#dialogImage');
+const dialogError = $('#dialogError');
+function showDialogError() { dialogImage.hidden = true; dialogError.hidden = false; }
+function showDialogImage() { dialogImage.hidden = false; dialogError.hidden = true; }
+if (typeof dialog.showModal === 'function') {
+  cover.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    dialogImage.hidden = true; dialogError.hidden = true;
+    dialog.showModal();
+    dialogImage.src = cover.href;
+    if (dialogImage.complete) { if (dialogImage.naturalWidth) showDialogImage(); else showDialogError(); }
+    $('#closeDialog').focus();
+  });
+  dialogImage.addEventListener('load', () => { if (dialog.open) showDialogImage(); });
+  dialogImage.addEventListener('error', () => { if (dialog.open) showDialogError(); });
+  $('#closeDialog').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+  });
+  dialog.addEventListener('close', () => { dialogImage.removeAttribute('src'); dialogImage.hidden = true; cover.focus({preventScroll:true}); });
+}
+const header = $('.site-header'); const links = $$('.header-actions a[href^="#"]'); const sections = links.map(a=>$(a.getAttribute('href'))); let pending=false;
+function updateNav(){pending=false;const threshold=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)+12;let active=-1;sections.forEach((s,i)=>{if(s.getBoundingClientRect().top<=threshold)active=i;});if(scrollY>0 && innerHeight+scrollY>=document.documentElement.scrollHeight-4)active=sections.length-1;links.forEach((a,i)=>{if(i===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
+function scheduleNav(){if(!pending){pending=true;requestAnimationFrame(updateNav);}}
+function updateOffset(){const s=getComputedStyle(header);const offset=s.position==='sticky'?Math.ceil(header.getBoundingClientRect().height+(parseFloat(s.top)||0)+18):16;document.documentElement.style.setProperty('--nav-offset',`${offset}px`);scheduleNav();}
+window.addEventListener('scroll',scheduleNav,{passive:true});window.addEventListener('resize',updateOffset,{passive:true});window.addEventListener('hashchange',scheduleNav);if('ResizeObserver' in window)new ResizeObserver(updateOffset).observe(header);
+$('#year').textContent=String(new Date().getFullYear());translate();langBtn.hidden=false;updateOffset();
+    function initBackground() {
+      const canvas = document.getElementById('binaryCanvas');
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      const motionToggle = document.getElementById('motionToggle');
+      const motionKey = 'scardozo_background_paused';
+      let manuallyPaused = false;
+      try { manuallyPaused = localStorage.getItem(motionKey) === 'true'; } catch {}
+      let particles = [], frame = null, lastFrame = 0;
+      const isPaused = () => manuallyPaused || motion.matches;
+      function draw(delta = 0) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.font = '15px monospace';
+        for (const particle of particles) {
+          if (delta) {
+            particle.y += particle.speed * delta;
+            if (particle.y > canvas.height + 15) particle.y = -15;
+          }
+          ctx.globalAlpha = particle.opacity;
+          ctx.fillStyle = particle.color;
+          ctx.fillText(particle.bit, particle.x, particle.y);
         }
-      });
-
-      document.querySelectorAll("[data-i18n-content]").forEach((element) => {
-        const key = element.dataset.i18nContent;
-        if (Object.prototype.hasOwnProperty.call(dictionary, key)) {
-          element.setAttribute("content", dictionary[key]);
-        }
-      });
-
-      if (langToggle) {
-        langToggle.textContent = currentLang === "en" ? "Español" : "English";
-        langToggle.setAttribute(
-          "aria-label",
-          currentLang === "en" ? "Change language to Spanish" : "Cambiar idioma a ingles"
-        );
+        ctx.globalAlpha = 1;
       }
+      function stop() {
+        if (frame !== null) clearTimeout(frame);
+        frame = null;
+        lastFrame = 0;
+      }
+      function tick() {
+        const now = performance.now();
+        if (isPaused()) { syncMotion(); return; }
+        if (document.hidden) { stop(); return; }
+        if (!lastFrame) lastFrame = now;
+        const elapsed = now - lastFrame;
+        draw(Math.min(elapsed, 100) / 50); lastFrame = now;
+        frame = setTimeout(tick, 50);
+      }
+      function syncMotion() {
+        stop();
+        motionToggle.hidden = motion.matches;
+        motionToggle.dataset.paused = String(isPaused());
+        motionToggle.querySelector('span').textContent = isPaused() ? texts[lang].motionResume : texts[lang].motionLabel;
+        if (document.hidden) return;
+        draw();
+        if (!isPaused()) frame = setTimeout(tick, 50);
+      }
+      motionToggle.addEventListener('click', () => {
+        manuallyPaused = !manuallyPaused;
+        try { localStorage.setItem(motionKey, String(manuallyPaused)); } catch {}
+        syncMotion();
+      });
+      function resizeCanvas() {
+        const width = Math.max(1, innerWidth), height = Math.max(1, innerHeight);
+        if (canvas.width === width && canvas.height === height && particles.length) return;
+        canvas.width = width;
+        canvas.height = height;
+        const count = Math.min(100, Math.max(28, Math.round(width * height / 16000)));
+        particles = Array.from({length:count}, (_, i) => ({
+          x:Math.random() * width, y:Math.random() * height,
+          bit:i % 2 ? '1' : '0', opacity:.25 + Math.random() * .5,
+          color:i % 3 === 0 ? '#ba9aff' : '#38ddf8', speed:.2 + Math.random() * .5
+        }));
+        syncMotion();
+      }
+      window.addEventListener('resize', resizeCanvas, {passive:true});
+      document.addEventListener('visibilitychange', syncMotion);
+      if (motion.addEventListener) motion.addEventListener('change', syncMotion);
+      else if (motion.addListener) motion.addListener(syncMotion);
+      resizeCanvas();
     }
-
-    langToggle?.addEventListener("click", () => {
-      currentLang = currentLang === "en" ? "es" : "en";
-      localStorage.setItem(STORAGE_KEY, currentLang);
-      applyTranslations();
-    });
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-    applyTranslations();
-  </script>
-</body>
-</html>
+    initBackground();
+})();
+</script>
+</body></html>
