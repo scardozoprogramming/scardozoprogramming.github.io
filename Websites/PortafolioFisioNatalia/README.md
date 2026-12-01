@@ -42,7 +42,7 @@ Descomprime el ZIP y abre `index.html` en Chrome o Edge. Para simular una public
 
 ## Publicación
 
-Sube los archivos del proyecto **sin la carpeta `preview` ni `reference` si deseas reducir la distribución**, conservando la estructura de `assets`, `css`, `js`, `index.html` y `sitemap.xml`, dentro de `Websites/PortafolioFisioNatalia/site/` del repositorio de GitHub Pages. No se ha efectuado ninguna modificación en GitHub remoto.
+Sube los archivos del proyecto **sin la carpeta `preview` ni `reference` si deseas reducir la distribución**, conservando la estructura de `assets`, `css`, `js`, `index.html` y `sitemap.xml`, dentro de `Websites/PortafolioFisioNatalia/` del repositorio de GitHub Pages. No se ha efectuado ninguna modificación en GitHub remoto.
 
 
 ## Ajuste V4.1
@@ -66,3 +66,10 @@ Se corrigió la selección activa del menú. El sistema anterior utilizaba las e
 **Pruebas:** 320, 390, 820, 1024 y 1440 px; clic en cada una de las seis secciones en cada tamaño (30 comprobaciones), desplazamiento manual, CTA de experiencia, retorno al inicio, menú móvil con cierre por Escape, reapertura del menú, panel de videos y enlaces/archivos locales. Sin errores JavaScript ni desbordamiento horizontal en estas comprobaciones.
 
 **Límites de las pruebas:** se representó el HTML, CSS y JS con recursos locales en Chromium por restricciones del entorno; los destinos de WhatsApp, Instagram, LinkedIn y correo tienen URLs/formato válido, pero su disponibilidad externa y la descarga a través de GitHub Pages no pudieron comprobarse en una publicación pública nueva.
+
+
+## R2 — limpieza del caso de estudio
+
+Los directorios `Extra`, `preview` y `reference` se conservan en el respaldo privado, fuera de GitHub Pages; no son dependencias de las páginas activas. También se archivan los CSS/JS antiguos del caso de estudio, los recursos de marca/retrato no utilizados y los PNG originales sustituidos por WebP sin pérdida. La fotografía pediátrica no referenciada debe permanecer fuera de la publicación y solo utilizarse con autorización. No publicar el respaldo.
+
+La ruta pública correcta del sitio es `Websites/PortafolioFisioNatalia/index.html`. Solo se corrigieron las URLs de canonical, Open Graph y sitemap del sitio de Natalia; el contenido, la maquetación, los vídeos, el CV publicado, CSS y JS originales se conservan.

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<!-- SCARDOZO PROGRAMMING — V15 / R2 global integration. Source: latest user-provided R2 files. -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050a1a">
@@ -9,7 +10,7 @@
   <meta property="og:type" content="article">
   <meta property="og:title" data-i18n-meta="pageTitle" content="Okiyama — Web Development Case Study | SCARDOZO PROGRAMMING">
   <meta property="og:description" data-i18n-meta="metaDescription" content="A professional frontend project: company website, shop, cart logic and clear before/after evidence.">
-  <link rel="icon" type="image/png" href="../../Picture/SCARDOZO_avatar_con_detalles_transparente.png">
+  <link rel="icon" type="image/png" href="../../Picture/SCARDOZO_avatar_web_128.png">
   <link rel="canonical" href="https://scardozoprogramming.github.io/Websites/Okiyama/okiyama.html">
   <meta property="og:url" content="https://scardozoprogramming.github.io/Websites/Okiyama/okiyama.html">
   <meta property="og:image" content="https://scardozoprogramming.github.io/Websites/Okiyama/assets/hero-okiyama.jpg">
@@ -20,7 +21,7 @@
   <meta name="twitter:description" data-i18n-meta="metaDescription" content="Okiyama web development case study: company website, product catalogue, cart logic and checkout preparation.">
   <meta name="twitter:image" content="https://scardozoprogramming.github.io/Websites/Okiyama/assets/hero-okiyama.jpg">
   <style>
-    /* SCARDOZO PROGRAMMING — Okiyama case study V4; source: okiyama(4).html V3; aligned with portfolio V12. */
+    /* SCARDOZO PROGRAMMING — Okiyama R2; source: Okiyama.zip (V4); restores R1 navigation; aligned with V14. */
     :root {
       color-scheme: dark; --bg:#050a1a; --surface:#10192c; --text:#edf5ff;
       --muted:#b7c8dc; --cyan:#38ddf8; --violet:#ba9aff; --ok:#52ed96;
@@ -72,7 +73,7 @@
     /* Shared portfolio background and project-specific evidence. */
     #binaryCanvas {position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.36}
     main.container,.footer {position:relative;z-index:1}
-    .skip {z-index:100}
+    .skip {z-index:100;opacity:0;pointer-events:none} .skip:focus {opacity:1;pointer-events:auto}
     .motion-control {display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:12px;padding:5px 0;border:0;background:transparent;color:var(--muted);font-size:.84rem;text-align:left;text-decoration:underline;text-underline-offset:3px}
     .motion-control:hover {color:var(--cyan)}
     .motion-control::before {content:"";width:8px;height:8px;border-radius:50%;border:1px solid currentColor;flex:none}
@@ -115,6 +116,12 @@
     @media(max-width:760px) {.hero-copy {padding:20px}.header-actions a {flex:1 1 auto}.header-actions #langToggle {flex:1 1 auto}}
     @media(max-width:520px) {.flow-grid {grid-template-columns:1fr;gap:24px}.flow-grid li:not(:last-child)::after,.flow-grid li:nth-child(2)::after {display:block;content:"↓";right:auto;left:50%;top:auto;bottom:-24px;transform:translateX(-50%)}.purchase-flow {padding:16px}.image-dialog {padding:12px}.dialog-bar {gap:8px}.dialog-bar .button {padding:8px 10px}}
     @media(prefers-reduced-motion:reduce) {.visit-card {transition:none}}
+    /* R2: section focus and explicit selected comparison state. */
+    main:focus-visible, main [tabindex="-1"]:focus-visible {outline:3px solid var(--focus);outline-offset:3px}
+    .switch[aria-pressed="true"] {box-shadow:inset 0 0 0 2px #061323}
+    .switch[aria-pressed="true"]::before {content:"✓";margin-right:.35em}
+    .dialog-loading {padding:24px;text-align:center}
+    .visit-card:focus-visible {outline-offset:4px}
   </style>
 </head>
 <body>
@@ -123,7 +130,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="../../index.html#projects" aria-label="SCARDOZO PROGRAMMING — back to projects" data-aria-t="brandAria">
-        <img src="../../Picture/SCARDOZO_avatar_con_detalles_transparente.png" width="56" height="56" alt="">
+        <img src="../../Picture/SCARDOZO_avatar_con_detalles_transparente.png" srcset="../../Picture/SCARDOZO_avatar_web_128.png" decoding="async" width="128" height="128" alt="">
         <span><strong>SCARDOZO PROGRAMMING</strong><small>Santiago Cardozo Botero</small></span>
       </a>
       <nav class="header-actions" aria-label="Case study navigation" data-aria-t="navAria">
@@ -150,7 +157,7 @@
         <button class="motion-control" id="motionToggle" type="button" data-paused="false" hidden><span data-t="motionLabel">Pause background animation</span></button>
       </section>
       <figure class="panel hero-image">
-        <div class="shot media"><img src="assets/hero-okiyama.jpg" width="780" height="490" fetchpriority="high" decoding="async" alt="Okiyama website hero photograph" data-alt-t="heroAlt"></div>
+        <div class="shot media"><img src="assets/hero-okiyama.jpg" width="960" height="540" fetchpriority="high" decoding="async" alt="Okiyama website hero photograph" data-alt-t="heroAlt" srcset="assets/hero-okiyama-preview.webp"></div>
         <figcaption data-t="heroCaption">Visual resource from the Okiyama project. The company and product brands belong to their respective owners.</figcaption>
       </figure>
     </div>
@@ -177,8 +184,8 @@
       </div>
       <p class="compare-status" id="compareStatus" role="status" aria-atomic="true" hidden>Both versions shown</p>
       <div class="compare-grid" id="comparisonGrid" data-view="both">
-        <article class="compare-card before"><div class="media"><img src="assets/okiyama-before-reference.png" width="820" height="461" loading="lazy" decoding="async" alt="Screenshot of the earlier Okiyama website" data-alt-t="beforeAlt"></div><div class="copy"><span class="micro" data-t="beforeLabel">BEFORE · VISUAL REFERENCE</span><h3 data-t="beforeTitle">Previous website</h3><p data-t="beforeText">The earlier interface provided company and product information but showed a less structured route toward the shop and purchase flow.</p><a class="button ghost zoom-link" href="assets/okiyama-before-reference.png" data-zoom="before" data-t="zoomBefore">Enlarge previous screenshot</a></div></article>
-        <article class="compare-card after"><div class="media"><img src="assets/okiyama-after-improved.png" width="820" height="461" loading="lazy" decoding="async" alt="Screenshot of the improved Okiyama maintenance website" data-alt-t="afterAlt"></div><div class="copy"><span class="micro ok-label" data-t="afterLabel">AFTER · IMPROVED MAINTENANCE VERSION</span><h3 data-t="afterTitle">Clearer interface and shopping path</h3><p data-t="afterText">Stronger product presentation, clearer navigation and the frontend cart and checkout-preparation components.</p><a class="button ghost zoom-link" href="assets/okiyama-after-improved.png" data-zoom="after" data-t="zoomAfter">Enlarge improved screenshot</a></div></article>
+        <article class="compare-card before"><div class="media"><img src="assets/okiyama-before-reference.jpg" width="1265" height="712" loading="lazy" decoding="async" alt="Screenshot of the earlier Okiyama website" data-alt-t="beforeAlt"></div><div class="copy"><span class="micro" data-t="beforeLabel">BEFORE · VISUAL REFERENCE</span><h3 data-t="beforeTitle">Previous website</h3><p data-t="beforeText">The earlier interface provided company and product information but showed a less structured route toward the shop and purchase flow.</p><a class="button ghost zoom-link" href="assets/okiyama-before-reference.jpg" data-zoom="before" data-t="zoomBefore">Enlarge previous screenshot</a></div></article>
+        <article class="compare-card after"><div class="media"><img src="assets/okiyama-after-improved.jpg" width="1265" height="712" loading="lazy" decoding="async" alt="Screenshot of the improved Okiyama maintenance website" data-alt-t="afterAlt"></div><div class="copy"><span class="micro ok-label" data-t="afterLabel">AFTER · IMPROVED MAINTENANCE VERSION</span><h3 data-t="afterTitle">Clearer interface and shopping path</h3><p data-t="afterText">Stronger product presentation, clearer navigation and the frontend cart and checkout-preparation components.</p><a class="button ghost zoom-link" href="assets/okiyama-after-improved.jpg" data-zoom="after" data-t="zoomAfter">Enlarge improved screenshot</a></div></article>
       </div>
       <p class="note" data-t="compareNote">The earlier website is included as a screenshot reference only; the previous domain is not linked here.</p>
     </section>
@@ -214,7 +221,7 @@
     </section>
 
     <section class="section" id="preview" tabindex="-1" aria-labelledby="previewTitle">
-      <div class="section-heading"><p class="eyebrow" data-t="previewNo">05 / EXPLORE THE PROJECT</p><h2 id="previewTitle" data-t="previewTitle">Browse the website, shop and cart.</h2><p data-t="previewIntro">Explore the project’s website, shop and cart directly in the repository.</p></div>
+      <div class="section-heading"><p class="eyebrow" data-t="previewNo">05 / EXPLORE THE PROJECT</p><h2 id="previewTitle" data-t="previewTitle">Browse the website, shop and cart.</h2><p data-t="previewIntro">Explore the preserved project website, shop and cart. The repository version documents the frontend and checkout preparation.</p></div>
       <div class="visit-grid">
         <a class="visit-card" href="site/index.html"><div class="visit-copy"><span class="visit-top" aria-hidden="true"><span class="visit-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01M7 13h10M7 16h6"/></svg></span><span class="micro">01</span></span><h3 data-t="siteTitle">Company website</h3><p data-t="siteText">Brand introduction and product-focused sections.</p><span class="open" data-t="siteLink">Open website →</span></div></a>
         <a class="visit-card" href="site/tienda-online.html"><div class="visit-copy"><span class="visit-top" aria-hidden="true"><span class="visit-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9l2-5h14l2 5M3 9v2a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0V9M5 14v6h14v-6M10 20v-5h4v5"/></svg></span><span class="micro">02</span></span><h3 data-t="shopTitle">Online shop</h3><p data-t="shopText">Browse product listings and the shopping interface.</p><span class="open" data-t="shopLink">Open shop →</span></div></a>
@@ -224,18 +231,19 @@
         <h3 id="productResourcesTitle" data-t="productResourcesTitle">Product visual resources</h3>
         <p data-t="productResourcesText">Illustrations from the original project, not screenshots of the shop or cart.</p>
         <div class="two-up">
-          <figure class="product-figure"><div class="media"><img src="assets/turmgel-100.png" loading="lazy" decoding="async" alt="Turmgel product presentation" data-alt-t="shopAlt"></div><figcaption data-t="shopAlt">Turmgel product presentation</figcaption></figure>
-          <figure class="product-figure"><div class="media"><img src="assets/turmgel-info.png" loading="lazy" decoding="async" alt="Turmgel product information" data-alt-t="cartAlt"></div><figcaption data-t="cartAlt">Turmgel product information</figcaption></figure>
+          <figure class="product-figure"><div class="media"><img src="site/assets/turmgel-100.webp" width="1300" height="867" loading="lazy" decoding="async" alt="Turmgel product presentation" data-alt-t="shopAlt"></div><figcaption data-t="shopAlt">Turmgel product presentation</figcaption></figure>
+          <figure class="product-figure"><div class="media"><img src="assets/turmgel-info.png" width="639" height="592" loading="lazy" decoding="async" alt="Turmgel product information" data-alt-t="cartAlt"></div><figcaption data-t="cartAlt">Turmgel product information</figcaption></figure>
         </div>
       </section>
     </section>
 
     <section class="section closing" id="outcome" tabindex="-1" aria-labelledby="outcomeTitle"><p class="eyebrow" data-t="outcomeNo">06 / OUTCOME AND ATTRIBUTION</p><h2 id="outcomeTitle" data-t="outcomeTitle">Project outcome and current scope.</h2><p data-t="outcomeText">The available version documents my frontend and UX/UI contributions to Okiyama. The company brand and products remain the property of their respective owners. No measured sales or usability gains are claimed.</p><div class="actions"><a class="button primary" href="site/index.html" data-t="endWebsite">Explore website →</a><a class="button ghost" href="../../index.html#projects" data-t="endBack">Back to my projects</a></div></section>
   </main>
-  <footer class="footer"><div class="container"><a href="../../index.html" aria-label="SCARDOZO PROGRAMMING — homepage" data-aria-t="footerAria"><img class="footer-logo" src="../../Picture/Isologo_scardozo_programming_transparente.png" width="1051" height="418" loading="lazy" decoding="async" alt="" ><span class="footer-fallback" hidden>SCARDOZO PROGRAMMING</span></a><p>© <span id="year">2026</span> Santiago Cardozo Botero · SCARDOZO PROGRAMMING</p></div></footer>
+  <footer class="footer"><div class="container"><a href="../../index.html" aria-label="SCARDOZO PROGRAMMING — homepage" data-aria-t="footerAria"><img class="footer-logo" src="../../Picture/Isologo_scardozo_programming_transparente.png" srcset="../../Picture/SCARDOZO_isologo_web_1024.webp" width="1024" height="341" loading="lazy" decoding="async" alt="" ><span class="footer-fallback" hidden>SCARDOZO PROGRAMMING</span></a><p>© <span id="year">2026</span> Santiago Cardozo Botero · SCARDOZO PROGRAMMING</p></div></footer>
   <dialog class="image-dialog" id="imageDialog" aria-labelledby="dialogTitle">
     <div class="dialog-bar"><h2 id="dialogTitle" data-t="zoomTitle">Screenshot</h2><button class="button" id="closeDialog" type="button" data-t="zoomClose" autofocus>Close</button></div>
     <img class="dialog-image" id="dialogImage" alt="" decoding="async" hidden>
+    <p class="dialog-loading" id="dialogLoading" role="status" data-t="zoomLoading" hidden>Loading screenshot…</p>
     <p id="dialogError" data-t="imageMissing" hidden>Preview unavailable.</p>
     <div class="dialog-actions"><a id="originalImage" data-t="zoomOriginal" target="_blank" rel="noopener noreferrer">Open original image ↗</a></div>
   </dialog>
@@ -257,7 +265,7 @@
         zoomBefore:"Enlarge previous screenshot",
         zoomAfter:"Enlarge improved screenshot",
         zoomTitle:"Screenshot",
-        zoomClose:"Close",
+        zoomClose:"Close",zoomLoading:"Loading screenshot…",
         zoomOriginal:"Open original image ↗",
         productResourcesTitle:'Product visual resources',productResourcesText:'Illustrations from the original project, not screenshots of the shop or cart.',motionLabel:'Pause background animation',motionResume:'Resume background animation',pageTitle:'Okiyama — Web Development Case Study | SCARDOZO PROGRAMMING',navTechnical:'Technical',navPreview:'Demo',techAria:'Technologies',footerAria:'SCARDOZO PROGRAMMING — homepage',viewBefore:'Previous version shown',viewBoth:'Both versions shown',viewAfter:'Improved version shown',shopNum:'02 / SHOP',cartNum:'03 / CART',trustNum:'04 / TRUST',
         metaDescription:'Okiyama web development case study by Santiago Cardozo Botero: company website, product catalogue, cart logic, WhatsApp support and checkout preparation.',
@@ -268,7 +276,7 @@
         compareNo:'02 / DOCUMENTED EVIDENCE',compareTitle:'Before and after: the visual evolution.',compareIntro:'These screenshots document the visual starting point and the improved maintenance version. They are reference material, not results from an independent usability study.',btnBefore:'Before',btnBoth:'Both',btnAfter:'Improved',beforeAlt:'Screenshot of the earlier Okiyama website',afterAlt:'Screenshot of the improved Okiyama maintenance website',beforeLabel:'BEFORE · VISUAL REFERENCE',beforeTitle:'Previous website',beforeText:'The earlier interface provided company and product information but showed a less structured route toward the shop and purchase flow.',afterLabel:'AFTER · IMPROVED MAINTENANCE VERSION',afterTitle:'Clearer interface and shopping path',afterText:'Stronger product presentation, clearer navigation and the frontend cart and checkout-preparation components.',compareNote:'The earlier website is included as a screenshot reference only; the previous domain is not linked here.',
         scopeNo:'03 / USER EXPERIENCE',scopeTitle:'Key improvements to the user experience.',scopeIntro:'The implementation focuses on four concrete user journeys.',f1Title:'Responsive navigation',f1Text:'Clear paths to company information, products, the online shop and the cart across screen sizes.',f2Title:'Product discovery',f2Text:'Product cards, information and prices arranged for easier browsing and comparison.',f3Title:'Cart interactions',f3Text:'Persistent cart data, quantity updates, calculated totals and discounts in the frontend.',f4Title:'Support and trust',f4Text:'WhatsApp contact, privacy/legal content and a cookie notice in the site experience.',
         technicalNo:'04 / TECHNICAL DECISIONS',technicalTitle:'How I built the experience.',t1Title:'Structure and content',t1Text:'Semantic pages for the company, product details, shop, cart and legal information.',t2Title:'Responsive visual system',t2Text:'Unified brand palette, reusable components, readable cards and adaptive layouts.',t3Title:'Cart and UI state',t3Text:'Local storage, quantity controls, cart totals, discount logic, form feedback and interface states.',paymentNote:'The payment-button interface is prepared for integration; this case study does not claim that real payments are currently processed.',
-        previewNo:'05 / EXPLORE THE PROJECT',previewTitle:'Browse the website, shop and cart.',previewIntro:'Explore the project’s website, shop and cart directly in the repository.',shopAlt:'Turmgel product presentation',cartAlt:'Turmgel product information',siteTitle:'Company website',siteText:'Brand introduction and product-focused sections.',siteLink:'Open website →',shopTitle:'Online shop',shopText:'Browse product listings and the shopping interface.',shopLink:'Open shop →',cartTitle:'Cart interface',cartText:'Review quantity controls, totals and checkout preparation.',cartLink:'Open cart →',
+        previewNo:'05 / EXPLORE THE PROJECT',previewTitle:'Browse the website, shop and cart.',previewIntro:'Explore the preserved project website, shop and cart. The repository version documents the frontend and checkout preparation.',shopAlt:'Turmgel product presentation',cartAlt:'Turmgel product information',siteTitle:'Company website',siteText:'Brand introduction and product-focused sections.',siteLink:'Open website →',shopTitle:'Online shop',shopText:'Browse product listings and the shopping interface.',shopLink:'Open shop →',cartTitle:'Cart interface',cartText:'Review quantity controls, totals and checkout preparation.',cartLink:'Open cart →',
         outcomeNo:'06 / OUTCOME AND ATTRIBUTION',outcomeTitle:'Project outcome and current scope.',outcomeText:'The available version documents my frontend and UX/UI contributions to Okiyama. The company brand and products remain the property of their respective owners. No measured sales or usability gains are claimed.',endWebsite:'Explore website →',endBack:'Back to my projects',imageMissing:'Preview unavailable.'
       },
       es: {
@@ -285,7 +293,7 @@
         zoomBefore:"Ampliar captura anterior",
         zoomAfter:"Ampliar captura mejorada",
         zoomTitle:"Captura de pantalla",
-        zoomClose:"Cerrar",
+        zoomClose:"Cerrar",zoomLoading:"Cargando captura…",
         zoomOriginal:"Abrir imagen original ↗",
         productResourcesTitle:'Recursos visuales del producto',productResourcesText:'Imágenes del proyecto original, no capturas de la tienda ni del carrito.',motionLabel:'Pausar animación del fondo',motionResume:'Reanudar animación del fondo',pageTitle:'Okiyama — Caso de estudio de desarrollo web | SCARDOZO PROGRAMMING',navTechnical:'Desarrollo',navPreview:'Demo',techAria:'Tecnologías',footerAria:'SCARDOZO PROGRAMMING — inicio',viewBefore:'Se muestra la versión anterior',viewBoth:'Se muestran ambas versiones',viewAfter:'Se muestra la versión mejorada',shopNum:'02 / TIENDA',cartNum:'03 / CARRITO',trustNum:'04 / CONFIANZA',
         metaDescription:'Caso de estudio de desarrollo web de Okiyama por Santiago Cardozo Botero: sitio corporativo, catálogo de productos, lógica de carrito, WhatsApp y preparación del pago.',
@@ -296,7 +304,7 @@
         compareNo:'02 / EVIDENCIA DOCUMENTADA',compareTitle:'Antes y después: evolución visual.',compareIntro:'Estas capturas documentan el punto de partida visual y la versión de mantenimiento mejorada. Son material de referencia, no resultados de un estudio independiente de usabilidad.',btnBefore:'Anterior',btnBoth:'Ambas',btnAfter:'Mejorada',beforeAlt:'Captura de la web anterior de Okiyama',afterAlt:'Captura de la versión de mantenimiento mejorada de Okiyama',beforeLabel:'ANTES · REFERENCIA VISUAL',beforeTitle:'Web anterior',beforeText:'La interfaz anterior ofrecía información corporativa y de producto, pero presentaba una ruta menos estructurada hacia la tienda y el proceso de compra.',afterLabel:'DESPUÉS · VERSIÓN DE MANTENIMIENTO MEJORADA',afterTitle:'Una interfaz y un recorrido de compra más claros',afterText:'Mejor presentación de productos, navegación clara y componentes frontend del carrito y preparación del pago.',compareNote:'La web anterior se utiliza únicamente como referencia gráfica; no se incluye el enlace al dominio anterior.',
         scopeNo:'03 / EXPERIENCIA DE USUARIO',scopeTitle:'Principales mejoras de la experiencia de usuario.',scopeIntro:'La implementación se centra en cuatro recorridos concretos del usuario.',f1Title:'Navegación adaptable',f1Text:'Acceso claro a información corporativa, productos, tienda y carrito en distintos tamaños de pantalla.',f2Title:'Exploración de productos',f2Text:'Tarjetas, información y precios organizados para facilitar la consulta y comparación.',f3Title:'Interacciones del carrito',f3Text:'Datos persistentes del carrito, cambios de cantidad, totales y descuentos calculados en el frontend.',f4Title:'Atención y confianza',f4Text:'Contacto por WhatsApp, contenidos legales y de privacidad y aviso de cookies.',
         technicalNo:'04 / DECISIONES TÉCNICAS',technicalTitle:'Cómo construí la experiencia.',t1Title:'Estructura y contenido',t1Text:'Páginas semánticas de la empresa, fichas de producto, tienda, carrito e información legal.',t2Title:'Sistema visual adaptable',t2Text:'Paleta de marca unificada, componentes reutilizables, tarjetas legibles y distribuciones adaptables.',t3Title:'Estado del carrito y de la interfaz',t3Text:'Almacenamiento local, controles de cantidad, totales, lógica de descuentos, respuesta de formularios y estados de interfaz.',paymentNote:'La interfaz del botón de pago quedó preparada para integración; este caso de estudio no afirma que se procesen pagos reales.',
-        previewNo:'05 / EXPLORA EL PROYECTO',previewTitle:'Visita la web, la tienda y el carrito.',previewIntro:'Explora directamente la web, la tienda y el carrito del proyecto en el repositorio.',shopAlt:'Presentación del producto Turmgel',cartAlt:'Información del producto Turmgel',siteTitle:'Web corporativa',siteText:'Presentación de la marca y secciones centradas en productos.',siteLink:'Abrir web →',shopTitle:'Tienda online',shopText:'Consulta el catálogo y la interfaz de compra.',shopLink:'Abrir tienda →',cartTitle:'Interfaz del carrito',cartText:'Revisa los controles de cantidad, los totales y la preparación del pago.',cartLink:'Abrir carrito →',
+        previewNo:'05 / EXPLORA EL PROYECTO',previewTitle:'Visita la web, la tienda y el carrito.',previewIntro:'Explora la web, la tienda y el carrito conservados. La versión del repositorio documenta el frontend y la preparación del pago.',shopAlt:'Presentación del producto Turmgel',cartAlt:'Información del producto Turmgel',siteTitle:'Web corporativa',siteText:'Presentación de la marca y secciones centradas en productos.',siteLink:'Abrir web →',shopTitle:'Tienda online',shopText:'Consulta el catálogo y la interfaz de compra.',shopLink:'Abrir tienda →',cartTitle:'Interfaz del carrito',cartText:'Revisa los controles de cantidad, los totales y la preparación del pago.',cartLink:'Abrir carrito →',
         outcomeNo:'06 / RESULTADO Y ATRIBUCIÓN',outcomeTitle:'Resultado y alcance actual del proyecto.',outcomeText:'La versión disponible documenta mis aportaciones de frontend y UX/UI a Okiyama. La marca y los productos pertenecen a sus respectivos titulares. No se atribuyen incrementos medidos de ventas o usabilidad.',endWebsite:'Explorar web →',endBack:'Volver a mis proyectos',imageMissing:'Vista previa no disponible.'
       }
     };
@@ -310,6 +318,7 @@
     const dialog = $('#imageDialog');
     const dialogImage = $('#dialogImage');
     const dialogError = $('#dialogError');
+    const dialogLoading = $('#dialogLoading');
     const originalImage = $('#originalImage');
     let zoomTrigger = null;
     function updateDialogLabels() {
@@ -318,8 +327,8 @@
       $('#dialogTitle').textContent = strings[lang][kind + 'Title'];
       dialogImage.alt = strings[lang][kind + 'Alt'];
     }
-    function showDialogError() { dialogImage.hidden = true; dialogError.hidden = false; }
-    dialogImage.addEventListener('load', () => { if (dialog.open) { dialogImage.hidden = false; dialogError.hidden = true; } });
+    function showDialogError() { dialogLoading.hidden = true; dialogImage.hidden = true; dialogError.hidden = false; }
+    dialogImage.addEventListener('load', () => { if (dialog.open) { dialogLoading.hidden = true; dialogImage.hidden = false; dialogError.hidden = true; } });
     dialogImage.addEventListener('error', () => { if (dialog.open) showDialogError(); });
     if (typeof dialog.showModal === 'function') {
       $$('.zoom-link').forEach(link => link.addEventListener('click', event => {
@@ -327,16 +336,16 @@
         event.preventDefault();
         zoomTrigger = link;
         updateDialogLabels();
-        dialogImage.hidden = true; dialogError.hidden = true;
+        dialogImage.hidden = true; dialogError.hidden = true; dialogLoading.hidden = false;
         originalImage.href = link.href;
         dialog.showModal();
         dialogImage.src = link.href;
-        if (dialogImage.complete && dialogImage.naturalWidth) dialogImage.hidden = false;
+        if (dialogImage.complete && dialogImage.naturalWidth) { dialogLoading.hidden = true; dialogImage.hidden = false; }
         $('#closeDialog').focus();
       }));
       $('#closeDialog').addEventListener('click', () => dialog.close());
       dialog.addEventListener('click', event => { if (event.target === dialog) { const r = dialog.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close(); } });
-      dialog.addEventListener('close', () => { const trigger = zoomTrigger; zoomTrigger = null; dialogImage.removeAttribute('src'); dialogImage.hidden = true; if (trigger && document.contains(trigger)) trigger.focus({preventScroll:true}); });
+      dialog.addEventListener('close', () => { const trigger = zoomTrigger; zoomTrigger = null; dialogImage.removeAttribute('src'); dialogImage.hidden = true; dialogLoading.hidden = true; dialogError.hidden = true; if (trigger && document.contains(trigger)) trigger.focus({preventScroll:true}); });
     }
     let lang = 'en';
     try { lang = langKeys.map(key => localStorage.getItem(key)).find(value => value === 'en' || value === 'es') || 'en'; } catch {}
@@ -345,12 +354,14 @@
       switches.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.view === view)));
       compareStatus.textContent = strings[lang][{before:'viewBefore',both:'viewBoth',after:'viewAfter'}[view]];
     }
+    const translationTargets = [['data-t',null],['data-aria-t','aria-label'],['data-alt-t','alt'],['data-i18n-meta','content']].flatMap(([attr,target]) => $$(`[${attr}]`).map(el=>({el,target,key:el.getAttribute(attr)})));
     function translate() {
       const t = strings[lang];
       document.documentElement.lang = lang;
       document.title = t.pageTitle;
-      for (const [attr,target] of [['data-t',null],['data-aria-t','aria-label'],['data-alt-t','alt'],['data-i18n-meta','content']]) {
-        $$(`[${attr}]`).forEach(el => { const value = t[el.getAttribute(attr)]; if (value === undefined) return; if (target) el.setAttribute(target,value); else el.textContent = value; });
+      for (const {el,target,key} of translationTargets) {
+        const value = t[key]; if (value === undefined) continue;
+        if (target) el.setAttribute(target,value); else el.textContent = value;
       }
       $('meta[property="og:locale"]').content = lang === 'es' ? 'es_ES' : 'en_US';
       $('meta[property="og:locale:alternate"]').content = lang === 'es' ? 'en_US' : 'es_ES';
@@ -372,6 +383,7 @@
     $$('.media img').forEach(img => {
       const media = img.parentElement;
       function showFallback() {
+        if (img.hasAttribute('srcset')) { img.removeAttribute('srcset'); return; }
         let fallback = media.querySelector('.media-fallback');
         if (!fallback) {
           fallback = document.createElement('span'); fallback.className = 'media-fallback';
@@ -386,7 +398,8 @@
     });
     for (const img of $$('.brand img,.footer-logo')) {
       const fallback = img.closest('a').querySelector('.footer-fallback');
-      const fail = () => { img.hidden = true; if (fallback) fallback.hidden = false; };
+      const fail = () => { if (img.hasAttribute('srcset')) { img.removeAttribute('srcset'); return; } img.hidden = true; if (fallback) fallback.hidden = false; };
+      img.addEventListener('load', () => { img.hidden = false; if (fallback) fallback.hidden = true; });
       img.addEventListener('error',fail);
       if (img.complete && !img.naturalWidth) fail();
     }
@@ -413,7 +426,7 @@
     window.addEventListener('scroll',scheduleNav,{passive:true});
     window.addEventListener('resize',updateOffset,{passive:true});
     window.addEventListener('hashchange',scheduleNav);
-    if ('ResizeObserver' in window) new ResizeObserver(updateOffset).observe(header);
+    if ('ResizeObserver' in window) { new ResizeObserver(updateOffset).observe(header); new ResizeObserver(scheduleNav).observe(document.querySelector('main')); }
     $('#year').textContent = String(new Date().getFullYear());
     translate();
     langBtn.hidden = false; $('.switches').hidden = false; compareStatus.hidden = false;
@@ -487,11 +500,18 @@
       }
       window.addEventListener('resize', resizeCanvas, {passive:true});
       document.addEventListener('visibilitychange', syncMotion);
+      function syncSavedMotion(){try{manuallyPaused=localStorage.getItem(motionKey)==='true';}catch{}syncMotion();}
+      window.addEventListener('pageshow',syncSavedMotion);
+      window.addEventListener('storage',event=>{if(event.key===motionKey)syncSavedMotion();});
       if (motion.addEventListener) motion.addEventListener('change', syncMotion);
       else if (motion.addListener) motion.addListener(syncMotion);
       resizeCanvas();
     }
     initBackground();
+    // V15: restore language after history navigation, including cached pages.
+    function syncSavedLanguage(){try{const saved=langKeys.map(k=>localStorage.getItem(k)).find(v=>v==='en'||v==='es');if(saved&&saved!==lang){lang=saved;translate();}}catch{}}
+    window.addEventListener('pageshow',syncSavedLanguage);
+    window.addEventListener('storage',event=>{if(langKeys.includes(event.key))syncSavedLanguage();});
   })();
   </script>
 </body>

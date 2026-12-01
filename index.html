@@ -2,13 +2,14 @@
 
 <html lang="en">
 <head>
+<!-- SCARDOZO PROGRAMMING — V15 / R2 global integration. Source: latest user-provided R2 files. -->
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>Santiago Cardozo Botero — Game, Web, and Interactive Developer Portfolio</title>
 <meta content="Portfolio of Santiago Cardozo Botero: Unity/C# gameplay systems, responsive websites, computer graphics and interactive JavaScript projects." data-i18n-content="metaDescription" name="description"/>
 
 
-<link rel="icon" type="image/png" href="Picture/SCARDOZO_avatar_con_detalles_transparente.png"/>
+<link rel="icon" type="image/png" href="Picture/SCARDOZO_avatar_web_128.png"/>
 <link href="https://scardozoprogramming.github.io/" rel="canonical"/>
 <meta content="#050a1a" name="theme-color"/>
 <meta content="website" property="og:type"/>
@@ -39,15 +40,73 @@
       "https://www.linkedin.com/in/santiago-cardozo-botero-2b8802260/",
       "https://www.instagram.com/scardozoprogramming/",
       "https://scardozogamer.itch.io/"
+    ],
+    "knowsAbout": [
+      "Unity",
+      "C#",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "WebGL",
+      "GLSL",
+      "Gameplay programming",
+      "Frontend development"
     ]
-  }
+  },
+  "hasPart": [
+    {
+      "@type": "CreativeWork",
+      "name": "Okiyama Website",
+      "url": "https://scardozoprogramming.github.io/Websites/Okiyama/okiyama.html"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Volley Beach Santi",
+      "url": "https://scardozoprogramming.github.io/Websites/VolleyPlaya/volleyplaya.html"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Portafolio Fisio Natalia",
+      "url": "https://scardozoprogramming.github.io/Websites/PortafolioFisioNatalia/portafolionatalia.html"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Flynn's Arcades",
+      "url": "https://scardozoprogramming.github.io/Websites/Flynn%20Arcade%20Practicas/flynnsarcades.html"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "LOBSTAR!",
+      "url": "https://scardozoprogramming.github.io/Videogames/Lobstar/lobstar.html"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Smack That Rooster",
+      "url": "https://scardozoprogramming.github.io/Videogames/SmackThatRooster/smackthatrooster.html"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "BOO! I'm Inside Your Walls",
+      "url": "https://scardozoprogramming.github.io/Videogames/BooImInsideYourWall/BooImInsideYourWall.html"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "OSS Mask Protocol",
+      "url": "https://scardozoprogramming.github.io/Videogames/OSSMaskProtocol/ossmaskprotocol.html"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Computer Graphics Final Project",
+      "url": "https://scardozoprogramming.github.io/Websites/ProyectoFinalGraficosComputacion/proyectofinalgraficos.html"
+    }
+  ]
 }
 </script>
 
 
 
 <style>
-/* SCARDOZO PROGRAMMING V13 / Integration R1 — source: index(10).html, V12. */
+/* SCARDOZO PROGRAMMING V15 — global integration, based on the provided V14. */
 :root {
   color-scheme: dark;
   --bg: #050a1a;
@@ -135,7 +194,7 @@ button:focus-visible,a:focus-visible {
   position: fixed;
   top: .5rem;
   left: .5rem;
-  transform: translateY(-150%);
+  clip-path: inset(50%);
   z-index: 10;
   padding: .8rem;
   background: var(--surface);
@@ -143,7 +202,7 @@ button:focus-visible,a:focus-visible {
   border-radius: 8px;
 }
 .skip-link:focus {
-  transform: none;
+  clip-path: none;
 }
 #binaryCanvas {
   position: fixed;
@@ -826,9 +885,21 @@ footer {
 
 /* Integration R1: match case-study mobile navigation and accessible portrait fallback. */
 @media (max-width:760px) { header { position:relative; top:auto; } :root { --nav-offset:16px; } }
-.profile-card.portrait-unavailable { min-height:180px; display:grid; place-items:center; }
+.profile-card.portrait-unavailable { aspect-ratio:4/5; display:grid; place-items:center; }
 .portrait-fallback { padding:24px; color:var(--muted); text-align:center; }
 main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+
+/* R2 principal: stable thumbnails, explicit selection and accessible navigation. */
+.project-media > img { padding: 3px; }
+.project-media.media-unavailable .flynn-cover-label { display:none; }
+.specialty-card[aria-pressed="true"] .specialty-copy strong::after { content:" ✓"; }
+.all-filter[aria-pressed="true"]::before { content:"✓"; }
+.specialty-card:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+.card:focus-visible { border-color:var(--tone); }
+.footer-navigation { order:initial; flex:auto; border:0; padding:0; display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin:0 auto 16px; }
+.footer-navigation a { padding:8px 12px; min-height:44px; display:inline-flex; align-items:center; color:var(--cyan); text-decoration:underline; text-underline-offset:3px; border-radius:8px; }
+@media (min-width:651px) and (max-width:760px) { .hero { gap:20px; } .hero-kicker { font-size:1.15rem; } .lead { font-size:1rem; } }
+@media (max-width:650px) { .project-media > img { padding:2px; } .footer-navigation { margin-bottom:8px; } }
 </style>
 </head>
 <body>
@@ -838,7 +909,7 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 <header>
 <a class="brand" href="#home" aria-label="SCARDOZO PROGRAMMING — Home" data-i18n-aria-label="brandHome">
 <div class="logo">
-<img alt="" decoding="async" height="56" src="Picture/SCARDOZO_avatar_con_detalles_transparente.png" width="56"/>
+<img alt="" decoding="async" height="128" src="Picture/SCARDOZO_avatar_con_detalles_transparente.png" srcset="Picture/SCARDOZO_avatar_web_128.png" width="128"/>
 </div>
 <div>
 <strong>SCARDOZO PROGRAMMING</strong><br/>
@@ -877,7 +948,7 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 
 </div>
 <figure class="profile-card">
-<img alt="Professional portrait of Santiago Cardozo Botero" data-i18n-alt="portraitAlt" decoding="async" fetchpriority="high" width="820" height="1025" src="Picture/FotoSantiagoCardozoBotero.jpeg" srcset="Picture/FotoSantiagoCardozoBotero_portafolio.webp"/>
+<img alt="Professional portrait of Santiago Cardozo Botero" data-i18n-alt="portraitAlt" decoding="async" fetchpriority="high" width="820" height="1025" src="Picture/FotoSantiagoCardozoBotero.jpeg" srcset="Picture/FotoSantiagoCardozoBotero_portafolio_440.webp 440w, Picture/FotoSantiagoCardozoBotero_portafolio.webp 820w" sizes="(max-width: 430px) calc(100vw - 50px), (max-width: 650px) 362px, (max-width: 980px) 40vw, 422px"/>
 <figcaption class="portrait-fallback" data-i18n="portraitUnavailable" hidden>Portrait unavailable</figcaption>
 
 </figure>
@@ -906,7 +977,7 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 </section>
 <section id="projects" tabindex="-1" aria-labelledby="projectsHeading">
 <h2 data-i18n="projectsTitle" id="projectsHeading">Projects</h2>
-<p class="projects-intro" data-i18n="projectsIntro">Explore all 9 projects. Select a specialty to see the relevant work.</p>
+<p class="projects-intro" data-i18n="projectsIntro">Explore all 9 projects.</p>
 <div aria-label="Explore by professional specialty" role="group" class="specialty-grid" hidden data-i18n-aria-label="specialtyGridAria">
 <button aria-controls="projectGrid" aria-pressed="false" class="specialty-card specialty-game" data-filter-jump="game" type="button">
 <span aria-hidden="true" class="specialty-symbol">🎮</span>
@@ -927,7 +998,7 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 <div class="cards" id="projectGrid">
 <a class="card" data-categories="web" aria-labelledby="project-1-title project-1-action" aria-describedby="project-1-desc project-1-role" href="Websites/Okiyama/okiyama.html">
 <figure class="project-media">
-<img alt="Okiyama website project" data-i18n-alt="okiyamaAlt" decoding="async" loading="lazy" src="Websites/Okiyama/assets/hero-okiyama.jpg"/>
+<img alt="Okiyama website project" data-i18n-alt="okiyamaAlt" decoding="async" loading="lazy" src="Websites/Okiyama/assets/hero-okiyama.jpg" srcset="Websites/Okiyama/assets/hero-okiyama-preview.webp" width="960" height="540"/>
 </figure>
 <div class="project-meta">
 <span class="project-category" data-i18n="categoryWeb">Web Development</span>
@@ -943,7 +1014,7 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 </a>
 <a class="card" data-categories="web" aria-labelledby="project-2-title project-2-action" aria-describedby="project-2-desc project-2-role" href="Websites/VolleyPlaya/volleyplaya.html">
 <figure class="project-media">
-<img alt="Volley Beach Santi website project" data-i18n-alt="volleyAlt" decoding="async" loading="lazy" src="Websites/VolleyPlaya/site/assets/hero-beach-volley.png"/>
+<img alt="Volley Beach Santi website project" data-i18n-alt="volleyAlt" decoding="async" loading="lazy" src="Websites/VolleyPlaya/site/assets/hero-beach-volley.png" srcset="Websites/VolleyPlaya/site/assets/hero-beach-volley-preview.webp" width="960" height="512"/>
 </figure>
 <div class="project-meta">
 <span class="project-category" data-i18n="categoryWeb">Web Development</span>
@@ -977,7 +1048,7 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 
 <a class="card flynn-case" data-categories="web" aria-labelledby="project-4-title project-4-action" aria-describedby="project-4-desc project-4-role" href="Websites/Flynn Arcade Practicas/flynnsarcades.html">
 <figure class="project-media flynn-cover">
-<img alt="Neon arcade artwork used as the hero image on the redesigned Flynn's Arcades website" data-i18n-alt="flynnImageAlt" decoding="async" height="400" loading="lazy" src="Picture/SCARDOZO_flynn_cover.webp" width="1200"/>
+<img alt="Neon arcade artwork used as the hero image on the redesigned Flynn's Arcades website" data-i18n-alt="flynnImageAlt" decoding="async" height="400" loading="lazy" src="Websites/Flynn Arcade Practicas/SCARDOZO_flynn_cover.webp" width="1200"/>
 <figcaption class="flynn-cover-label" data-i18n="flynnCoverLabel">FRONTEND · BEFORE &amp; AFTER</figcaption>
 </figure>
 <div class="project-meta">
@@ -994,7 +1065,7 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 </a>
 <a class="card" data-categories="game" aria-labelledby="project-5-title project-5-action" aria-describedby="project-5-desc project-5-role" href="Videogames/Lobstar/lobstar.html">
 <figure class="project-media">
-<img alt="LOBSTAR!" decoding="async" loading="lazy" src="Videogames/Lobstar/lobstar-poster.PNG"/>
+<img alt="LOBSTAR!" decoding="async" loading="lazy" src="Videogames/Lobstar/lobstar-poster.webp" srcset="Videogames/Lobstar/lobstar-poster-preview.webp" width="800" height="1132"/>
 </figure>
 <div class="project-meta">
 <span class="project-category" data-i18n="categoryGames">Game Programming</span>
@@ -1007,11 +1078,11 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 
 </div>
 <span class="project-link" id="project-5-action" data-i18n="viewCaseStudy">View case study</span>
-<img alt="Unity" class="engine-badge" height="30" loading="lazy" src="Picture/Unity Logo.png" width="30"/>
+<img alt="Unity" class="engine-badge" height="30" loading="lazy" src="Picture/tools/unity.webp" width="30"/>
 </a>
 <a class="card" data-categories="game" aria-labelledby="project-6-title project-6-action" aria-describedby="project-6-desc project-6-role" href="Videogames/SmackThatRooster/smackthatrooster.html">
 <figure class="project-media">
-<img alt="Smack That Rooster" decoding="async" loading="lazy" src="Videogames/SmackThatRooster/SmackThatRooster.PNG"/>
+<img alt="Smack That Rooster" decoding="async" loading="lazy" src="Videogames/SmackThatRooster/SmackThatRooster.webp" width="1325" height="994"/>
 </figure>
 <div class="project-meta">
 <span class="project-category" data-i18n="categoryGames">Game Programming</span>
@@ -1024,11 +1095,11 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 
 </div>
 <span class="project-link" id="project-6-action" data-i18n="viewCaseStudy">View case study</span>
-<img alt="Unity" class="engine-badge" height="30" loading="lazy" src="Picture/Unity Logo.png" width="30"/>
+<img alt="Unity" class="engine-badge" height="30" loading="lazy" src="Picture/tools/unity.webp" width="30"/>
 </a>
 <a class="card" data-categories="game" aria-labelledby="project-7-title project-7-action" aria-describedby="project-7-desc project-7-role" href="Videogames/BooImInsideYourWall/BooImInsideYourWall.html">
 <figure class="project-media">
-<img alt="BOO! I'm Inside Your Walls" decoding="async" loading="lazy" src="./Videogames/BooImInsideYourWall/Poster_Boo.png"/>
+<img alt="BOO! I'm Inside Your Walls" decoding="async" loading="lazy" src="./Videogames/BooImInsideYourWall/Poster_Boo.png" srcset="Videogames/BooImInsideYourWall/Poster_Boo_preview.webp" width="1131" height="1600"/>
 </figure>
 <div class="project-meta">
 <span class="project-category" data-i18n="categoryGames">Game Programming</span>
@@ -1041,11 +1112,11 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 
 </div>
 <span class="project-link" id="project-7-action" data-i18n="viewCaseStudy">View case study</span>
-<img alt="Unity" class="engine-badge" height="30" loading="lazy" src="Picture/Unity Logo.png" width="30"/>
+<img alt="Unity" class="engine-badge" height="30" loading="lazy" src="Picture/tools/unity.webp" width="30"/>
 </a>
 <a class="card" data-categories="game" aria-labelledby="project-8-title project-8-action" aria-describedby="project-8-desc project-8-role" href="Videogames/OSSMaskProtocol/ossmaskprotocol.html">
 <figure class="project-media">
-<img alt="OSS Mask Protocol" decoding="async" loading="lazy" src="./Videogames/OSSMaskProtocol/Ilustración_OSS MASK PROTOCOL.png"/>
+<img alt="OSS Mask Protocol" decoding="async" loading="lazy" src="./Videogames/OSSMaskProtocol/Ilustración_OSS MASK PROTOCOL.png" width="335" height="335"/>
 </figure>
 <div class="project-meta">
 <span class="project-category" data-i18n="categoryGames">Game Programming</span>
@@ -1058,11 +1129,11 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 
 </div>
 <span class="project-link" id="project-8-action" data-i18n="viewCaseStudy">View case study</span>
-<img alt="Unity" class="engine-badge" height="30" loading="lazy" src="Picture/Unity Logo.png" width="30"/>
+<img alt="Unity" class="engine-badge" height="30" loading="lazy" src="Picture/tools/unity.webp" width="30"/>
 </a>
 <a class="card" data-categories="game web" aria-labelledby="project-9-title project-9-action" aria-describedby="project-9-desc project-9-role" href="Websites/ProyectoFinalGraficosComputacion/proyectofinalgraficos.html">
 <figure class="project-media">
-<img alt="3D scene and rendering controls in the computer graphics project" data-i18n-alt="graphicsAlt" decoding="async" loading="lazy" src="./Websites/ProyectoFinalGraficosComputacion/CapturaPantallaInicial.png"/>
+<img alt="3D scene and rendering controls in the computer graphics project" data-i18n-alt="graphicsAlt" decoding="async" loading="lazy" src="./Websites/ProyectoFinalGraficosComputacion/CapturaPantallaInicial.png" width="1485" height="831"/>
 </figure>
 <div class="project-meta">
 <span class="project-category bridge-category" data-i18n="categoryBridge">Games + Web · 3D Graphics</span>
@@ -1103,9 +1174,10 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 </main>
 <footer>
 <div class="footer-brand">
-<img alt="SCARDOZO PROGRAMMING full logo" class="footer-logo" data-i18n-alt="footerAlt" decoding="async" loading="lazy" width="1051" height="418" src="Picture/Isologo_scardozo_programming_transparente.png"/>
+<img alt="SCARDOZO PROGRAMMING full logo" class="footer-logo" data-i18n-alt="footerAlt" decoding="async" loading="lazy" width="1024" height="341" src="Picture/Isologo_scardozo_programming_transparente.png" srcset="Picture/SCARDOZO_isologo_web_1024.webp"/>
 <p class="footer-fallback" hidden>SCARDOZO PROGRAMMING</p>
 </div>
+<nav class="footer-navigation" aria-label="Footer navigation" data-i18n-aria-label="footerNavAria"><a href="#home" data-i18n="footerTop">Back to top</a><a href="#projects" data-i18n="navProjects">Projects</a></nav>
 <p class="footer-copyright">© <span id="year">2026</span> Santiago Cardozo Botero</p>
 </footer>
 </div>
@@ -1119,7 +1191,7 @@ const texts = {
     "navigationAria": "Primary navigation",
     "stackAria": "Main technologies",
     "heroActionsAria": "Explore the portfolio",
-    "resultsVisible": "projects shown",
+    "resultsVisible": "of {total} projects shown",
     "navHome": "Home",
     "navProfile": "Profile",
     "motionLabel": "Pause background animation",
@@ -1201,7 +1273,9 @@ const texts = {
     "demoLabel": "3D demo",
     "imageUnavailable": "Preview unavailable",
     "portraitUnavailable": "Portrait unavailable",
-    "footerFallback": "SCARDOZO PROGRAMMING"
+    "footerFallback": "SCARDOZO PROGRAMMING",
+    "footerNavAria": "Footer navigation",
+    "footerTop": "Back to top"
   },
   "es": {
     "title": "Santiago Cardozo Botero — Portafolio de desarrollo web, videojuegos y sistemas interactivos",
@@ -1211,7 +1285,7 @@ const texts = {
     "navigationAria": "Navegación principal",
     "stackAria": "Tecnologías principales",
     "heroActionsAria": "Explorar el portafolio",
-    "resultsVisible": "proyectos mostrados",
+    "resultsVisible": "de {total} proyectos mostrados",
     "navHome": "Inicio",
     "navProfile": "Perfil",
     "motionLabel": "Pausar animación del fondo",
@@ -1293,7 +1367,9 @@ const texts = {
     "demoLabel": "Demo 3D",
     "imageUnavailable": "Vista previa no disponible",
     "portraitUnavailable": "Retrato no disponible",
-    "footerFallback": "SCARDOZO PROGRAMMING"
+    "footerFallback": "SCARDOZO PROGRAMMING",
+    "footerNavAria": "Navegación del pie de página",
+    "footerTop": "Volver arriba"
   }
 };
 (() => {
@@ -1305,21 +1381,25 @@ const texts = {
   const toggle = document.getElementById('langToggle');
   const storageKeys = ['language', 'scardozo_case_lang'];
   let lang = 'en', active = 'all';
+  const validFilters = new Set(['all','game','web']);
+  try { const saved = history.state?.scardozoFilter; if(validFilters.has(saved)) active = saved; } catch {}
   try { const saved = storageKeys.map(k => localStorage.getItem(k)).find(k => k === 'en' || k === 'es'); if(saved) lang = saved; } catch {}
   const match = (card, filter) => filter === 'all' || card.dataset.categories.split(' ').includes(filter);
   function updateStatus() {
     const t = texts[lang];
     const label = active === 'all' ? t.filterAll : active === 'game' ? t.specialtyGameTitle : t.specialtyWebTitle;
-    status.textContent = `${cards.filter(c => match(c, active)).length} ${t.resultsVisible} · ${label}`;
+    status.textContent = `${cards.filter(c => match(c, active)).length} ${t.resultsVisible.replace('{total}', String(cards.length))} · ${label}`;
     reset.textContent = `${t.showAllProjects} (${cards.length})`;
   }
-  function setFilter(filter) {
+  function setFilter(filter, remember = true, refresh = true) {
+    if (!validFilters.has(filter)) filter = 'all';
     active = filter;
+    if (remember) { try { history.replaceState({...history.state, scardozoFilter:filter}, ''); } catch {} }
     cards.forEach(c => { c.hidden = !match(c, filter); });
     filters.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filterJump === filter)));
     reset.setAttribute('aria-pressed', String(filter === 'all'));
     updateStatus();
-    scheduleNav();
+    if (refresh) scheduleNav();
   }
   filters.forEach(b => b.addEventListener('click', () => setFilter(active === b.dataset.filterJump ? 'all' : b.dataset.filterJump)));
   reset.addEventListener('click', () => setFilter('all'));
@@ -1329,9 +1409,12 @@ const texts = {
   }
   function handleImageError(img) {
     if (img.closest('.profile-card') && img.hasAttribute('srcset')) {
-      img.removeAttribute('srcset');
+      const full = 'Picture/FotoSantiagoCardozoBotero_portafolio.webp';
+      if (img.getAttribute('srcset').includes('440w')) { img.setAttribute('srcset', full); }
+      else { img.removeAttribute('srcset'); img.removeAttribute('sizes'); }
       return;
     }
+    if (img.hasAttribute('srcset')) { img.removeAttribute('srcset'); return; }
     if (img.closest('.project-media')) img.closest('.project-media').classList.add('media-unavailable');
     else if (img.classList.contains('engine-badge')) img.hidden = true;
     else if (img.closest('.logo')) img.hidden = true;
@@ -1350,13 +1433,12 @@ const texts = {
     });
     if (img.complete && !img.naturalWidth) handleImageError(img);
   });
+  const translationTargets = [['data-i18n', null], ['data-i18n-content', 'content'], ['data-i18n-aria-label','aria-label'], ['data-i18n-alt','alt']].flatMap(([attr,target])=>[...document.querySelectorAll(`[${attr}]`)].map(el=>({el,key:el.getAttribute(attr),target})));
   function applyLanguage() {
     const t = texts[lang]; document.documentElement.lang = lang; document.title = t.title;
     document.querySelector('meta[property="og:locale"]').content = lang === 'es' ? 'es_ES' : 'en_US';
     document.querySelector('meta[property="og:locale:alternate"]').content = lang === 'es' ? 'en_US' : 'es_ES';
-    for (const [attr, target] of [['data-i18n', null], ['data-i18n-content', 'content'], ['data-i18n-aria-label','aria-label'], ['data-i18n-alt','alt']]) {
-      document.querySelectorAll(`[${attr}]`).forEach(el => { const value = t[el.getAttribute(attr)]; if (value === undefined) return; const translated = value.replace('{count}', String(cards.length)); if (target) el.setAttribute(target,translated); else el.textContent = translated; });
-    }
+    for (const {el,key,target} of translationTargets) { const value=t[key]; if(value===undefined) continue; const translated=value.replace('{count}',String(cards.length)); if(target) el.setAttribute(target,translated); else el.textContent=translated; }
     toggle.textContent = lang === 'en' ? 'Español' : 'English'; toggle.lang = lang === 'en' ? 'es' : 'en';
     toggle.setAttribute('aria-label', lang === 'en' ? 'Cambiar idioma a español' : 'Change language to English'); updateStatus();
     updateImageLabels();
@@ -1365,6 +1447,7 @@ const texts = {
   }
   toggle.addEventListener('click', () => { lang = lang === 'en' ? 'es' : 'en'; try { storageKeys.forEach(k => localStorage.setItem(k,lang)); } catch {} applyLanguage(); });
   document.getElementById('year').textContent = new Date().getFullYear();
+  setFilter(active, false, false);
   applyLanguage();
   toggle.hidden = false;
   for (const selector of ['.specialty-grid', '.project-toolbar', '.filter-explainer']) {
@@ -1406,8 +1489,11 @@ const texts = {
   window.addEventListener('scroll', scheduleNav, {passive:true});
   window.addEventListener('resize', refreshNavigation, {passive:true});
   window.addEventListener('hashchange', scheduleNav);
+  window.addEventListener('pageshow', () => { try { const saved=storageKeys.map(k=>localStorage.getItem(k)).find(v=>v==='en'||v==='es'); if(saved && saved!==lang) { lang=saved; applyLanguage(); } } catch {} refreshNavigation(); });
   if ('ResizeObserver' in window) { new ResizeObserver(refreshNavigation).observe(header); new ResizeObserver(scheduleNav).observe(document.querySelector('main')); }
   refreshNavigation();
+
+  window.addEventListener('storage', event => { if (!storageKeys.includes(event.key)) return; try { const saved=storageKeys.map(k=>localStorage.getItem(k)).find(v=>v==='en'||v==='es'); if(saved && saved!==lang) { lang=saved; applyLanguage(); refreshNavigation(); } } catch {} });
 
   // Decorative binary field: 20 fps cap, explicit pause, reduced-motion and tab visibility.
   function initBackground() {
@@ -1478,6 +1564,9 @@ const texts = {
     }
     window.addEventListener('resize', resizeCanvas, {passive:true});
     document.addEventListener('visibilitychange', syncMotion);
+      function syncSavedMotion(){try{manuallyPaused=localStorage.getItem(motionKey)==='true';}catch{}syncMotion();}
+      window.addEventListener('pageshow',syncSavedMotion);
+      window.addEventListener('storage',event=>{if(event.key===motionKey)syncSavedMotion();});
     if (motion.addEventListener) motion.addEventListener('change', syncMotion);
     else if (motion.addListener) motion.addListener(syncMotion);
     resizeCanvas();

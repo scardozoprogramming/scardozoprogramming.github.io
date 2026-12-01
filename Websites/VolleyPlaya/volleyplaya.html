@@ -1,24 +1,26 @@
 <!doctype html>
 <html lang="en">
+<!-- SCARDOZO VolleyPlaya R2 — source: VolleyPlaya.zip (V3, verified); restores R1; aligned with V14. -->
 <head>
+<!-- SCARDOZO PROGRAMMING — V15 / R2 global integration. Source: latest user-provided R2 files. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#050a1a">
 <title>Volley Beach Santi — Web Development Case Study | SCARDOZO PROGRAMMING</title>
 <meta name="description" data-i18n-content="metaDescription" content="Web development portfolio project for Volley Beach Santi, a responsive beach volleyball training app with animated systems, tournament tools, and scoreboard logic.">
-<link rel="icon" type="image/png" href="../../Picture/SCARDOZO_avatar_con_detalles_transparente.png">
+<link rel="icon" type="image/png" href="../../Picture/SCARDOZO_avatar_web_128.png">
 <link rel="canonical" href="https://scardozoprogramming.github.io/Websites/VolleyPlaya/volleyplaya.html">
 <meta property="og:type" content="article">
 <meta property="og:title" data-i18n-content="title" content="Volley Beach Santi — Web Development Case Study | SCARDOZO PROGRAMMING">
 <meta property="og:description" data-i18n-content="metaDescription" content="Web development portfolio project for Volley Beach Santi, a responsive beach volleyball training app with animated systems, tournament tools, and scoreboard logic.">
 <meta property="og:url" content="https://scardozoprogramming.github.io/Websites/VolleyPlaya/volleyplaya.html">
-<meta property="og:image" content="https://scardozoprogramming.github.io/Websites/VolleyPlaya/site/assets/hero-beach-volley.png">
+<meta property="og:image" content="https://scardozoprogramming.github.io/Websites/VolleyPlaya/site/assets/hero-beach-volley-preview.webp">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" data-i18n-content="title" content="Volley Beach Santi — Web Development Case Study | SCARDOZO PROGRAMMING">
 <meta name="twitter:description" data-i18n-content="metaDescription" content="Web development portfolio project for Volley Beach Santi, a responsive beach volleyball training app with animated systems, tournament tools, and scoreboard logic.">
-<meta name="twitter:image" content="https://scardozoprogramming.github.io/Websites/VolleyPlaya/site/assets/hero-beach-volley.png">
+<meta name="twitter:image" content="https://scardozoprogramming.github.io/Websites/VolleyPlaya/site/assets/hero-beach-volley-preview.webp">
 <style>
 :root { color-scheme: dark; --bg:#050a1a; --surface:#10192c; --text:#edf5ff;
       --muted:#b7c8dc; --cyan:#38ddf8; --violet:#ba9aff; --ok:#52ed96;
@@ -161,6 +163,16 @@ main.container,.footer { position:relative;z-index:1 }
 .dialog-actions a {color:var(--cyan);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
 body:has(.image-dialog[open]) {overflow:hidden}
 @media(max-width:520px){.image-dialog{padding:12px}.dialog-bar{gap:8px}.dialog-bar .button{padding:8px 10px}.mini-court span{width:24px;height:24px;font-size:10px}.hero-copy .motion-control{margin-top:8px}.hero-copy .lead{font-size:1rem}}
+
+/* Integration R1: accessible section focus. */
+main:focus-visible, main [tabindex="-1"]:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+/* R2: loading feedback and legible court markers at narrow widths. */
+.dialog-loading {padding:24px;text-align:center}
+.footer a {width:min(100%,510px)}
+.footer-logo {width:100%;aspect-ratio:1024/341}
+@media(max-width:760px){.footer a{width:min(100%,340px)}}
+.mini-court span {width:clamp(22px,6vw,28px);height:clamp(22px,6vw,28px);font-size:clamp(10px,2.4vw,12px)}
+.visit-card:focus-visible {outline-offset:4px}
 </style>
 </head>
 <body>
@@ -170,7 +182,7 @@ body:has(.image-dialog[open]) {overflow:hidden}
 <header class="site-header">
 <div class="container header-inner">
 <a aria-label="SCARDOZO PROGRAMMING — back to portfolio" class="brand" data-i18n-aria="brandAria" href="../../index.html#projects">
-<img alt="" height="56" src="../../Picture/SCARDOZO_avatar_con_detalles_transparente.png" width="56"/>
+<img alt="" height="128" src="../../Picture/SCARDOZO_avatar_con_detalles_transparente.png" srcset="../../Picture/SCARDOZO_avatar_web_128.png" decoding="async" width="128"/>
 <span>
 <strong>SCARDOZO PROGRAMMING</strong>
 <small>Santiago Cardozo Botero</small>
@@ -209,7 +221,7 @@ body:has(.image-dialog[open]) {overflow:hidden}
 </div>
 <figure class="panel hero-image">
 <div class="shot media">
-<img src="site/assets/hero-beach-volley.png" alt="Original Volley Beach Santi project illustration" data-i18n-alt="heroAlt" fetchpriority="high" decoding="async">
+<img src="site/assets/hero-beach-volley.png" srcset="site/assets/hero-beach-volley-preview.webp" width="960" height="512" alt="Original Volley Beach Santi project illustration" data-i18n-alt="heroAlt" fetchpriority="high" decoding="async">
 </div>
 <figcaption><span data-i18n="heroCaption">Original visual resource from the project.</span>
 <a class="button ghost zoom-link" id="zoomCover" href="site/assets/hero-beach-volley.png" data-i18n="zoomCover">Enlarge illustration</a></figcaption>
@@ -228,7 +240,7 @@ body:has(.image-dialog[open]) {overflow:hidden}
 </div>
 <div class="fact">
 <strong>12</strong>
-<span data-i18n="metricLanguages" >Tournament formats</span>
+<span data-i18n="metricLanguages" >Tournament formats explained</span>
 </div>
 <div class="fact">
 <strong>2v2</strong>
@@ -285,7 +297,7 @@ body:has(.image-dialog[open]) {overflow:hidden}
 <article class="feature">
 <span class="micro" aria-hidden="true">04</span>
 <h3 data-i18n="scope4Title" >Match scoreboard</h3>
-<p data-i18n="scope4Text" >Live score controls with side-change reminders every seven total points.</p>
+<p data-i18n="scope4Text" >Live scoring with side-change reminders every 7 combined points in sets to 21, or every 5 in sets to 15.</p>
 </article>
 </div>
 </section>
@@ -305,7 +317,7 @@ body:has(.image-dialog[open]) {overflow:hidden}
 </article>
 <article class="step">
 <h3 data-i18n="tech3Title" >Training content</h3>
-<p data-i18n="tech3Text" >The Spanish guide presents step-by-step theory, practical training sessions and 12 tournament formats.</p>
+<p data-i18n="tech3Text" >The Spanish guide presents step-by-step theory, practical sessions and 12 tournament formats; the generator supports four of those formats.</p>
 </article>
 </div>
 <section class="functional-flow" aria-labelledby="flowTitle">
@@ -341,7 +353,7 @@ body:has(.image-dialog[open]) {overflow:hidden}
 <li><strong data-i18n="flowTotal">Calculate combined points</strong></li>
 <li><strong data-i18n="flowReminder">Check side-change reminder</strong></li>
 </ol>
-<p class="flow-note" data-i18n="scoreNote">The original project describes reminders every seven combined points. This diagram documents that behavior, not a complete competition ruleset.</p>
+<p class="flow-note" data-i18n="scoreNote">The scoreboard reminds users to change sides every 7 combined points in sets to 21 and every 5 in sets to 15. The scoreboard is independent of tournament results.</p>
 </section>
 </section>
 <section class="section" id="evidence" tabindex="-1" aria-labelledby="evidenceTitle">
@@ -353,14 +365,14 @@ body:has(.image-dialog[open]) {overflow:hidden}
 <div class="two-up spaced-grid">
 <article class="diagram-card">
 <div class="diagram-visual">
-<div class="mini-court" aria-hidden="true">
+<div class="mini-court" role="img" aria-label="Illustrative court: two players per team on opposite sides of the net." data-i18n-aria="courtAria">
 <span>A1</span>
 <span>A2</span>
 <span>B1</span>
 <span>B2</span>
 </div>
 </div>
-<div class="court-legend"><span class="team-a" data-i18n="teamA">Team A</span><span class="team-b" data-i18n="teamB">Team B</span></div>
+<div class="court-legend"><span class="team-a" data-i18n="teamA">Team A (A1, A2)</span><span class="team-b" data-i18n="teamB">Team B (B1, B2)</span></div>
 <span class="micro" data-i18n="mockCourtLabel">Illustrative 2v2 court</span>
 <h3 data-i18n="mockTrainingTitle" >Training / Animated Court</h3>
 <p data-i18n="mockTrainingText" >A conceptual view of two teams of two. The app describes animated positioning, tactical calls and movement references.</p>
@@ -399,6 +411,7 @@ body:has(.image-dialog[open]) {overflow:hidden}
 </a>
 </div>
 <div class="actions demo-actions">
+<a class="button ghost" href="site/torneo.html#marcador" data-i18n="openScoreboard">Open scoreboard directly</a>
 <a class="button ghost" href="../../index.html#projects" data-i18n="backPortfolio">Back to projects</a>
 </div>
 </section>
@@ -406,7 +419,7 @@ body:has(.image-dialog[open]) {overflow:hidden}
 <footer class="footer">
 <div class="container">
 <a aria-label="SCARDOZO PROGRAMMING — homepage" data-i18n-aria="footerAria" href="../../index.html">
-<img alt="" class="footer-logo" decoding="async" height="418" loading="lazy" src="../../Picture/Isologo_scardozo_programming_transparente.png" width="1051"/>
+<img alt="" class="footer-logo" decoding="async" height="341" loading="lazy" src="../../Picture/Isologo_scardozo_programming_transparente.png" srcset="../../Picture/SCARDOZO_isologo_web_1024.webp" width="1024"/>
 <span class="footer-fallback" hidden="">SCARDOZO PROGRAMMING</span>
 </a>
 <p>© <span id="year">2026</span> Santiago Cardozo Botero · SCARDOZO PROGRAMMING</p>
@@ -414,7 +427,8 @@ body:has(.image-dialog[open]) {overflow:hidden}
 </footer>
 <dialog id="imageDialog" class="image-dialog" aria-labelledby="dialogTitle">
   <div class="dialog-bar"><h2 id="dialogTitle" data-i18n="zoomTitle">Volley Beach Santi — original illustration</h2><button class="button" id="closeDialog" type="button" data-i18n="zoomClose" autofocus>Close</button></div>
-  <img id="dialogImage" class="dialog-image" alt="Original Volley Beach Santi project illustration" data-i18n-alt="heroAlt" decoding="async" hidden>
+  <img width="1718" height="916" id="dialogImage" class="dialog-image" alt="Original Volley Beach Santi project illustration" data-i18n-alt="heroAlt" decoding="async" hidden>
+  <p id="dialogLoading" class="dialog-loading" data-i18n="zoomLoading" role="status" hidden>Loading original illustration…</p>
   <p id="dialogError" data-i18n="imageMissing" role="status" hidden>Preview unavailable.</p>
   <div class="dialog-actions"><a href="site/assets/hero-beach-volley.png" target="_blank" rel="noopener noreferrer" data-i18n="zoomOriginal">Open original image ↗</a></div>
 </dialog>
@@ -438,7 +452,7 @@ const texts = {
     "overviewTitle": "Interactive Training and Match Tools",
     "overviewText": "The project combines a visual training guide for beach volleyball 2v2 with practical tournament and scoreboard tools. It turns tactical knowledge into an interactive web experience.",
     "metricPages": "Core pages",
-    "metricLanguages": "Tournament formats",
+    "metricLanguages": "Tournament formats explained",
     "metricSystems": "Beach volleyball format",
     "metricTools": "Match tools",
     "metricScoreboard": "Tournament + scoreboard",
@@ -451,7 +465,7 @@ const texts = {
     "scope3Title": "Tournament organizer",
     "scope3Text": "Team setup, group generation, standings and knockout bracket simulation.",
     "scope4Title": "Match scoreboard",
-    "scope4Text": "Live score controls with side-change reminders every seven total points.",
+    "scope4Text": "Live scoring with side-change reminders every 7 combined points in sets to 21, or every 5 in sets to 15.",
     "caseEyebrow": "02 / CASE STUDY",
     "caseTitle": "Problem, Solution, Result",
     "problemTitle": "Problem",
@@ -467,7 +481,7 @@ const texts = {
     "tech2Title": "Responsive UI",
     "tech2Text": "Layouts adapt training diagrams, controls, and tournament panels across desktop and mobile screens.",
     "tech3Title": "Training content",
-    "tech3Text": "The Spanish guide presents step-by-step theory, practical training sessions and 12 tournament formats.",
+    "tech3Text": "The Spanish guide presents step-by-step theory, practical sessions and 12 tournament formats; the generator supports four of those formats.",
     "evidenceEyebrow": "05 / CONCEPTUAL PREVIEW",
     "evidenceTitle": "Training and match tools: illustrative overview",
     "mockTrainingTitle": "Training / Animated Court",
@@ -507,16 +521,19 @@ const texts = {
     "demoTournamentTitle": "Tournament and scoreboard",
     "demoTrainingText": "Explore the tactical guide, movement phases and animated positioning.",
     "demoTournamentText": "Explore team setup, tournament generation and score controls.",
-    "teamA": "Team A",
-    "teamB": "Team B",
+    "teamA": "Team A (A1, A2)",
+    "teamB": "Team B (B1, B2)",
     "flowScoreboard": "Scoreboard",
     "flowPoint": "Update team score",
     "flowTotal": "Calculate combined points",
     "flowReminder": "Check side-change reminder",
-    "scoreNote": "The original project describes reminders every seven combined points. This diagram documents that behavior, not a complete competition ruleset.",
+    "scoreNote": "The scoreboard reminds users to change sides every 7 combined points in sets to 21 and every 5 in sets to 15. The scoreboard is independent of tournament results.",
     "zoomCover": "Enlarge illustration",
     "zoomTitle": "Volley Beach Santi — original illustration",
     "zoomClose": "Close",
+    "zoomLoading": "Loading original illustration…",
+    "courtAria": "Illustrative court: two players per team on opposite sides of the net.",
+    "openScoreboard": "Open scoreboard directly",
     "zoomOriginal": "Open original image ↗"
   },
   "es": {
@@ -535,7 +552,7 @@ const texts = {
     "overviewTitle": "Entrenamiento interactivo y herramientas de partido",
     "overviewText": "El proyecto combina una guía visual de entrenamiento para vóley playa 2v2 con herramientas prácticas de torneo y marcador. Convierte conocimiento táctico en una experiencia web interactiva.",
     "metricPages": "Páginas principales",
-    "metricLanguages": "Formatos de torneo",
+    "metricLanguages": "Formatos de torneo explicados",
     "metricSystems": "Modalidad de vóley playa",
     "metricTools": "Herramientas",
     "metricScoreboard": "Torneo + marcador",
@@ -548,7 +565,7 @@ const texts = {
     "scope3Title": "Organizador de torneo",
     "scope3Text": "Configuración de equipos, generación de grupos, clasificación y simulación de eliminatorias.",
     "scope4Title": "Marcador de partido",
-    "scope4Text": "Controles de marcador en vivo con recordatorios de cambio de lado cada siete puntos totales.",
+    "scope4Text": "Marcador en vivo con avisos de cambio de lado cada 7 puntos totales en sets a 21 o cada 5 en sets a 15.",
     "caseEyebrow": "02 / CASO DE ESTUDIO",
     "caseTitle": "Problema, solución, resultado",
     "problemTitle": "Problema",
@@ -564,7 +581,7 @@ const texts = {
     "tech2Title": "Interfaz adaptable",
     "tech2Text": "El diseño adapta diagramas de entrenamiento, controles y paneles de torneo en escritorio y móvil.",
     "tech3Title": "Contenido de entrenamiento",
-    "tech3Text": "La guía en español presenta teoría paso a paso, sesiones prácticas y 12 formatos de torneo.",
+    "tech3Text": "La guía en español presenta teoría paso a paso, sesiones prácticas y 12 formatos de torneo; el generador admite cuatro de esos formatos.",
     "evidenceEyebrow": "05 / VISTA CONCEPTUAL",
     "evidenceTitle": "Entrenamiento y gestión de partidos: esquema ilustrativo",
     "mockTrainingTitle": "Entrenamiento / pista animada",
@@ -604,16 +621,19 @@ const texts = {
     "demoTournamentTitle": "Torneo y marcador",
     "demoTrainingText": "Explora la guía táctica, las fases de movimiento y el posicionamiento animado.",
     "demoTournamentText": "Explora la configuración de equipos, la generación de torneos y los controles de marcador.",
-    "teamA": "Equipo A",
-    "teamB": "Equipo B",
+    "teamA": "Equipo A (A1, A2)",
+    "teamB": "Equipo B (B1, B2)",
     "flowScoreboard": "Marcador",
     "flowPoint": "Actualizar puntuación del equipo",
     "flowTotal": "Calcular puntos totales",
     "flowReminder": "Comprobar aviso de cambio de lado",
-    "scoreNote": "El proyecto original describe avisos cada siete puntos totales. Este esquema documenta ese comportamiento, no un reglamento completo de competición.",
+    "scoreNote": "El marcador avisa del cambio de lado cada 7 puntos totales en sets a 21 y cada 5 en sets a 15. El marcador es independiente de los resultados del torneo.",
     "zoomCover": "Ampliar ilustración",
     "zoomTitle": "Volley Beach Santi — ilustración original",
     "zoomClose": "Cerrar",
+    "zoomLoading": "Cargando ilustración original…",
+    "courtAria": "Pista ilustrativa: dos jugadores por equipo en lados opuestos de la red.",
+    "openScoreboard": "Abrir marcador directamente",
     "zoomOriginal": "Abrir imagen original ↗"
   }
 };
@@ -623,10 +643,11 @@ const langKeys = ['language','scardozo_case_lang'];
 const langBtn = $('#langToggle');
 let lang = 'en';
 try { lang = langKeys.map(k => localStorage.getItem(k)).find(v => v === 'en' || v === 'es') || 'en'; } catch {}
+const translationTargets = [['data-i18n',null],['data-i18n-content','content'],['data-i18n-aria','aria-label'],['data-i18n-alt','alt']].flatMap(([attr,target]) => $$(`[${attr}]`).map(el=>({el,target,key:el.getAttribute(attr)})));
 function translate() {
  const t = texts[lang]; document.documentElement.lang = lang; document.title = t.title;
- for (const [attr,target] of [['data-i18n',null],['data-i18n-content','content'],['data-i18n-aria','aria-label'],['data-i18n-alt','alt']]) {
-  $$(`[${attr}]`).forEach(el => { const val = t[el.getAttribute(attr)]; if(val === undefined) return; if(target) el.setAttribute(target,val); else el.textContent = val; });
+ for (const {el,target,key} of translationTargets) {
+  const val = t[key]; if(val === undefined) continue; if(target) el.setAttribute(target,val); else el.textContent = val;
  }
  $('meta[property="og:locale"]').content = lang === 'es' ? 'es_ES' : 'en_US';
  $('meta[property="og:locale:alternate"]').content = lang === 'es' ? 'en_US' : 'es_ES';
@@ -638,7 +659,7 @@ function translate() {
 langBtn.addEventListener('click',()=> {lang = lang === 'en' ? 'es' : 'en';try {langKeys.forEach(k=>localStorage.setItem(k,lang));} catch {} translate();});
 for (const img of $$('img[src]')) {
  const media = img.closest('.media'); const footerFallback = img.closest('a')?.querySelector('.footer-fallback');
- const fail = () => { img.hidden = true; if(media){let fallback = media.querySelector('.media-fallback');if(!fallback){fallback=document.createElement('span');fallback.className='media-fallback';media.append(fallback);}fallback.hidden=false;fallback.textContent=texts[lang].imageMissing;} if(footerFallback) footerFallback.hidden=false; };
+ const fail = () => { if(img.hasAttribute('srcset')) { img.removeAttribute('srcset'); return; } img.hidden = true; if(media){let fallback = media.querySelector('.media-fallback');if(!fallback){fallback=document.createElement('span');fallback.className='media-fallback';media.append(fallback);}fallback.hidden=false;fallback.textContent=texts[lang].imageMissing;} if(footerFallback) footerFallback.hidden=false; };
  img.addEventListener('error',fail);img.addEventListener('load',()=>{img.hidden=false;if(media){const fallback=media.querySelector('.media-fallback');if(fallback)fallback.hidden=true;}if(footerFallback)footerFallback.hidden=true;});if(img.complete&&!img.naturalWidth)fail();
 }
 // Native image viewer; the original anchor remains available without JavaScript.
@@ -646,13 +667,14 @@ const dialog = $('#imageDialog');
 const cover = $('#zoomCover');
 const dialogImage = $('#dialogImage');
 const dialogError = $('#dialogError');
-function showDialogError() { dialogImage.hidden = true; dialogError.hidden = false; }
-function showDialogImage() { dialogImage.hidden = false; dialogError.hidden = true; }
+const dialogLoading = $('#dialogLoading');
+function showDialogError() { dialogLoading.hidden = true; dialogImage.hidden = true; dialogError.hidden = false; }
+function showDialogImage() { dialogLoading.hidden = true; dialogImage.hidden = false; dialogError.hidden = true; }
 if (typeof dialog.showModal === 'function') {
   cover.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
-    dialogImage.hidden = true; dialogError.hidden = true;
+    dialogImage.hidden = true; dialogError.hidden = true; dialogLoading.hidden = false;
     dialog.showModal();
     dialogImage.src = cover.href;
     if (dialogImage.complete) { if (dialogImage.naturalWidth) showDialogImage(); else showDialogError(); }
@@ -666,13 +688,13 @@ if (typeof dialog.showModal === 'function') {
     const r = dialog.getBoundingClientRect();
     if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
   });
-  dialog.addEventListener('close', () => { dialogImage.removeAttribute('src'); dialogImage.hidden = true; cover.focus({preventScroll:true}); });
+  dialog.addEventListener('close', () => { dialogImage.removeAttribute('src'); dialogImage.hidden = true; dialogLoading.hidden = true; dialogError.hidden = true; cover.focus({preventScroll:true}); });
 }
 const header = $('.site-header'); const links = $$('.header-actions a[href^="#"]'); const sections = links.map(a=>$(a.getAttribute('href'))); let pending=false;
 function updateNav(){pending=false;const threshold=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)+12;let active=-1;sections.forEach((s,i)=>{if(s.getBoundingClientRect().top<=threshold)active=i;});if(scrollY>0 && innerHeight+scrollY>=document.documentElement.scrollHeight-4)active=sections.length-1;links.forEach((a,i)=>{if(i===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
 function scheduleNav(){if(!pending){pending=true;requestAnimationFrame(updateNav);}}
 function updateOffset(){const s=getComputedStyle(header);const offset=s.position==='sticky'?Math.ceil(header.getBoundingClientRect().height+(parseFloat(s.top)||0)+18):16;document.documentElement.style.setProperty('--nav-offset',`${offset}px`);scheduleNav();}
-window.addEventListener('scroll',scheduleNav,{passive:true});window.addEventListener('resize',updateOffset,{passive:true});window.addEventListener('hashchange',scheduleNav);if('ResizeObserver' in window)new ResizeObserver(updateOffset).observe(header);
+window.addEventListener('scroll',scheduleNav,{passive:true});window.addEventListener('resize',updateOffset,{passive:true});window.addEventListener('hashchange',scheduleNav);if ('ResizeObserver' in window) { new ResizeObserver(updateOffset).observe(header); new ResizeObserver(scheduleNav).observe(document.querySelector('main')); }
 $('#year').textContent=String(new Date().getFullYear());translate();langBtn.hidden=false;updateOffset();
     function initBackground() {
       const canvas = document.getElementById('binaryCanvas');
@@ -742,11 +764,18 @@ $('#year').textContent=String(new Date().getFullYear());translate();langBtn.hidd
       }
       window.addEventListener('resize', resizeCanvas, {passive:true});
       document.addEventListener('visibilitychange', syncMotion);
+      function syncSavedMotion(){try{manuallyPaused=localStorage.getItem(motionKey)==='true';}catch{}syncMotion();}
+      window.addEventListener('pageshow',syncSavedMotion);
+      window.addEventListener('storage',event=>{if(event.key===motionKey)syncSavedMotion();});
       if (motion.addEventListener) motion.addEventListener('change', syncMotion);
       else if (motion.addListener) motion.addListener(syncMotion);
       resizeCanvas();
     }
     initBackground();
+    // V15: restore language after history navigation, including cached pages.
+    function syncSavedLanguage(){try{const saved=langKeys.map(k=>localStorage.getItem(k)).find(v=>v==='en'||v==='es');if(saved&&saved!==lang){lang=saved;translate();}}catch{}}
+    window.addEventListener('pageshow',syncSavedLanguage);
+    window.addEventListener('storage',event=>{if(langKeys.includes(event.key))syncSavedLanguage();});
 })();
 </script>
 </body></html>

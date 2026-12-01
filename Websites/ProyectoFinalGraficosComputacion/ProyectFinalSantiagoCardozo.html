@@ -661,18 +661,12 @@
             };
 
             const DEFAULT_LANGUAGE = "en";
-            const STORAGE_KEY = "language";
-            const LANGUAGE_VERSION_KEY = "languageDefaultVersion";
-            const LANGUAGE_VERSION = "english-default-v3";
-
-            if (localStorage.getItem(LANGUAGE_VERSION_KEY) !== LANGUAGE_VERSION) {
-                localStorage.setItem(STORAGE_KEY, DEFAULT_LANGUAGE);
-                localStorage.setItem(LANGUAGE_VERSION_KEY, LANGUAGE_VERSION);
-            }
-
-            let currentLang = texts[localStorage.getItem(STORAGE_KEY)]
-                ? localStorage.getItem(STORAGE_KEY)
-                : DEFAULT_LANGUAGE;
+            const STORAGE_KEYS = ["language", "scardozo_case_lang"];
+            let currentLang = DEFAULT_LANGUAGE;
+            try {
+                currentLang = STORAGE_KEYS.map(key => localStorage.getItem(key))
+                    .find(value => value === "en" || value === "es") || DEFAULT_LANGUAGE;
+            } catch { /* Storage may be unavailable; the demo remains usable. */ }
 
             function getDictionary() {
                 return texts[currentLang] || texts[DEFAULT_LANGUAGE];
@@ -717,9 +711,10 @@
                 const langButton = document.getElementById("langToggle");
                 if (langButton) {
                     langButton.textContent = currentLang === "en" ? "Español" : "English";
+                    langButton.lang = currentLang === "en" ? "es" : "en";
                     langButton.setAttribute(
                         "aria-label",
-                        currentLang === "en" ? "Change language to Spanish" : "Cambiar idioma a ingles"
+                        currentLang === "en" ? "Cambiar idioma a español" : "Change language to English"
                     );
                 }
 
@@ -730,7 +725,7 @@
 
             function toggleLanguage() {
                 currentLang = currentLang === "en" ? "es" : "en";
-                localStorage.setItem(STORAGE_KEY, currentLang);
+                try { STORAGE_KEYS.forEach(key => localStorage.setItem(key, currentLang)); } catch {}
                 applyLanguage();
             }
 

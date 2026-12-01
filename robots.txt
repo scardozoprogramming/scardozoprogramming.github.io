@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://scardozoprogramming.github.io/sitemap.xml
