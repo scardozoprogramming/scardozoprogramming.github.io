@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<!-- SCARDOZO PROGRAMMING — V15 / R2 global integration. Source: latest user-provided R2 files. -->
+<!-- SCARDOZO PROGRAMMING — V15.1 Okiyama. Source: V15; responsive images and deferred background initialization. -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050a1a">
@@ -130,7 +130,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="../../index.html#projects" aria-label="SCARDOZO PROGRAMMING — back to projects" data-aria-t="brandAria">
-        <img src="../../Picture/SCARDOZO_avatar_con_detalles_transparente.png" srcset="../../Picture/SCARDOZO_avatar_web_128.png" decoding="async" width="128" height="128" alt="">
+        <img src="../../Picture/SCARDOZO_avatar_con_detalles_transparente.png" srcset="../../Picture/SCARDOZO_avatar_web_64.webp 64w, ../../Picture/SCARDOZO_avatar_web_128.webp 128w" sizes="(max-width:760px) 39px, 52px" decoding="async" width="128" height="128" alt="">
         <span><strong>SCARDOZO PROGRAMMING</strong><small>Santiago Cardozo Botero</small></span>
       </a>
       <nav class="header-actions" aria-label="Case study navigation" data-aria-t="navAria">
@@ -157,7 +157,7 @@
         <button class="motion-control" id="motionToggle" type="button" data-paused="false" hidden><span data-t="motionLabel">Pause background animation</span></button>
       </section>
       <figure class="panel hero-image">
-        <div class="shot media"><img src="assets/hero-okiyama.jpg" width="960" height="540" fetchpriority="high" decoding="async" alt="Okiyama website hero photograph" data-alt-t="heroAlt" srcset="assets/hero-okiyama-preview.webp"></div>
+        <div class="shot media"><img src="assets/hero-okiyama.jpg" width="960" height="540" fetchpriority="high" decoding="async" alt="Okiyama website hero photograph" data-alt-t="heroAlt" srcset="assets/hero-okiyama-preview-480.webp 480w, assets/hero-okiyama-preview.webp 960w" sizes="(max-width:760px) calc(94vw - 26px), (max-width:1180px) 44vw, 493px"></div>
         <figcaption data-t="heroCaption">Visual resource from the Okiyama project. The company and product brands belong to their respective owners.</figcaption>
       </figure>
     </div>
@@ -184,8 +184,8 @@
       </div>
       <p class="compare-status" id="compareStatus" role="status" aria-atomic="true" hidden>Both versions shown</p>
       <div class="compare-grid" id="comparisonGrid" data-view="both">
-        <article class="compare-card before"><div class="media"><img src="assets/okiyama-before-reference.jpg" width="1265" height="712" loading="lazy" decoding="async" alt="Screenshot of the earlier Okiyama website" data-alt-t="beforeAlt"></div><div class="copy"><span class="micro" data-t="beforeLabel">BEFORE · VISUAL REFERENCE</span><h3 data-t="beforeTitle">Previous website</h3><p data-t="beforeText">The earlier interface provided company and product information but showed a less structured route toward the shop and purchase flow.</p><a class="button ghost zoom-link" href="assets/okiyama-before-reference.jpg" data-zoom="before" data-t="zoomBefore">Enlarge previous screenshot</a></div></article>
-        <article class="compare-card after"><div class="media"><img src="assets/okiyama-after-improved.jpg" width="1265" height="712" loading="lazy" decoding="async" alt="Screenshot of the improved Okiyama maintenance website" data-alt-t="afterAlt"></div><div class="copy"><span class="micro ok-label" data-t="afterLabel">AFTER · IMPROVED MAINTENANCE VERSION</span><h3 data-t="afterTitle">Clearer interface and shopping path</h3><p data-t="afterText">Stronger product presentation, clearer navigation and the frontend cart and checkout-preparation components.</p><a class="button ghost zoom-link" href="assets/okiyama-after-improved.jpg" data-zoom="after" data-t="zoomAfter">Enlarge improved screenshot</a></div></article>
+        <article class="compare-card before"><div class="media"><img src="assets/okiyama-before-reference.jpg" srcset="assets/okiyama-before-reference-480.webp 480w, assets/okiyama-before-reference-960.webp 960w, assets/okiyama-before-reference.jpg 1265w" sizes="(max-width:760px) 94vw, (max-width:1180px) 46vw, 549px" width="1265" height="712" loading="lazy" decoding="async" alt="Screenshot of the earlier Okiyama website" data-alt-t="beforeAlt"></div><div class="copy"><span class="micro" data-t="beforeLabel">BEFORE · VISUAL REFERENCE</span><h3 data-t="beforeTitle">Previous website</h3><p data-t="beforeText">The earlier interface provided company and product information but showed a less structured route toward the shop and purchase flow.</p><a class="button ghost zoom-link" href="assets/okiyama-before-reference.jpg" data-zoom="before" data-t="zoomBefore">Enlarge previous screenshot</a></div></article>
+        <article class="compare-card after"><div class="media"><img src="assets/okiyama-after-improved.jpg" srcset="assets/okiyama-after-improved-480.webp 480w, assets/okiyama-after-improved-960.webp 960w, assets/okiyama-after-improved.jpg 1265w" sizes="(max-width:760px) 94vw, (max-width:1180px) 46vw, 549px" width="1265" height="712" loading="lazy" decoding="async" alt="Screenshot of the improved Okiyama maintenance website" data-alt-t="afterAlt"></div><div class="copy"><span class="micro ok-label" data-t="afterLabel">AFTER · IMPROVED MAINTENANCE VERSION</span><h3 data-t="afterTitle">Clearer interface and shopping path</h3><p data-t="afterText">Stronger product presentation, clearer navigation and the frontend cart and checkout-preparation components.</p><a class="button ghost zoom-link" href="assets/okiyama-after-improved.jpg" data-zoom="after" data-t="zoomAfter">Enlarge improved screenshot</a></div></article>
       </div>
       <p class="note" data-t="compareNote">The earlier website is included as a screenshot reference only; the previous domain is not linked here.</p>
     </section>
@@ -350,7 +350,9 @@
     let lang = 'en';
     try { lang = langKeys.map(key => localStorage.getItem(key)).find(value => value === 'en' || value === 'es') || 'en'; } catch {}
     function updateComparison(view = grid.dataset.view) {
-      grid.dataset.view = view;
+      if (grid.dataset.view !== view) grid.dataset.view = view;
+      const imageSizes = view === 'both' ? '(max-width:760px) 94vw, (max-width:1180px) 46vw, 549px' : '(max-width:900px) 94vw, 848px';
+      for (const img of grid.querySelectorAll('img[sizes]')) if (img.sizes !== imageSizes) img.sizes = imageSizes;
       switches.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.view === view)));
       compareStatus.textContent = strings[lang][{before:'viewBefore',both:'viewBoth',after:'viewAfter'}[view]];
     }
@@ -361,7 +363,7 @@
       document.title = t.pageTitle;
       for (const {el,target,key} of translationTargets) {
         const value = t[key]; if (value === undefined) continue;
-        if (target) el.setAttribute(target,value); else el.textContent = value;
+        if (target) { if (el.getAttribute(target) !== value) el.setAttribute(target,value); } else if (el.textContent !== value) el.textContent = value;
       }
       $('meta[property="og:locale"]').content = lang === 'es' ? 'es_ES' : 'en_US';
       $('meta[property="og:locale:alternate"]').content = lang === 'es' ? 'en_US' : 'es_ES';
@@ -398,7 +400,15 @@
     });
     for (const img of $$('.brand img,.footer-logo')) {
       const fallback = img.closest('a').querySelector('.footer-fallback');
-      const fail = () => { if (img.hasAttribute('srcset')) { img.removeAttribute('srcset'); return; } img.hidden = true; if (fallback) fallback.hidden = false; };
+      const fail = () => {
+        if (img.hasAttribute('srcset')) {
+          img.removeAttribute('srcset');
+          if (img.closest('.brand')) { img.dataset.originalSrc = img.getAttribute('src'); img.src = '../../Picture/SCARDOZO_avatar_web_128.png'; }
+          return;
+        }
+        if (img.dataset.originalSrc) { const original = img.dataset.originalSrc; delete img.dataset.originalSrc; img.src = original; return; }
+        img.hidden = true; if (fallback) fallback.hidden = false;
+      };
       img.addEventListener('load', () => { img.hidden = false; if (fallback) fallback.hidden = true; });
       img.addEventListener('error',fail);
       if (img.complete && !img.naturalWidth) fail();
@@ -407,22 +417,31 @@
     const header = $('.site-header');
     const sectionLinks = $$('.header-actions a[href^="#"]');
     const sections = sectionLinks.map(link => $(link.getAttribute('href')));
-    let pending = false;
+    let pending = false, offsetDirty = true, navOffset = 110;
     function updateNav() {
       pending = false;
-      const threshold = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 12;
+      // All geometry reads precede DOM writes; resize observers only schedule work.
+      let nextOffset = navOffset;
+      if (offsetDirty) {
+        const style = getComputedStyle(header);
+        nextOffset = style.position === 'sticky' ? Math.ceil(header.getBoundingClientRect().height + (parseFloat(style.top)||0) + 18) : 16;
+        offsetDirty = false;
+      }
+      const threshold = nextOffset + 12;
       let current = -1;
       sections.forEach((section,i) => { if (section.getBoundingClientRect().top <= threshold) current = i; });
       if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4) current = sections.length - 1;
-      sectionLinks.forEach((link,i) => { if (i === current) link.setAttribute('aria-current','location'); else link.removeAttribute('aria-current'); });
+      if (navOffset !== nextOffset) {
+        navOffset = nextOffset;
+        document.documentElement.style.setProperty('--nav-offset',`${navOffset}px`);
+      }
+      sectionLinks.forEach((link,i) => {
+        if (i === current) { if (link.getAttribute('aria-current') !== 'location') link.setAttribute('aria-current','location'); }
+        else if (link.hasAttribute('aria-current')) link.removeAttribute('aria-current');
+      });
     }
     function scheduleNav() { if (!pending) { pending = true; requestAnimationFrame(updateNav); } }
-    function updateOffset() {
-      const style = getComputedStyle(header);
-      const offset = style.position === 'sticky' ? Math.ceil(header.getBoundingClientRect().height + (parseFloat(style.top)||0) + 18) : 16;
-      document.documentElement.style.setProperty('--nav-offset',`${offset}px`);
-      scheduleNav();
-    }
+    function updateOffset() { offsetDirty = true; scheduleNav(); }
     window.addEventListener('scroll',scheduleNav,{passive:true});
     window.addEventListener('resize',updateOffset,{passive:true});
     window.addEventListener('hashchange',scheduleNav);
@@ -434,8 +453,7 @@
     // Decorative binary field: 20 fps cap, explicit pause, reduced-motion and tab visibility.
     function initBackground() {
       const canvas = document.getElementById('binaryCanvas');
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
+      let ctx = null;
       const motion = matchMedia('(prefers-reduced-motion: reduce)');
       const motionToggle = document.getElementById('motionToggle');
       const motionKey = 'scardozo_background_paused';
@@ -476,7 +494,7 @@
         motionToggle.hidden = motion.matches;
         motionToggle.dataset.paused = String(isPaused());
         motionToggle.querySelector('span').textContent = isPaused() ? strings[lang].motionResume : strings[lang].motionLabel;
-        if (document.hidden) return;
+        if (document.hidden || !ctx || !particles.length) return;
         draw();
         if (!isPaused()) frame = setTimeout(tick, 50);
       }
@@ -486,6 +504,7 @@
         syncMotion();
       });
       function resizeCanvas() {
+        if (!ctx) { ctx = canvas.getContext('2d'); if (!ctx) { motionToggle.hidden = true; return; } }
         const width = Math.max(1, innerWidth), height = Math.max(1, innerHeight);
         if (canvas.width === width && canvas.height === height && particles.length) return;
         canvas.width = width;
@@ -498,14 +517,20 @@
         }));
         syncMotion();
       }
-      window.addEventListener('resize', resizeCanvas, {passive:true});
+      let resizePending = false;
+      window.addEventListener('resize', () => { if (!resizePending) { resizePending = true; requestAnimationFrame(() => { resizePending = false; resizeCanvas(); }); } }, {passive:true});
       document.addEventListener('visibilitychange', syncMotion);
       function syncSavedMotion(){try{manuallyPaused=localStorage.getItem(motionKey)==='true';}catch{}syncMotion();}
       window.addEventListener('pageshow',syncSavedMotion);
       window.addEventListener('storage',event=>{if(event.key===motionKey)syncSavedMotion();});
       if (motion.addEventListener) motion.addEventListener('change', syncMotion);
       else if (motion.addListener) motion.addListener(syncMotion);
-      resizeCanvas();
+      // Set control visibility before the first paint. Defer canvas geometry and drawing.
+      syncMotion();
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if ('requestIdleCallback' in window) requestIdleCallback(resizeCanvas, {timeout: 750});
+        else setTimeout(resizeCanvas, 0);
+      }));
     }
     initBackground();
     // V15: restore language after history navigation, including cached pages.
