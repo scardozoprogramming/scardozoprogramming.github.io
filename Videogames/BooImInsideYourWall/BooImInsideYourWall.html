@@ -3,8 +3,31 @@
 <html lang="en">
 <!-- SCARDOZO PROGRAMMING — BOO! R2; base uploaded V3, Integration R1 restored. -->
 <head>
-<!-- SCARDOZO PROGRAMMING — V15 / R2 global integration. Source: latest user-provided R2 files. -->
+<!-- SCARDOZO PROGRAMMING — BOO V15.1 / Performance optimization. -->
 <meta charset="utf-8"/>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  root.classList.add('boo-js');
+  root.dataset.booPaused = 'false';
+
+  try {
+    const saved = ['language', 'scardozo_case_lang']
+      .map(k => localStorage.getItem(k))
+      .find(v => v === 'en' || v === 'es');
+
+    if (saved) root.lang = saved;
+
+    root.dataset.booPaused = String(
+      localStorage.getItem(
+        'scardozo_background_paused'
+      ) === 'true'
+    );
+  } catch {}
+})();
+</script>
+
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="Unity stealth puzzle project: gameplay abilities, level design and Unity integration." data-i18n-content="meta_description" name="description"/>
 <title data-i18n="title">BOO! I'm Inside Your Walls — Game Programming | SCARDOZO PROGRAMMING</title><meta content="#050a1a" name="theme-color"/><link href="../../Picture/SCARDOZO_avatar_web_128.png" rel="icon" type="image/png"/><link href="https://scardozoprogramming.github.io/Videogames/BooImInsideYourWall/BooImInsideYourWall.html" rel="canonical"/><meta content="article" property="og:type"/><meta content="https://scardozoprogramming.github.io/Videogames/BooImInsideYourWall/BooImInsideYourWall.html" property="og:url"/><meta content="BOO! I'm Inside Your Walls — Game Programming | SCARDOZO PROGRAMMING" data-i18n-content="title" property="og:title"/><meta content="Unity stealth puzzle project: gameplay abilities, level design and Unity integration." data-i18n-content="meta_description" property="og:description"/><meta content="https://scardozoprogramming.github.io/Videogames/BooImInsideYourWall/Poster_Boo_preview.webp" property="og:image"/><meta content="en_US" property="og:locale"/><meta content="es_ES" property="og:locale:alternate"/><meta content="summary_large_image" name="twitter:card"/><meta content="BOO! I'm Inside Your Walls — Game Programming | SCARDOZO PROGRAMMING" data-i18n-content="title" name="twitter:title"/><meta content="Unity stealth puzzle project: gameplay abilities, level design and Unity integration." data-i18n-content="meta_description" name="twitter:description"/><meta content="https://scardozoprogramming.github.io/Videogames/BooImInsideYourWall/Poster_Boo_preview.webp" name="twitter:image"/><style>
@@ -144,454 +167,241 @@ main:focus-visible, main [tabindex="-1"]:focus-visible { outline:3px solid var(-
 /* R2: stable poster geometry and original aspect ratio. */
 .hero-image .shot img{aspect-ratio:1131/1600;width:auto;height:auto;max-width:100%;object-fit:contain}
 .video-shell video{aspect-ratio:16/9;object-fit:contain}
+
+/* BOO V15.1 - visual stability */
+
+boo-text {
+  display:inline;
+}
+
+html[lang="es"] [data-boo-lang="en"],
+html:not([lang="es"]) [data-boo-lang="es"] {
+  display:none !important;
+}
+
+html[data-boo-paused="true"]
+[data-boo-motion="running"],
+html:not([data-boo-paused="true"])
+[data-boo-motion="paused"] {
+  display:none !important;
+}
+
+html.boo-js #langToggle[hidden] {
+  display:inline-flex !important;
+  visibility:hidden;
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  html.boo-js #motionToggle[hidden] {
+    display:inline-flex !important;
+    visibility:hidden;
+  }
+}
+
+/* Reserve poster geometry before loading. */
+.hero-image .shot {
+  position:relative;
+  width:100%;
+  height:auto;
+  min-height:0;
+  max-height:min(480px,65vh);
+  aspect-ratio:1131 / 1600;
+}
+
+.hero-image .shot img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  max-width:100%;
+  max-height:none;
+  aspect-ratio:auto;
+  object-fit:contain;
+  object-position:center;
+}
+
+.footer a {
+  width:min(100%,510px);
+}
+
+.footer-logo {
+  width:100%;
+  height:auto;
+  aspect-ratio:1024 / 341;
+}
+
+@media (max-width:760px) {
+  .hero-image .shot {
+    max-height:min(400px,60vh);
+  }
+
+  .footer a {
+    width:min(100%,340px);
+  }
+}
+
+@media (max-width:520px) {
+  .hero-image .shot {
+    max-height:340px;
+  }
+}
+
 </style></head>
 <body data-project="boo-im-inside-your-wall">
-<a class="skip" data-i18n="skip_link" href="#mainContent">Skip to content</a>
+<a class="skip" data-i18n="skip_link" href="#mainContent"><boo-text data-boo-lang="en" lang="en">Skip to content</boo-text><boo-text data-boo-lang="es" lang="es">Saltar al contenido</boo-text></a>
 <canvas aria-hidden="true" id="binaryCanvas"></canvas>
-<header class="site-header"><div class="container header-inner"><a aria-label="SCARDOZO PROGRAMMING — back to projects" class="brand" data-i18n-aria="brand_aria" href="../../index.html#projects"><img alt="" decoding="async" height="128" src="../../Picture/SCARDOZO_avatar_con_detalles_transparente.png" srcset="../../Picture/SCARDOZO_avatar_web_128.png" width="128"/><span><strong>SCARDOZO PROGRAMMING</strong><small>Santiago Cardozo Botero</small></span></a><nav aria-label="Project navigation" class="header-actions" data-i18n-aria="nav_aria"><a class="button ghost" data-i18n="back_link" href="../../index.html#projects">Back to projects</a><a data-i18n="trailer_link" href="#trailer-boo">Trailer</a><a data-i18n="nav_abilities" href="#abilities">Abilities</a><a data-i18n="nav_role" href="#role">Contribution</a><a data-i18n="nav_technical" href="#technical">Technical</a><a data-i18n="nav_gameplay" href="#gameplay">Game loop</a><button aria-label="Cambiar idioma a español" class="button" hidden="" id="langToggle" lang="es" type="button">Español</button></nav></div></header>
+<header class="site-header"><div class="container header-inner"><a aria-label="SCARDOZO PROGRAMMING — back to projects" class="brand" data-i18n-aria="brand_aria" href="../../index.html#projects"><img alt="" decoding="async" height="128" src="../../Picture/SCARDOZO_avatar_con_detalles_transparente.png" srcset="../../Picture/SCARDOZO_avatar_web_64.webp 64w, ../../Picture/SCARDOZO_avatar_web_128.webp 128w" sizes="(max-width:760px) 39px, 52px" width="128"/><span><strong>SCARDOZO PROGRAMMING</strong><small>Santiago Cardozo Botero</small></span></a><nav aria-label="Project navigation" class="header-actions" data-i18n-aria="nav_aria"><a class="button ghost" data-i18n="back_link" href="../../index.html#projects"><boo-text data-boo-lang="en" lang="en">Back to projects</boo-text><boo-text data-boo-lang="es" lang="es">Volver a proyectos</boo-text></a><a data-i18n="trailer_link" href="#trailer-boo"><boo-text data-boo-lang="en" lang="en">Trailer</boo-text><boo-text data-boo-lang="es" lang="es">Tráiler</boo-text></a><a data-i18n="nav_abilities" href="#abilities"><boo-text data-boo-lang="en" lang="en">Abilities</boo-text><boo-text data-boo-lang="es" lang="es">Habilidades</boo-text></a><a data-i18n="nav_role" href="#role"><boo-text data-boo-lang="en" lang="en">Contribution</boo-text><boo-text data-boo-lang="es" lang="es">Aportación</boo-text></a><a data-i18n="nav_technical" href="#technical"><boo-text data-boo-lang="en" lang="en">Technical</boo-text><boo-text data-boo-lang="es" lang="es">Desarrollo</boo-text></a><a data-i18n="nav_gameplay" href="#gameplay"><boo-text data-boo-lang="en" lang="en">Game loop</boo-text><boo-text data-boo-lang="es" lang="es">Ciclo de juego</boo-text></a><button aria-label="Cambiar idioma a español" class="button" hidden="" id="langToggle" lang="es" type="button"><boo-text data-boo-lang="en" lang="es">Español</boo-text><boo-text data-boo-lang="es" lang="en">English</boo-text></button></nav></div></header>
 <main class="container" id="mainContent" tabindex="-1"><section aria-labelledby="page-title" class="hero">
 <div class="panel hero-copy">
-<span class="eyebrow" data-i18n="hero_badge">GAME PROGRAMMING · UNITY STEALTH PUZZLE</span>
+<span class="eyebrow" data-i18n="hero_badge"><boo-text data-boo-lang="en" lang="en">GAME PROGRAMMING · UNITY STEALTH PUZZLE</boo-text><boo-text data-boo-lang="es" lang="es">PROGRAMACIÓN DE VIDEOJUEGOS · SIGILO Y PUZLES EN UNITY</boo-text></span>
 <h1 id="page-title">BOO! I'm Inside Your Walls</h1>
-<p class="hero-subtitle" data-i18n="subtitle">Stealth puzzle game</p><p class="lead" data-i18n="hero_lead">I programmed player abilities and gameplay systems, designed levels and integrated assets in Unity.</p>
+<p class="hero-subtitle" data-i18n="subtitle"><boo-text data-boo-lang="en" lang="en">Stealth puzzle game</boo-text><boo-text data-boo-lang="es" lang="es">Videojuego de sigilo y puzles</boo-text></p><p class="lead" data-i18n="hero_lead"><boo-text data-boo-lang="en" lang="en">I programmed player abilities and gameplay systems, designed levels and integrated assets in Unity.</boo-text><boo-text data-boo-lang="es" lang="es">Programé habilidades y sistemas de gameplay, diseñé niveles e integré recursos en Unity.</boo-text></p>
 <div class="actions">
-<a class="button primary" data-i18n="hero_cta_trailer" href="#trailer-boo">Watch trailer</a>
-<a class="button ghost" data-i18n="hero_cta_role" href="#role">My contribution</a>
-<a class="button ghost" data-i18n="hero_abilities" href="#abilities">Explore abilities</a></div>
-<div class="tags"><span class="tag" data-i18n="role_label">Gameplay Programmer &amp; Game Designer</span><span class="tag">Unity</span><span class="tag">Gameplay · Level Design</span></div><button class="motion-control" data-paused="false" hidden="" id="motionToggle" type="button"><span data-i18n="motionLabel">Pause background animation</span></button></div>
-<figure class="panel hero-image"><div class="media shot"><img alt="BOO! I'm Inside Your Walls project poster" data-i18n-alt="hero_alt" decoding="async" fetchpriority="high" width="1131" height="1600" src="Poster_Boo.png" srcset="Poster_Boo_preview.webp"/></div><figcaption><span data-i18n="hero_caption">Original project artwork.</span><a aria-label="Enlarge poster: BOO! I'm Inside Your Walls" class="button ghost zoom-link" data-i18n="zoom" data-i18n-aria="zoom_aria" href="Poster_Boo.png" id="zoomCover">Enlarge poster</a></figcaption></figure></section><div aria-label="Project facts" class="fact-grid" role="group">
-<article class="fact"><strong>9</strong><span data-i18n="hero_stat1_p">Team members</span></article>
-<article class="fact"><strong>Unity</strong><span data-i18n="hero_stat2_p">Game engine</span></article>
-<article class="fact"><strong data-i18n="period">Sep 2025 – May 2026</strong><span data-i18n="hero_stat3_p">Academic production</span></article>
+<a class="button primary" data-i18n="hero_cta_trailer" href="#trailer-boo"><boo-text data-boo-lang="en" lang="en">Watch trailer</boo-text><boo-text data-boo-lang="es" lang="es">Ver tráiler</boo-text></a>
+<a class="button ghost" data-i18n="hero_cta_role" href="#role"><boo-text data-boo-lang="en" lang="en">My contribution</boo-text><boo-text data-boo-lang="es" lang="es">Mi aportación</boo-text></a>
+<a class="button ghost" data-i18n="hero_abilities" href="#abilities"><boo-text data-boo-lang="en" lang="en">Explore abilities</boo-text><boo-text data-boo-lang="es" lang="es">Ver habilidades</boo-text></a></div>
+<div class="tags"><span class="tag" data-i18n="role_label"><boo-text data-boo-lang="en" lang="en">Gameplay Programmer &amp; Game Designer</boo-text><boo-text data-boo-lang="es" lang="es">Programador de gameplay y diseñador de juego</boo-text></span><span class="tag">Unity</span><span class="tag">Gameplay · Level Design</span></div><button class="motion-control" data-paused="false" hidden="" id="motionToggle" type="button"><span data-i18n="motionLabel"><boo-text data-boo-lang="en" lang="en" data-boo-motion="running">Pause background animation</boo-text><boo-text data-boo-lang="en" lang="en" data-boo-motion="paused">Resume background animation</boo-text><boo-text data-boo-lang="es" lang="es" data-boo-motion="running">Pausar animación del fondo</boo-text><boo-text data-boo-lang="es" lang="es" data-boo-motion="paused">Reanudar animación del fondo</boo-text></span></button></div>
+<figure class="panel hero-image"><div class="media shot"><img alt="BOO! I'm Inside Your Walls project poster" data-i18n-alt="hero_alt" decoding="async" fetchpriority="high" width="1131" height="1600" src="Poster_Boo.png" srcset="Poster_Boo_preview-200.webp 200w, Poster_Boo_preview-320.webp 320w, Poster_Boo_preview-480.webp 480w, Poster_Boo_preview-720.webp 720w, Poster_Boo_preview.webp 1131w" sizes="(max-width:520px) min(241px, calc(100vw - 58px)), (max-width:760px) min(283px, 42.42vh), min(340px, 45.95vh)"/></div><figcaption><span data-i18n="hero_caption"><boo-text data-boo-lang="en" lang="en">Original project artwork.</boo-text><boo-text data-boo-lang="es" lang="es">Material gráfico original del proyecto.</boo-text></span><a aria-label="Enlarge poster: BOO! I'm Inside Your Walls" class="button ghost zoom-link" data-i18n="zoom" data-i18n-aria="zoom_aria" href="Poster_Boo.png" id="zoomCover"><boo-text data-boo-lang="en" lang="en">Enlarge poster</boo-text><boo-text data-boo-lang="es" lang="es">Ampliar póster</boo-text></a></figcaption></figure></section><div aria-label="Project facts" class="fact-grid" role="group">
+<article class="fact"><strong>9</strong><span data-i18n="hero_stat1_p"><boo-text data-boo-lang="en" lang="en">Team members</boo-text><boo-text data-boo-lang="es" lang="es">Integrantes del equipo</boo-text></span></article>
+<article class="fact"><strong>Unity</strong><span data-i18n="hero_stat2_p"><boo-text data-boo-lang="en" lang="en">Game engine</boo-text><boo-text data-boo-lang="es" lang="es">Motor del juego</boo-text></span></article>
+<article class="fact"><strong data-i18n="period"><boo-text data-boo-lang="en" lang="en">Sep 2025 – May 2026</boo-text><boo-text data-boo-lang="es" lang="es">Sep 2025 – May 2026</boo-text></strong><span data-i18n="hero_stat3_p"><boo-text data-boo-lang="en" lang="en">Academic production</boo-text><boo-text data-boo-lang="es" lang="es">Producción académica</boo-text></span></article>
 </div><section aria-labelledby="project-info-title" class="section info-compact" id="project-info" tabindex="-1">
-<p class="eyebrow" data-i18n="info_kicker">01 / PROJECT INFO</p><h2 data-i18n="info_h2" id="project-info-title">Project at a glance</h2>
+<p class="eyebrow" data-i18n="info_kicker"><boo-text data-boo-lang="en" lang="en">01 / PROJECT INFO</boo-text><boo-text data-boo-lang="es" lang="es">01 / FICHA DEL PROYECTO</boo-text></p><h2 data-i18n="info_h2" id="project-info-title"><boo-text data-boo-lang="en" lang="en">Project Info</boo-text><boo-text data-boo-lang="es" lang="es">Ficha del proyecto</boo-text></h2>
 <div class="grid grid-3 summary-grid">
 <article class="card overview-fact">
-<strong data-i18n="info1_h">Role</strong>
-<span data-i18n="info1_p">Gameplay Programmer &amp; Game Designer</span>
+<strong data-i18n="info1_h"><boo-text data-boo-lang="en" lang="en">Role</boo-text><boo-text data-boo-lang="es" lang="es">Rol</boo-text></strong>
+<span data-i18n="info1_p"><boo-text data-boo-lang="en" lang="en">Gameplay Programmer &amp; Game Designer</boo-text><boo-text data-boo-lang="es" lang="es">Programador de gameplay y diseñador de juego</boo-text></span>
 </article>
 <article class="card overview-fact">
-<strong data-i18n="info2_h">Focus</strong>
-<span data-i18n="info2_p">Abilities, stealth and level design</span>
+<strong data-i18n="info2_h"><boo-text data-boo-lang="en" lang="en">Focus</boo-text><boo-text data-boo-lang="es" lang="es">Enfoque</boo-text></strong>
+<span data-i18n="info2_p"><boo-text data-boo-lang="en" lang="en">Abilities, stealth, and level design</boo-text><boo-text data-boo-lang="es" lang="es">Habilidades, sigilo y diseño de niveles</boo-text></span>
 </article>
 <article class="card overview-fact">
-<strong data-i18n="info3_h">Evidence</strong>
-<span data-i18n="info3_p">Trailer and ability breakdown</span>
+<strong data-i18n="info3_h"><boo-text data-boo-lang="en" lang="en">Evidence</boo-text><boo-text data-boo-lang="es" lang="es">Evidencia</boo-text></strong>
+<span data-i18n="info3_p"><boo-text data-boo-lang="en" lang="en">Trailer and ability breakdown</boo-text><boo-text data-boo-lang="es" lang="es">Tráiler y desglose de habilidades</boo-text></span>
 </article>
 
 </div>
 </section><section aria-labelledby="overview-title" class="section overview-compact" id="overview" tabindex="-1">
-<p class="eyebrow" data-i18n="section_overview">PROJECT OVERVIEW</p><h2 data-i18n="overview_h2" id="overview-title">Game overview</h2>
-<p class="muted" data-i18n="overview_p">Bunyo, a small ghost, sneaks into homes, possesses objects, creates illusions and frightens residents before a ghost hunter arrives.</p>
+<p class="eyebrow" data-i18n="section_overview"><boo-text data-boo-lang="en" lang="en">PROJECT OVERVIEW</boo-text><boo-text data-boo-lang="es" lang="es">RESUMEN DEL PROYECTO</boo-text></p><h2 data-i18n="overview_h2" id="overview-title"><boo-text data-boo-lang="en" lang="en">Game Overview</boo-text><boo-text data-boo-lang="es" lang="es">Resumen del juego</boo-text></h2>
+<p class="muted" data-i18n="overview_p"><boo-text data-boo-lang="en" lang="en">BOO! I&#x27;m Inside Your Walls is a stealth puzzle game where players control Bunyo, a small ghost who sneaks into homes, possesses objects, creates illusions, and scares residents before a ghost hunter arrives.</boo-text><boo-text data-boo-lang="es" lang="es">BOO! Estoy dentro de tus paredes es un juego de sigilo y puzles donde controlas a Bunyo, un pequeño fantasma que se infiltra en hogares, posee objetos, crea ilusiones y asusta a residentes antes de que llegue un cazafantasmas.</boo-text></p>
 <div class="overview-facts">
 <article class="card overview-fact">
-<strong data-i18n="overview_fact1_h">Stealth puzzle</strong>
-<span data-i18n="overview_fact1_p">Game genre</span>
+<strong data-i18n="overview_fact1_h"><boo-text data-boo-lang="en" lang="en">Stealth Puzzle</boo-text><boo-text data-boo-lang="es" lang="es">Sigilo y puzles</boo-text></strong>
+<span data-i18n="overview_fact1_p"><boo-text data-boo-lang="en" lang="en">Game genre</boo-text><boo-text data-boo-lang="es" lang="es">Género del juego</boo-text></span>
 </article>
 <article class="card overview-fact">
-<strong data-i18n="overview_fact2_h">Possession</strong>
-<span data-i18n="overview_fact2_p">Core mechanic</span>
+<strong data-i18n="overview_fact2_h"><boo-text data-boo-lang="en" lang="en">Possession</boo-text><boo-text data-boo-lang="es" lang="es">Posesión</boo-text></strong>
+<span data-i18n="overview_fact2_p"><boo-text data-boo-lang="en" lang="en">Core mechanic</boo-text><boo-text data-boo-lang="es" lang="es">Mecánica central</boo-text></span>
 </article>
 </div>
-</section><section aria-labelledby="trailer-title" class="section evidence-section" id="trailer-boo" tabindex="-1"><p class="eyebrow" data-i18n="trailer_kicker">02 / GAMEPLAY EVIDENCE</p>
-<h2 data-i18n="trailer_h2" id="trailer-title">Gameplay trailer</h2><p class="evidence-intro" data-i18n="evidence_intro">Original project trailer.</p>
+</section><section aria-labelledby="trailer-title" class="section evidence-section" id="trailer-boo" tabindex="-1"><p class="eyebrow" data-i18n="trailer_kicker"><boo-text data-boo-lang="en" lang="en">02 / GAMEPLAY EVIDENCE</boo-text><boo-text data-boo-lang="es" lang="es">02 / EVIDENCIA DE GAMEPLAY</boo-text></p>
+<h2 data-i18n="trailer_h2" id="trailer-title"><boo-text data-boo-lang="en" lang="en">Gameplay Trailer</boo-text><boo-text data-boo-lang="es" lang="es">Tráiler de gameplay</boo-text></h2><p class="evidence-intro" data-i18n="evidence_intro"><boo-text data-boo-lang="en" lang="en">Original project trailer.</boo-text><boo-text data-boo-lang="es" lang="es">Tráiler original del proyecto.</boo-text></p>
 <div class="video-shell">
-<video aria-describedby="gameplayCaption" aria-label="BOO! I'm Inside Your Walls gameplay trailer" controls="" data-i18n-aria="video_aria" id="trailerVideo" playsinline="" poster="Poster_Boo_preview.webp" width="1920" height="1080" preload="none"><source src="Trailer_Boo.mp4" type="video/mp4"/><span data-i18n="video_fallback">Your browser does not support embedded video.</span></video>
+<video aria-describedby="gameplayCaption" aria-label="BOO! I'm Inside Your Walls gameplay trailer" controls="" data-i18n-aria="video_aria" id="trailerVideo" playsinline="" poster="Poster_Boo_preview-480.webp" width="1920" height="1080" preload="none"><source src="Trailer_Boo.mp4" type="video/mp4"/><span data-i18n="video_fallback"><boo-text data-boo-lang="en" lang="en">Your browser does not support embedded video.</boo-text><boo-text data-boo-lang="es" lang="es">Tu navegador no admite vídeo integrado.</boo-text></span></video>
 </div>
-<p class="muted media-caption" data-i18n="trailer_caption" id="gameplayCaption">The trailer illustrates house exploration, stealth and scare interactions.</p>
-<p class="note" data-i18n="video_error" hidden="" id="videoError" role="status">Video unavailable. Try opening the original file.</p><div class="actions video-actions"><a class="button ghost" data-i18n="video_link" href="Trailer_Boo.mp4" rel="noopener noreferrer" target="_blank">Open original trailer ↗</a></div><aside aria-labelledby="play-title" class="status-panel" id="play" tabindex="-1"><h3 data-i18n="play_h2" id="play-title">Playable build status</h3><p data-i18n="playable_note">No playable link is provided in this case study. The original project announced a future itch.io build.</p></aside></section><section aria-labelledby="abilities-title" class="section" id="abilities" tabindex="-1">
-<p class="eyebrow" data-i18n="abilities_kicker">03 / GAMEPLAY DESIGN</p><h2 data-i18n="abilities_h2" id="abilities-title">Ability breakdown</h2>
-<p class="muted" data-i18n="abilities_p">Five abilities shape Bunyo’s stealth gameplay.</p>
+<p class="muted media-caption" data-i18n="trailer_caption" id="gameplayCaption"><boo-text data-boo-lang="en" lang="en">Gameplay trailer showing the stealth premise, house navigation, and scare-focused interaction loop.</boo-text><boo-text data-boo-lang="es" lang="es">Tráiler de gameplay que muestra la premisa de sigilo, la navegación por casas y el ciclo de interacción basado en sustos.</boo-text></p>
+<p class="note" data-i18n="video_error" hidden="" id="videoError" role="status"><boo-text data-boo-lang="en" lang="en">Video unavailable. Try opening the original file.</boo-text><boo-text data-boo-lang="es" lang="es">Vídeo no disponible. Intenta abrir el archivo original.</boo-text></p><div class="actions video-actions"><a class="button ghost" data-i18n="video_link" href="Trailer_Boo.mp4" rel="noopener noreferrer" target="_blank"><boo-text data-boo-lang="en" lang="en">Open original trailer ↗</boo-text><boo-text data-boo-lang="es" lang="es">Abrir tráiler original ↗</boo-text></a></div><aside aria-labelledby="play-title" class="status-panel" id="play" tabindex="-1"><h3 data-i18n="play_h2" id="play-title"><boo-text data-boo-lang="en" lang="en">Playable build status</boo-text><boo-text data-boo-lang="es" lang="es">Estado de la versión jugable</boo-text></h3><p data-i18n="playable_note"><boo-text data-boo-lang="en" lang="en">No playable link is provided in this case study. The original project announced a future itch.io build.</boo-text><boo-text data-boo-lang="es" lang="es">Este caso de estudio no ofrece un enlace jugable. El proyecto original anunciaba una futura versión en itch.io.</boo-text></p></aside></section><section aria-labelledby="abilities-title" class="section" id="abilities" tabindex="-1">
+<p class="eyebrow" data-i18n="abilities_kicker"><boo-text data-boo-lang="en" lang="en">03 / GAMEPLAY DESIGN</boo-text><boo-text data-boo-lang="es" lang="es">03 / DISEÑO DE GAMEPLAY</boo-text></p><h2 data-i18n="abilities_h2" id="abilities-title"><boo-text data-boo-lang="en" lang="en">Ability Breakdown</boo-text><boo-text data-boo-lang="es" lang="es">Desglose de habilidades</boo-text></h2>
+<p class="muted" data-i18n="abilities_p"><boo-text data-boo-lang="en" lang="en">These abilities are the clearest way to show how programming and design support the stealth loop.</boo-text><boo-text data-boo-lang="es" lang="es">Estas habilidades son la forma más clara de mostrar cómo programación y diseño apoyan el ciclo de sigilo.</boo-text></p>
 <div class="grid ability-grid">
 <article class="card contribution ability-card"><div aria-hidden="true" class="ability-marker"><svg aria-hidden="true" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="24"><path d="M13 2 4 14h7l-1 8 10-12h-7z"></path></svg><span aria-hidden="true" class="ability-index">01</span></div>
-<div class="step-copy"><h3 data-i18n="ability1_h">Super Speed</h3><p class="muted" data-i18n="ability1_p">Rapid repositioning and timing choices during stealth.</p></div></article>
+<div class="step-copy"><h3 data-i18n="ability1_h"><boo-text data-boo-lang="en" lang="en">Super Speed</boo-text><boo-text data-boo-lang="es" lang="es">Supervelocidad</boo-text></h3><p class="muted" data-i18n="ability1_p"><boo-text data-boo-lang="en" lang="en">A movement ability that supports fast repositioning and creates timing decisions during short stealth sessions.</boo-text><boo-text data-boo-lang="es" lang="es">Habilidad de movimiento que permite reposicionamiento rápido y crea decisiones de temporización en sesiones cortas de sigilo.</boo-text></p></div></article>
 <article class="card contribution ability-card"><div aria-hidden="true" class="ability-marker"><svg aria-hidden="true" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="24"><circle cx="5" cy="12" r="3"></circle><circle cx="19" cy="12" r="3"></circle><path d="M8 12h8m-3-3 3 3-3 3"></path></svg><span aria-hidden="true" class="ability-index">02</span></div>
-<div class="step-copy"><h3 data-i18n="ability2_h">Teleportation</h3><p class="muted" data-i18n="ability2_p">Plan routes, escape danger and travel between rooms.</p></div></article>
+<div class="step-copy"><h3 data-i18n="ability2_h"><boo-text data-boo-lang="en" lang="en">Teleportation</boo-text><boo-text data-boo-lang="es" lang="es">Teletransporte</boo-text></h3><p class="muted" data-i18n="ability2_p"><boo-text data-boo-lang="en" lang="en">A traversal ability that changes how players plan routes, escape danger, and move between rooms.</boo-text><boo-text data-boo-lang="es" lang="es">Habilidad de recorrido que cambia cómo el jugador planea rutas, escapa del peligro y se mueve entre habitaciones.</boo-text></p></div></article>
 <article class="card contribution ability-card"><div aria-hidden="true" class="ability-marker"><svg aria-hidden="true" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle><path d="M4 3v3M2 5h4m12 13v3m-2-1h4"></path></svg><span aria-hidden="true" class="ability-index">03</span></div>
-<div class="step-copy"><h3 data-i18n="ability3_h">NPC X-Ray Vision</h3><p class="muted" data-i18n="ability3_p">Read resident positions to anticipate surprises.</p></div></article>
+<div class="step-copy"><h3 data-i18n="ability3_h"><boo-text data-boo-lang="en" lang="en">NPC X-Ray Vision</boo-text><boo-text data-boo-lang="es" lang="es">Visión de rayos X para NPCs</boo-text></h3><p class="muted" data-i18n="ability3_p"><boo-text data-boo-lang="en" lang="en">An information ability that helps players read resident positions and avoid being surprised.</boo-text><boo-text data-boo-lang="es" lang="es">Habilidad de información que ayuda a leer posiciones de residentes y evitar sorpresas.</boo-text></p></div></article>
 <article class="card contribution ability-card"><div aria-hidden="true" class="ability-marker"><svg aria-hidden="true" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="24"><path d="M5 8a7 7 0 0 1 14 0v5a4 4 0 0 1-4 4h-3l-4 4v-4a4 4 0 0 1-3-4zM9 10h6m-6 3h4"></path></svg><span aria-hidden="true" class="ability-index">04</span></div>
-<div class="step-copy"><h3 data-i18n="ability4_h">Telepathy</h3><p class="muted" data-i18n="ability4_p">Read or influence resident behaviour for stealth planning.</p></div></article>
+<div class="step-copy"><h3 data-i18n="ability4_h"><boo-text data-boo-lang="en" lang="en">Telepathy</boo-text><boo-text data-boo-lang="es" lang="es">Telepatía</boo-text></h3><p class="muted" data-i18n="ability4_p"><boo-text data-boo-lang="en" lang="en">A design tool for reading or influencing resident behavior while keeping the player focused on stealth planning.</boo-text><boo-text data-boo-lang="es" lang="es">Herramienta de diseño para leer o influir en el comportamiento de residentes manteniendo el foco en la planificación de sigilo.</boo-text></p></div></article>
 <article class="card contribution ability-card"><div aria-hidden="true" class="ability-marker"><svg aria-hidden="true" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="24"><path d="m3 3 18 18M10 10a3 3 0 0 0 4 4M6 6a15 15 0 0 0-4 6s4 7 10 7a10 10 0 0 0 5-1m-7-13h2c6 0 10 7 10 7a14 14 0 0 1-3 4"></path></svg><span aria-hidden="true" class="ability-index">05</span></div>
-<div class="step-copy"><h3 data-i18n="ability5_h">Invisibility</h3><p class="muted" data-i18n="ability5_p">Manage risk when escaping, repositioning or approaching scare opportunities.</p></div></article>
+<div class="step-copy"><h3 data-i18n="ability5_h"><boo-text data-boo-lang="en" lang="en">Invisibility</boo-text><boo-text data-boo-lang="es" lang="es">Invisibilidad</boo-text></h3><p class="muted" data-i18n="ability5_p"><boo-text data-boo-lang="en" lang="en">A risk-control ability that supports escape, repositioning, and safer interaction with scare opportunities.</boo-text><boo-text data-boo-lang="es" lang="es">Habilidad de control de riesgo que apoya escape, reposicionamiento e interacción más segura con oportunidades de susto.</boo-text></p></div></article>
 </div>
 </section><section aria-labelledby="role-title" class="section" id="role" tabindex="-1">
-<p class="eyebrow" data-i18n="role_kicker">04 / MY CONTRIBUTION</p><h2 data-i18n="role_h2" id="role-title">My role in the project</h2>
-<p class="muted" data-i18n="role_p">My work covered abilities, gameplay logic, level layouts and Unity scenes.</p>
+<p class="eyebrow" data-i18n="role_kicker"><boo-text data-boo-lang="en" lang="en">04 / MY CONTRIBUTION</boo-text><boo-text data-boo-lang="es" lang="es">04 / MI APORTACIÓN</boo-text></p><h2 data-i18n="role_h2" id="role-title"><boo-text data-boo-lang="en" lang="en">My Role in the Project</boo-text><boo-text data-boo-lang="es" lang="es">Mi rol en el proyecto</boo-text></h2>
+<p class="muted" data-i18n="role_p"><boo-text data-boo-lang="en" lang="en">I focused on player abilities, gameplay systems, level layouts, and Unity scene organization.</boo-text><boo-text data-boo-lang="es" lang="es">Me centré en habilidades del jugador, sistemas de gameplay, diseño de niveles y organización de escenas en Unity.</boo-text></p>
 <div class="grid contribution-grid">
 <article class="card contribution">
 <span aria-hidden="true">01</span>
-<div class="step-copy"><p class="discipline" data-i18n="discipline_programming">Gameplay Programming</p><h3 data-i18n="contribution1_h">Player abilities</h3><p class="muted" data-i18n="contribution1_p">Programmed speed, teleportation, NPC X-ray vision, telepathy and invisibility.</p></div></article>
+<div class="step-copy"><p class="discipline" data-i18n="discipline_programming"><boo-text data-boo-lang="en" lang="en">Gameplay Programming</boo-text><boo-text data-boo-lang="es" lang="es">Programación de gameplay</boo-text></p><h3 data-i18n="contribution1_h"><boo-text data-boo-lang="en" lang="en">Player Abilities</boo-text><boo-text data-boo-lang="es" lang="es">Habilidades del jugador</boo-text></h3><p class="muted" data-i18n="contribution1_p"><boo-text data-boo-lang="en" lang="en">Programmed abilities such as super speed, teleportation, NPC X-ray vision, telepathy, and invisibility.</boo-text><boo-text data-boo-lang="es" lang="es">Programé habilidades como supervelocidad, teletransporte, visión de rayos X para NPCs, telepatía e invisibilidad.</boo-text></p></div></article>
 <article class="card contribution">
 <span aria-hidden="true">02</span>
-<div class="step-copy"><p class="discipline" data-i18n="discipline_programming">Gameplay Programming</p><h3 data-i18n="contribution2_h">Gameplay systems</h3><p class="muted" data-i18n="contribution2_p">Implemented input, cooldowns and state integration for player actions.</p></div></article>
+<div class="step-copy"><p class="discipline" data-i18n="discipline_programming"><boo-text data-boo-lang="en" lang="en">Gameplay Programming</boo-text><boo-text data-boo-lang="es" lang="es">Programación de gameplay</boo-text></p><h3 data-i18n="contribution2_h"><boo-text data-boo-lang="en" lang="en">Gameplay Systems</boo-text><boo-text data-boo-lang="es" lang="es">Sistemas de gameplay</boo-text></h3><p class="muted" data-i18n="contribution2_p"><boo-text data-boo-lang="en" lang="en">Built gameplay logic, cooldown behavior, input handling, and state integration for player actions.</boo-text><boo-text data-boo-lang="es" lang="es">Construí lógica de gameplay, comportamiento de recarga, gestión de entradas e integración de estados.</boo-text></p></div></article>
 <article class="card contribution">
 <span aria-hidden="true">03</span>
-<div class="step-copy"><p class="discipline" data-i18n="discipline_design">Game Design</p><h3 data-i18n="contribution3_h">Level design</h3><p class="muted" data-i18n="contribution3_p">Designed house and room layouts and progression across levels.</p></div></article>
+<div class="step-copy"><p class="discipline" data-i18n="discipline_design"><boo-text data-boo-lang="en" lang="en">Game Design</boo-text><boo-text data-boo-lang="es" lang="es">Diseño de videojuegos</boo-text></p><h3 data-i18n="contribution3_h"><boo-text data-boo-lang="en" lang="en">Level Design</boo-text><boo-text data-boo-lang="es" lang="es">Diseño de niveles</boo-text></h3><p class="muted" data-i18n="contribution3_p"><boo-text data-boo-lang="en" lang="en">Designed house layouts, room distributions and gameplay progression for multiple levels.</boo-text><boo-text data-boo-lang="es" lang="es">Diseñé distribuciones de casas, habitaciones y progresión de gameplay para varios niveles.</boo-text></p></div></article>
 <article class="card contribution">
 <span aria-hidden="true">04</span>
-<div class="step-copy"><p class="discipline" data-i18n="discipline_integration">Unity Integration</p><h3 data-i18n="contribution4_h">Unity integration</h3><p class="muted" data-i18n="contribution4_p">Integrated prefabs, textures and environments, with scene organization and consistent physics.</p></div></article>
+<div class="step-copy"><p class="discipline" data-i18n="discipline_integration"><boo-text data-boo-lang="en" lang="en">Unity Integration</boo-text><boo-text data-boo-lang="es" lang="es">Integración en Unity</boo-text></p><h3 data-i18n="contribution4_h"><boo-text data-boo-lang="en" lang="en">Unity Integration</boo-text><boo-text data-boo-lang="es" lang="es">Integración en Unity</boo-text></h3><p class="muted" data-i18n="contribution4_p"><boo-text data-boo-lang="en" lang="en">Integrated prefabs, textures, and environment assets while organizing scene structure and physics consistency.</boo-text><boo-text data-boo-lang="es" lang="es">Integré prefabs, texturas y recursos de entorno, organizando estructura de escenas y consistencia de físicas.</boo-text></p></div></article>
 </div>
 </section><section aria-labelledby="technical-title" class="section" id="technical" tabindex="-1">
-<p class="eyebrow" data-i18n="technical_kicker">05 / TECHNICAL DETAILS</p><h2 data-i18n="technical_h2" id="technical-title">Technical implementation</h2>
+<p class="eyebrow" data-i18n="technical_kicker"><boo-text data-boo-lang="en" lang="en">05 / TECHNICAL DETAILS</boo-text><boo-text data-boo-lang="es" lang="es">05 / DETALLES TÉCNICOS</boo-text></p><h2 data-i18n="technical_h2" id="technical-title"><boo-text data-boo-lang="en" lang="en">Technical Implementation</boo-text><boo-text data-boo-lang="es" lang="es">Implementación técnica</boo-text></h2>
 <div class="grid grid-3">
 <article class="card">
-<h3 data-i18n="tech_abilities_h2">Ability programming</h3>
+<h3 data-i18n="tech_abilities_h2"><boo-text data-boo-lang="en" lang="en">Ability Programming</boo-text><boo-text data-boo-lang="es" lang="es">Programación de habilidades</boo-text></h3>
 <ul>
-<li data-i18n="tech_abilities_li1">Player input and cooldown logic.</li>
-<li data-i18n="tech_abilities_li2">Stealth, movement and interaction states.</li>
-<li data-i18n="tech_abilities_li3">Feedback for ability use and timing.</li>
+<li data-i18n="tech_abilities_li1"><boo-text data-boo-lang="en" lang="en">Special abilities connected to player input and cooldown logic.</boo-text><boo-text data-boo-lang="es" lang="es">Habilidades especiales conectadas a la entrada del jugador y la lógica de recarga.</boo-text></li>
+<li data-i18n="tech_abilities_li2"><boo-text data-boo-lang="en" lang="en">Gameplay states for stealth, movement, and interaction rules.</boo-text><boo-text data-boo-lang="es" lang="es">Estados de gameplay para reglas de sigilo, movimiento e interacción.</boo-text></li>
+<li data-i18n="tech_abilities_li3"><boo-text data-boo-lang="en" lang="en">Player feedback connected to ability use and timing.</boo-text><boo-text data-boo-lang="es" lang="es">Respuesta del jugador conectada al uso y al tiempo de las habilidades.</boo-text></li>
 </ul>
 </article>
 <article class="card">
-<h3 data-i18n="tech_design_h2">Game design</h3>
+<h3 data-i18n="tech_design_h2"><boo-text data-boo-lang="en" lang="en">Game Design</boo-text><boo-text data-boo-lang="es" lang="es">Diseño de juego</boo-text></h3>
 <ul>
-<li data-i18n="tech_design_li1">House layouts for stealth routes and scares.</li>
-<li data-i18n="tech_design_li2">Ability progression across levels.</li>
-<li data-i18n="tech_design_li3">Short sessions with pressure and clarity.</li>
+<li data-i18n="tech_design_li1"><boo-text data-boo-lang="en" lang="en">House layouts created around stealth routes and fear opportunities.</boo-text><boo-text data-boo-lang="es" lang="es">Diseños de casas creados alrededor de rutas de sigilo y oportunidades de susto.</boo-text></li>
+<li data-i18n="tech_design_li2"><boo-text data-boo-lang="en" lang="en">Progression ideas for when and how abilities appear across levels.</boo-text><boo-text data-boo-lang="es" lang="es">Ideas de progresión para cuándo y cómo aparecen las habilidades en los niveles.</boo-text></li>
+<li data-i18n="tech_design_li3"><boo-text data-boo-lang="en" lang="en">Short-session pacing designed around pressure and readability.</boo-text><boo-text data-boo-lang="es" lang="es">Ritmo de sesiones cortas diseñado alrededor de presión y legibilidad.</boo-text></li>
 </ul>
 </article>
 <article class="card">
-<h3 data-i18n="tech_integration_h2">Unity workflow</h3>
+<h3 data-i18n="tech_integration_h2"><boo-text data-boo-lang="en" lang="en">Unity Workflow</boo-text><boo-text data-boo-lang="es" lang="es">Flujo en Unity</boo-text></h3>
 <ul>
-<li data-i18n="tech_integration_li1">Scene and prefab organization.</li>
-<li data-i18n="tech_integration_li2">Rigidbody, scale and physics adjustments.</li>
-<li data-i18n="tech_integration_li3">Integration of art, textures and environment assets.</li>
+<li data-i18n="tech_integration_li1"><boo-text data-boo-lang="en" lang="en">Scene organization and prefab integration inside Unity.</boo-text><boo-text data-boo-lang="es" lang="es">Organización de escenas e integración de prefabs dentro de Unity.</boo-text></li>
+<li data-i18n="tech_integration_li2"><boo-text data-boo-lang="en" lang="en">Rigidbody, scale and physics consistency adjustments.</boo-text><boo-text data-boo-lang="es" lang="es">Ajustes de Rigidbody, escala y consistencia de físicas.</boo-text></li>
+<li data-i18n="tech_integration_li3"><boo-text data-boo-lang="en" lang="en">Collaboration with art assets, textures, and environment pieces.</boo-text><boo-text data-boo-lang="es" lang="es">Colaboración con recursos de arte, texturas y piezas de entorno.</boo-text></li>
 </ul>
 </article>
 </div>
-<section aria-labelledby="ability-system-title" class="panel flow-panel ability-system"><h3 data-i18n="ability_system_title" id="ability-system-title">Ability programming — conceptual relationships</h3><p data-i18n="ability_system_note">Conceptual relationships between documented systems, not the actual execution order or Unity source code.</p><ol class="flow-grid system-grid" role="list"><li><span aria-hidden="true" class="flow-step">01</span><strong data-i18n="ability_system_input">Player input</strong></li><li><span aria-hidden="true" class="flow-step">02</span><strong data-i18n="ability_system_state">Cooldowns and states</strong></li><li><span aria-hidden="true" class="flow-step">03</span><strong data-i18n="ability_system_action">Ability use</strong></li><li><span aria-hidden="true" class="flow-step">04</span><strong data-i18n="ability_system_feedback">Player feedback</strong></li></ol></section></section><section aria-labelledby="gameplay-title" class="section panel gameplay-compact" id="gameplay" tabindex="-1">
-<p class="eyebrow" data-i18n="gameplay_section">06 / CORE GAMEPLAY</p><h2 data-i18n="gameplay_h2" id="gameplay-title">Core gameplay</h2>
-<p class="muted" data-i18n="gameplay_p">Infiltrate a house, observe residents, possess objects, create illusions, raise fear and escape before the ghost hunter arrives.</p>
+<section aria-labelledby="ability-system-title" class="panel flow-panel ability-system"><h3 data-i18n="ability_system_title" id="ability-system-title"><boo-text data-boo-lang="en" lang="en">Ability programming — conceptual relationships</boo-text><boo-text data-boo-lang="es" lang="es">Programación de habilidades — relaciones conceptuales</boo-text></h3><p data-i18n="ability_system_note"><boo-text data-boo-lang="en" lang="en">Conceptual relationships between documented systems, not the actual execution order or Unity source code.</boo-text><boo-text data-boo-lang="es" lang="es">Relaciones entre los sistemas documentados, no el orden real de ejecución ni el código de Unity.</boo-text></p><ol class="flow-grid system-grid" role="list"><li><span aria-hidden="true" class="flow-step">01</span><strong data-i18n="ability_system_input"><boo-text data-boo-lang="en" lang="en">Player input</boo-text><boo-text data-boo-lang="es" lang="es">Entrada del jugador</boo-text></strong></li><li><span aria-hidden="true" class="flow-step">02</span><strong data-i18n="ability_system_state"><boo-text data-boo-lang="en" lang="en">Cooldowns and states</boo-text><boo-text data-boo-lang="es" lang="es">Recargas y estados</boo-text></strong></li><li><span aria-hidden="true" class="flow-step">03</span><strong data-i18n="ability_system_action"><boo-text data-boo-lang="en" lang="en">Ability use</boo-text><boo-text data-boo-lang="es" lang="es">Uso de habilidad</boo-text></strong></li><li><span aria-hidden="true" class="flow-step">04</span><strong data-i18n="ability_system_feedback"><boo-text data-boo-lang="en" lang="en">Player feedback</boo-text><boo-text data-boo-lang="es" lang="es">Respuesta al jugador</boo-text></strong></li></ol></section></section><section aria-labelledby="gameplay-title" class="section panel gameplay-compact" id="gameplay" tabindex="-1">
+<p class="eyebrow" data-i18n="gameplay_section"><boo-text data-boo-lang="en" lang="en">06 / CORE GAMEPLAY</boo-text><boo-text data-boo-lang="es" lang="es">06 / JUGABILIDAD PRINCIPAL</boo-text></p><h2 data-i18n="gameplay_h2" id="gameplay-title"><boo-text data-boo-lang="en" lang="en">Core Gameplay</boo-text><boo-text data-boo-lang="es" lang="es">Gameplay principal</boo-text></h2>
+<p class="muted" data-i18n="gameplay_p"><boo-text data-boo-lang="en" lang="en">The core loop is to infiltrate a house, observe residents, possess objects, create illusions, raise fear levels, and escape before the ghost hunter arrives.</boo-text><boo-text data-boo-lang="es" lang="es">El ciclo principal consiste en infiltrarse en una casa, observar residentes, poseer objetos, crear ilusiones, aumentar el miedo y escapar antes de que llegue el cazafantasmas.</boo-text></p>
 <div class="tags">
-<span class="tag" data-i18n="tag1">Stealth</span>
-<span class="tag" data-i18n="tag2">Puzzle</span>
-<span class="tag" data-i18n="tag3">Object possession</span>
-<span class="tag" data-i18n="tag4">Illusions</span>
-<span class="tag" data-i18n="tag5">Gameplay abilities</span>
-<span class="tag" data-i18n="tag6">Unity engine</span>
-<span class="tag" data-i18n="tag7">Level design</span>
-<span class="tag" data-i18n="tag8">Game design</span>
+<span class="tag" data-i18n="tag1"><boo-text data-boo-lang="en" lang="en">Stealth</boo-text><boo-text data-boo-lang="es" lang="es">Sigilo</boo-text></span>
+<span class="tag" data-i18n="tag2"><boo-text data-boo-lang="en" lang="en">Puzzle</boo-text><boo-text data-boo-lang="es" lang="es">Puzle</boo-text></span>
+<span class="tag" data-i18n="tag3"><boo-text data-boo-lang="en" lang="en">Object Possession</boo-text><boo-text data-boo-lang="es" lang="es">Posesión de objetos</boo-text></span>
+<span class="tag" data-i18n="tag4"><boo-text data-boo-lang="en" lang="en">Illusions</boo-text><boo-text data-boo-lang="es" lang="es">Ilusiones</boo-text></span>
+<span class="tag" data-i18n="tag5"><boo-text data-boo-lang="en" lang="en">Gameplay Abilities</boo-text><boo-text data-boo-lang="es" lang="es">Habilidades de gameplay</boo-text></span>
+<span class="tag" data-i18n="tag6"><boo-text data-boo-lang="en" lang="en">Unity Engine</boo-text><boo-text data-boo-lang="es" lang="es">Motor Unity</boo-text></span>
+<span class="tag" data-i18n="tag7"><boo-text data-boo-lang="en" lang="en">Level Design</boo-text><boo-text data-boo-lang="es" lang="es">Diseño de niveles</boo-text></span>
+<span class="tag" data-i18n="tag8"><boo-text data-boo-lang="en" lang="en">Game Design</boo-text><boo-text data-boo-lang="es" lang="es">Diseño de juego</boo-text></span>
 </div>
-<section aria-labelledby="loop-title" class="panel flow-panel"><h3 data-i18n="flow_title" id="loop-title">Stealth loop — conceptual view</h3><p data-i18n="flow_intro">Conceptual illustration of the documented stealth loop, not Unity source code.</p><ol class="flow-grid" role="list"><li><span aria-hidden="true" class="flow-step">01</span><div class="loop-copy"><strong data-i18n="loop1">Infiltrate and observe</strong><p data-i18n="loop1_p">Enter the house and read resident positions.</p></div></li><li><span aria-hidden="true" class="flow-step">02</span><div class="loop-copy"><strong data-i18n="loop2">Possess objects and create illusions</strong><p data-i18n="loop2_p">Use interactions to create scare opportunities.</p></div></li><li><span aria-hidden="true" class="flow-step">03</span><div class="loop-copy"><strong data-i18n="loop3">Raise fear and escape</strong><p data-i18n="loop3_p">Leave before the ghost hunter arrives.</p></div></li></ol></section></section><section aria-labelledby="art-title" class="section panel gameplay-compact" id="art" tabindex="-1">
-<p class="eyebrow" data-i18n="art_section">07 / ART DIRECTION</p><h2 data-i18n="art_h2" id="art-title">Art direction</h2>
-<p class="muted" data-i18n="art_p">Exaggerated proportions, distorted shapes and hand-painted textures give the game a playful, eerie red-and-black look.</p>
+<section aria-labelledby="loop-title" class="panel flow-panel"><h3 data-i18n="flow_title" id="loop-title"><boo-text data-boo-lang="en" lang="en">Stealth loop — conceptual view</boo-text><boo-text data-boo-lang="es" lang="es">Ciclo de sigilo — vista conceptual</boo-text></h3><p data-i18n="flow_intro"><boo-text data-boo-lang="en" lang="en">Conceptual illustration of the documented stealth loop, not Unity source code.</boo-text><boo-text data-boo-lang="es" lang="es">Esquema conceptual del ciclo de sigilo documentado, no del código de Unity.</boo-text></p><ol class="flow-grid" role="list"><li><span aria-hidden="true" class="flow-step">01</span><div class="loop-copy"><strong data-i18n="loop1"><boo-text data-boo-lang="en" lang="en">Infiltrate and observe</boo-text><boo-text data-boo-lang="es" lang="es">Infiltrarse y observar</boo-text></strong><p data-i18n="loop1_p"><boo-text data-boo-lang="en" lang="en">Enter the house and read resident positions.</boo-text><boo-text data-boo-lang="es" lang="es">Entrar en la casa y observar a los residentes.</boo-text></p></div></li><li><span aria-hidden="true" class="flow-step">02</span><div class="loop-copy"><strong data-i18n="loop2"><boo-text data-boo-lang="en" lang="en">Possess objects and create illusions</boo-text><boo-text data-boo-lang="es" lang="es">Poseer objetos y crear ilusiones</boo-text></strong><p data-i18n="loop2_p"><boo-text data-boo-lang="en" lang="en">Use interactions to create scare opportunities.</boo-text><boo-text data-boo-lang="es" lang="es">Utilizar interacciones para crear oportunidades de susto.</boo-text></p></div></li><li><span aria-hidden="true" class="flow-step">03</span><div class="loop-copy"><strong data-i18n="loop3"><boo-text data-boo-lang="en" lang="en">Raise fear and escape</boo-text><boo-text data-boo-lang="es" lang="es">Aumentar el miedo y escapar</boo-text></strong><p data-i18n="loop3_p"><boo-text data-boo-lang="en" lang="en">Leave before the ghost hunter arrives.</boo-text><boo-text data-boo-lang="es" lang="es">Salir antes de que llegue el cazafantasmas.</boo-text></p></div></li></ol></section></section><section aria-labelledby="art-title" class="section panel gameplay-compact" id="art" tabindex="-1">
+<p class="eyebrow" data-i18n="art_section"><boo-text data-boo-lang="en" lang="en">07 / ART DIRECTION</boo-text><boo-text data-boo-lang="es" lang="es">07 / DIRECCIÓN DE ARTE</boo-text></p><h2 data-i18n="art_h2" id="art-title"><boo-text data-boo-lang="en" lang="en">Art Direction</boo-text><boo-text data-boo-lang="es" lang="es">Dirección de arte</boo-text></h2>
+<p class="muted" data-i18n="art_p"><boo-text data-boo-lang="en" lang="en">The visual direction uses exaggerated proportions, twisted object shapes, and hand-painted textures to create an eerie but playful red-and-black identity.</boo-text><boo-text data-boo-lang="es" lang="es">La dirección visual usa proporciones exageradas, formas retorcidas y texturas pintadas a mano para crear una identidad roja y negra inquietante pero juguetona.</boo-text></p>
 </section><section aria-labelledby="tools-title" class="section" id="tools" tabindex="-1">
-<p class="eyebrow" data-i18n="tools_section">08 / PRODUCTION TOOLS</p><h2 data-i18n="tools_h2" id="tools-title">Tools used</h2>
+<p class="eyebrow" data-i18n="tools_section"><boo-text data-boo-lang="en" lang="en">08 / PRODUCTION TOOLS</boo-text><boo-text data-boo-lang="es" lang="es">08 / HERRAMIENTAS DE PRODUCCIÓN</boo-text></p><h2 data-i18n="tools_h2" id="tools-title"><boo-text data-boo-lang="en" lang="en">Tools Used</boo-text><boo-text data-boo-lang="es" lang="es">Herramientas usadas</boo-text></h2>
 <div class="grid tools-grid">
 <article class="card tool"><div class="tool-media"><img alt="" decoding="async" loading="lazy" width="256" height="256" src="../../Picture/tools/unity.webp"/></div><strong>Unity</strong></article>
 <article class="card tool"><div class="tool-media"><img alt="" decoding="async" loading="lazy" width="330" height="56" src="../../Picture/tools/visual-studio.png"/></div><strong>Visual Studio</strong></article>
 <article class="card tool"><div class="tool-media"><img alt="" decoding="async" loading="lazy" width="256" height="146" src="../../Picture/tools/github.png"/></div><strong>GitHub</strong></article>
 <article class="card tool"><div class="tool-media"><img alt="" decoding="async" loading="lazy" width="256" height="256" src="../../Picture/tools/git-lfs.png"/></div><strong>Git LFS</strong></article>
-<article class="card tool"><div class="tool-media"><img alt="" decoding="async" loading="lazy" width="256" height="144" src="../../Picture/tools/canva.png"/></div><strong>Canva</strong><small data-i18n="canva_small">Level layout planning</small></article>
+<article class="card tool"><div class="tool-media"><img alt="" decoding="async" loading="lazy" width="256" height="144" src="../../Picture/tools/canva.png"/></div><strong>Canva</strong><small data-i18n="canva_small"><boo-text data-boo-lang="en" lang="en">Level layout planning</boo-text><boo-text data-boo-lang="es" lang="es">Planificación de diseños</boo-text></small></article>
 <article class="card tool"><div class="tool-media"><img alt="" decoding="async" loading="lazy" width="256" height="144" src="../../Picture/tools/blender.png"/></div><strong>Blender</strong></article>
 </div>
-</section><section aria-labelledby="related-title" class="section" id="related"><div class="section-heading"><p class="eyebrow" data-i18n="related_section">09 / MORE GAME PROJECTS</p><h2 data-i18n="related_title" id="related-title">Explore other game projects</h2><p data-i18n="related_intro">Continue exploring the game programming case studies.</p></div>
-<nav aria-labelledby="related-title" class="project-nav"><a aria-label="Previous project: Smack That Rooster" class="project-link" data-i18n-aria="prev_aria" href="../SmackThatRooster/smackthatrooster.html"><div class="media"><img alt="" decoding="async" loading="lazy" src="../SmackThatRooster/SmackThatRooster.webp" width="1325" height="994"/></div><div class="project-link-meta"><small data-i18n="previous">Previous project</small><strong>Smack That Rooster</strong></div></a><article aria-current="page" aria-label="Current project: BOO! I'm Inside Your Walls" class="project-link current" data-i18n-aria="current_aria"><div class="media"><img alt="" decoding="async" loading="lazy" width="1131" height="1600" src="Poster_Boo.png" srcset="Poster_Boo_preview.webp"/></div><div class="project-link-meta"><small data-i18n="current">Current project</small><strong>BOO! I'm Inside Your Walls</strong></div></article><a aria-label="Next project: OSS Mask Protocol" class="project-link" data-i18n-aria="next_aria" href="../OSSMaskProtocol/ossmaskprotocol.html"><div class="media"><img alt="" decoding="async" loading="lazy" src="../OSSMaskProtocol/Ilustración_OSS MASK PROTOCOL.png" width="335" height="335"/></div><div class="project-link-meta"><small data-i18n="next">Next project</small><strong>OSS Mask Protocol</strong></div></a></nav></section></main>
+</section><section aria-labelledby="related-title" class="section" id="related"><div class="section-heading"><p class="eyebrow" data-i18n="related_section"><boo-text data-boo-lang="en" lang="en">09 / MORE GAME PROJECTS</boo-text><boo-text data-boo-lang="es" lang="es">09 / MÁS VIDEOJUEGOS</boo-text></p><h2 data-i18n="related_title" id="related-title"><boo-text data-boo-lang="en" lang="en">Explore other game projects</boo-text><boo-text data-boo-lang="es" lang="es">Explora otros videojuegos</boo-text></h2><p data-i18n="related_intro"><boo-text data-boo-lang="en" lang="en">Continue exploring the game programming case studies.</boo-text><boo-text data-boo-lang="es" lang="es">Continúa explorando los casos de estudio de programación de videojuegos.</boo-text></p></div>
+<nav aria-labelledby="related-title" class="project-nav"><a aria-label="Previous project: Smack That Rooster" class="project-link" data-i18n-aria="prev_aria" href="../SmackThatRooster/smackthatrooster.html"><div class="media"><img alt="" decoding="async" loading="lazy" src="../SmackThatRooster/SmackThatRooster.webp" width="1325" height="994"/></div><div class="project-link-meta"><small data-i18n="previous"><boo-text data-boo-lang="en" lang="en">Previous project</boo-text><boo-text data-boo-lang="es" lang="es">Proyecto anterior</boo-text></small><strong>Smack That Rooster</strong></div></a><article aria-current="page" aria-label="Current project: BOO! I'm Inside Your Walls" class="project-link current" data-i18n-aria="current_aria"><div class="media"><img alt="" decoding="async" loading="lazy" width="1131" height="1600" src="Poster_Boo.png" srcset="Poster_Boo_preview-200.webp 200w, Poster_Boo_preview-320.webp 320w, Poster_Boo_preview-480.webp 480w, Poster_Boo_preview-720.webp 720w, Poster_Boo_preview.webp 1131w" sizes="auto, (max-width:760px) 112px, 230px"/></div><div class="project-link-meta"><small data-i18n="current"><boo-text data-boo-lang="en" lang="en">Current project</boo-text><boo-text data-boo-lang="es" lang="es">Proyecto actual</boo-text></small><strong>BOO! I'm Inside Your Walls</strong></div></article><a aria-label="Next project: OSS Mask Protocol" class="project-link" data-i18n-aria="next_aria" href="../OSSMaskProtocol/ossmaskprotocol.html"><div class="media"><img alt="" decoding="async" loading="lazy" src="../OSSMaskProtocol/Ilustración_OSS MASK PROTOCOL.png" width="335" height="335"/></div><div class="project-link-meta"><small data-i18n="next"><boo-text data-boo-lang="en" lang="en">Next project</boo-text><boo-text data-boo-lang="es" lang="es">Proyecto siguiente</boo-text></small><strong>OSS Mask Protocol</strong></div></a></nav></section></main>
 <footer class="footer"><div class="container"><a aria-label="SCARDOZO PROGRAMMING — homepage" data-i18n-aria="footer_aria" href="../../index.html"><img alt="" class="footer-logo" decoding="async" height="341" loading="lazy" src="../../Picture/Isologo_scardozo_programming_transparente.png" srcset="../../Picture/SCARDOZO_isologo_web_1024.webp" width="1024"/><span class="footer-fallback" hidden="">SCARDOZO PROGRAMMING</span></a><p>© <span id="year">2026</span> Santiago Cardozo Botero · SCARDOZO PROGRAMMING</p></div></footer>
-<dialog aria-labelledby="dialogTitle" class="image-dialog" id="imageDialog"><div class="dialog-bar"><h2 data-i18n="zoom_title" id="dialogTitle">BOO! I'm Inside Your Walls — original poster</h2><button autofocus="" class="button" data-i18n="close" id="closeDialog" type="button">Close</button></div><img alt="BOO! I'm Inside Your Walls project poster" class="dialog-image" data-i18n-alt="hero_alt" decoding="async" hidden="" id="dialogImage"/><p data-i18n="image_loading" hidden="" id="viewerLoading" role="status">Loading poster…</p><p data-i18n="image_missing" hidden="" id="dialogError" role="status">Image unavailable.</p><div class="dialog-actions"><a data-i18n="open_original" href="Poster_Boo.png" rel="noopener noreferrer" target="_blank">Open original poster ↗</a></div></dialog><script src="../shared/project-data.js"></script><script>(()=>{'use strict';
-const fallback={
-  "en": {
-    "back_link": "Back to projects",
-    "brand_aria": "SCARDOZO PROGRAMMING — back to projects",
-    "close": "Close",
-    "current": "Current project",
-    "current_aria": "Current project: BOO! I'm Inside Your Walls",
-    "footer_aria": "SCARDOZO PROGRAMMING — homepage",
-    "hero_cta_role": "My contribution",
-    "hero_stat1_p": "Team members",
-    "hero_stat2_p": "Game engine",
-    "hero_stat3_p": "Academic production",
-    "image_loading": "Loading poster…",
-    "image_missing": "Image unavailable.",
-    "info1_h": "Role",
-    "info1_p": "Gameplay Programmer & Game Designer",
-    "info2_h": "Focus",
-    "info3_h": "Evidence",
-    "info_h2": "Project at a glance",
-    "info_kicker": "01 / PROJECT INFO",
-    "motionLabel": "Pause background animation",
-    "motionResume": "Resume background animation",
-    "nav_aria": "Project navigation",
-    "nav_role": "Contribution",
-    "nav_technical": "Technical",
-    "next": "Next project",
-    "next_aria": "Next project: OSS Mask Protocol",
-    "open_original": "Open original poster ↗",
-    "prev_aria": "Previous project: Smack That Rooster",
-    "previous": "Previous project",
-    "related_intro": "Continue exploring the game programming case studies.",
-    "related_section": "09 / MORE GAME PROJECTS",
-    "related_title": "Explore other game projects",
-    "role_h2": "My role in the project",
-    "role_kicker": "04 / MY CONTRIBUTION",
-    "role_label": "Gameplay Programmer & Game Designer",
-    "section_overview": "PROJECT OVERVIEW",
-    "skip_link": "Skip to content",
-    "technical_h2": "Technical implementation",
-    "technical_kicker": "05 / TECHNICAL DETAILS",
-    "tools_h2": "Tools used",
-    "tools_section": "08 / PRODUCTION TOOLS",
-    "trailer_kicker": "02 / GAMEPLAY EVIDENCE",
-    "trailer_link": "Trailer",
-    "video_error": "Video unavailable. Try opening the original file.",
-    "video_fallback": "Your browser does not support embedded video.",
-    "video_link": "Open original trailer ↗",
-    "zoom": "Enlarge poster",
-    "zoom_aria": "Enlarge poster: BOO! I'm Inside Your Walls",
-    "zoom_title": "BOO! I'm Inside Your Walls — original poster",
-    "title": "BOO! I'm Inside Your Walls — Game Programming | SCARDOZO PROGRAMMING",
-    "meta_description": "Unity stealth puzzle project: gameplay abilities, level design and Unity integration.",
-    "hero_badge": "GAME PROGRAMMING · UNITY STEALTH PUZZLE",
-    "subtitle": "Stealth puzzle game",
-    "hero_lead": "I programmed player abilities and gameplay systems, designed levels and integrated assets in Unity.",
-    "hero_cta_trailer": "Watch trailer",
-    "hero_alt": "BOO! I'm Inside Your Walls project poster",
-    "hero_caption": "Original project artwork.",
-    "period": "Sep 2025 – May 2026",
-    "info2_p": "Abilities, stealth and level design",
-    "info3_p": "Trailer and ability breakdown",
-    "overview_h2": "Game overview",
-    "overview_p": "Bunyo, a small ghost, sneaks into homes, possesses objects, creates illusions and frightens residents before a ghost hunter arrives.",
-    "overview_fact1_h": "Stealth puzzle",
-    "overview_fact1_p": "Game genre",
-    "overview_fact2_h": "Possession",
-    "overview_fact2_p": "Core mechanic",
-    "trailer_h2": "Gameplay trailer",
-    "trailer_caption": "The trailer illustrates house exploration, stealth and scare interactions.",
-    "video_aria": "BOO! I'm Inside Your Walls gameplay trailer",
-    "evidence_intro": "Original project trailer.",
-    "role_p": "My work covered abilities, gameplay logic, level layouts and Unity scenes.",
-    "contribution1_h": "Player abilities",
-    "contribution1_p": "Programmed speed, teleportation, NPC X-ray vision, telepathy and invisibility.",
-    "contribution2_h": "Gameplay systems",
-    "contribution2_p": "Implemented input, cooldowns and state integration for player actions.",
-    "contribution3_h": "Level design",
-    "contribution3_p": "Designed house and room layouts and progression across levels.",
-    "contribution4_h": "Unity integration",
-    "contribution4_p": "Integrated prefabs, textures and environments, with scene organization and consistent physics.",
-    "gameplay_h2": "Core gameplay",
-    "gameplay_p": "Infiltrate a house, observe residents, possess objects, create illusions, raise fear and escape before the ghost hunter arrives.",
-    "tag1": "Stealth",
-    "tag2": "Puzzle",
-    "tag3": "Object possession",
-    "tag4": "Illusions",
-    "tag5": "Gameplay abilities",
-    "tag6": "Unity engine",
-    "gameplay_section": "06 / CORE GAMEPLAY",
-    "hero_abilities": "Explore abilities",
-    "play_h2": "Playable build status",
-    "playable_note": "No playable link is provided in this case study. The original project announced a future itch.io build.",
-    "abilities_kicker": "03 / GAMEPLAY DESIGN",
-    "abilities_h2": "Ability breakdown",
-    "abilities_p": "Five abilities shape Bunyo’s stealth gameplay.",
-    "ability1_h": "Super Speed",
-    "ability1_p": "Rapid repositioning and timing choices during stealth.",
-    "ability2_h": "Teleportation",
-    "ability2_p": "Plan routes, escape danger and travel between rooms.",
-    "ability3_h": "NPC X-Ray Vision",
-    "ability3_p": "Read resident positions to anticipate surprises.",
-    "ability4_h": "Telepathy",
-    "ability4_p": "Read or influence resident behaviour for stealth planning.",
-    "ability5_h": "Invisibility",
-    "ability5_p": "Manage risk when escaping, repositioning or approaching scare opportunities.",
-    "tech_abilities_h2": "Ability programming",
-    "tech_abilities_li1": "Player input and cooldown logic.",
-    "tech_abilities_li2": "Stealth, movement and interaction states.",
-    "tech_abilities_li3": "Feedback for ability use and timing.",
-    "tech_design_h2": "Game design",
-    "tech_design_li1": "House layouts for stealth routes and scares.",
-    "tech_design_li2": "Ability progression across levels.",
-    "tech_design_li3": "Short sessions with pressure and clarity.",
-    "tech_integration_h2": "Unity workflow",
-    "tech_integration_li1": "Scene and prefab organization.",
-    "tech_integration_li2": "Rigidbody, scale and physics adjustments.",
-    "tech_integration_li3": "Integration of art, textures and environment assets.",
-    "art_h2": "Art direction",
-    "art_p": "Exaggerated proportions, distorted shapes and hand-painted textures give the game a playful, eerie red-and-black look.",
-    "canva_small": "Level layout planning",
-    "nav_abilities": "Abilities",
-    "nav_gameplay": "Game loop",
-    "art_section": "07 / ART DIRECTION",
-    "flow_title": "Stealth loop — conceptual view",
-    "flow_intro": "Conceptual illustration of the documented stealth loop, not Unity source code.",
-    "loop1": "Infiltrate and observe",
-    "loop2": "Possess objects and create illusions",
-    "loop3": "Raise fear and escape",
-    "loop1_p": "Enter the house and read resident positions.",
-    "loop2_p": "Use interactions to create scare opportunities.",
-    "loop3_p": "Leave before the ghost hunter arrives.",
-    "tag7": "Level design",
-    "tag8": "Game design",
-    "discipline_programming": "Gameplay Programming",
-    "discipline_design": "Game Design",
-    "discipline_integration": "Unity Integration",
-    "ability_system_title": "Ability programming — conceptual relationships",
-    "ability_system_note": "Conceptual relationships between documented systems, not the actual execution order or Unity source code.",
-    "ability_system_input": "Player input",
-    "ability_system_state": "Cooldowns and states",
-    "ability_system_action": "Ability use",
-    "ability_system_feedback": "Player feedback"
-  },
-  "es": {
-    "back_link": "Volver a proyectos",
-    "brand_aria": "SCARDOZO PROGRAMMING — volver a proyectos",
-    "close": "Cerrar",
-    "current": "Proyecto actual",
-    "current_aria": "Proyecto actual: BOO! I'm Inside Your Walls",
-    "footer_aria": "SCARDOZO PROGRAMMING — inicio",
-    "hero_cta_role": "Mi aportación",
-    "hero_stat1_p": "Integrantes del equipo",
-    "hero_stat2_p": "Motor del juego",
-    "hero_stat3_p": "Producción académica",
-    "image_loading": "Cargando póster…",
-    "image_missing": "Imagen no disponible.",
-    "info1_h": "Rol",
-    "info1_p": "Programador de gameplay y diseñador de juego",
-    "info2_h": "Enfoque",
-    "info3_h": "Evidencia",
-    "info_h2": "El proyecto de un vistazo",
-    "info_kicker": "01 / FICHA DEL PROYECTO",
-    "motionLabel": "Pausar animación del fondo",
-    "motionResume": "Reanudar animación del fondo",
-    "nav_aria": "Navegación del proyecto",
-    "nav_role": "Aportación",
-    "nav_technical": "Desarrollo",
-    "next": "Proyecto siguiente",
-    "next_aria": "Proyecto siguiente: OSS Mask Protocol",
-    "open_original": "Abrir póster original ↗",
-    "prev_aria": "Proyecto anterior: Smack That Rooster",
-    "previous": "Proyecto anterior",
-    "related_intro": "Continúa explorando los casos de estudio de programación de videojuegos.",
-    "related_section": "09 / MÁS VIDEOJUEGOS",
-    "related_title": "Explora otros videojuegos",
-    "role_h2": "Mi rol en el proyecto",
-    "role_kicker": "04 / MI APORTACIÓN",
-    "role_label": "Programador de gameplay y diseñador de juego",
-    "section_overview": "RESUMEN DEL PROYECTO",
-    "skip_link": "Saltar al contenido",
-    "technical_h2": "Implementación técnica",
-    "technical_kicker": "05 / DETALLES TÉCNICOS",
-    "tools_h2": "Herramientas utilizadas",
-    "tools_section": "08 / HERRAMIENTAS DE PRODUCCIÓN",
-    "trailer_kicker": "02 / EVIDENCIA DE GAMEPLAY",
-    "trailer_link": "Tráiler",
-    "video_error": "Vídeo no disponible. Intenta abrir el archivo original.",
-    "video_fallback": "Tu navegador no admite vídeo integrado.",
-    "video_link": "Abrir tráiler original ↗",
-    "zoom": "Ampliar póster",
-    "zoom_aria": "Ampliar póster: BOO! I'm Inside Your Walls",
-    "zoom_title": "BOO! I'm Inside Your Walls — póster original",
-    "title": "BOO! I'm Inside Your Walls — Programación de videojuegos | SCARDOZO PROGRAMMING",
-    "meta_description": "Proyecto de sigilo y puzles en Unity: habilidades, diseño de niveles e integración.",
-    "hero_badge": "PROGRAMACIÓN DE VIDEOJUEGOS · SIGILO Y PUZLES EN UNITY",
-    "subtitle": "Videojuego de sigilo y puzles",
-    "hero_lead": "Programé habilidades y sistemas de gameplay, diseñé niveles e integré recursos en Unity.",
-    "hero_cta_trailer": "Ver tráiler",
-    "hero_alt": "Póster de BOO! I'm Inside Your Walls",
-    "hero_caption": "Material gráfico original del proyecto.",
-    "period": "Sep 2025 – May 2026",
-    "info2_p": "Habilidades, sigilo y diseño de niveles",
-    "info3_p": "Tráiler y desglose de habilidades",
-    "overview_h2": "Resumen del juego",
-    "overview_p": "Bunyo, un pequeño fantasma, se infiltra en casas, posee objetos, crea ilusiones y asusta a residentes antes de que llegue el cazafantasmas.",
-    "overview_fact1_h": "Sigilo y puzles",
-    "overview_fact1_p": "Género del juego",
-    "overview_fact2_h": "Posesión",
-    "overview_fact2_p": "Mecánica central",
-    "trailer_h2": "Tráiler de gameplay",
-    "trailer_caption": "El tráiler presenta la exploración de casas, el sigilo y las interacciones de susto.",
-    "video_aria": "Tráiler de gameplay de BOO! I'm Inside Your Walls",
-    "evidence_intro": "Tráiler original del proyecto.",
-    "role_p": "Mi trabajo abarcó habilidades, lógica de gameplay, diseño de niveles y escenas de Unity.",
-    "contribution1_h": "Habilidades del jugador",
-    "contribution1_p": "Programé supervelocidad, teletransporte, visión de rayos X para NPCs, telepatía e invisibilidad.",
-    "contribution2_h": "Sistemas de gameplay",
-    "contribution2_p": "Implementé gestión de entradas, recargas e integración de estados para acciones del jugador.",
-    "contribution3_h": "Diseño de niveles",
-    "contribution3_p": "Diseñé distribuciones de casas, habitaciones y progresión entre niveles.",
-    "contribution4_h": "Integración en Unity",
-    "contribution4_p": "Integré prefabs, texturas y entornos, organizando escenas y cuidando la consistencia física.",
-    "gameplay_h2": "Jugabilidad principal",
-    "gameplay_p": "Infiltrarse en una casa, observar residentes, poseer objetos, crear ilusiones, aumentar el miedo y escapar antes de que llegue el cazafantasmas.",
-    "tag1": "Sigilo",
-    "tag2": "Puzle",
-    "tag3": "Posesión de objetos",
-    "tag4": "Ilusiones",
-    "tag5": "Habilidades de gameplay",
-    "tag6": "Motor Unity",
-    "gameplay_section": "06 / JUGABILIDAD PRINCIPAL",
-    "hero_abilities": "Ver habilidades",
-    "play_h2": "Estado de la versión jugable",
-    "playable_note": "Este caso de estudio no ofrece un enlace jugable. El proyecto original anunciaba una futura versión en itch.io.",
-    "abilities_kicker": "03 / DISEÑO DE GAMEPLAY",
-    "abilities_h2": "Desglose de habilidades",
-    "abilities_p": "Cinco habilidades definen el sigilo de Bunyo.",
-    "ability1_h": "Supervelocidad",
-    "ability1_p": "Reposicionamiento rápido y decisiones de tiempo durante el sigilo.",
-    "ability2_h": "Teletransporte",
-    "ability2_p": "Planificar rutas, escapar del peligro y desplazarse entre habitaciones.",
-    "ability3_h": "Visión de rayos X para NPCs",
-    "ability3_p": "Conocer las posiciones de los residentes para anticipar sorpresas.",
-    "ability4_h": "Telepatía",
-    "ability4_p": "Leer o influir en el comportamiento de residentes para planificar el sigilo.",
-    "ability5_h": "Invisibilidad",
-    "ability5_p": "Gestionar riesgos al escapar, reposicionarse o aprovechar oportunidades de susto.",
-    "tech_abilities_h2": "Programación de habilidades",
-    "tech_abilities_li1": "Entrada del jugador y lógica de recarga.",
-    "tech_abilities_li2": "Estados de sigilo, movimiento e interacción.",
-    "tech_abilities_li3": "Respuesta al uso y tiempos de las habilidades.",
-    "tech_design_h2": "Diseño de juego",
-    "tech_design_li1": "Diseño de casas para rutas de sigilo y sustos.",
-    "tech_design_li2": "Progresión de habilidades entre niveles.",
-    "tech_design_li3": "Sesiones cortas con presión y claridad.",
-    "tech_integration_h2": "Flujo en Unity",
-    "tech_integration_li1": "Organización de escenas y prefabs.",
-    "tech_integration_li2": "Ajustes de Rigidbody, escala y físicas.",
-    "tech_integration_li3": "Integración de arte, texturas y recursos de entorno.",
-    "art_h2": "Dirección de arte",
-    "art_p": "Proporciones exageradas, formas retorcidas y texturas pintadas a mano crean una estética roja y negra, inquietante y juguetona.",
-    "canva_small": "Planificación de niveles",
-    "nav_abilities": "Habilidades",
-    "nav_gameplay": "Ciclo de juego",
-    "art_section": "07 / DIRECCIÓN DE ARTE",
-    "flow_title": "Ciclo de sigilo — vista conceptual",
-    "flow_intro": "Esquema conceptual del ciclo de sigilo documentado, no del código de Unity.",
-    "loop1": "Infiltrarse y observar",
-    "loop2": "Poseer objetos y crear ilusiones",
-    "loop3": "Aumentar el miedo y escapar",
-    "loop1_p": "Entrar en la casa y observar a los residentes.",
-    "loop2_p": "Utilizar interacciones para crear oportunidades de susto.",
-    "loop3_p": "Salir antes de que llegue el cazafantasmas.",
-    "tag7": "Diseño de niveles",
-    "tag8": "Diseño de juego",
-    "discipline_programming": "Programación de gameplay",
-    "discipline_design": "Diseño de videojuegos",
-    "discipline_integration": "Integración en Unity",
-    "ability_system_title": "Programación de habilidades — relaciones conceptuales",
-    "ability_system_note": "Relaciones entre los sistemas documentados, no el orden real de ejecución ni el código de Unity.",
-    "ability_system_input": "Entrada del jugador",
-    "ability_system_state": "Recargas y estados",
-    "ability_system_action": "Uso de habilidad",
-    "ability_system_feedback": "Respuesta al jugador"
-  }
-};
-const preserved=["abilities_h2", "abilities_p", "ability1_h", "ability1_p", "ability2_h", "ability2_p", "ability3_h", "ability3_p", "ability4_h", "ability4_p", "ability5_h", "ability5_p", "art_h2", "art_p", "canva_small", "contribution1_h", "contribution1_p", "contribution2_h", "contribution2_p", "contribution3_h", "contribution3_p", "contribution4_h", "contribution4_p", "gameplay_h2", "gameplay_p", "hero_stat1_p", "hero_stat2_p", "hero_stat3_p", "info1_h", "info1_p", "info2_h", "info2_p", "info3_h", "info3_p", "info_h2", "overview_fact1_h", "overview_fact1_p", "overview_fact2_h", "overview_fact2_p", "overview_h2", "overview_p", "role_h2", "role_label", "role_p", "tag1", "tag2", "tag3", "tag4", "tag5", "tag6", "tag7", "tag8", "tech_abilities_h2", "tech_abilities_li1", "tech_abilities_li2", "tech_abilities_li3", "tech_design_h2", "tech_design_li1", "tech_design_li2", "tech_design_li3", "tech_integration_h2", "tech_integration_li1", "tech_integration_li2", "tech_integration_li3", "technical_h2", "tools_h2", "trailer_caption", "trailer_h2"];
-const texts={};
-for(const lang of ['en','es']){
- const local=window.portfolioProjectData?.["boo-im-inside-your-wall"]?.translations?.[lang];
- texts[lang]={...fallback[lang]};
- for(const k of preserved){const value=local?.[k];if(typeof value==='string'&&value.trim())texts[lang][k]=value;}
-}
+<dialog aria-labelledby="dialogTitle" class="image-dialog" id="imageDialog"><div class="dialog-bar"><h2 data-i18n="zoom_title" id="dialogTitle"><boo-text data-boo-lang="en" lang="en">BOO! I&#x27;m Inside Your Walls — original poster</boo-text><boo-text data-boo-lang="es" lang="es">BOO! I&#x27;m Inside Your Walls — póster original</boo-text></h2><button autofocus="" class="button" data-i18n="close" id="closeDialog" type="button"><boo-text data-boo-lang="en" lang="en">Close</boo-text><boo-text data-boo-lang="es" lang="es">Cerrar</boo-text></button></div><img alt="BOO! I'm Inside Your Walls project poster" class="dialog-image" data-i18n-alt="hero_alt" decoding="async" hidden="" id="dialogImage"/><p data-i18n="image_loading" hidden="" id="viewerLoading" role="status"><boo-text data-boo-lang="en" lang="en">Loading poster…</boo-text><boo-text data-boo-lang="es" lang="es">Cargando póster…</boo-text></p><p data-i18n="image_missing" hidden="" id="dialogError" role="status"><boo-text data-boo-lang="en" lang="en">Image unavailable.</boo-text><boo-text data-boo-lang="es" lang="es">Imagen no disponible.</boo-text></p><div class="dialog-actions"><a data-i18n="open_original" href="Poster_Boo.png" rel="noopener noreferrer" target="_blank"><boo-text data-boo-lang="en" lang="en">Open original poster ↗</boo-text><boo-text data-boo-lang="es" lang="es">Abrir póster original ↗</boo-text></a></div></dialog><script>(()=>{'use strict';
+const texts={"en":{"back_link":"Back to projects","brand_aria":"SCARDOZO PROGRAMMING — back to projects","close":"Close","current":"Current project","current_aria":"Current project: BOO! I'm Inside Your Walls","footer_aria":"SCARDOZO PROGRAMMING — homepage","hero_cta_role":"My contribution","hero_stat1_p":"Team members","hero_stat2_p":"Game engine","hero_stat3_p":"Academic production","image_loading":"Loading poster…","image_missing":"Image unavailable.","info1_h":"Role","info1_p":"Gameplay Programmer & Game Designer","info2_h":"Focus","info3_h":"Evidence","info_h2":"Project Info","info_kicker":"01 / PROJECT INFO","motionLabel":"Pause background animation","motionResume":"Resume background animation","nav_aria":"Project navigation","nav_role":"Contribution","nav_technical":"Technical","next":"Next project","next_aria":"Next project: OSS Mask Protocol","open_original":"Open original poster ↗","prev_aria":"Previous project: Smack That Rooster","previous":"Previous project","related_intro":"Continue exploring the game programming case studies.","related_section":"09 / MORE GAME PROJECTS","related_title":"Explore other game projects","role_h2":"My Role in the Project","role_kicker":"04 / MY CONTRIBUTION","role_label":"Gameplay Programmer & Game Designer","section_overview":"PROJECT OVERVIEW","skip_link":"Skip to content","technical_h2":"Technical Implementation","technical_kicker":"05 / TECHNICAL DETAILS","tools_h2":"Tools Used","tools_section":"08 / PRODUCTION TOOLS","trailer_kicker":"02 / GAMEPLAY EVIDENCE","trailer_link":"Trailer","video_error":"Video unavailable. Try opening the original file.","video_fallback":"Your browser does not support embedded video.","video_link":"Open original trailer ↗","zoom":"Enlarge poster","zoom_aria":"Enlarge poster: BOO! I'm Inside Your Walls","zoom_title":"BOO! I'm Inside Your Walls — original poster","title":"BOO! I'm Inside Your Walls — Game Programming | SCARDOZO PROGRAMMING","meta_description":"Unity stealth puzzle project: gameplay abilities, level design and Unity integration.","hero_badge":"GAME PROGRAMMING · UNITY STEALTH PUZZLE","subtitle":"Stealth puzzle game","hero_lead":"I programmed player abilities and gameplay systems, designed levels and integrated assets in Unity.","hero_cta_trailer":"Watch trailer","hero_alt":"BOO! I'm Inside Your Walls project poster","hero_caption":"Original project artwork.","period":"Sep 2025 – May 2026","info2_p":"Abilities, stealth, and level design","info3_p":"Trailer and ability breakdown","overview_h2":"Game Overview","overview_p":"BOO! I'm Inside Your Walls is a stealth puzzle game where players control Bunyo, a small ghost who sneaks into homes, possesses objects, creates illusions, and scares residents before a ghost hunter arrives.","overview_fact1_h":"Stealth Puzzle","overview_fact1_p":"Game genre","overview_fact2_h":"Possession","overview_fact2_p":"Core mechanic","trailer_h2":"Gameplay Trailer","trailer_caption":"Gameplay trailer showing the stealth premise, house navigation, and scare-focused interaction loop.","video_aria":"BOO! I'm Inside Your Walls gameplay trailer","evidence_intro":"Original project trailer.","role_p":"I focused on player abilities, gameplay systems, level layouts, and Unity scene organization.","contribution1_h":"Player Abilities","contribution1_p":"Programmed abilities such as super speed, teleportation, NPC X-ray vision, telepathy, and invisibility.","contribution2_h":"Gameplay Systems","contribution2_p":"Built gameplay logic, cooldown behavior, input handling, and state integration for player actions.","contribution3_h":"Level Design","contribution3_p":"Designed house layouts, room distributions and gameplay progression for multiple levels.","contribution4_h":"Unity Integration","contribution4_p":"Integrated prefabs, textures, and environment assets while organizing scene structure and physics consistency.","gameplay_h2":"Core Gameplay","gameplay_p":"The core loop is to infiltrate a house, observe residents, possess objects, create illusions, raise fear levels, and escape before the ghost hunter arrives.","tag1":"Stealth","tag2":"Puzzle","tag3":"Object Possession","tag4":"Illusions","tag5":"Gameplay Abilities","tag6":"Unity Engine","gameplay_section":"06 / CORE GAMEPLAY","hero_abilities":"Explore abilities","play_h2":"Playable build status","playable_note":"No playable link is provided in this case study. The original project announced a future itch.io build.","abilities_kicker":"03 / GAMEPLAY DESIGN","abilities_h2":"Ability Breakdown","abilities_p":"These abilities are the clearest way to show how programming and design support the stealth loop.","ability1_h":"Super Speed","ability1_p":"A movement ability that supports fast repositioning and creates timing decisions during short stealth sessions.","ability2_h":"Teleportation","ability2_p":"A traversal ability that changes how players plan routes, escape danger, and move between rooms.","ability3_h":"NPC X-Ray Vision","ability3_p":"An information ability that helps players read resident positions and avoid being surprised.","ability4_h":"Telepathy","ability4_p":"A design tool for reading or influencing resident behavior while keeping the player focused on stealth planning.","ability5_h":"Invisibility","ability5_p":"A risk-control ability that supports escape, repositioning, and safer interaction with scare opportunities.","tech_abilities_h2":"Ability Programming","tech_abilities_li1":"Special abilities connected to player input and cooldown logic.","tech_abilities_li2":"Gameplay states for stealth, movement, and interaction rules.","tech_abilities_li3":"Player feedback connected to ability use and timing.","tech_design_h2":"Game Design","tech_design_li1":"House layouts created around stealth routes and fear opportunities.","tech_design_li2":"Progression ideas for when and how abilities appear across levels.","tech_design_li3":"Short-session pacing designed around pressure and readability.","tech_integration_h2":"Unity Workflow","tech_integration_li1":"Scene organization and prefab integration inside Unity.","tech_integration_li2":"Rigidbody, scale and physics consistency adjustments.","tech_integration_li3":"Collaboration with art assets, textures, and environment pieces.","art_h2":"Art Direction","art_p":"The visual direction uses exaggerated proportions, twisted object shapes, and hand-painted textures to create an eerie but playful red-and-black identity.","canva_small":"Level layout planning","nav_abilities":"Abilities","nav_gameplay":"Game loop","art_section":"07 / ART DIRECTION","flow_title":"Stealth loop — conceptual view","flow_intro":"Conceptual illustration of the documented stealth loop, not Unity source code.","loop1":"Infiltrate and observe","loop2":"Possess objects and create illusions","loop3":"Raise fear and escape","loop1_p":"Enter the house and read resident positions.","loop2_p":"Use interactions to create scare opportunities.","loop3_p":"Leave before the ghost hunter arrives.","tag7":"Level Design","tag8":"Game Design","discipline_programming":"Gameplay Programming","discipline_design":"Game Design","discipline_integration":"Unity Integration","ability_system_title":"Ability programming — conceptual relationships","ability_system_note":"Conceptual relationships between documented systems, not the actual execution order or Unity source code.","ability_system_input":"Player input","ability_system_state":"Cooldowns and states","ability_system_action":"Ability use","ability_system_feedback":"Player feedback"},"es":{"back_link":"Volver a proyectos","brand_aria":"SCARDOZO PROGRAMMING — volver a proyectos","close":"Cerrar","current":"Proyecto actual","current_aria":"Proyecto actual: BOO! I'm Inside Your Walls","footer_aria":"SCARDOZO PROGRAMMING — inicio","hero_cta_role":"Mi aportación","hero_stat1_p":"Integrantes del equipo","hero_stat2_p":"Motor del juego","hero_stat3_p":"Producción académica","image_loading":"Cargando póster…","image_missing":"Imagen no disponible.","info1_h":"Rol","info1_p":"Programador de gameplay y diseñador de juego","info2_h":"Enfoque","info3_h":"Evidencia","info_h2":"Ficha del proyecto","info_kicker":"01 / FICHA DEL PROYECTO","motionLabel":"Pausar animación del fondo","motionResume":"Reanudar animación del fondo","nav_aria":"Navegación del proyecto","nav_role":"Aportación","nav_technical":"Desarrollo","next":"Proyecto siguiente","next_aria":"Proyecto siguiente: OSS Mask Protocol","open_original":"Abrir póster original ↗","prev_aria":"Proyecto anterior: Smack That Rooster","previous":"Proyecto anterior","related_intro":"Continúa explorando los casos de estudio de programación de videojuegos.","related_section":"09 / MÁS VIDEOJUEGOS","related_title":"Explora otros videojuegos","role_h2":"Mi rol en el proyecto","role_kicker":"04 / MI APORTACIÓN","role_label":"Programador de gameplay y diseñador de juego","section_overview":"RESUMEN DEL PROYECTO","skip_link":"Saltar al contenido","technical_h2":"Implementación técnica","technical_kicker":"05 / DETALLES TÉCNICOS","tools_h2":"Herramientas usadas","tools_section":"08 / HERRAMIENTAS DE PRODUCCIÓN","trailer_kicker":"02 / EVIDENCIA DE GAMEPLAY","trailer_link":"Tráiler","video_error":"Vídeo no disponible. Intenta abrir el archivo original.","video_fallback":"Tu navegador no admite vídeo integrado.","video_link":"Abrir tráiler original ↗","zoom":"Ampliar póster","zoom_aria":"Ampliar póster: BOO! I'm Inside Your Walls","zoom_title":"BOO! I'm Inside Your Walls — póster original","title":"BOO! I'm Inside Your Walls — Programación de videojuegos | SCARDOZO PROGRAMMING","meta_description":"Proyecto de sigilo y puzles en Unity: habilidades, diseño de niveles e integración.","hero_badge":"PROGRAMACIÓN DE VIDEOJUEGOS · SIGILO Y PUZLES EN UNITY","subtitle":"Videojuego de sigilo y puzles","hero_lead":"Programé habilidades y sistemas de gameplay, diseñé niveles e integré recursos en Unity.","hero_cta_trailer":"Ver tráiler","hero_alt":"Póster de BOO! I'm Inside Your Walls","hero_caption":"Material gráfico original del proyecto.","period":"Sep 2025 – May 2026","info2_p":"Habilidades, sigilo y diseño de niveles","info3_p":"Tráiler y desglose de habilidades","overview_h2":"Resumen del juego","overview_p":"BOO! Estoy dentro de tus paredes es un juego de sigilo y puzles donde controlas a Bunyo, un pequeño fantasma que se infiltra en hogares, posee objetos, crea ilusiones y asusta a residentes antes de que llegue un cazafantasmas.","overview_fact1_h":"Sigilo y puzles","overview_fact1_p":"Género del juego","overview_fact2_h":"Posesión","overview_fact2_p":"Mecánica central","trailer_h2":"Tráiler de gameplay","trailer_caption":"Tráiler de gameplay que muestra la premisa de sigilo, la navegación por casas y el ciclo de interacción basado en sustos.","video_aria":"Tráiler de gameplay de BOO! I'm Inside Your Walls","evidence_intro":"Tráiler original del proyecto.","role_p":"Me centré en habilidades del jugador, sistemas de gameplay, diseño de niveles y organización de escenas en Unity.","contribution1_h":"Habilidades del jugador","contribution1_p":"Programé habilidades como supervelocidad, teletransporte, visión de rayos X para NPCs, telepatía e invisibilidad.","contribution2_h":"Sistemas de gameplay","contribution2_p":"Construí lógica de gameplay, comportamiento de recarga, gestión de entradas e integración de estados.","contribution3_h":"Diseño de niveles","contribution3_p":"Diseñé distribuciones de casas, habitaciones y progresión de gameplay para varios niveles.","contribution4_h":"Integración en Unity","contribution4_p":"Integré prefabs, texturas y recursos de entorno, organizando estructura de escenas y consistencia de físicas.","gameplay_h2":"Gameplay principal","gameplay_p":"El ciclo principal consiste en infiltrarse en una casa, observar residentes, poseer objetos, crear ilusiones, aumentar el miedo y escapar antes de que llegue el cazafantasmas.","tag1":"Sigilo","tag2":"Puzle","tag3":"Posesión de objetos","tag4":"Ilusiones","tag5":"Habilidades de gameplay","tag6":"Motor Unity","gameplay_section":"06 / JUGABILIDAD PRINCIPAL","hero_abilities":"Ver habilidades","play_h2":"Estado de la versión jugable","playable_note":"Este caso de estudio no ofrece un enlace jugable. El proyecto original anunciaba una futura versión en itch.io.","abilities_kicker":"03 / DISEÑO DE GAMEPLAY","abilities_h2":"Desglose de habilidades","abilities_p":"Estas habilidades son la forma más clara de mostrar cómo programación y diseño apoyan el ciclo de sigilo.","ability1_h":"Supervelocidad","ability1_p":"Habilidad de movimiento que permite reposicionamiento rápido y crea decisiones de temporización en sesiones cortas de sigilo.","ability2_h":"Teletransporte","ability2_p":"Habilidad de recorrido que cambia cómo el jugador planea rutas, escapa del peligro y se mueve entre habitaciones.","ability3_h":"Visión de rayos X para NPCs","ability3_p":"Habilidad de información que ayuda a leer posiciones de residentes y evitar sorpresas.","ability4_h":"Telepatía","ability4_p":"Herramienta de diseño para leer o influir en el comportamiento de residentes manteniendo el foco en la planificación de sigilo.","ability5_h":"Invisibilidad","ability5_p":"Habilidad de control de riesgo que apoya escape, reposicionamiento e interacción más segura con oportunidades de susto.","tech_abilities_h2":"Programación de habilidades","tech_abilities_li1":"Habilidades especiales conectadas a la entrada del jugador y la lógica de recarga.","tech_abilities_li2":"Estados de gameplay para reglas de sigilo, movimiento e interacción.","tech_abilities_li3":"Respuesta del jugador conectada al uso y al tiempo de las habilidades.","tech_design_h2":"Diseño de juego","tech_design_li1":"Diseños de casas creados alrededor de rutas de sigilo y oportunidades de susto.","tech_design_li2":"Ideas de progresión para cuándo y cómo aparecen las habilidades en los niveles.","tech_design_li3":"Ritmo de sesiones cortas diseñado alrededor de presión y legibilidad.","tech_integration_h2":"Flujo en Unity","tech_integration_li1":"Organización de escenas e integración de prefabs dentro de Unity.","tech_integration_li2":"Ajustes de Rigidbody, escala y consistencia de físicas.","tech_integration_li3":"Colaboración con recursos de arte, texturas y piezas de entorno.","art_h2":"Dirección de arte","art_p":"La dirección visual usa proporciones exageradas, formas retorcidas y texturas pintadas a mano para crear una identidad roja y negra inquietante pero juguetona.","canva_small":"Planificación de diseños","nav_abilities":"Habilidades","nav_gameplay":"Ciclo de juego","art_section":"07 / DIRECCIÓN DE ARTE","flow_title":"Ciclo de sigilo — vista conceptual","flow_intro":"Esquema conceptual del ciclo de sigilo documentado, no del código de Unity.","loop1":"Infiltrarse y observar","loop2":"Poseer objetos y crear ilusiones","loop3":"Aumentar el miedo y escapar","loop1_p":"Entrar en la casa y observar a los residentes.","loop2_p":"Utilizar interacciones para crear oportunidades de susto.","loop3_p":"Salir antes de que llegue el cazafantasmas.","tag7":"Diseño de niveles","tag8":"Diseño de juego","discipline_programming":"Programación de gameplay","discipline_design":"Diseño de videojuegos","discipline_integration":"Integración en Unity","ability_system_title":"Programación de habilidades — relaciones conceptuales","ability_system_note":"Relaciones entre los sistemas documentados, no el orden real de ejecución ni el código de Unity.","ability_system_input":"Entrada del jugador","ability_system_state":"Recargas y estados","ability_system_action":"Uso de habilidad","ability_system_feedback":"Respuesta al jugador"}};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const langKeys=['language','scardozo_case_lang'];let lang='en';
 try{lang=langKeys.map(k=>localStorage.getItem(k)).find(v=>v==='en'||v==='es')||'en';}catch{}
 const langBtn=$('#langToggle'),motionBtn=$('#motionToggle');
 const translationTargets=[['data-i18n',null],['data-i18n-content','content'],['data-i18n-aria','aria-label'],['data-i18n-alt','alt']].flatMap(([attr,target])=>$$(`[${attr}]`).map(el=>({el,key:el.getAttribute(attr),target})));
 function translate(){const t=texts[lang];document.documentElement.lang=lang;
- for(const {el,key,target} of translationTargets){const v=t[key];if(v===undefined)continue;if(target)el.setAttribute(target,v);else el.textContent=v;}
- document.title=t.title;langBtn.textContent=lang==='en'?'Español':'English';langBtn.lang=lang==='en'?'es':'en';langBtn.setAttribute('aria-label',lang==='en'?'Cambiar idioma a español':'Change language to English');
+ for(const {el,key,target} of translationTargets){const v=t[key];if(v===undefined)continue;if(target){if(el.getAttribute(target)!==v)el.setAttribute(target,v);}else if(!el.firstElementChild?.matches("boo-text")&&el.textContent!==v)el.textContent=v;}
+ document.title=t.title;langBtn.lang=lang==='en'?'es':'en';langBtn.setAttribute('aria-label',lang==='en'?'Cambiar idioma a español':'Change language to English');
  $('meta[property="og:locale"]').content=lang==='en'?'en_US':'es_ES';$('meta[property="og:locale:alternate"]').content=lang==='en'?'es_ES':'en_US';
- motionBtn.querySelector('span').textContent=motionBtn.dataset.paused==='true'?t.motionResume:t.motionLabel;
+ 
  $$('.media-fallback').forEach(el=>el.textContent=t.image_missing);
  $('.fact-grid').setAttribute('aria-label',lang==='en'?'Project facts':'Datos del proyecto');
 }
@@ -611,7 +421,7 @@ function updateNav(){pending=false;const threshold=parseFloat(getComputedStyle(d
 function scheduleNav(){if(!pending){pending=true;requestAnimationFrame(updateNav);}}
 function updateOffset(){const s=getComputedStyle(header),offset=s.position==='sticky'?Math.ceil(header.getBoundingClientRect().height+(parseFloat(s.top)||0)+18):16;document.documentElement.style.setProperty('--nav-offset',`${offset}px`);scheduleNav();}
 window.addEventListener('scroll',scheduleNav,{passive:true});window.addEventListener('resize',updateOffset,{passive:true});window.addEventListener('hashchange',scheduleNav);if('ResizeObserver'in window){new ResizeObserver(updateOffset).observe(header);new ResizeObserver(scheduleNav).observe($('main'));}
-$('#year').textContent=String(new Date().getFullYear());translate();langBtn.hidden=false;updateOffset();
+$('#year').textContent=String(new Date().getFullYear());motionBtn.dataset.paused=String(document.documentElement.dataset.booPaused==='true');translate();langBtn.hidden=false;updateOffset();
     function initBackground() {
       const canvas = document.getElementById('binaryCanvas');
       const ctx = canvas.getContext('2d');
@@ -655,7 +465,7 @@ $('#year').textContent=String(new Date().getFullYear());translate();langBtn.hidd
         stop();
         motionToggle.hidden = motion.matches;
         motionToggle.dataset.paused = String(isPaused());
-        motionToggle.querySelector('span').textContent = isPaused() ? texts[lang].motionResume : texts[lang].motionLabel;
+        document.documentElement.dataset.booPaused=String(isPaused());
         if (document.hidden) return;
         draw();
         if (!isPaused()) frame = setTimeout(tick, 50);
@@ -687,7 +497,7 @@ $('#year').textContent=String(new Date().getFullYear());translate();langBtn.hidd
       else if (motion.addListener) motion.addListener(syncMotion);
       resizeCanvas();
     }
-    initBackground();
+    requestAnimationFrame(()=>requestAnimationFrame(initBackground));
     // V15: restore language after history navigation, including cached pages.
     function syncSavedLanguage(){try{const saved=langKeys.map(k=>localStorage.getItem(k)).find(v=>v==='en'||v==='es');if(saved&&saved!==lang){lang=saved;translate();}}catch{}}
     window.addEventListener('pageshow',syncSavedLanguage);
