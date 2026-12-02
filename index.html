@@ -2,7 +2,7 @@
 
 <html lang="en">
 <head>
-<!-- SCARDOZO PROGRAMMING — V16.4.2 / Balanced ATS CV pagination. -->
+<!-- SCARDOZO PROGRAMMING — V17.1 / Hybrid Graphics Visual Consistency. -->
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>Santiago Cardozo Botero — Game, Web, and Interactive Developer Portfolio</title>
@@ -1307,6 +1307,125 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 
 }
 
+
+/* SCARDOZO PROGRAMMING V17 - Recruiter Experience */
+
+@media screen {
+
+  .capability-grid {
+    align-items: stretch;
+  }
+
+  .capability-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .capability-card .skill-chips {
+    margin-top: auto;
+    padding-top: 14px;
+  }
+
+  .capability-grid .capability-card:nth-child(2) {
+    border-top: 3px solid var(--cyan);
+  }
+
+  .capability-grid .capability-graphics {
+    border-top: 0;
+    background:
+      linear-gradient(
+        90deg,
+        var(--violet) 0 50%,
+        var(--cyan) 50% 100%
+      ) top / 100% 3px no-repeat,
+      linear-gradient(
+        90deg,
+        rgba(186,154,255,.08) 0 50%,
+        rgba(56,221,248,.08) 50% 100%
+      ),
+      #10192c;
+  }
+
+  .capability-graphics .capability-label {
+    color: #e3ddff;
+  }
+
+  .hero-cv-status {
+    color: var(--muted);
+    font-size: .85rem;
+    margin-top: 8px;
+  }
+
+  #cvHeroExport:disabled,
+  #cvExport:disabled {
+    opacity: .7;
+    cursor: wait;
+  }
+
+  #experience .experience-card {
+    gap: 7px;
+  }
+
+  #experience .experience-project,
+  #experience .education-entry {
+    gap: 5px;
+  }
+
+  #experience .experience-top h3 {
+    overflow-wrap: anywhere;
+  }
+
+  #experience .cv-line {
+    line-height: 1.5;
+  }
+
+}
+
+@media screen and (min-width:981px) {
+
+  .capability-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+
+  #experience .experience-grid {
+    align-items: stretch;
+  }
+
+  #experience [data-cv-group="experience"],
+  #experience [data-cv-group="education"],
+  #experience [data-cv-group="skills"] {
+    grid-column: auto;
+  }
+
+  #experience [data-cv-group="experience"] .experience-link {
+    margin-top: auto;
+  }
+
+}
+
+@media screen and (min-width:651px) and (max-width:980px) {
+
+  .capability-graphics {
+    grid-column: 1/-1;
+  }
+
+}
+
+@media screen and (max-width:650px) {
+
+  .capability-grid,
+  .experience-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .capability-card {
+    padding: 16px;
+  }
+
+}
+
+
 </style>
 </head>
 <body>
@@ -1320,15 +1439,15 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 </div>
 <div>
 <strong>SCARDOZO PROGRAMMING</strong><br/>
-<span class="muted" data-i18n="role">Game programming · Frontend development</span>
+<span class="muted" data-i18n="role">Game Programmer · Frontend Developer</span>
 </div>
 </a>
 <nav aria-label="Primary navigation" data-i18n-aria-label="navigationAria">
 <a data-i18n="navHome" href="#home" aria-current="location">Home</a>
 <a data-i18n="navProfile" href="#profile">Profile</a>
 
-<a data-i18n="navExperience" href="#experience">Experience</a>
 <a data-i18n="navProjects" href="#projects">Projects</a>
+<a data-i18n="navExperience" href="#experience">Experience</a>
 <a data-i18n="navContact" href="#contact">Contact</a>
 </nav>
 <button aria-label="Cambiar idioma a español" class="cta" id="langToggle" lang="es" type="button" hidden>Español</button>
@@ -1336,9 +1455,9 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 <main id="main" tabindex="-1">
 <div class="hero" id="home" tabindex="-1">
 <div>
-<p class="eyebrow" data-i18n="introLabel">Professional portfolio</p><h1>Santiago Cardozo Botero</h1><p class="hero-kicker" data-i18n="heroTitle">Game Programming · Frontend Development</p>
+<p class="eyebrow" data-i18n="introLabel">Professional portfolio</p><h1>Santiago Cardozo Botero</h1><p class="hero-kicker" data-i18n="heroTitle">Game Programmer · Frontend Developer</p>
 
-<p class="lead" data-i18n="heroText">I build gameplay systems in Unity/C# and responsive, interactive websites in JavaScript, and explore real-time graphics with WebGL and GLSL.</p>
+<p class="lead" data-i18n="heroText">I develop gameplay systems in Unity/C#, responsive web applications in JavaScript and interactive 3D graphics with WebGL and GLSL.</p>
 <div aria-label="Main technologies" role="group" class="hero-stack" data-i18n-aria-label="stackAria">
 <span>Unity</span>
 <span>C#</span>
@@ -1350,9 +1469,11 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 </div>
 <div aria-label="Explore the portfolio" role="group" class="hero-actions" data-i18n-aria-label="heroActionsAria">
 <a class="cta cta-featured" data-i18n="heroPrimaryCta" href="#projects">Explore projects</a>
-<a data-i18n="cvHero" class="cta cta-subtle" href="#experience">Experience &amp; CV</a>
+<button data-i18n="cvExport" class="cta cta-subtle" id="cvHeroExport" type="button" hidden>Save CV as PDF</button>
+<a data-i18n="cvHero" class="cta cta-subtle" id="cvHeroFallback" href="#experience">Experience &amp; CV</a>
 <a class="cta cta-subtle" data-i18n="heroThirdCta" href="#contact">Contact</a>
 </div>
+<p id="cvHeroStatus" class="hero-cv-status" role="status" aria-live="polite" hidden></p>
 <button class="motion-control" id="motionToggle" type="button" data-paused="false" hidden><span data-i18n="motionLabel">Pause background animation</span></button>
 
 </div>
@@ -1364,27 +1485,226 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 </div>
 <section class="profile-section" id="profile" tabindex="-1" aria-labelledby="profileHeading">
 <h2 data-i18n="profileTitle" id="profileHeading">Developer Profile</h2>
-<p class="profile-intro" data-i18n="profileIntro">Video game and web application developer currently studying at Florida Universitaria. Experienced in gameplay systems, responsive web development, interactive interfaces and technical management. I combine programming, creativity and UX/UI design to build functional digital experiences.</p>
+<p class="profile-intro" data-i18n="profileIntro">Video game and frontend developer studying at Florida Universitaria. Professional experience in web development and technical management, combining programming, creativity and UX/UI with gameplay systems and real-time graphics.</p>
 <div class="capability-grid">
 <article class="capability-card">
 <span class="capability-label" data-i18n="capabilityGameLabel">Unity · C#</span>
 <h3 data-i18n="capabilityGameTitle">Game programming</h3>
-<p class="muted" data-i18n="capabilityGameText">Unity, C#, player feedback, UI behavior, combat states, and match-flow systems.</p>
+<p class="muted" data-i18n="capabilityGameText">Gameplay programming, multiplayer systems, combat mechanics, player feedback, user interfaces and match-flow logic in Unity and C#.</p>
 <div class="skill-chips" aria-hidden="true"><span>Unity</span><span>C#</span><span data-i18n="skillGameplay">Gameplay systems</span><span data-i18n="stackUiSystems">UI Systems</span></div>
 
 </article>
 <article class="capability-card">
 <span class="capability-label" data-i18n="capabilityWebLabel">HTML · CSS · JavaScript</span>
-<h3 data-i18n="capabilityWebTitle">Web development</h3>
-<p class="muted" data-i18n="capabilityWebText">Responsive layouts, JavaScript state, multilingual pages, product flows, and UI polish.</p>
+<h3 data-i18n="capabilityWebTitle">Frontend development</h3>
+<p class="muted" data-i18n="capabilityWebText">Responsive websites, interactive web applications, JavaScript logic, multilingual interfaces, e-commerce functionality and UX/UI.</p>
 <div class="skill-chips" aria-hidden="true"><span>HTML/CSS</span><span>JavaScript</span><span>UX/UI</span><span data-i18n="skillResponsive">Responsive design</span></div>
 
 </article>
 
 
+
+<article class="capability-card capability-graphics">
+
+  <span class="capability-label">WebGL · GLSL</span>
+
+  <h3 data-i18n="capabilityGraphicsTitle" >Computer graphics</h3>
+
+  <p data-i18n="capabilityGraphicsText" class="muted">Interactive 3D graphics, lighting, shaders, shading models and real-time rendering with WebGL and GLSL.</p>
+
+  <div class="skill-chips" aria-hidden="true">
+    <span>WebGL</span>
+    <span>GLSL</span>
+    <span data-i18n="skillShaders" >Shaders</span>
+    <span data-i18n="skillRendering" >Real-time rendering</span>
+  </div>
+
+</article>
+
 </div>
 </section>
 
+
+<section id="projects" tabindex="-1" aria-labelledby="projectsHeading">
+<h2 data-i18n="projectsTitle" id="projectsHeading">Projects</h2>
+<p class="projects-intro" data-i18n="projectsIntro">Explore all 9 projects.</p>
+<div aria-label="Explore by professional specialty" role="group" class="specialty-grid" hidden data-i18n-aria-label="specialtyGridAria">
+<button aria-controls="projectGrid" aria-pressed="false" class="specialty-card specialty-game" data-filter-jump="game" type="button">
+<span aria-hidden="true" class="specialty-symbol">🎮</span>
+<span class="specialty-copy"><strong data-i18n="specialtyGameTitle">Game programming</strong><span data-i18n="specialtyGameText">Unity, C#, gameplay systems and interactive 3D graphics</span></span>
+<span class="specialty-count"><span data-specialty-count="game">5</span> <span data-i18n="specialtyProjects">projects</span></span>
+</button>
+<button aria-controls="projectGrid" aria-pressed="false" class="specialty-card specialty-web" data-filter-jump="web" type="button">
+<span aria-hidden="true" class="specialty-symbol">&lt;/&gt;</span>
+<span class="specialty-copy"><strong data-i18n="specialtyWebTitle">Web development</strong><span data-i18n="specialtyWebText">Frontend, interfaces, UX/UI and interactive 3D experiences</span></span>
+<span class="specialty-count"><span data-specialty-count="web">5</span> <span data-i18n="specialtyProjects">projects</span></span>
+</button>
+</div>
+<div class="project-toolbar" hidden>
+<p aria-atomic="true" class="filter-status" id="projectFilterStatus" role="status">9 projects shown · All projects</p>
+<button aria-controls="projectGrid" aria-pressed="true" class="cta all-filter" data-i18n="showAllProjects" id="resetProjectFilter" type="button">Show all projects</button>
+</div>
+<p class="filter-explainer" data-i18n="overlapExplanation" hidden>Computer Graphics belongs to both specialties and appears in both filters.</p>
+<div class="cards" id="projectGrid">
+<a class="card" data-categories="game" aria-labelledby="project-5-title project-5-action" aria-describedby="project-5-desc project-5-role" href="Videogames/Lobstar/lobstar.html">
+<figure class="project-media">
+<img alt="LOBSTAR!" decoding="async" loading="lazy" src="Videogames/Lobstar/lobstar-poster.webp" srcset="Videogames/Lobstar/lobstar-poster-preview.webp" width="800" height="1132"/>
+</figure>
+<div class="project-meta">
+<span class="project-category" data-i18n="categoryGames">Game Programming</span>
+<span class="featured-label" data-i18n="featuredProject">2 team awards · Florida Game Fest 2025</span>
+</div>
+<h3 id="project-5-title">LOBSTAR!</h3>
+<p id="project-5-desc" class="muted" data-i18n="lobstarDesc">Award-winning Unity arcade game featuring gameplay systems, user interfaces and player feedback.</p>
+<div class="project-tags" id="project-5-role">
+<span data-i18n="lobstarRole">Developed gameplay, UI and feedback systems.</span>
+
+</div>
+<span class="project-link" id="project-5-action" data-i18n="viewCaseStudy">View case study</span>
+<img alt="Unity" class="engine-badge" height="30" loading="lazy" src="Picture/tools/unity.webp" width="30"/>
+</a>
+
+<a class="card flynn-case" data-categories="web" aria-labelledby="project-4-title project-4-action" aria-describedby="project-4-desc project-4-role" href="Websites/Flynn Arcade Practicas/flynnsarcades.html">
+<figure class="project-media flynn-cover">
+<img alt="Neon arcade artwork used as the hero image on the redesigned Flynn's Arcades website" data-i18n-alt="flynnImageAlt" decoding="async" height="400" loading="lazy" src="Websites/Flynn Arcade Practicas/SCARDOZO_flynn_cover.webp" width="1200"/>
+<figcaption class="flynn-cover-label" data-i18n="flynnCoverLabel">FRONTEND · BEFORE &amp; AFTER</figcaption>
+</figure>
+<div class="project-meta">
+<span class="project-category" data-i18n="categoryWeb">Web Development</span>
+<span class="featured-label" data-i18n="flynnStatus">Internship · UX/UI Redesign</span>
+</div>
+<h3 id="project-4-title">Flynn's Arcades</h3>
+<p id="project-4-desc" class="muted" data-i18n="flynnDesc">Improved game discovery through homepage search, genre and platform filters, clearer game information and result feedback.</p>
+<div class="project-tags" id="project-4-role">
+<span data-i18n="flynnRole">Implemented search, filters and UX/UI improvements.</span>
+
+</div>
+<span class="project-link" id="project-4-action" data-i18n="viewCaseStudy">View case study</span>
+</a>
+
+<a class="card" data-categories="web" aria-labelledby="project-1-title project-1-action" aria-describedby="project-1-desc project-1-role" href="Websites/Okiyama/okiyama.html">
+<figure class="project-media">
+<img alt="Okiyama website project" data-i18n-alt="okiyamaAlt" decoding="async" loading="lazy" src="Websites/Okiyama/assets/hero-okiyama.jpg" srcset="Websites/Okiyama/assets/hero-okiyama-preview.webp" width="960" height="540"/>
+</figure>
+<div class="project-meta">
+<span class="project-category" data-i18n="categoryWeb">Web Development</span>
+<span class="featured-label" data-i18n="professionalProject">Professional Project</span>
+</div>
+<h3 id="project-1-title">Okiyama Website</h3>
+<p id="project-1-desc" class="muted" data-i18n="okiyamaDesc">Responsive company website with shop flow, cart logic, payment prep and WhatsApp support.</p>
+<div class="project-tags" id="project-1-role">
+<span data-i18n="okiyamaRole">Developed the UI, cart logic and payment preparation.</span>
+
+</div>
+<span class="project-link" id="project-1-action" data-i18n="viewCaseStudy">View case study</span>
+</a>
+
+<a class="card" data-categories="game web" aria-labelledby="project-9-title project-9-action" aria-describedby="project-9-desc project-9-role" href="Websites/ProyectoFinalGraficosComputacion/proyectofinalgraficos.html">
+<figure class="project-media">
+<img alt="3D scene and rendering controls in the computer graphics project" data-i18n-alt="graphicsAlt" decoding="async" loading="lazy" src="./Websites/ProyectoFinalGraficosComputacion/CapturaPantallaInicial.png" width="1485" height="831"/>
+</figure>
+<div class="project-meta">
+<span class="project-category bridge-category" data-i18n="categoryBridge">Games + Web · 3D Graphics</span>
+<span class="featured-label" data-i18n="demoLabel">3D demo</span>
+</div>
+<h3 id="project-9-title">Computer Graphics Final Project</h3>
+<p id="project-9-desc" class="muted" data-i18n="graphicsDesc">Interactive 3D graphics demonstration bridging games and web through lighting, shaders, fog and real-time rendering.</p>
+<div class="project-tags" id="project-9-role">
+<span data-i18n="graphicsRole">Implemented lighting, shading and rendering controls.</span>
+
+</div>
+<span class="project-link" id="project-9-action" data-i18n="viewCaseStudy">View case study</span>
+</a>
+
+<a class="card" data-categories="game" aria-labelledby="project-6-title project-6-action" aria-describedby="project-6-desc project-6-role" href="Videogames/SmackThatRooster/smackthatrooster.html">
+<figure class="project-media">
+<img alt="Smack That Rooster" decoding="async" loading="lazy" src="Videogames/SmackThatRooster/SmackThatRooster.webp" width="1325" height="994"/>
+</figure>
+<div class="project-meta">
+<span class="project-category" data-i18n="categoryGames">Game Programming</span>
+<span class="featured-label" data-i18n="prototypeLabel">Prototype</span>
+</div>
+<h3 id="project-6-title">Smack That Rooster</h3>
+<p id="project-6-desc" class="muted" data-i18n="roosterDesc">Multiplayer combat prototype with health, timer, match flow and victory logic.</p>
+<div class="project-tags" id="project-6-role">
+<span data-i18n="roosterRole">Implemented health, timer and match results.</span>
+
+</div>
+<span class="project-link" id="project-6-action" data-i18n="viewCaseStudy">View case study</span>
+<img alt="Unity" class="engine-badge" height="30" loading="lazy" src="Picture/tools/unity.webp" width="30"/>
+</a>
+
+<a class="card" data-categories="web" aria-labelledby="project-2-title project-2-action" aria-describedby="project-2-desc project-2-role" href="Websites/VolleyPlaya/volleyplaya.html">
+<figure class="project-media">
+<img alt="Volley Beach Santi website project" data-i18n-alt="volleyAlt" decoding="async" loading="lazy" src="Websites/VolleyPlaya/site/assets/hero-beach-volley.png" srcset="Websites/VolleyPlaya/site/assets/hero-beach-volley-preview.webp" width="960" height="512"/>
+</figure>
+<div class="project-meta">
+<span class="project-category" data-i18n="categoryWeb">Web Development</span>
+<span class="featured-label" data-i18n="interactiveWebProject">Interactive Web Project</span>
+</div>
+<h3 id="project-2-title">Volley Beach Santi</h3>
+<p id="project-2-desc" class="muted" data-i18n="volleyDesc">Interactive training app with animations, tournament tools and live scoreboard logic.</p>
+<div class="project-tags" id="project-2-role">
+<span data-i18n="volleyRole">Developed interactive tools and scoreboard logic.</span>
+
+</div>
+<span class="project-link" id="project-2-action" data-i18n="viewCaseStudy">View case study</span>
+</a>
+
+<a class="card" data-categories="game" aria-labelledby="project-7-title project-7-action" aria-describedby="project-7-desc project-7-role" href="Videogames/BooImInsideYourWall/BooImInsideYourWall.html">
+<figure class="project-media">
+<img alt="BOO! I'm Inside Your Walls" decoding="async" loading="lazy" src="./Videogames/BooImInsideYourWall/Poster_Boo.png" srcset="Videogames/BooImInsideYourWall/Poster_Boo_preview.webp" width="1131" height="1600"/>
+</figure>
+<div class="project-meta">
+<span class="project-category" data-i18n="categoryGames">Game Programming</span>
+<span class="featured-label" data-i18n="projectTypeLabel">Stealth &amp; puzzle</span>
+</div>
+<h3 id="project-7-title">BOO! I'm Inside Your Walls</h3>
+<p id="project-7-desc" class="muted" data-i18n="BooImInsideYourWallDesc">Stealth puzzle project with ghost abilities, level pacing and clear player goals.</p>
+<div class="project-tags" id="project-7-role">
+<span data-i18n="booRole">Programmed player abilities and designed levels.</span>
+
+</div>
+<span class="project-link" id="project-7-action" data-i18n="viewCaseStudy">View case study</span>
+<img alt="Unity" class="engine-badge" height="30" loading="lazy" src="Picture/tools/unity.webp" width="30"/>
+</a>
+
+<a class="card" data-categories="game" aria-labelledby="project-8-title project-8-action" aria-describedby="project-8-desc project-8-role" href="Videogames/OSSMaskProtocol/ossmaskprotocol.html">
+<figure class="project-media">
+<img alt="OSS Mask Protocol" decoding="async" loading="lazy" src="./Videogames/OSSMaskProtocol/Ilustración_OSS MASK PROTOCOL.png" width="335" height="335"/>
+</figure>
+<div class="project-meta">
+<span class="project-category" data-i18n="categoryGames">Game Programming</span>
+<span class="featured-label" data-i18n="jamLabel">Game jam</span>
+</div>
+<h3 id="project-8-title">OSS Mask Protocol</h3>
+<p id="project-8-desc" class="muted" data-i18n="ossmaskDesc">Game jam platformer built around mask mechanics, developed in 48 hours.</p>
+<div class="project-tags" id="project-8-role">
+<span data-i18n="ossRole">Programming and production in a 48-hour game jam.</span>
+
+</div>
+<span class="project-link" id="project-8-action" data-i18n="viewCaseStudy">View case study</span>
+<img alt="Unity" class="engine-badge" height="30" loading="lazy" src="Picture/tools/unity.webp" width="30"/>
+</a>
+
+<a class="card" data-categories="web" aria-labelledby="project-3-title project-3-action" aria-describedby="project-3-desc project-3-role" href="Websites/PortafolioFisioNatalia/portafolionatalia.html">
+<figure class="project-media">
+<img alt="Natru la Fisio: brand identity and portrait of Natalia" data-i18n-alt="nataliaAlt" decoding="async" height="597" loading="lazy" src="Websites/PortafolioFisioNatalia/assets/caso-estudio/natru-miniatura-portafolio.webp" width="1024"/>
+</figure>
+<div class="project-meta">
+<span class="project-category" data-i18n="categoryWeb">Web Development</span>
+<span class="featured-label" data-i18n="nataliaStatus">Brand identity · Web portfolio</span>
+</div>
+<h3 id="project-3-title">Portafolio Fisio Natalia</h3>
+<p id="project-3-desc" class="muted" data-i18n="nataliaDesc">Professional physiotherapy portfolio with a custom logo, visual identity and clear navigation.</p>
+<div class="project-tags" id="project-3-role">
+<span data-i18n="nataliaRole">Designed the visual identity and developed the website.</span>
+
+</div>
+<span class="project-link" id="project-3-action" data-i18n="viewCaseStudy">View case study</span>
+</a>
+</div>
+</section>
 
 <section id="experience" tabindex="-1"
          aria-labelledby="experienceHeading">
@@ -1520,7 +1840,7 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 
       <h3 data-i18n="cvTitle" >Curriculum Vitae</h3>
 
-      <p data-i18n="cvHelp" class="muted">Generate your updated CV with your professional photograph. Select Save as PDF, A4, 100% scale and default margins. Disable browser headers and footers if they appear.</p>
+      <p data-i18n="cvHelp" class="muted">Save the current CV with a professional photograph in the selected language. Choose Save as PDF, A4, 100% scale and default margins. Disable browser headers and footers if necessary.</p>
 
     </div>
 
@@ -1535,181 +1855,6 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 
   </div>
 
-</section>
-
-<section id="projects" tabindex="-1" aria-labelledby="projectsHeading">
-<h2 data-i18n="projectsTitle" id="projectsHeading">Projects</h2>
-<p class="projects-intro" data-i18n="projectsIntro">Explore all 9 projects.</p>
-<div aria-label="Explore by professional specialty" role="group" class="specialty-grid" hidden data-i18n-aria-label="specialtyGridAria">
-<button aria-controls="projectGrid" aria-pressed="false" class="specialty-card specialty-game" data-filter-jump="game" type="button">
-<span aria-hidden="true" class="specialty-symbol">🎮</span>
-<span class="specialty-copy"><strong data-i18n="specialtyGameTitle">Game programming</strong><span data-i18n="specialtyGameText">Unity, C#, gameplay systems and interactive 3D graphics</span></span>
-<span class="specialty-count"><span data-specialty-count="game">5</span> <span data-i18n="specialtyProjects">projects</span></span>
-</button>
-<button aria-controls="projectGrid" aria-pressed="false" class="specialty-card specialty-web" data-filter-jump="web" type="button">
-<span aria-hidden="true" class="specialty-symbol">&lt;/&gt;</span>
-<span class="specialty-copy"><strong data-i18n="specialtyWebTitle">Web development</strong><span data-i18n="specialtyWebText">Frontend, interfaces, UX/UI and interactive 3D experiences</span></span>
-<span class="specialty-count"><span data-specialty-count="web">5</span> <span data-i18n="specialtyProjects">projects</span></span>
-</button>
-</div>
-<div class="project-toolbar" hidden>
-<p aria-atomic="true" class="filter-status" id="projectFilterStatus" role="status">9 projects shown · All projects</p>
-<button aria-controls="projectGrid" aria-pressed="true" class="cta all-filter" data-i18n="showAllProjects" id="resetProjectFilter" type="button">Show all projects</button>
-</div>
-<p class="filter-explainer" data-i18n="overlapExplanation" hidden>Computer Graphics belongs to both specialties and appears in both filters.</p>
-<div class="cards" id="projectGrid">
-<a class="card" data-categories="web" aria-labelledby="project-1-title project-1-action" aria-describedby="project-1-desc project-1-role" href="Websites/Okiyama/okiyama.html">
-<figure class="project-media">
-<img alt="Okiyama website project" data-i18n-alt="okiyamaAlt" decoding="async" loading="lazy" src="Websites/Okiyama/assets/hero-okiyama.jpg" srcset="Websites/Okiyama/assets/hero-okiyama-preview.webp" width="960" height="540"/>
-</figure>
-<div class="project-meta">
-<span class="project-category" data-i18n="categoryWeb">Web Development</span>
-<span class="featured-label" data-i18n="professionalProject">Professional Project</span>
-</div>
-<h3 id="project-1-title">Okiyama Website</h3>
-<p id="project-1-desc" class="muted" data-i18n="okiyamaDesc">Responsive company website with shop flow, cart logic, payment prep and WhatsApp support.</p>
-<div class="project-tags" id="project-1-role">
-<span data-i18n="okiyamaRole">Contributed: UI, cart and payment preparation</span>
-
-</div>
-<span class="project-link" id="project-1-action" data-i18n="viewCaseStudy">View case study</span>
-</a>
-<a class="card" data-categories="web" aria-labelledby="project-2-title project-2-action" aria-describedby="project-2-desc project-2-role" href="Websites/VolleyPlaya/volleyplaya.html">
-<figure class="project-media">
-<img alt="Volley Beach Santi website project" data-i18n-alt="volleyAlt" decoding="async" loading="lazy" src="Websites/VolleyPlaya/site/assets/hero-beach-volley.png" srcset="Websites/VolleyPlaya/site/assets/hero-beach-volley-preview.webp" width="960" height="512"/>
-</figure>
-<div class="project-meta">
-<span class="project-category" data-i18n="categoryWeb">Web Development</span>
-<span class="featured-label" data-i18n="interactiveWebProject">Interactive Web Project</span>
-</div>
-<h3 id="project-2-title">Volley Beach Santi</h3>
-<p id="project-2-desc" class="muted" data-i18n="volleyDesc">Interactive training app with animations, tournament tools and live scoreboard logic.</p>
-<div class="project-tags" id="project-2-role">
-<span data-i18n="volleyRole">Built: animated tools and scoreboard logic</span>
-
-</div>
-<span class="project-link" id="project-2-action" data-i18n="viewCaseStudy">View case study</span>
-</a>
-
-<a class="card" data-categories="web" aria-labelledby="project-3-title project-3-action" aria-describedby="project-3-desc project-3-role" href="Websites/PortafolioFisioNatalia/portafolionatalia.html">
-<figure class="project-media">
-<img alt="Natru la Fisio: brand identity and portrait of Natalia" data-i18n-alt="nataliaAlt" decoding="async" height="597" loading="lazy" src="Websites/PortafolioFisioNatalia/assets/caso-estudio/natru-miniatura-portafolio.webp" width="1024"/>
-</figure>
-<div class="project-meta">
-<span class="project-category" data-i18n="categoryWeb">Web Development</span>
-<span class="featured-label" data-i18n="nataliaStatus">Brand identity · Web portfolio</span>
-</div>
-<h3 id="project-3-title">Portafolio Fisio Natalia</h3>
-<p id="project-3-desc" class="muted" data-i18n="nataliaDesc">Professional physiotherapy portfolio with a custom logo, visual identity and clear navigation.</p>
-<div class="project-tags" id="project-3-role">
-<span data-i18n="nataliaRole">Designed &amp; built: logo, personal brand and website</span>
-
-</div>
-<span class="project-link" id="project-3-action" data-i18n="viewCaseStudy">View case study</span>
-</a>
-
-<a class="card flynn-case" data-categories="web" aria-labelledby="project-4-title project-4-action" aria-describedby="project-4-desc project-4-role" href="Websites/Flynn Arcade Practicas/flynnsarcades.html">
-<figure class="project-media flynn-cover">
-<img alt="Neon arcade artwork used as the hero image on the redesigned Flynn's Arcades website" data-i18n-alt="flynnImageAlt" decoding="async" height="400" loading="lazy" src="Websites/Flynn Arcade Practicas/SCARDOZO_flynn_cover.webp" width="1200"/>
-<figcaption class="flynn-cover-label" data-i18n="flynnCoverLabel">FRONTEND · BEFORE &amp; AFTER</figcaption>
-</figure>
-<div class="project-meta">
-<span class="project-category" data-i18n="categoryWeb">Web Development</span>
-<span class="featured-label" data-i18n="flynnStatus">Internship · UX/UI Redesign</span>
-</div>
-<h3 id="project-4-title">Flynn's Arcades</h3>
-<p id="project-4-desc" class="muted" data-i18n="flynnDesc">Improved game discovery through homepage search, genre and platform filters, clearer game information and result feedback.</p>
-<div class="project-tags" id="project-4-role">
-<span data-i18n="flynnRole">Frontend and UX/UI improvements · 2026</span>
-
-</div>
-<span class="project-link" id="project-4-action" data-i18n="viewCaseStudy">View case study</span>
-</a>
-<a class="card" data-categories="game" aria-labelledby="project-5-title project-5-action" aria-describedby="project-5-desc project-5-role" href="Videogames/Lobstar/lobstar.html">
-<figure class="project-media">
-<img alt="LOBSTAR!" decoding="async" loading="lazy" src="Videogames/Lobstar/lobstar-poster.webp" srcset="Videogames/Lobstar/lobstar-poster-preview.webp" width="800" height="1132"/>
-</figure>
-<div class="project-meta">
-<span class="project-category" data-i18n="categoryGames">Game Programming</span>
-<span class="featured-label" data-i18n="featuredProject">Featured Project</span>
-</div>
-<h3 id="project-5-title">LOBSTAR!</h3>
-<p id="project-5-desc" class="muted" data-i18n="lobstarDesc">Award-winning Unity arcade game with gameplay, UI, and feedback systems.</p>
-<div class="project-tags" id="project-5-role">
-<span data-i18n="lobstarRole">Built: gameplay, UI, and feedback systems</span>
-
-</div>
-<span class="project-link" id="project-5-action" data-i18n="viewCaseStudy">View case study</span>
-<img alt="Unity" class="engine-badge" height="30" loading="lazy" src="Picture/tools/unity.webp" width="30"/>
-</a>
-<a class="card" data-categories="game" aria-labelledby="project-6-title project-6-action" aria-describedby="project-6-desc project-6-role" href="Videogames/SmackThatRooster/smackthatrooster.html">
-<figure class="project-media">
-<img alt="Smack That Rooster" decoding="async" loading="lazy" src="Videogames/SmackThatRooster/SmackThatRooster.webp" width="1325" height="994"/>
-</figure>
-<div class="project-meta">
-<span class="project-category" data-i18n="categoryGames">Game Programming</span>
-<span class="featured-label" data-i18n="prototypeLabel">Prototype</span>
-</div>
-<h3 id="project-6-title">Smack That Rooster</h3>
-<p id="project-6-desc" class="muted" data-i18n="roosterDesc">Multiplayer combat prototype with health, timer, match flow and victory logic.</p>
-<div class="project-tags" id="project-6-role">
-<span data-i18n="roosterRole">Built: health, timer and results flow</span>
-
-</div>
-<span class="project-link" id="project-6-action" data-i18n="viewCaseStudy">View case study</span>
-<img alt="Unity" class="engine-badge" height="30" loading="lazy" src="Picture/tools/unity.webp" width="30"/>
-</a>
-<a class="card" data-categories="game" aria-labelledby="project-7-title project-7-action" aria-describedby="project-7-desc project-7-role" href="Videogames/BooImInsideYourWall/BooImInsideYourWall.html">
-<figure class="project-media">
-<img alt="BOO! I'm Inside Your Walls" decoding="async" loading="lazy" src="./Videogames/BooImInsideYourWall/Poster_Boo.png" srcset="Videogames/BooImInsideYourWall/Poster_Boo_preview.webp" width="1131" height="1600"/>
-</figure>
-<div class="project-meta">
-<span class="project-category" data-i18n="categoryGames">Game Programming</span>
-<span class="featured-label" data-i18n="projectTypeLabel">Stealth &amp; puzzle</span>
-</div>
-<h3 id="project-7-title">BOO! I'm Inside Your Walls</h3>
-<p id="project-7-desc" class="muted" data-i18n="BooImInsideYourWallDesc">Stealth puzzle project with ghost abilities, level pacing and clear player goals.</p>
-<div class="project-tags" id="project-7-role">
-<span data-i18n="booRole">Programmed: player abilities · Designed: levels</span>
-
-</div>
-<span class="project-link" id="project-7-action" data-i18n="viewCaseStudy">View case study</span>
-<img alt="Unity" class="engine-badge" height="30" loading="lazy" src="Picture/tools/unity.webp" width="30"/>
-</a>
-<a class="card" data-categories="game" aria-labelledby="project-8-title project-8-action" aria-describedby="project-8-desc project-8-role" href="Videogames/OSSMaskProtocol/ossmaskprotocol.html">
-<figure class="project-media">
-<img alt="OSS Mask Protocol" decoding="async" loading="lazy" src="./Videogames/OSSMaskProtocol/Ilustración_OSS MASK PROTOCOL.png" width="335" height="335"/>
-</figure>
-<div class="project-meta">
-<span class="project-category" data-i18n="categoryGames">Game Programming</span>
-<span class="featured-label" data-i18n="jamLabel">Game jam</span>
-</div>
-<h3 id="project-8-title">OSS Mask Protocol</h3>
-<p id="project-8-desc" class="muted" data-i18n="ossmaskDesc">Game jam platformer built around mask mechanics, developed in 48 hours.</p>
-<div class="project-tags" id="project-8-role">
-<span data-i18n="ossRole">Programming & production · 48-hour game jam</span>
-
-</div>
-<span class="project-link" id="project-8-action" data-i18n="viewCaseStudy">View case study</span>
-<img alt="Unity" class="engine-badge" height="30" loading="lazy" src="Picture/tools/unity.webp" width="30"/>
-</a>
-<a class="card" data-categories="game web" aria-labelledby="project-9-title project-9-action" aria-describedby="project-9-desc project-9-role" href="Websites/ProyectoFinalGraficosComputacion/proyectofinalgraficos.html">
-<figure class="project-media">
-<img alt="3D scene and rendering controls in the computer graphics project" data-i18n-alt="graphicsAlt" decoding="async" loading="lazy" src="./Websites/ProyectoFinalGraficosComputacion/CapturaPantallaInicial.png" width="1485" height="831"/>
-</figure>
-<div class="project-meta">
-<span class="project-category bridge-category" data-i18n="categoryBridge">Games + Web · 3D Graphics</span>
-<span class="featured-label" data-i18n="demoLabel">3D demo</span>
-</div>
-<h3 id="project-9-title">Computer Graphics Final Project</h3>
-<p id="project-9-desc" class="muted" data-i18n="graphicsDesc">Interactive 3D graphics demonstration bridging games and web through lighting, shaders, fog and real-time rendering.</p>
-<div class="project-tags" id="project-9-role">
-<span data-i18n="graphicsRole">Graphics programming: lighting, shading and controls</span>
-
-</div>
-<span class="project-link" id="project-9-action" data-i18n="viewCaseStudy">View case study</span>
-</a>
-</div>
 </section>
 <section id="contact" tabindex="-1" aria-labelledby="contactHeading">
 <h2 data-i18n="contactTitle" id="contactHeading">Contact</h2>
@@ -1749,7 +1894,7 @@ const texts = {
     "title": "Santiago Cardozo Botero — Game, Web, and Interactive Developer Portfolio",
     "metaDescription": "Portfolio of Santiago Cardozo Botero: Unity/C# gameplay systems, responsive websites, computer graphics and interactive JavaScript projects.",
     "skipLink": "Skip to main content",
-    "role": "Game programming · Frontend development",
+    "role": "Game Programmer · Frontend Developer",
     "navigationAria": "Primary navigation",
     "stackAria": "Main technologies",
     "heroActionsAria": "Explore the portfolio",
@@ -1759,20 +1904,20 @@ const texts = {
     "motionLabel": "Pause background animation",
     "navProjects": "Projects",
     "navContact": "Contact",
-    "heroTitle": "Game Programming · Frontend Development",
-    "heroText": "I build gameplay systems in Unity/C# and responsive, interactive websites in JavaScript, and explore real-time graphics with WebGL and GLSL.",
+    "heroTitle": "Game Programmer · Frontend Developer",
+    "heroText": "I develop gameplay systems in Unity/C#, responsive web applications in JavaScript and interactive 3D graphics with WebGL and GLSL.",
     "heroPrimaryCta": "Explore projects",
     "heroThirdCta": "Contact",
     "stackUiSystems": "UI Systems",
     "stackInteractive": "Interactive Tools",
     "profileTitle": "Developer Profile",
-    "profileIntro": "Video game and web application developer currently studying at Florida Universitaria. Experienced in gameplay systems, responsive web development, interactive interfaces and technical management. I combine programming, creativity and UX/UI design to build functional digital experiences.",
+    "profileIntro": "Video game and frontend developer studying at Florida Universitaria. Professional experience in web development and technical management, combining programming, creativity and UX/UI with gameplay systems and real-time graphics.",
     "capabilityGameLabel": "Unity · C#",
     "capabilityGameTitle": "Game programming",
-    "capabilityGameText": "Unity, C#, player feedback, UI behavior, combat states, and match-flow systems.",
+    "capabilityGameText": "Gameplay programming, multiplayer systems, combat mechanics, player feedback, user interfaces and match-flow logic in Unity and C#.",
     "capabilityWebLabel": "HTML · CSS · JavaScript",
-    "capabilityWebTitle": "Web development",
-    "capabilityWebText": "Responsive layouts, JavaScript state, multilingual pages, product flows, and UI polish.",
+    "capabilityWebTitle": "Frontend development",
+    "capabilityWebText": "Responsive websites, interactive web applications, JavaScript logic, multilingual interfaces, e-commerce functionality and UX/UI.",
     "projectsTitle": "Projects",
     "projectsIntro": "Explore all {count} projects. Select a specialty to see the relevant work.",
     "filterAll": "All projects",
@@ -1787,31 +1932,31 @@ const texts = {
     "specialtyWebTitle": "Web development",
     "specialtyWebText": "Frontend, interfaces, UX/UI and interactive 3D experiences",
     "specialtyProjects": "projects",
-    "featuredProject": "Featured Project",
+    "featuredProject": "2 team awards · Florida Game Fest 2025",
     "professionalProject": "Professional Project",
     "interactiveWebProject": "Interactive Web Project",
     "okiyamaDesc": "Responsive company website with shop flow, cart logic, payment prep and WhatsApp support.",
     "volleyDesc": "Interactive training app with animations, tournament tools and live scoreboard logic.",
     "nataliaStatus": "Brand identity · Web portfolio",
     "nataliaDesc": "Professional physiotherapy portfolio with a custom logo, visual identity and clear navigation.",
-    "nataliaRole": "Designed & built: logo, personal brand and website",
+    "nataliaRole": "Designed the visual identity and developed the website.",
     "flynnStatus": "Internship · UX/UI Redesign",
     "flynnDesc": "Improved game discovery through homepage search, genre and platform filters, clearer game information and result feedback.",
-    "flynnRole": "Frontend and UX/UI improvements · 2026",
+    "flynnRole": "Implemented search, filters and UX/UI improvements.",
     "flynnCoverLabel": "FRONTEND · BEFORE & AFTER",
     "flynnImageAlt": "Neon arcade artwork used as the hero image on the redesigned Flynn's Arcades website",
-    "lobstarDesc": "Award-winning Unity arcade game with gameplay, UI, and feedback systems.",
+    "lobstarDesc": "Award-winning Unity arcade game featuring gameplay systems, user interfaces and player feedback.",
     "roosterDesc": "Multiplayer combat prototype with health, timer, match flow and victory logic.",
     "ossmaskDesc": "Game jam platformer built around mask mechanics, developed in 48 hours.",
     "BooImInsideYourWallDesc": "Stealth puzzle project with ghost abilities, level pacing and clear player goals.",
     "graphicsDesc": "Interactive 3D graphics demonstration bridging games and web through lighting, shaders, fog and real-time rendering.",
-    "okiyamaRole": "Contributed: UI, cart and payment preparation",
-    "volleyRole": "Built: animated tools and scoreboard logic",
-    "lobstarRole": "Built: gameplay, UI, and feedback systems",
-    "roosterRole": "Built: health, timer and results flow",
-    "booRole": "Programmed: player abilities · Designed: levels",
-    "ossRole": "Programming & production · 48-hour game jam",
-    "graphicsRole": "Graphics programming: lighting, shading and controls",
+    "okiyamaRole": "Developed the UI, cart logic and payment preparation.",
+    "volleyRole": "Developed interactive tools and scoreboard logic.",
+    "lobstarRole": "Developed gameplay, UI and feedback systems.",
+    "roosterRole": "Implemented health, timer and match results.",
+    "booRole": "Programmed player abilities and designed levels.",
+    "ossRole": "Programming and production in a 48-hour game jam.",
+    "graphicsRole": "Implemented lighting, shading and rendering controls.",
     "viewCaseStudy": "View case study",
     "contactTitle": "Contact",
     "contactText": "Open to professional opportunities and collaborations in game development, frontend development and interactive software in Spain and internationally.",
@@ -1865,7 +2010,7 @@ const texts = {
     "cvTitle": "Curriculum Vitae",
     "cvHero": "Experience & CV",
     "cvExport": "Save CV as PDF",
-    "cvHelp": "Generate your updated CV with your professional photograph. Select Save as PDF, A4, 100% scale and default margins. Disable browser headers and footers if they appear.",
+    "cvHelp": "Save the current CV with a professional photograph in the selected language. Choose Save as PDF, A4, 100% scale and default margins. Disable browser headers and footers if necessary.",
     "cvProfile": "Professional Profile",
     "cvSkills": "Technical Skills",
     "cvProjects": "Projects",
@@ -1893,13 +2038,17 @@ const texts = {
     "skillsGames": "Game Development: Unity, C#, Gameplay Programming, Multiplayer.",
     "skillsWeb": "Web Development: JavaScript, HTML, CSS, Frontend Development, Responsive Design, UI Development, UX/UI.",
     "skillsGraphics": "Computer Graphics: WebGL, GLSL, shaders and real-time rendering.",
-    "skillsTools": "Tools and Management: Git, GitHub, technical management and problem solving."
+    "skillsTools": "Tools and Management: Git, GitHub, technical management and problem solving.",
+    "capabilityGraphicsTitle": "Computer graphics",
+    "capabilityGraphicsText": "Interactive 3D graphics, lighting, shaders, shading models and real-time rendering with WebGL and GLSL.",
+    "skillShaders": "Shaders",
+    "skillRendering": "Real-time rendering"
   },
   "es": {
     "title": "Santiago Cardozo Botero — Portafolio de desarrollo web, videojuegos y sistemas interactivos",
     "metaDescription": "Portafolio de Santiago Cardozo Botero: programación de videojuegos con Unity/C#, desarrollo frontend, gráficos por ordenador y proyectos JavaScript interactivos.",
     "skipLink": "Saltar al contenido principal",
-    "role": "Programación de videojuegos · Desarrollo frontend",
+    "role": "Programador de videojuegos · Desarrollador frontend",
     "navigationAria": "Navegación principal",
     "stackAria": "Tecnologías principales",
     "heroActionsAria": "Explorar el portafolio",
@@ -1909,20 +2058,20 @@ const texts = {
     "motionLabel": "Pausar animación del fondo",
     "navProjects": "Proyectos",
     "navContact": "Contacto",
-    "heroTitle": "Programación de videojuegos · Desarrollo frontend",
-    "heroText": "Desarrollo sistemas de juego con Unity/C# y sitios web adaptables e interactivos con JavaScript, y exploro gráficos en tiempo real con WebGL y GLSL.",
+    "heroTitle": "Programador de videojuegos · Desarrollador frontend",
+    "heroText": "Desarrollo sistemas de juego con Unity/C#, aplicaciones web adaptables con JavaScript y gráficos 3D interactivos con WebGL y GLSL.",
     "heroPrimaryCta": "Ver proyectos",
     "heroThirdCta": "Contacto",
     "stackUiSystems": "Sistemas de interfaz",
     "stackInteractive": "Herramientas interactivas",
     "profileTitle": "Perfil de desarrollador",
-    "profileIntro": "Desarrollador de videojuegos y aplicaciones web, actualmente estudiante en Florida Universitaria. Experiencia en sistemas de juego, desarrollo web responsive, interfaces interactivas y gestión técnica. Combino programación, creatividad y diseño UX/UI para crear experiencias digitales funcionales.",
+    "profileIntro": "Desarrollador de videojuegos y frontend, estudiante en Florida Universitaria. Experiencia profesional en desarrollo web y gestión técnica, combinando programación, creatividad y UX/UI con sistemas de juego y gráficos en tiempo real.",
     "capabilityGameLabel": "Unity · C#",
     "capabilityGameTitle": "Programación de videojuegos",
-    "capabilityGameText": "Unity, C#, respuesta del jugador, comportamiento de interfaz, estados de combate y flujo de partida.",
+    "capabilityGameText": "Programación de gameplay, sistemas multijugador, mecánicas de combate, respuesta al jugador, interfaces y lógica de partidas con Unity y C#.",
     "capabilityWebLabel": "HTML · CSS · JavaScript",
-    "capabilityWebTitle": "Desarrollo web",
-    "capabilityWebText": "Diseños adaptables, estado con JavaScript, páginas multidioma, flujos de producto y pulido de interfaz.",
+    "capabilityWebTitle": "Desarrollo frontend",
+    "capabilityWebText": "Sitios web adaptables, aplicaciones web interactivas, lógica JavaScript, interfaces multidioma, comercio electrónico y UX/UI.",
     "projectsTitle": "Proyectos",
     "projectsIntro": "Explora los {count} proyectos. Selecciona una especialidad para ver los trabajos relacionados.",
     "filterAll": "Todos los proyectos",
@@ -1937,31 +2086,31 @@ const texts = {
     "specialtyWebTitle": "Desarrollo web",
     "specialtyWebText": "Frontend, interfaces, UX/UI y experiencias 3D interactivas",
     "specialtyProjects": "proyectos",
-    "featuredProject": "Proyecto destacado",
+    "featuredProject": "2 premios del equipo · Florida Game Fest 2025",
     "professionalProject": "Proyecto profesional",
     "interactiveWebProject": "Proyecto web interactivo",
     "okiyamaDesc": "Sitio corporativo adaptable con tienda, carrito, preparación de pago y atención por WhatsApp.",
     "volleyDesc": "App de entrenamiento con animaciones, torneo y lógica de marcador en vivo.",
     "nataliaStatus": "Identidad visual · Portafolio web",
     "nataliaDesc": "Portafolio profesional de fisioterapia con logo propio, identidad visual y navegación clara.",
-    "nataliaRole": "Diseñé y desarrollé: logo, marca personal y web",
+    "nataliaRole": "Diseñé la identidad visual y desarrollé el sitio web.",
     "flynnStatus": "Prácticas · Rediseño UX/UI",
     "flynnDesc": "Mejoré la búsqueda de videojuegos, los filtros por género y plataforma, la información de las fichas y los mensajes de resultados.",
-    "flynnRole": "Desarrollo frontend y mejoras UX/UI · 2026",
+    "flynnRole": "Implementé búsqueda, filtros y mejoras UX/UI.",
     "flynnCoverLabel": "FRONTEND · ANTES Y DESPUÉS",
     "flynnImageAlt": "Ilustración de un salón arcade de neón utilizada como portada en la web rediseñada de Flynn's Arcades",
-    "lobstarDesc": "Juego arcade premiado en Unity con gameplay, interfaz y sistemas de respuesta.",
+    "lobstarDesc": "Juego arcade premiado, desarrollado con Unity, con sistemas de juego, interfaces y respuesta al jugador.",
     "roosterDesc": "Prototipo de combate multijugador con vida, temporizador, flujo y victoria.",
     "ossmaskDesc": "Juego de plataformas con mecánicas de máscaras, desarrollado en una game jam de 48 horas.",
     "BooImInsideYourWallDesc": "Proyecto de sigilo y puzles con habilidades, ritmo y objetivos claros.",
     "graphicsDesc": "Demostración de gráficos 3D que conecta videojuegos y web mediante iluminación, shaders, niebla y renderizado en tiempo real.",
-    "okiyamaRole": "Aporté: interfaz, carrito y preparación de pago",
-    "volleyRole": "Construí: herramientas animadas y marcador",
-    "lobstarRole": "Construí: gameplay, interfaz y respuesta",
-    "roosterRole": "Construí: vida, temporizador y resultados",
-    "booRole": "Programé habilidades · Diseñé niveles",
-    "ossRole": "Programación y producción · Game jam de 48 horas",
-    "graphicsRole": "Programación gráfica: iluminación, sombreado y controles",
+    "okiyamaRole": "Desarrollé la interfaz, el carrito y la preparación del pago.",
+    "volleyRole": "Desarrollé herramientas interactivas y lógica de marcador.",
+    "lobstarRole": "Desarrollé sistemas de juego, interfaces y respuesta.",
+    "roosterRole": "Implementé vida, temporizador y resultados de partida.",
+    "booRole": "Programé habilidades del jugador y diseñé niveles.",
+    "ossRole": "Programación y producción en una game jam de 48 horas.",
+    "graphicsRole": "Implementé iluminación, sombreado y controles gráficos.",
     "viewCaseStudy": "Ver caso de estudio",
     "contactTitle": "Contacto",
     "contactText": "Abierto a oportunidades profesionales y colaboraciones en desarrollo de videojuegos, desarrollo frontend y software interactivo, tanto en España como a nivel internacional.",
@@ -2015,7 +2164,7 @@ const texts = {
     "cvTitle": "Currículum profesional",
     "cvHero": "Experiencia y CV",
     "cvExport": "Guardar CV en PDF",
-    "cvHelp": "Genera el CV actualizado con tu fotografía profesional. Selecciona Guardar como PDF, A4, escala 100 % y márgenes predeterminados. Desactiva los encabezados y pies del navegador si aparecen.",
+    "cvHelp": "Guarda el CV actualizado con fotografía profesional en el idioma seleccionado. Elige Guardar como PDF, A4, escala del 100 % y márgenes predeterminados. Desactiva los encabezados y pies del navegador si es necesario.",
     "cvProfile": "Perfil profesional",
     "cvSkills": "Competencias técnicas",
     "cvProjects": "Proyectos",
@@ -2043,7 +2192,11 @@ const texts = {
     "skillsGames": "Desarrollo de videojuegos: Unity, C#, Gameplay Programming, Multiplayer.",
     "skillsWeb": "Desarrollo web: JavaScript, HTML, CSS, Frontend Development, Responsive Design, UI Development, UX/UI.",
     "skillsGraphics": "Gráficos por ordenador: WebGL, GLSL, shaders y renderizado en tiempo real.",
-    "skillsTools": "Herramientas y gestión: Git, GitHub, gestión técnica y resolución de problemas."
+    "skillsTools": "Herramientas y gestión: Git, GitHub, gestión técnica y resolución de problemas.",
+    "capabilityGraphicsTitle": "Gráficos por ordenador",
+    "capabilityGraphicsText": "Gráficos 3D interactivos, iluminación, shaders, modelos de sombreado y renderizado en tiempo real con WebGL y GLSL.",
+    "skillShaders": "Shaders",
+    "skillRendering": "Renderizado en tiempo real"
   }
 };
 (() => {
@@ -2257,6 +2410,13 @@ const texts = {
 
   let previousPrintTitle = null;
 
+  const cvHeroExport = document.getElementById('cvHeroExport');
+  const cvHeroFallback = document.getElementById('cvHeroFallback');
+  const cvHeroStatus = document.getElementById('cvHeroStatus');
+
+  let cvOrigin = cvExport;
+  let cvBusy = false;
+
   function clearPrintableCV() {
 
     document.body.classList.remove('cv-printing');
@@ -2346,6 +2506,7 @@ const texts = {
 
     clearPrintableCV();
 
+    const photo = await loadCVPhoto();
     const t = texts[lang];
 
     const sheet = document.createElement('article');
@@ -2438,7 +2599,7 @@ const texts = {
     }
 
     // ----------------------------------------------------
-    // PAGE 1: IDENTITY, EXPERIENCE, EDUCATION AND SKILLS
+    // PAGE 1: IDENTITY, EXPERIENCE AND EDUCATION
     // ----------------------------------------------------
 
     const page1 = add('div', '', sheet, 'cv-page');
@@ -2446,8 +2607,6 @@ const texts = {
     const identity = add(
       'div', '', page1, 'cv-identity'
     );
-
-    const photo = await loadCVPhoto();
 
     identity.appendChild(photo);
 
@@ -2515,7 +2674,7 @@ const texts = {
 
 
     // ----------------------------------------------------
-    // PAGE 2: PROJECTS, AWARDS AND VOLUNTEERING
+    // PAGE 2: SKILLS, LANGUAGES, PROJECTS, AWARDS AND VOLUNTEERING
     // ----------------------------------------------------
 
     const page2 = add('div', '', sheet, 'cv-page');
@@ -2585,16 +2744,41 @@ const texts = {
 
   }
 
-  cvExport.addEventListener('click', async () => {
 
-    if (cvExport.disabled) {
-      return;
+  function setCVStatus(message = '') {
+
+    cvStatus.textContent = '';
+    cvHeroStatus.textContent = '';
+    cvHeroStatus.hidden = true;
+
+    if (!message) return;
+
+    if (cvOrigin === cvHeroExport) {
+      cvHeroStatus.hidden = false;
+      cvHeroStatus.textContent = message;
+    } else {
+      cvStatus.textContent = message;
     }
 
-    cvExport.disabled = true;
-    toggle.disabled = true;
+  }
 
-    cvStatus.textContent = texts[lang].cvPreparing;
+  function setCVBusy(value) {
+
+    cvBusy = value;
+    cvExport.disabled = value;
+    cvHeroExport.disabled = value;
+    toggle.disabled = value;
+
+  }
+
+  async function exportCV(event) {
+
+    if (cvBusy) return;
+
+    cvOrigin = event.currentTarget;
+
+    setCVBusy(true);
+    setCVStatus(texts[lang].cvPreparing);
 
     try {
 
@@ -2608,38 +2792,44 @@ const texts = {
 
       document.body.classList.add('cv-printing');
 
-      cvStatus.textContent = '';
+      setCVStatus();
 
       window.print();
 
     } catch (error) {
 
       clearPrintableCV();
-
-      cvStatus.textContent = texts[lang].cvError;
+      setCVStatus(texts[lang].cvError);
 
       console.error(error);
 
     } finally {
 
-      cvExport.disabled = false;
-      toggle.disabled = false;
+      setCVBusy(false);
 
     }
 
-  });
+  }
+
+  cvExport.addEventListener('click', exportCV);
+  cvHeroExport.addEventListener('click', exportCV);
 
   window.addEventListener('afterprint', () => {
 
     clearPrintableCV();
+    setCVStatus();
+    setCVBusy(false);
 
-    cvStatus.textContent = '';
-
-    cvExport.focus({preventScroll:true});
+    requestAnimationFrame(() => {
+      cvOrigin.focus({preventScroll:true});
+    });
 
   });
 
   cvPanel.hidden = false;
+  cvHeroExport.hidden = false;
+  cvHeroFallback.hidden = true;
+
 
   initBackground();
 })();
