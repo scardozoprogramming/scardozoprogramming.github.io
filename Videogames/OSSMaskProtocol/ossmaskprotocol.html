@@ -3,8 +3,31 @@
 <html lang="en">
 <!-- SCARDOZO PROGRAMMING — OSS Mask Protocol R2; base uploaded V3; Integration R1 restored. -->
 <head>
-<!-- SCARDOZO PROGRAMMING — V15 / R2 global integration. Source: latest user-provided R2 files. -->
+<!-- SCARDOZO PROGRAMMING — OSS V15.1 / Performance optimization. -->
 <meta charset="utf-8"/>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  root.classList.add('oss-boot', 'oss-motion-boot');
+  root.dataset.ossPaused = 'false';
+
+  try {
+    const saved = ['language', 'scardozo_case_lang']
+      .map(k => localStorage.getItem(k))
+      .find(v => v === 'en' || v === 'es');
+
+    if (saved) root.lang = saved;
+
+    root.dataset.ossPaused = String(
+      localStorage.getItem(
+        'scardozo_background_paused'
+      ) === 'true'
+    );
+  } catch {}
+})();
+</script>
+
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="48-hour Unity game jam: programming, production coordination and final delivery." data-i18n-content="meta_description" name="description"/>
 <title data-i18n="title">OSS Mask Protocol — Game Programming | SCARDOZO PROGRAMMING</title><meta content="#050a1a" name="theme-color"/><link href="../../Picture/SCARDOZO_avatar_web_128.png" rel="icon" type="image/png"/><link href="https://scardozoprogramming.github.io/Videogames/OSSMaskProtocol/ossmaskprotocol.html" rel="canonical"/><meta content="article" property="og:type"/><meta content="https://scardozoprogramming.github.io/Videogames/OSSMaskProtocol/ossmaskprotocol.html" property="og:url"/><meta content="OSS Mask Protocol — Game Programming | SCARDOZO PROGRAMMING" data-i18n-content="title" property="og:title"/><meta content="48-hour Unity game jam: programming, production coordination and final delivery." data-i18n-content="meta_description" property="og:description"/><meta content="https://scardozoprogramming.github.io/Videogames/OSSMaskProtocol/Ilustraci%C3%B3n_OSS%20MASK%20PROTOCOL.png" property="og:image"/><meta content="en_US" property="og:locale"/><meta content="es_ES" property="og:locale:alternate"/><meta content="summary_large_image" name="twitter:card"/><meta content="OSS Mask Protocol — Game Programming | SCARDOZO PROGRAMMING" data-i18n-content="title" name="twitter:title"/><meta content="48-hour Unity game jam: programming, production coordination and final delivery." data-i18n-content="meta_description" name="twitter:description"/><meta content="https://scardozoprogramming.github.io/Videogames/OSSMaskProtocol/Ilustraci%C3%B3n_OSS%20MASK%20PROTOCOL.png" name="twitter:image"/><style>:root { color-scheme: dark; --bg:#050a1a; --surface:#10192c; --text:#edf5ff;
@@ -309,141 +332,221 @@ main:focus-visible, main [tabindex="-1"]:focus-visible { outline:3px solid var(-
 
 /* R2: file metadata and stable square cover. */
 .pdf-details{font-size:.88rem;margin-top:8px}.hero-image .shot img{aspect-ratio:1/1;object-fit:contain}
+
+/* OSS V15.1 - visual stability */
+
+oss-text {
+  display:inline;
+}
+
+html[lang="es"] [data-oss-lang="en"],
+html:not([lang="es"]) [data-oss-lang="es"] {
+  display:none !important;
+}
+
+html[data-oss-paused="true"]
+[data-oss-motion="running"],
+html:not([data-oss-paused="true"])
+[data-oss-motion="paused"] {
+  display:none !important;
+}
+
+html.oss-boot #langToggle[hidden],
+html.oss-boot #pdfLoad[hidden] {
+  display:inline-flex !important;
+  visibility:hidden;
+}
+
+html.oss-boot #pdfStatus[hidden] {
+  display:block !important;
+  visibility:hidden;
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  html.oss-motion-boot #motionToggle[hidden] {
+    display:inline-flex !important;
+    visibility:hidden;
+  }
+}
+
+/* Preserve the original square cover geometry. */
+.hero-image .shot {
+  position:relative;
+  min-height:120px;
+}
+
+.hero-image .shot img {
+  position:static;
+  width:min(100%,335px,65vh);
+  height:auto;
+  max-width:100%;
+  max-height:none;
+  aspect-ratio:1 / 1;
+  object-fit:contain;
+  flex:none;
+}
+
+.footer a {
+  width:min(100%,510px);
+}
+
+.footer-logo {
+  width:100%;
+  height:auto;
+  aspect-ratio:1024 / 341;
+}
+
+@media (max-width:760px) {
+  .hero-image .shot img {
+    width:min(100%,335px,60vh);
+  }
+
+  .footer a {
+    width:min(100%,340px);
+  }
+}
+
+@media (max-width:520px) {
+  .hero-image .shot img {
+    width:min(100%,335px);
+  }
+}
+
 </style></head>
 <body data-project="oss-mask-protocol">
-<a class="skip" data-i18n="skip_link" href="#mainContent">Skip to content</a>
+<a class="skip" data-i18n="skip_link" href="#mainContent"><oss-text data-oss-lang="en" lang="en">Skip to content</oss-text><oss-text data-oss-lang="es" lang="es">Saltar al contenido</oss-text></a>
 <canvas aria-hidden="true" id="binaryCanvas"></canvas>
-<header class="site-header"><div class="container header-inner"><a aria-label="SCARDOZO PROGRAMMING — back to projects" class="brand" data-i18n-aria="brand_aria" href="../../index.html#projects"><img alt="" decoding="async" height="128" src="../../Picture/SCARDOZO_avatar_con_detalles_transparente.png" srcset="../../Picture/SCARDOZO_avatar_web_128.png" width="128"/><span><strong>SCARDOZO PROGRAMMING</strong><small>Santiago Cardozo Botero</small></span></a><nav aria-label="Project navigation" class="header-actions" data-i18n-aria="nav_aria"><a class="button ghost" data-i18n="back_link" href="../../index.html#projects">Back to projects</a><a data-i18n="play_link" href="#play">Game</a><a data-i18n="nav_timeline" href="#timeline">48h timeline</a><a data-i18n="nav_role" href="#role">Contribution</a><a data-i18n="nav_technical" href="#technical">Technical</a><a data-i18n="presentation_link" href="#presentation">Presentation</a><button aria-label="Cambiar idioma a español" class="button" hidden="" id="langToggle" lang="es" type="button">Español</button></nav></div></header>
+<header class="site-header"><div class="container header-inner"><a aria-label="SCARDOZO PROGRAMMING — back to projects" class="brand" data-i18n-aria="brand_aria" href="../../index.html#projects"><img alt="" decoding="async" height="128" src="../../Picture/SCARDOZO_avatar_con_detalles_transparente.png" srcset="../../Picture/SCARDOZO_avatar_web_64.webp 64w, ../../Picture/SCARDOZO_avatar_web_128.webp 128w" sizes="(max-width:760px) 39px, 52px" width="128"/><span><strong>SCARDOZO PROGRAMMING</strong><small>Santiago Cardozo Botero</small></span></a><nav aria-label="Project navigation" class="header-actions" data-i18n-aria="nav_aria"><a class="button ghost" data-i18n="back_link" href="../../index.html#projects"><oss-text data-oss-lang="en" lang="en">Back to projects</oss-text><oss-text data-oss-lang="es" lang="es">Volver a proyectos</oss-text></a><a data-i18n="play_link" href="#play"><oss-text data-oss-lang="en" lang="en">Game</oss-text><oss-text data-oss-lang="es" lang="es">Juego</oss-text></a><a data-i18n="nav_timeline" href="#timeline"><oss-text data-oss-lang="en" lang="en">48h timeline</oss-text><oss-text data-oss-lang="es" lang="es">Cronología 48 h</oss-text></a><a data-i18n="nav_role" href="#role"><oss-text data-oss-lang="en" lang="en">Contribution</oss-text><oss-text data-oss-lang="es" lang="es">Aportación</oss-text></a><a data-i18n="nav_technical" href="#technical"><oss-text data-oss-lang="en" lang="en">Technical</oss-text><oss-text data-oss-lang="es" lang="es">Desarrollo</oss-text></a><a data-i18n="presentation_link" href="#presentation"><oss-text data-oss-lang="en" lang="en">Presentation</oss-text><oss-text data-oss-lang="es" lang="es">Presentación</oss-text></a><button aria-label="Cambiar idioma a español" class="button" hidden="" id="langToggle" lang="es" type="button"><oss-text data-oss-lang="en" lang="es">Español</oss-text><oss-text data-oss-lang="es" lang="en">English</oss-text></button></nav></div></header>
 <main class="container" id="mainContent" tabindex="-1"><section aria-labelledby="page-title" class="hero">
 <div class="panel hero-copy">
-<span class="eyebrow" data-i18n="hero_badge">GAME PROGRAMMING · UNITY GAME JAM</span>
+<span class="eyebrow" data-i18n="hero_badge"><oss-text data-oss-lang="en" lang="en">GAME PROGRAMMING · UNITY GAME JAM</oss-text><oss-text data-oss-lang="es" lang="es">PROGRAMACIÓN DE VIDEOJUEGOS · GAME JAM EN UNITY</oss-text></span>
 <h1 id="page-title">OSS Mask Protocol</h1>
-<p class="hero-subtitle" data-i18n="subtitle">Programmer &amp; Producer</p><p class="lead" data-i18n="hero_lead">I combined player input, interaction logic and NPC support with team coordination and delivery.</p>
+<p class="hero-subtitle" data-i18n="subtitle"><oss-text data-oss-lang="en" lang="en">Programmer &amp; Producer</oss-text><oss-text data-oss-lang="es" lang="es">Programador y productor</oss-text></p><p class="lead" data-i18n="hero_lead"><oss-text data-oss-lang="en" lang="en">I combined player input, interaction logic and NPC support with team coordination and delivery.</oss-text><oss-text data-oss-lang="es" lang="es">Combiné el control del jugador, las interacciones y el apoyo a NPCs con la coordinación y la entrega del equipo.</oss-text></p>
 <div class="actions">
-<a class="button primary" data-i18n="hero_cta_play" href="#play">Game downloads</a>
-<a class="button ghost" data-i18n="hero_cta_role" href="#role">My contribution</a>
-<a class="button ghost" data-i18n="hero_cta_presentation" href="#presentation">Project PDF</a></div>
-<div class="tags"><span class="tag" data-i18n="role_label">Programmer &amp; Producer</span><span class="tag">Unity</span><span class="tag" data-i18n="hero_tag">Gameplay · Production</span></div><button class="motion-control" data-paused="false" hidden="" id="motionToggle" type="button"><span data-i18n="motionLabel">Pause background animation</span></button></div>
-<figure class="panel hero-image"><div class="media shot"><img alt="OSS Mask Protocol project cover" data-i18n-alt="hero_alt" decoding="async" fetchpriority="high" width="335" height="335" src="Ilustración_OSS MASK PROTOCOL.png"/></div><figcaption><span data-i18n="hero_caption">Original project artwork.</span><a aria-label="Enlarge poster: OSS Mask Protocol" class="button ghost zoom-link" data-i18n="zoom" data-i18n-aria="zoom_aria" href="Ilustración_OSS MASK PROTOCOL.png" id="zoomCover">Enlarge poster</a></figcaption></figure></section><div aria-label="Project facts" class="fact-grid" role="group">
-<article class="fact"><strong>48h</strong><span data-i18n="hero_stat1_p">Game jam duration</span></article>
-<article class="fact"><strong>8</strong><span data-i18n="hero_stat2_p">Team members</span></article>
-<article class="fact"><strong>Unity</strong><span data-i18n="hero_stat3_p">Game engine</span></article>
+<a class="button primary" data-i18n="hero_cta_play" href="#play"><oss-text data-oss-lang="en" lang="en">Game downloads</oss-text><oss-text data-oss-lang="es" lang="es">Descargas del juego</oss-text></a>
+<a class="button ghost" data-i18n="hero_cta_role" href="#role"><oss-text data-oss-lang="en" lang="en">My contribution</oss-text><oss-text data-oss-lang="es" lang="es">Mi aportación</oss-text></a>
+<a class="button ghost" data-i18n="hero_cta_presentation" href="#presentation"><oss-text data-oss-lang="en" lang="en">Project PDF</oss-text><oss-text data-oss-lang="es" lang="es">PDF del proyecto</oss-text></a></div>
+<div class="tags"><span class="tag" data-i18n="role_label"><oss-text data-oss-lang="en" lang="en">Programmer &amp; Producer</oss-text><oss-text data-oss-lang="es" lang="es">Programador y productor</oss-text></span><span class="tag">Unity</span><span class="tag" data-i18n="hero_tag"><oss-text data-oss-lang="en" lang="en">Gameplay · Production</oss-text><oss-text data-oss-lang="es" lang="es">Gameplay · Producción</oss-text></span></div><button class="motion-control" data-paused="false" hidden="" id="motionToggle" type="button"><span data-i18n="motionLabel"><oss-text data-oss-lang="en" lang="en" data-oss-motion="running">Pause background animation</oss-text><oss-text data-oss-lang="en" lang="en" data-oss-motion="paused">Resume background animation</oss-text><oss-text data-oss-lang="es" lang="es" data-oss-motion="running">Pausar animación del fondo</oss-text><oss-text data-oss-lang="es" lang="es" data-oss-motion="paused">Reanudar animación del fondo</oss-text></span></button></div>
+<figure class="panel hero-image"><div class="media shot"><img alt="OSS Mask Protocol project cover" data-i18n-alt="hero_alt" decoding="async" fetchpriority="high" width="335" height="335" src="Ilustración_OSS MASK PROTOCOL.png" srcset="oss-mask-cover-200.webp 200w, oss-mask-cover-256.webp 256w, oss-mask-cover-335.webp 335w" sizes="(max-width:520px) min(335px, calc(100vw - 50px)), (max-width:760px) min(335px, 60vh), min(335px, 65vh)"/></div><figcaption><span data-i18n="hero_caption"><oss-text data-oss-lang="en" lang="en">Original project artwork.</oss-text><oss-text data-oss-lang="es" lang="es">Material gráfico original del proyecto.</oss-text></span><a aria-label="Enlarge poster: OSS Mask Protocol" class="button ghost zoom-link" data-i18n="zoom" data-i18n-aria="zoom_aria" href="Ilustración_OSS MASK PROTOCOL.png" id="zoomCover"><oss-text data-oss-lang="en" lang="en">Enlarge poster</oss-text><oss-text data-oss-lang="es" lang="es">Ampliar póster</oss-text></a></figcaption></figure></section><div aria-label="Project facts" class="fact-grid" role="group">
+<article class="fact"><strong>48h</strong><span data-i18n="hero_stat1_p"><oss-text data-oss-lang="en" lang="en">Game jam duration</oss-text><oss-text data-oss-lang="es" lang="es">Duración de la jam</oss-text></span></article>
+<article class="fact"><strong>8</strong><span data-i18n="hero_stat2_p"><oss-text data-oss-lang="en" lang="en">Team members</oss-text><oss-text data-oss-lang="es" lang="es">Integrantes del equipo</oss-text></span></article>
+<article class="fact"><strong>Unity</strong><span data-i18n="hero_stat3_p"><oss-text data-oss-lang="en" lang="en">Game engine</oss-text><oss-text data-oss-lang="es" lang="es">Motor del juego</oss-text></span></article>
 </div><section aria-labelledby="project-info-title" class="section info-compact" id="project-info" tabindex="-1">
-<p class="eyebrow" data-i18n="info_kicker">01 / PROJECT INFO</p><h2 data-i18n="info_h2" id="project-info-title">Project at a glance</h2>
+<p class="eyebrow" data-i18n="info_kicker"><oss-text data-oss-lang="en" lang="en">01 / PROJECT INFO</oss-text><oss-text data-oss-lang="es" lang="es">01 / FICHA DEL PROYECTO</oss-text></p><h2 data-i18n="info_h2" id="project-info-title"><oss-text data-oss-lang="en" lang="en">Project Info</oss-text><oss-text data-oss-lang="es" lang="es">Ficha del proyecto</oss-text></h2>
 <div class="grid grid-4">
 <article class="card overview-fact">
-<strong data-i18n="info1_h">Role</strong>
-<span data-i18n="info1_p">Programmer &amp; Producer</span>
+<strong data-i18n="info1_h"><oss-text data-oss-lang="en" lang="en">Role</oss-text><oss-text data-oss-lang="es" lang="es">Rol</oss-text></strong>
+<span data-i18n="info1_p"><oss-text data-oss-lang="en" lang="en">Programmer &amp; Producer</oss-text><oss-text data-oss-lang="es" lang="es">Programador y productor</oss-text></span>
 </article>
 <article class="card overview-fact">
-<strong data-i18n="info2_h">Focus</strong>
-<span data-i18n="info2_p">Rapid prototyping and delivery</span>
+<strong data-i18n="info2_h"><oss-text data-oss-lang="en" lang="en">Focus</oss-text><oss-text data-oss-lang="es" lang="es">Enfoque</oss-text></strong>
+<span data-i18n="info2_p"><oss-text data-oss-lang="en" lang="en">Fast prototyping and final delivery</oss-text><oss-text data-oss-lang="es" lang="es">Prototipado rápido y entrega final</oss-text></span>
 </article>
 <article class="card overview-fact">
-<strong data-i18n="info3_h">Evidence</strong>
-<span data-i18n="info3_p">itch.io release, PDF and timeline</span>
+<strong data-i18n="info3_h"><oss-text data-oss-lang="en" lang="en">Evidence</oss-text><oss-text data-oss-lang="es" lang="es">Evidencia</oss-text></strong>
+<span data-i18n="info3_p"><oss-text data-oss-lang="en" lang="en">itch.io build, PDF, and timeline</oss-text><oss-text data-oss-lang="es" lang="es">Versión en itch.io, PDF y cronología</oss-text></span>
 </article>
 <article class="card overview-fact">
-<strong data-i18n="info4_h">Production</strong>
-<span data-i18n="info4_p">Programming and team coordination</span>
+<strong data-i18n="info4_h"><oss-text data-oss-lang="en" lang="en">Production</oss-text><oss-text data-oss-lang="es" lang="es">Producción</oss-text></strong>
+<span data-i18n="info4_p"><oss-text data-oss-lang="en" lang="en">Programming plus team coordination</oss-text><oss-text data-oss-lang="es" lang="es">Programación más coordinación de equipo</oss-text></span>
 </article>
 </div>
 </section><section aria-labelledby="overview-title" class="section overview-compact" id="overview" tabindex="-1">
-<p class="eyebrow" data-i18n="section_overview">PROJECT OVERVIEW</p><h2 data-i18n="overview_h2" id="overview-title">Project overview</h2><div class="concept-card"><h3 data-i18n="concept_title">Eon and the masks</h3><p class="muted" data-i18n="game_context">Eon explores a post-apocalyptic world of robots, using animal-inspired masks with distinct powers to overcome obstacles and restore the Mother Gem’s energy.</p></div>
-<p class="muted" data-i18n="overview_p">Eight specialists developed this Unity prototype within a 48-hour game jam, balancing gameplay development and production coordination.</p>
+<p class="eyebrow" data-i18n="section_overview"><oss-text data-oss-lang="en" lang="en">PROJECT OVERVIEW</oss-text><oss-text data-oss-lang="es" lang="es">RESUMEN DEL PROYECTO</oss-text></p><h2 data-i18n="overview_h2" id="overview-title"><oss-text data-oss-lang="en" lang="en">Project Overview</oss-text><oss-text data-oss-lang="es" lang="es">Resumen del proyecto</oss-text></h2><div class="concept-card"><h3 data-i18n="concept_title"><oss-text data-oss-lang="en" lang="en">Eon and the masks</oss-text><oss-text data-oss-lang="es" lang="es">Eon y las máscaras</oss-text></h3><p class="muted" data-i18n="game_context"><oss-text data-oss-lang="en" lang="en">Eon explores a post-apocalyptic world of robots, using animal-inspired masks with distinct powers to overcome obstacles and restore the Mother Gem’s energy.</oss-text><oss-text data-oss-lang="es" lang="es">Eon explora un mundo posapocalíptico de robots y utiliza máscaras inspiradas en animales, con poderes distintos, para superar obstáculos y restaurar la energía de la Gema Madre.</oss-text></p></div>
+<p class="muted" data-i18n="overview_p"><oss-text data-oss-lang="en" lang="en">OSS Mask Protocol is a Unity game developed during a 48-hour game jam by a multidisciplinary team of 8 members, combining fast prototyping, production coordination, and gameplay implementation under a strict deadline.</oss-text><oss-text data-oss-lang="es" lang="es">OSS Mask Protocol es un juego desarrollado en Unity durante una game jam de 48 horas por un equipo multidisciplinar de 8 integrantes, combinando prototipado rápido, coordinación de producción e implementación de gameplay bajo una fecha límite estricta.</oss-text></p>
 <div class="overview-facts">
 <article class="card overview-fact">
-<strong data-i18n="overview_fact1_h">48 hours</strong>
-<span data-i18n="overview_fact1_p">Development window</span>
+<strong data-i18n="overview_fact1_h"><oss-text data-oss-lang="en" lang="en">48 Hours</oss-text><oss-text data-oss-lang="es" lang="es">48 horas</oss-text></strong>
+<span data-i18n="overview_fact1_p"><oss-text data-oss-lang="en" lang="en">Development window</oss-text><oss-text data-oss-lang="es" lang="es">Ventana de desarrollo</oss-text></span>
 </article>
 <article class="card overview-fact">
-<strong data-i18n="overview_fact2_h">Game jam</strong>
-<span data-i18n="overview_fact2_p">Production format</span>
+<strong data-i18n="overview_fact2_h"><oss-text data-oss-lang="en" lang="en">Game Jam</oss-text><oss-text data-oss-lang="es" lang="es">Game jam</oss-text></strong>
+<span data-i18n="overview_fact2_p"><oss-text data-oss-lang="en" lang="en">Production format</oss-text><oss-text data-oss-lang="es" lang="es">Formato de producción</oss-text></span>
 </article>
 </div>
 </section><section aria-labelledby="play-title" class="section panel play-panel" id="play" tabindex="-1">
-<p class="eyebrow" data-i18n="play_kicker">02 / PLAYABLE BUILD</p><h2 data-i18n="play_h2" id="play-title">Get OSS Mask Protocol</h2>
-<p data-i18n="play_note">Downloadable release listed on itch.io. The game is not embedded in this portfolio.</p><div class="play-actions"><div aria-label="Listed platforms" class="platforms" data-i18n-aria="platforms_label" role="group"><span class="tag">Windows</span><span class="tag">macOS</span></div><a class="button primary" data-i18n="play_button" href="https://scardozogamer.itch.io/oss-mask-protocol" rel="noopener noreferrer" target="_blank">Open itch.io ↗</a></div></section><section aria-labelledby="timeline-title" class="section" id="timeline" tabindex="-1">
-<p class="eyebrow" data-i18n="timeline_kicker">03 / PRODUCTION</p><h2 data-i18n="timeline_h2" id="timeline-title">48-hour timeline</h2>
-<p class="muted" data-i18n="timeline_p">From concept to the submitted build.</p>
+<p class="eyebrow" data-i18n="play_kicker"><oss-text data-oss-lang="en" lang="en">02 / PLAYABLE BUILD</oss-text><oss-text data-oss-lang="es" lang="es">02 / VERSIÓN JUGABLE</oss-text></p><h2 data-i18n="play_h2" id="play-title"><oss-text data-oss-lang="en" lang="en">Get OSS Mask Protocol</oss-text><oss-text data-oss-lang="es" lang="es">Descarga OSS Mask Protocol</oss-text></h2>
+<p data-i18n="play_note"><oss-text data-oss-lang="en" lang="en">Downloadable release listed on itch.io. The game is not embedded in this portfolio.</oss-text><oss-text data-oss-lang="es" lang="es">Versión descargable anunciada en itch.io. El juego no está incrustado en este portafolio.</oss-text></p><div class="play-actions"><div aria-label="Listed platforms" class="platforms" data-i18n-aria="platforms_label" role="group"><span class="tag">Windows</span><span class="tag">macOS</span></div><a class="button primary" data-i18n="play_button" href="https://scardozogamer.itch.io/oss-mask-protocol" rel="noopener noreferrer" target="_blank"><oss-text data-oss-lang="en" lang="en">Open itch.io ↗</oss-text><oss-text data-oss-lang="es" lang="es">Abrir itch.io ↗</oss-text></a></div></section><section aria-labelledby="timeline-title" class="section" id="timeline" tabindex="-1">
+<p class="eyebrow" data-i18n="timeline_kicker"><oss-text data-oss-lang="en" lang="en">03 / PRODUCTION</oss-text><oss-text data-oss-lang="es" lang="es">03 / PRODUCCIÓN</oss-text></p><h2 data-i18n="timeline_h2" id="timeline-title"><oss-text data-oss-lang="en" lang="en">48-Hour Timeline</oss-text><oss-text data-oss-lang="es" lang="es">Cronología de 48 horas</oss-text></h2>
+<p class="muted" data-i18n="timeline_p"><oss-text data-oss-lang="en" lang="en">A quick production timeline from concept to playable delivery.</oss-text><oss-text data-oss-lang="es" lang="es">Cronología rápida de producción desde el concepto hasta la entrega jugable.</oss-text></p>
 <ol class="grid timeline-grid" role="list">
 <li class="card contribution timeline-card">
 <span aria-hidden="true" class="timeline-number">01</span>
-<div class="step-copy"><h3 data-i18n="timeline1_h">Concept</h3><p class="muted" data-i18n="timeline1_p">Agree on theme, playable idea and minimum scope.</p></div></li>
+<div class="step-copy"><h3 data-i18n="timeline1_h"><oss-text data-oss-lang="en" lang="en">Concept</oss-text><oss-text data-oss-lang="es" lang="es">Concepto</oss-text></h3><p class="muted" data-i18n="timeline1_p"><oss-text data-oss-lang="en" lang="en">The team aligned on the theme, playable idea, and minimum viable scope for the jam.</oss-text><oss-text data-oss-lang="es" lang="es">El equipo alineó la temática, la idea jugable y el alcance mínimo viable para la jam.</oss-text></p></div></li>
 <li class="card contribution timeline-card">
 <span aria-hidden="true" class="timeline-number">02</span>
-<div class="step-copy"><h3 data-i18n="timeline2_h">Prototype</h3><p class="muted" data-i18n="timeline2_p">Build input, interactions and basic NPC support.</p></div></li>
+<div class="step-copy"><h3 data-i18n="timeline2_h"><oss-text data-oss-lang="en" lang="en">Prototype</oss-text><oss-text data-oss-lang="es" lang="es">Prototipo</oss-text></h3><p class="muted" data-i18n="timeline2_p"><oss-text data-oss-lang="en" lang="en">Programming focused on core input, player interaction, and basic NPC behavior support.</oss-text><oss-text data-oss-lang="es" lang="es">La programación se enfocó en entrada principal, interacción del jugador y apoyo al comportamiento de NPCs.</oss-text></p></div></li>
 <li class="card contribution timeline-card">
 <span aria-hidden="true" class="timeline-number">03</span>
-<div class="step-copy"><h3 data-i18n="timeline3_h">Integration</h3><p class="muted" data-i18n="timeline3_p">Coordinate art, music, modeling and animation toward the build.</p></div></li>
+<div class="step-copy"><h3 data-i18n="timeline3_h"><oss-text data-oss-lang="en" lang="en">Integration</oss-text><oss-text data-oss-lang="es" lang="es">Integración</oss-text></h3><p class="muted" data-i18n="timeline3_p"><oss-text data-oss-lang="en" lang="en">Production work kept art, music, modeling, and animation moving toward a playable build.</oss-text><oss-text data-oss-lang="es" lang="es">El trabajo de producción mantuvo arte, música, modelado y animación avanzando hacia una versión jugable.</oss-text></p></div></li>
 <li class="card contribution timeline-card">
 <span aria-hidden="true" class="timeline-number">04</span>
-<div class="step-copy"><h3 data-i18n="timeline4_h">Delivery</h3><p class="muted" data-i18n="timeline4_p">Prepare presentation materials, build and submission.</p></div></li>
+<div class="step-copy"><h3 data-i18n="timeline4_h"><oss-text data-oss-lang="en" lang="en">Delivery</oss-text><oss-text data-oss-lang="es" lang="es">Entrega</oss-text></h3><p class="muted" data-i18n="timeline4_p"><oss-text data-oss-lang="en" lang="en">Final work focused on presentation material, build preparation, and submission readiness.</oss-text><oss-text data-oss-lang="es" lang="es">El tramo final se centró en material de presentación, preparación de la versión y entrega.</oss-text></p></div></li>
 </ol>
-<p class="note" data-i18n="timeline_note">The four stages describe the production process; no individual phase durations are documented here.</p></section><section aria-labelledby="role-title" class="section" id="role" tabindex="-1">
-<p class="eyebrow" data-i18n="role_kicker">04 / MY CONTRIBUTION</p><h2 data-i18n="role_h2" id="role-title">My role in the project</h2>
-<p class="muted" data-i18n="role_p">I combined development coordination with player input, interactions, NPC support, priorities and delivery.</p>
+<p class="note" data-i18n="timeline_note"><oss-text data-oss-lang="en" lang="en">The four stages describe the production process; no individual phase durations are documented here.</oss-text><oss-text data-oss-lang="es" lang="es">Las cuatro etapas describen la producción; no se especifica la duración de cada fase.</oss-text></p></section><section aria-labelledby="role-title" class="section" id="role" tabindex="-1">
+<p class="eyebrow" data-i18n="role_kicker"><oss-text data-oss-lang="en" lang="en">04 / MY CONTRIBUTION</oss-text><oss-text data-oss-lang="es" lang="es">04 / MI APORTACIÓN</oss-text></p><h2 data-i18n="role_h2" id="role-title"><oss-text data-oss-lang="en" lang="en">My Role in the Project</oss-text><oss-text data-oss-lang="es" lang="es">Mi rol en el proyecto</oss-text></h2>
+<p class="muted" data-i18n="role_p"><oss-text data-oss-lang="en" lang="en">I coordinated development while implementing player input, interaction logic, NPC support, priorities, and final delivery.</oss-text><oss-text data-oss-lang="es" lang="es">Coordiné el desarrollo mientras implementaba entrada del jugador, lógica de interacción, apoyo a NPCs, prioridades y entrega final.</oss-text></p>
 <div class="grid contribution-grid">
 <article class="card contribution role-card">
 <span aria-hidden="true">01</span>
-<div class="step-copy"><p class="discipline" data-i18n="discipline_programming">Programming</p><h3 data-i18n="contribution1_h">Player input</h3><p class="muted" data-i18n="contribution1_p">Connected Unity Input System to core interactions.</p></div></article>
+<div class="step-copy"><p class="discipline" data-i18n="discipline_programming"><oss-text data-oss-lang="en" lang="en">Programming</oss-text><oss-text data-oss-lang="es" lang="es">Programación</oss-text></p><h3 data-i18n="contribution1_h"><oss-text data-oss-lang="en" lang="en">Player Input</oss-text><oss-text data-oss-lang="es" lang="es">Entrada del jugador</oss-text></h3><p class="muted" data-i18n="contribution1_p"><oss-text data-oss-lang="en" lang="en">Implemented player input behavior using Unity Input System and connected it to core interactions.</oss-text><oss-text data-oss-lang="es" lang="es">Implementé el comportamiento de entrada usando Unity Input System y lo conecté con las interacciones principales.</oss-text></p></div></article>
 <article class="card contribution role-card">
 <span aria-hidden="true">02</span>
-<div class="step-copy"><p class="discipline" data-i18n="discipline_programming">Programming</p><h3 data-i18n="contribution2_h">Interaction logic</h3><p class="muted" data-i18n="contribution2_p">Implemented player interactions and integrated gameplay features under jam constraints.</p></div></article>
+<div class="step-copy"><p class="discipline" data-i18n="discipline_programming"><oss-text data-oss-lang="en" lang="en">Programming</oss-text><oss-text data-oss-lang="es" lang="es">Programación</oss-text></p><h3 data-i18n="contribution2_h"><oss-text data-oss-lang="en" lang="en">Interaction Logic</oss-text><oss-text data-oss-lang="es" lang="es">Lógica de interacción</oss-text></h3><p class="muted" data-i18n="contribution2_p"><oss-text data-oss-lang="en" lang="en">Developed player interaction logic and helped integrate gameplay features under jam constraints.</oss-text><oss-text data-oss-lang="es" lang="es">Desarrollé lógica de interacción del jugador y ayudé a integrar características bajo limitaciones de jam.</oss-text></p></div></article>
 <article class="card contribution role-card">
 <span aria-hidden="true">03</span>
-<div class="step-copy"><p class="discipline" data-i18n="discipline_production">Production</p><h3 data-i18n="contribution3_h">Production</h3><p class="muted" data-i18n="contribution3_p">Coordinated art, music, modeling and animation during the jam.</p></div></article>
+<div class="step-copy"><p class="discipline" data-i18n="discipline_production"><oss-text data-oss-lang="en" lang="en">Production</oss-text><oss-text data-oss-lang="es" lang="es">Producción</oss-text></p><h3 data-i18n="contribution3_h"><oss-text data-oss-lang="en" lang="en">Production</oss-text><oss-text data-oss-lang="es" lang="es">Producción</oss-text></h3><p class="muted" data-i18n="contribution3_p"><oss-text data-oss-lang="en" lang="en">Coordinated art, music, modeling, and animation workflow during the 48-hour production.</oss-text><oss-text data-oss-lang="es" lang="es">Coordiné el flujo de arte, música, modelado y animación durante la producción de 48 horas.</oss-text></p></div></article>
 <article class="card contribution role-card">
 <span aria-hidden="true">04</span>
-<div class="step-copy"><p class="discipline" data-i18n="discipline_production">Production</p><h3 data-i18n="contribution4_h">Final delivery</h3><p class="muted" data-i18n="contribution4_p">Prioritized tasks, produced presentation materials and prepared the final build.</p></div></article>
+<div class="step-copy"><p class="discipline" data-i18n="discipline_production"><oss-text data-oss-lang="en" lang="en">Production</oss-text><oss-text data-oss-lang="es" lang="es">Producción</oss-text></p><h3 data-i18n="contribution4_h"><oss-text data-oss-lang="en" lang="en">Final Delivery</oss-text><oss-text data-oss-lang="es" lang="es">Entrega final</oss-text></h3><p class="muted" data-i18n="contribution4_p"><oss-text data-oss-lang="en" lang="en">Managed priorities, produced presentation material, and prepared the final build for submission.</oss-text><oss-text data-oss-lang="es" lang="es">Gestioné prioridades, produje material de presentación y preparé la versión final para la entrega.</oss-text></p></div></article>
 </div>
 </section><section aria-labelledby="technical-title" class="section" id="technical" tabindex="-1">
-<p class="eyebrow" data-i18n="technical_kicker">05 / TECHNICAL DETAILS</p><h2 data-i18n="technical_h2" id="technical-title">Technical implementation</h2>
+<p class="eyebrow" data-i18n="technical_kicker"><oss-text data-oss-lang="en" lang="en">05 / TECHNICAL DETAILS</oss-text><oss-text data-oss-lang="es" lang="es">05 / DETALLES TÉCNICOS</oss-text></p><h2 data-i18n="technical_h2" id="technical-title"><oss-text data-oss-lang="en" lang="en">Technical Implementation</oss-text><oss-text data-oss-lang="es" lang="es">Implementación técnica</oss-text></h2>
 <div class="grid grid-3">
 <article class="card">
-<h3 data-i18n="tech_programming_h2">Programming</h3>
+<h3 data-i18n="tech_programming_h2"><oss-text data-oss-lang="en" lang="en">Programming</oss-text><oss-text data-oss-lang="es" lang="es">Programación</oss-text></h3>
 <ul>
-<li data-i18n="tech_programming_li1">Unity Input System for player control.</li>
-<li data-i18n="tech_programming_li2">Core interaction logic.</li>
-<li data-i18n="tech_programming_li3">NPC support and gameplay integration.</li>
+<li data-i18n="tech_programming_li1"><oss-text data-oss-lang="en" lang="en">Unity Input System setup for player control.</oss-text><oss-text data-oss-lang="es" lang="es">Configuración de Unity Input System para el control del jugador.</oss-text></li>
+<li data-i18n="tech_programming_li2"><oss-text data-oss-lang="en" lang="en">Core interaction logic for the playable loop.</oss-text><oss-text data-oss-lang="es" lang="es">Lógica principal de interacción para el ciclo jugable.</oss-text></li>
+<li data-i18n="tech_programming_li3"><oss-text data-oss-lang="en" lang="en">NPC behavior support and gameplay integration.</oss-text><oss-text data-oss-lang="es" lang="es">Apoyo al comportamiento de NPCs e integración de gameplay.</oss-text></li>
 </ul>
 </article>
 <article class="card">
-<h3 data-i18n="tech_production_h2">Production</h3>
+<h3 data-i18n="tech_production_h2"><oss-text data-oss-lang="en" lang="en">Production</oss-text><oss-text data-oss-lang="es" lang="es">Producción</oss-text></h3>
 <ul>
-<li data-i18n="tech_production_li1">Task prioritization within 48 hours.</li>
-<li data-i18n="tech_production_li2">Art, music, modeling and animation coordination.</li>
-<li data-i18n="tech_production_li3">Scope control.</li>
+<li data-i18n="tech_production_li1"><oss-text data-oss-lang="en" lang="en">Task prioritization under a 48-hour deadline.</oss-text><oss-text data-oss-lang="es" lang="es">Priorización de tareas bajo una fecha límite de 48 horas.</oss-text></li>
+<li data-i18n="tech_production_li2"><oss-text data-oss-lang="en" lang="en">Coordination across art, music, modeling, and animation.</oss-text><oss-text data-oss-lang="es" lang="es">Coordinación entre arte, música, modelado y animación.</oss-text></li>
+<li data-i18n="tech_production_li3"><oss-text data-oss-lang="en" lang="en">Scope control to keep the prototype deliverable.</oss-text><oss-text data-oss-lang="es" lang="es">Control de alcance para mantener el prototipo entregable.</oss-text></li>
 </ul>
 </article>
 <article class="card">
-<h3 data-i18n="tech_delivery_h2">Delivery</h3>
+<h3 data-i18n="tech_delivery_h2"><oss-text data-oss-lang="en" lang="en">Delivery</oss-text><oss-text data-oss-lang="es" lang="es">Entrega</oss-text></h3>
 <ul>
-<li data-i18n="tech_delivery_li1">Presentation and gameplay video production.</li>
-<li data-i18n="tech_delivery_li2">Build preparation for submission.</li>
-<li data-i18n="tech_delivery_li3">Team communication on blockers and milestones.</li>
+<li data-i18n="tech_delivery_li1"><oss-text data-oss-lang="en" lang="en">Presentation and gameplay video production.</oss-text><oss-text data-oss-lang="es" lang="es">Producción de presentación y vídeo de gameplay.</oss-text></li>
+<li data-i18n="tech_delivery_li2"><oss-text data-oss-lang="en" lang="en">Final build preparation for submission.</oss-text><oss-text data-oss-lang="es" lang="es">Preparación de la versión final para la entrega.</oss-text></li>
+<li data-i18n="tech_delivery_li3"><oss-text data-oss-lang="en" lang="en">Team communication around blockers and milestones.</oss-text><oss-text data-oss-lang="es" lang="es">Comunicación del equipo alrededor de bloqueos e hitos.</oss-text></li>
 </ul>
 </article>
 </div>
-<section aria-labelledby="production-map-title" class="panel production-map"><h3 data-i18n="flow_title" id="production-map-title">Programming and production — conceptual view</h3><p data-i18n="flow_intro">Programming and production both contribute to delivery. Conceptual relationships, not the Unity architecture.</p><div class="grid production-lanes"><div class="card lane-card" data-lane="programming"><strong data-i18n="discipline_programming">Programming</strong><p data-i18n="flow_programming">Input, interactions and NPC support</p></div><div class="card lane-card" data-lane="production"><strong data-i18n="discipline_production">Production</strong><p data-i18n="flow_production">Priorities, coordination and scope</p></div></div><div aria-hidden="true" class="merge-arrow"><svg aria-hidden="true" fill="none" focusable="false" height="44" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 300 44" width="300"><path d="M75 2v12h150V2M150 14v26m-6-6 6 6 6-6"></path></svg></div><div class="card delivery-node"><strong data-i18n="flow_delivery">Presentation and final build</strong></div></section></section><section aria-labelledby="gameplay-title" class="section panel gameplay-compact" id="gameplay" tabindex="-1">
-<p class="eyebrow" data-i18n="gameplay_section">06 / GAMEPLAY &amp; JAM</p><h2 data-i18n="gameplay_h2" id="gameplay-title">Core gameplay &amp; jam focus</h2>
-<p class="muted" data-i18n="gameplay_p">The goal was a playable loop with understandable interactions, NPC behavior and presentation polish within 48 hours.</p>
+<section aria-labelledby="production-map-title" class="panel production-map"><h3 data-i18n="flow_title" id="production-map-title"><oss-text data-oss-lang="en" lang="en">Programming and production — conceptual view</oss-text><oss-text data-oss-lang="es" lang="es">Programación y producción — vista conceptual</oss-text></h3><p data-i18n="flow_intro"><oss-text data-oss-lang="en" lang="en">Programming and production both contribute to delivery. Conceptual relationships, not the Unity architecture.</oss-text><oss-text data-oss-lang="es" lang="es">Programación y producción contribuyen a la entrega. Relaciones conceptuales, no la arquitectura de Unity.</oss-text></p><div class="grid production-lanes"><div class="card lane-card" data-lane="programming"><strong data-i18n="discipline_programming"><oss-text data-oss-lang="en" lang="en">Programming</oss-text><oss-text data-oss-lang="es" lang="es">Programación</oss-text></strong><p data-i18n="flow_programming"><oss-text data-oss-lang="en" lang="en">Input, interactions and NPC support</oss-text><oss-text data-oss-lang="es" lang="es">Entradas, interacciones y apoyo a NPCs</oss-text></p></div><div class="card lane-card" data-lane="production"><strong data-i18n="discipline_production"><oss-text data-oss-lang="en" lang="en">Production</oss-text><oss-text data-oss-lang="es" lang="es">Producción</oss-text></strong><p data-i18n="flow_production"><oss-text data-oss-lang="en" lang="en">Priorities, coordination and scope</oss-text><oss-text data-oss-lang="es" lang="es">Prioridades, coordinación y alcance</oss-text></p></div></div><div aria-hidden="true" class="merge-arrow"><svg aria-hidden="true" fill="none" focusable="false" height="44" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 300 44" width="300"><path d="M75 2v12h150V2M150 14v26m-6-6 6 6 6-6"></path></svg></div><div class="card delivery-node"><strong data-i18n="flow_delivery"><oss-text data-oss-lang="en" lang="en">Presentation and final build</oss-text><oss-text data-oss-lang="es" lang="es">Presentación y versión final</oss-text></strong></div></section></section><section aria-labelledby="gameplay-title" class="section panel gameplay-compact" id="gameplay" tabindex="-1">
+<p class="eyebrow" data-i18n="gameplay_section"><oss-text data-oss-lang="en" lang="en">06 / GAMEPLAY &amp; JAM</oss-text><oss-text data-oss-lang="es" lang="es">06 / GAMEPLAY Y JAM</oss-text></p><h2 data-i18n="gameplay_h2" id="gameplay-title"><oss-text data-oss-lang="en" lang="en">Core Gameplay &amp; Jam Focus</oss-text><oss-text data-oss-lang="es" lang="es">Gameplay principal y enfoque de jam</oss-text></h2>
+<p class="muted" data-i18n="gameplay_p"><oss-text data-oss-lang="en" lang="en">The project focused on quickly delivering a playable loop with clear player interaction, NPC behavior, and enough polish for presentation within the 48-hour production window.</oss-text><oss-text data-oss-lang="es" lang="es">El proyecto se centró en entregar rápidamente un ciclo jugable con interacción clara, comportamiento de NPCs y suficiente pulido para la presentación dentro de la ventana de 48 horas.</oss-text></p>
 <div class="tags">
-<span class="tag" data-i18n="tag1">Rapid prototyping</span>
-<span class="tag" data-i18n="tag2">Player interaction</span>
-<span class="tag" data-i18n="tag3">NPC behavior</span>
-<span class="tag" data-i18n="tag4">Production coordination</span>
-<span class="tag" data-i18n="tag5">Game jam scope</span>
-<span class="tag" data-i18n="tag6">Unity workflow</span>
+<span class="tag" data-i18n="tag1"><oss-text data-oss-lang="en" lang="en">Fast Prototyping</oss-text><oss-text data-oss-lang="es" lang="es">Prototipado rápido</oss-text></span>
+<span class="tag" data-i18n="tag2"><oss-text data-oss-lang="en" lang="en">Player Interaction</oss-text><oss-text data-oss-lang="es" lang="es">Interacción del jugador</oss-text></span>
+<span class="tag" data-i18n="tag3"><oss-text data-oss-lang="en" lang="en">NPC Behavior</oss-text><oss-text data-oss-lang="es" lang="es">Comportamiento de NPCs</oss-text></span>
+<span class="tag" data-i18n="tag4"><oss-text data-oss-lang="en" lang="en">Production Coordination</oss-text><oss-text data-oss-lang="es" lang="es">Coordinación de producción</oss-text></span>
+<span class="tag" data-i18n="tag5"><oss-text data-oss-lang="en" lang="en">Game Jam Scope</oss-text><oss-text data-oss-lang="es" lang="es">Alcance de game jam</oss-text></span>
+<span class="tag" data-i18n="tag6"><oss-text data-oss-lang="en" lang="en">Unity Workflow</oss-text><oss-text data-oss-lang="es" lang="es">Flujo en Unity</oss-text></span>
 </div>
 </section><section aria-labelledby="presentation-title" class="section" id="presentation" tabindex="-1">
-<p class="eyebrow" data-i18n="presentation_kicker">07 / PROJECT EVIDENCE</p><h2 data-i18n="presentation_h2" id="presentation-title">Project presentation</h2>
-<p class="muted" data-i18n="presentation_p">The original description lists narrative, UI, sketches and team breakdown.</p>
-<p class="muted pdf-details" data-i18n="pdf_details">6 pages · PDF · 15.89 MB</p><div class="actions pdf-actions"><a class="button primary" data-i18n="pdf_link" href="OSS MASK PROTOCOL.pdf" rel="noopener noreferrer" target="_blank">Open full PDF ↗</a><button aria-controls="pdfShell" aria-expanded="false" class="button ghost" data-i18n="pdf_preview" hidden="" id="pdfLoad" type="button">Load PDF preview</button><button aria-controls="pdfShell" aria-expanded="true" class="button ghost" data-i18n="pdf_close" hidden="" id="pdfClose" type="button">Close preview</button></div><p class="note" hidden="" id="pdfStatus" role="status">Preview loads only when requested.</p>
+<p class="eyebrow" data-i18n="presentation_kicker"><oss-text data-oss-lang="en" lang="en">07 / PROJECT EVIDENCE</oss-text><oss-text data-oss-lang="es" lang="es">07 / EVIDENCIA DEL PROYECTO</oss-text></p><h2 data-i18n="presentation_h2" id="presentation-title"><oss-text data-oss-lang="en" lang="en">Project Presentation</oss-text><oss-text data-oss-lang="es" lang="es">Presentación del proyecto</oss-text></h2>
+<p class="muted" data-i18n="presentation_p"><oss-text data-oss-lang="en" lang="en">Full presentation including narrative, UI design, sketches, and team breakdown.</oss-text><oss-text data-oss-lang="es" lang="es">Presentación completa con narrativa, diseño de interfaz, bocetos y desglose del equipo.</oss-text></p>
+<p class="muted pdf-details" data-i18n="pdf_details"><oss-text data-oss-lang="en" lang="en">6 pages · PDF · 15.89 MB</oss-text><oss-text data-oss-lang="es" lang="es">6 páginas · PDF · 15,89 MB</oss-text></p><div class="actions pdf-actions"><a class="button primary" data-i18n="pdf_link" href="OSS MASK PROTOCOL.pdf" rel="noopener noreferrer" target="_blank"><oss-text data-oss-lang="en" lang="en">Open full PDF ↗</oss-text><oss-text data-oss-lang="es" lang="es">Abrir PDF completo ↗</oss-text></a><button aria-controls="pdfShell" aria-expanded="false" class="button ghost" data-i18n="pdf_preview" hidden="" id="pdfLoad" type="button"><oss-text data-oss-lang="en" lang="en">Load PDF preview</oss-text><oss-text data-oss-lang="es" lang="es">Cargar vista previa del PDF</oss-text></button><button aria-controls="pdfShell" aria-expanded="true" class="button ghost" data-i18n="pdf_close" hidden="" id="pdfClose" type="button"><oss-text data-oss-lang="en" lang="en">Close preview</oss-text><oss-text data-oss-lang="es" lang="es">Cerrar vista previa</oss-text></button></div><p class="note" hidden="" id="pdfStatus" role="status"><oss-text data-oss-lang="en" lang="en">Preview loads only when requested.</oss-text><oss-text data-oss-lang="es" lang="es">La vista previa se carga solo al solicitarla.</oss-text></p>
 <div class="pdf-shell" hidden="" id="pdfShell"><iframe aria-describedby="pdfStatus" hidden="" id="pdfFrame" src="about:blank" title="OSS Mask Protocol presentation PDF"></iframe></div>
-<p class="muted media-caption" data-i18n="presentation_caption">Original production document. Some browsers, especially on mobile, may not support embedded PDFs.</p>
+<p class="muted media-caption" data-i18n="presentation_caption"><oss-text data-oss-lang="en" lang="en">Original production document. Some browsers, especially on mobile, may not support embedded PDFs.</oss-text><oss-text data-oss-lang="es" lang="es">Documento original de producción. Algunos navegadores, especialmente en móvil, pueden no admitir PDF incrustados.</oss-text></p>
 </section><section aria-labelledby="tools-title" class="section" id="tools" tabindex="-1">
-<p class="eyebrow" data-i18n="tools_section">08 / PRODUCTION TOOLS</p><h2 data-i18n="tools_h2" id="tools-title">Tools used</h2>
+<p class="eyebrow" data-i18n="tools_section"><oss-text data-oss-lang="en" lang="en">08 / PRODUCTION TOOLS</oss-text><oss-text data-oss-lang="es" lang="es">08 / HERRAMIENTAS DE PRODUCCIÓN</oss-text></p><h2 data-i18n="tools_h2" id="tools-title"><oss-text data-oss-lang="en" lang="en">Tools Used</oss-text><oss-text data-oss-lang="es" lang="es">Herramientas usadas</oss-text></h2>
 <div class="grid tools-grid">
 <article class="card tool"><div class="tool-media"><img alt="" decoding="async" loading="lazy" width="256" height="256" src="../../Picture/tools/unity.webp"/></div><strong>Unity</strong></article>
 <article class="card tool"><div class="tool-media"><img alt="" decoding="async" loading="lazy" width="330" height="56" src="../../Picture/tools/visual-studio.png"/></div><strong>Visual Studio</strong></article>
@@ -452,305 +555,21 @@ main:focus-visible, main [tabindex="-1"]:focus-visible { outline:3px solid var(-
 <article class="card tool"><div class="tool-media"><img alt="" decoding="async" loading="lazy" width="256" height="144" src="../../Picture/tools/canva.png"/></div><strong>Canva</strong></article>
 <article class="card tool"><div class="tool-media"><img alt="" decoding="async" loading="lazy" width="256" height="144" src="../../Picture/tools/blender.png"/></div><strong>Blender</strong></article>
 </div>
-</section><section aria-labelledby="related-title" class="section" id="related"><div class="section-heading"><p class="eyebrow" data-i18n="related_section">09 / MORE GAME PROJECTS</p><h2 data-i18n="related_title" id="related-title">Explore other game projects</h2><p data-i18n="related_intro">Continue exploring the game programming case studies.</p></div>
-<nav aria-labelledby="related-title" class="project-nav"><a aria-label="Previous project: BOO! I'm Inside Your Walls" class="project-link" data-i18n-aria="prev_aria" href="../BooImInsideYourWall/BooImInsideYourWall.html"><div class="media"><img alt="" decoding="async" loading="lazy" width="1131" height="1600" src="../BooImInsideYourWall/Poster_Boo.png" srcset="../BooImInsideYourWall/Poster_Boo_preview.webp"/></div><div class="project-link-meta"><small data-i18n="previous">Previous project</small><strong>BOO! I'm Inside Your Walls</strong></div></a><article aria-current="page" aria-label="Current project: OSS Mask Protocol" class="project-link current" data-i18n-aria="current_aria"><div class="media"><img alt="" decoding="async" loading="lazy" width="335" height="335" src="Ilustración_OSS MASK PROTOCOL.png"/></div><div class="project-link-meta"><small data-i18n="current">Current project</small><strong>OSS Mask Protocol</strong></div></article><a aria-label="Next project: LOBSTAR!" class="project-link" data-i18n-aria="next_aria" href="../Lobstar/lobstar.html"><div class="media"><img alt="" decoding="async" loading="lazy" width="800" height="1132" src="../Lobstar/lobstar-poster.webp" srcset="../Lobstar/lobstar-poster-preview.webp"/></div><div class="project-link-meta"><small data-i18n="next">Next project</small><strong>LOBSTAR!</strong></div></a></nav></section></main>
+</section><section aria-labelledby="related-title" class="section" id="related"><div class="section-heading"><p class="eyebrow" data-i18n="related_section"><oss-text data-oss-lang="en" lang="en">09 / MORE GAME PROJECTS</oss-text><oss-text data-oss-lang="es" lang="es">09 / MÁS VIDEOJUEGOS</oss-text></p><h2 data-i18n="related_title" id="related-title"><oss-text data-oss-lang="en" lang="en">Explore other game projects</oss-text><oss-text data-oss-lang="es" lang="es">Explora otros videojuegos</oss-text></h2><p data-i18n="related_intro"><oss-text data-oss-lang="en" lang="en">Continue exploring the game programming case studies.</oss-text><oss-text data-oss-lang="es" lang="es">Continúa explorando los casos de estudio de programación de videojuegos.</oss-text></p></div>
+<nav aria-labelledby="related-title" class="project-nav"><a aria-label="Previous project: BOO! I'm Inside Your Walls" class="project-link" data-i18n-aria="prev_aria" href="../BooImInsideYourWall/BooImInsideYourWall.html"><div class="media"><img alt="" decoding="async" loading="lazy" width="1131" height="1600" src="../BooImInsideYourWall/Poster_Boo.png" srcset="../BooImInsideYourWall/Poster_Boo_preview.webp"/></div><div class="project-link-meta"><small data-i18n="previous"><oss-text data-oss-lang="en" lang="en">Previous project</oss-text><oss-text data-oss-lang="es" lang="es">Proyecto anterior</oss-text></small><strong>BOO! I'm Inside Your Walls</strong></div></a><article aria-current="page" aria-label="Current project: OSS Mask Protocol" class="project-link current" data-i18n-aria="current_aria"><div class="media"><img alt="" decoding="async" loading="lazy" width="335" height="335" src="Ilustración_OSS MASK PROTOCOL.png" srcset="oss-mask-cover-200.webp 200w, oss-mask-cover-256.webp 256w, oss-mask-cover-335.webp 335w" sizes="auto, (max-width:760px) 112px, 230px"/></div><div class="project-link-meta"><small data-i18n="current"><oss-text data-oss-lang="en" lang="en">Current project</oss-text><oss-text data-oss-lang="es" lang="es">Proyecto actual</oss-text></small><strong>OSS Mask Protocol</strong></div></article><a aria-label="Next project: LOBSTAR!" class="project-link" data-i18n-aria="next_aria" href="../Lobstar/lobstar.html"><div class="media"><img alt="" decoding="async" loading="lazy" width="800" height="1132" src="../Lobstar/lobstar-poster.webp" srcset="../Lobstar/lobstar-poster-preview.webp"/></div><div class="project-link-meta"><small data-i18n="next"><oss-text data-oss-lang="en" lang="en">Next project</oss-text><oss-text data-oss-lang="es" lang="es">Proyecto siguiente</oss-text></small><strong>LOBSTAR!</strong></div></a></nav></section></main>
 <footer class="footer"><div class="container"><a aria-label="SCARDOZO PROGRAMMING — homepage" data-i18n-aria="footer_aria" href="../../index.html"><img alt="" class="footer-logo" decoding="async" height="341" loading="lazy" src="../../Picture/Isologo_scardozo_programming_transparente.png" srcset="../../Picture/SCARDOZO_isologo_web_1024.webp" width="1024"/><span class="footer-fallback" hidden="">SCARDOZO PROGRAMMING</span></a><p>© <span id="year">2026</span> Santiago Cardozo Botero · SCARDOZO PROGRAMMING</p></div></footer>
-<dialog aria-labelledby="dialogTitle" class="image-dialog" id="imageDialog"><div class="dialog-bar"><h2 data-i18n="zoom_title" id="dialogTitle">OSS Mask Protocol — original cover</h2><button autofocus="" class="button" data-i18n="close" id="closeDialog" type="button">Close</button></div><img alt="OSS Mask Protocol project cover" class="dialog-image" data-i18n-alt="hero_alt" decoding="async" hidden="" id="dialogImage"/><p data-i18n="image_loading" hidden="" id="viewerLoading" role="status">Loading poster…</p><p data-i18n="image_missing" hidden="" id="dialogError" role="status">Image unavailable.</p><div class="dialog-actions"><a data-i18n="open_original" href="Ilustración_OSS MASK PROTOCOL.png" rel="noopener noreferrer" target="_blank">Open original poster ↗</a></div></dialog><script src="../shared/project-data.js"></script><script>(()=>{'use strict';
-const fallback={
-  "en": {
-    "back_link": "Back to projects",
-    "brand_aria": "SCARDOZO PROGRAMMING — back to projects",
-    "close": "Close",
-    "current": "Current project",
-    "current_aria": "Current project: OSS Mask Protocol",
-    "footer_aria": "SCARDOZO PROGRAMMING — homepage",
-    "hero_cta_role": "My contribution",
-    "hero_stat1_p": "Game jam duration",
-    "hero_stat2_p": "Team members",
-    "hero_stat3_p": "Game engine",
-    "image_loading": "Loading poster…",
-    "image_missing": "Image unavailable.",
-    "info1_h": "Role",
-    "info1_p": "Programmer & Producer",
-    "info2_h": "Focus",
-    "info3_h": "Evidence",
-    "info_h2": "Project at a glance",
-    "info_kicker": "01 / PROJECT INFO",
-    "motionLabel": "Pause background animation",
-    "motionResume": "Resume background animation",
-    "nav_aria": "Project navigation",
-    "nav_role": "Contribution",
-    "nav_technical": "Technical",
-    "next": "Next project",
-    "next_aria": "Next project: LOBSTAR!",
-    "open_original": "Open original poster ↗",
-    "prev_aria": "Previous project: BOO! I'm Inside Your Walls",
-    "previous": "Previous project",
-    "related_intro": "Continue exploring the game programming case studies.",
-    "related_section": "09 / MORE GAME PROJECTS",
-    "related_title": "Explore other game projects",
-    "role_h2": "My role in the project",
-    "role_kicker": "04 / MY CONTRIBUTION",
-    "role_label": "Programmer & Producer",
-    "section_overview": "PROJECT OVERVIEW",
-    "skip_link": "Skip to content",
-    "technical_h2": "Technical implementation",
-    "technical_kicker": "05 / TECHNICAL DETAILS",
-    "tools_h2": "Tools used",
-    "tools_section": "08 / PRODUCTION TOOLS",
-    "zoom": "Enlarge poster",
-    "zoom_aria": "Enlarge poster: OSS Mask Protocol",
-    "zoom_title": "OSS Mask Protocol — original cover",
-    "title": "OSS Mask Protocol — Game Programming | SCARDOZO PROGRAMMING",
-    "meta_description": "48-hour Unity game jam: programming, production coordination and final delivery.",
-    "hero_badge": "GAME PROGRAMMING · UNITY GAME JAM",
-    "subtitle": "Programmer & Producer",
-    "hero_lead": "I combined player input, interaction logic and NPC support with team coordination and delivery.",
-    "hero_alt": "OSS Mask Protocol project cover",
-    "hero_caption": "Original project artwork.",
-    "info2_p": "Rapid prototyping and delivery",
-    "info3_p": "itch.io release, PDF and timeline",
-    "overview_h2": "Project overview",
-    "overview_p": "Eight specialists developed this Unity prototype within a 48-hour game jam, balancing gameplay development and production coordination.",
-    "overview_fact1_h": "48 hours",
-    "overview_fact1_p": "Development window",
-    "overview_fact2_h": "Game jam",
-    "overview_fact2_p": "Production format",
-    "role_p": "I combined development coordination with player input, interactions, NPC support, priorities and delivery.",
-    "contribution1_h": "Player input",
-    "contribution1_p": "Connected Unity Input System to core interactions.",
-    "contribution2_h": "Interaction logic",
-    "contribution2_p": "Implemented player interactions and integrated gameplay features under jam constraints.",
-    "contribution3_h": "Production",
-    "contribution3_p": "Coordinated art, music, modeling and animation during the jam.",
-    "contribution4_h": "Final delivery",
-    "contribution4_p": "Prioritized tasks, produced presentation materials and prepared the final build.",
-    "gameplay_h2": "Core gameplay & jam focus",
-    "gameplay_p": "The goal was a playable loop with understandable interactions, NPC behavior and presentation polish within 48 hours.",
-    "tag1": "Rapid prototyping",
-    "tag2": "Player interaction",
-    "tag3": "NPC behavior",
-    "tag4": "Production coordination",
-    "tag5": "Game jam scope",
-    "tag6": "Unity workflow",
-    "gameplay_section": "06 / GAMEPLAY & JAM",
-    "play_h2": "Get OSS Mask Protocol",
-    "flow_title": "Programming and production — conceptual view",
-    "flow_intro": "Programming and production both contribute to delivery. Conceptual relationships, not the Unity architecture.",
-    "discipline_programming": "Programming",
-    "hero_cta_play": "Game downloads",
-    "hero_cta_presentation": "Project PDF",
-    "info4_h": "Production",
-    "info4_p": "Programming and team coordination",
-    "game_context": "Eon explores a post-apocalyptic world of robots, using animal-inspired masks with distinct powers to overcome obstacles and restore the Mother Gem’s energy.",
-    "play_kicker": "02 / PLAYABLE BUILD",
-    "play_button": "Open itch.io ↗",
-    "play_note": "Downloadable release listed on itch.io. The game is not embedded in this portfolio.",
-    "play_link": "Game",
-    "presentation_link": "Presentation",
-    "nav_timeline": "48h timeline",
-    "timeline_kicker": "03 / PRODUCTION",
-    "timeline_h2": "48-hour timeline",
-    "timeline_p": "From concept to the submitted build.",
-    "timeline_note": "The four stages describe the production process; no individual phase durations are documented here.",
-    "timeline1_h": "Concept",
-    "timeline1_p": "Agree on theme, playable idea and minimum scope.",
-    "timeline2_h": "Prototype",
-    "timeline2_p": "Build input, interactions and basic NPC support.",
-    "timeline3_h": "Integration",
-    "timeline3_p": "Coordinate art, music, modeling and animation toward the build.",
-    "timeline4_h": "Delivery",
-    "timeline4_p": "Prepare presentation materials, build and submission.",
-    "discipline_production": "Production",
-    "tech_programming_h2": "Programming",
-    "tech_programming_li1": "Unity Input System for player control.",
-    "tech_programming_li2": "Core interaction logic.",
-    "tech_programming_li3": "NPC support and gameplay integration.",
-    "tech_production_h2": "Production",
-    "tech_production_li1": "Task prioritization within 48 hours.",
-    "tech_production_li2": "Art, music, modeling and animation coordination.",
-    "tech_production_li3": "Scope control.",
-    "tech_delivery_h2": "Delivery",
-    "tech_delivery_li1": "Presentation and gameplay video production.",
-    "tech_delivery_li2": "Build preparation for submission.",
-    "tech_delivery_li3": "Team communication on blockers and milestones.",
-    "presentation_kicker": "07 / PROJECT EVIDENCE",
-    "presentation_h2": "Project presentation",
-    "presentation_p": "The original description lists narrative, UI, sketches and team breakdown.",
-    "presentation_caption": "Original production document. Some browsers, especially on mobile, may not support embedded PDFs.",
-    "pdf_link": "Open full PDF ↗",
-    "pdf_details": "6 pages · PDF · 15.89 MB",
-    "pdf_error": "The preview could not be opened. Use the full PDF link.",
-    "pdf_preview": "Load PDF preview",
-    "pdf_close": "Close preview",
-    "pdf_idle": "Preview loads only when requested.",
-    "pdf_loaded": "Preview requested. If the PDF is not visible, open the original file.",
-    "pdf_loading": "Requesting preview… You can open the original PDF at any time.",
-    "pdf_frame": "OSS Mask Protocol presentation PDF",
-    "flow_programming": "Input, interactions and NPC support",
-    "flow_production": "Priorities, coordination and scope",
-    "flow_delivery": "Presentation and final build",
-    "concept_title": "Eon and the masks",
-    "platforms_label": "Listed platforms",
-    "pdf_wait": "The preview is taking longer than expected. Open the full PDF if it does not appear.",
-    "hero_tag": "Gameplay · Production"
-  },
-  "es": {
-    "back_link": "Volver a proyectos",
-    "brand_aria": "SCARDOZO PROGRAMMING — volver a proyectos",
-    "close": "Cerrar",
-    "current": "Proyecto actual",
-    "current_aria": "Proyecto actual: OSS Mask Protocol",
-    "footer_aria": "SCARDOZO PROGRAMMING — inicio",
-    "hero_cta_role": "Mi aportación",
-    "hero_stat1_p": "Duración de la jam",
-    "hero_stat2_p": "Integrantes del equipo",
-    "hero_stat3_p": "Motor del juego",
-    "image_loading": "Cargando póster…",
-    "image_missing": "Imagen no disponible.",
-    "info1_h": "Rol",
-    "info1_p": "Programador y productor",
-    "info2_h": "Enfoque",
-    "info3_h": "Evidencia",
-    "info_h2": "El proyecto de un vistazo",
-    "info_kicker": "01 / FICHA DEL PROYECTO",
-    "motionLabel": "Pausar animación del fondo",
-    "motionResume": "Reanudar animación del fondo",
-    "nav_aria": "Navegación del proyecto",
-    "nav_role": "Aportación",
-    "nav_technical": "Desarrollo",
-    "next": "Proyecto siguiente",
-    "next_aria": "Proyecto siguiente: LOBSTAR!",
-    "open_original": "Abrir póster original ↗",
-    "prev_aria": "Proyecto anterior: BOO! I'm Inside Your Walls",
-    "previous": "Proyecto anterior",
-    "related_intro": "Continúa explorando los casos de estudio de programación de videojuegos.",
-    "related_section": "09 / MÁS VIDEOJUEGOS",
-    "related_title": "Explora otros videojuegos",
-    "role_h2": "Mi rol en el proyecto",
-    "role_kicker": "04 / MI APORTACIÓN",
-    "role_label": "Programador y productor",
-    "section_overview": "RESUMEN DEL PROYECTO",
-    "skip_link": "Saltar al contenido",
-    "technical_h2": "Implementación técnica",
-    "technical_kicker": "05 / DETALLES TÉCNICOS",
-    "tools_h2": "Herramientas utilizadas",
-    "tools_section": "08 / HERRAMIENTAS DE PRODUCCIÓN",
-    "zoom": "Ampliar póster",
-    "zoom_aria": "Ampliar póster: OSS Mask Protocol",
-    "zoom_title": "OSS Mask Protocol — portada original",
-    "title": "OSS Mask Protocol — Programación de videojuegos | SCARDOZO PROGRAMMING",
-    "meta_description": "Game jam de 48 horas en Unity: programación, coordinación y entrega final.",
-    "hero_badge": "PROGRAMACIÓN DE VIDEOJUEGOS · GAME JAM EN UNITY",
-    "subtitle": "Programador y productor",
-    "hero_lead": "Combiné el control del jugador, las interacciones y el apoyo a NPCs con la coordinación y la entrega del equipo.",
-    "hero_alt": "Portada de OSS Mask Protocol",
-    "hero_caption": "Material gráfico original del proyecto.",
-    "info2_p": "Prototipado rápido y entrega",
-    "info3_p": "Versión en itch.io, PDF y cronología",
-    "overview_h2": "Resumen del proyecto",
-    "overview_p": "Ocho integrantes de distintas disciplinas desarrollaron este prototipo en Unity durante una jam de 48 horas, combinando gameplay y coordinación de producción.",
-    "overview_fact1_h": "48 horas",
-    "overview_fact1_p": "Ventana de desarrollo",
-    "overview_fact2_h": "Game jam",
-    "overview_fact2_p": "Formato de producción",
-    "role_p": "Combiné la coordinación del desarrollo con entradas, interacciones, apoyo a NPCs, prioridades y entrega.",
-    "contribution1_h": "Entrada del jugador",
-    "contribution1_p": "Conecté Unity Input System con las interacciones principales.",
-    "contribution2_h": "Lógica de interacción",
-    "contribution2_p": "Implementé interacciones del jugador e integré funciones bajo las limitaciones de la jam.",
-    "contribution3_h": "Producción",
-    "contribution3_p": "Coordiné arte, música, modelado y animación durante la jam.",
-    "contribution4_h": "Entrega final",
-    "contribution4_p": "Prioricé tareas, produje materiales de presentación y preparé la versión final.",
-    "gameplay_h2": "Gameplay principal y enfoque de jam",
-    "gameplay_p": "El objetivo fue un ciclo jugable con interacciones claras, comportamiento de NPCs y pulido para la presentación en 48 horas.",
-    "tag1": "Prototipado rápido",
-    "tag2": "Interacción del jugador",
-    "tag3": "Comportamiento de NPCs",
-    "tag4": "Coordinación de producción",
-    "tag5": "Alcance de game jam",
-    "tag6": "Flujo en Unity",
-    "gameplay_section": "06 / GAMEPLAY Y JAM",
-    "play_h2": "Descarga OSS Mask Protocol",
-    "flow_title": "Programación y producción — vista conceptual",
-    "flow_intro": "Programación y producción contribuyen a la entrega. Relaciones conceptuales, no la arquitectura de Unity.",
-    "discipline_programming": "Programación",
-    "hero_cta_play": "Descargas del juego",
-    "hero_cta_presentation": "PDF del proyecto",
-    "info4_h": "Producción",
-    "info4_p": "Programación y coordinación de equipo",
-    "game_context": "Eon explora un mundo posapocalíptico de robots y utiliza máscaras inspiradas en animales, con poderes distintos, para superar obstáculos y restaurar la energía de la Gema Madre.",
-    "play_kicker": "02 / VERSIÓN JUGABLE",
-    "play_button": "Abrir itch.io ↗",
-    "play_note": "Versión descargable anunciada en itch.io. El juego no está incrustado en este portafolio.",
-    "play_link": "Juego",
-    "presentation_link": "Presentación",
-    "nav_timeline": "Cronología 48 h",
-    "timeline_kicker": "03 / PRODUCCIÓN",
-    "timeline_h2": "Cronología de 48 horas",
-    "timeline_p": "Del concepto a la entrega.",
-    "timeline_note": "Las cuatro etapas describen la producción; no se especifica la duración de cada fase.",
-    "timeline1_h": "Concepto",
-    "timeline1_p": "Acordar temática, idea jugable y alcance mínimo.",
-    "timeline2_h": "Prototipo",
-    "timeline2_p": "Desarrollar entradas, interacciones y apoyo básico a NPCs.",
-    "timeline3_h": "Integración",
-    "timeline3_p": "Coordinar arte, música, modelado y animación para la versión.",
-    "timeline4_h": "Entrega",
-    "timeline4_p": "Preparar presentación, versión final y entrega.",
-    "discipline_production": "Producción",
-    "tech_programming_h2": "Programación",
-    "tech_programming_li1": "Unity Input System para el control del jugador.",
-    "tech_programming_li2": "Lógica de interacción principal.",
-    "tech_programming_li3": "Apoyo a NPCs e integración de gameplay.",
-    "tech_production_h2": "Producción",
-    "tech_production_li1": "Priorización de tareas en 48 horas.",
-    "tech_production_li2": "Coordinación de arte, música, modelado y animación.",
-    "tech_production_li3": "Control del alcance.",
-    "tech_delivery_h2": "Entrega",
-    "tech_delivery_li1": "Producción de presentación y vídeo de gameplay.",
-    "tech_delivery_li2": "Preparación de la versión para entrega.",
-    "tech_delivery_li3": "Comunicación del equipo sobre bloqueos e hitos.",
-    "presentation_kicker": "07 / EVIDENCIA DEL PROYECTO",
-    "presentation_h2": "Presentación del proyecto",
-    "presentation_p": "La descripción original indica narrativa, interfaz, bocetos y desglose del equipo.",
-    "presentation_caption": "Documento original de producción. Algunos navegadores, especialmente en móvil, pueden no admitir PDF incrustados.",
-    "pdf_link": "Abrir PDF completo ↗",
-    "pdf_details": "6 páginas · PDF · 15,89 MB",
-    "pdf_error": "No se pudo abrir la vista previa. Utiliza el enlace al PDF completo.",
-    "pdf_preview": "Cargar vista previa del PDF",
-    "pdf_close": "Cerrar vista previa",
-    "pdf_idle": "La vista previa se carga solo al solicitarla.",
-    "pdf_loaded": "Vista previa solicitada. Si el PDF no es visible, abre el archivo original.",
-    "pdf_loading": "Solicitando vista previa… Puedes abrir el PDF original en cualquier momento.",
-    "pdf_frame": "Presentación PDF de OSS Mask Protocol",
-    "flow_programming": "Entradas, interacciones y apoyo a NPCs",
-    "flow_production": "Prioridades, coordinación y alcance",
-    "flow_delivery": "Presentación y versión final",
-    "concept_title": "Eon y las máscaras",
-    "platforms_label": "Plataformas indicadas",
-    "pdf_wait": "La vista previa tarda más de lo esperado. Abre el PDF completo si no aparece.",
-    "hero_tag": "Gameplay · Producción"
-  }
-};
-const preserved=["contribution1_h", "contribution1_p", "contribution2_h", "contribution2_p", "contribution3_h", "contribution3_p", "contribution4_h", "contribution4_p", "gameplay_h2", "gameplay_p", "hero_stat1_p", "hero_stat2_p", "hero_stat3_p", "info1_h", "info1_p", "info2_h", "info2_p", "info3_h", "info3_p", "info4_h", "info4_p", "info_h2", "overview_fact1_h", "overview_fact1_p", "overview_fact2_h", "overview_fact2_p", "overview_h2", "overview_p", "presentation_h2", "presentation_p", "role_h2", "role_label", "role_p", "tag1", "tag2", "tag3", "tag4", "tag5", "tag6", "tech_delivery_h2", "tech_delivery_li1", "tech_delivery_li2", "tech_delivery_li3", "tech_production_h2", "tech_production_li1", "tech_production_li2", "tech_production_li3", "tech_programming_h2", "tech_programming_li1", "tech_programming_li2", "tech_programming_li3", "technical_h2", "timeline1_h", "timeline1_p", "timeline2_h", "timeline2_p", "timeline3_h", "timeline3_p", "timeline4_h", "timeline4_p", "timeline_h2", "timeline_p", "tools_h2"];
-const texts={};
-for(const lang of ['en','es']){
- const local=window.portfolioProjectData?.["oss-mask-protocol"]?.translations?.[lang];
- texts[lang]={...fallback[lang]};
- for(const k of preserved){const value=local?.[k];if(typeof value==='string'&&value.trim())texts[lang][k]=value;}
-}
+<dialog aria-labelledby="dialogTitle" class="image-dialog" id="imageDialog"><div class="dialog-bar"><h2 data-i18n="zoom_title" id="dialogTitle"><oss-text data-oss-lang="en" lang="en">OSS Mask Protocol — original cover</oss-text><oss-text data-oss-lang="es" lang="es">OSS Mask Protocol — portada original</oss-text></h2><button autofocus="" class="button" data-i18n="close" id="closeDialog" type="button"><oss-text data-oss-lang="en" lang="en">Close</oss-text><oss-text data-oss-lang="es" lang="es">Cerrar</oss-text></button></div><img alt="OSS Mask Protocol project cover" class="dialog-image" data-i18n-alt="hero_alt" decoding="async" hidden="" id="dialogImage"/><p data-i18n="image_loading" hidden="" id="viewerLoading" role="status"><oss-text data-oss-lang="en" lang="en">Loading poster…</oss-text><oss-text data-oss-lang="es" lang="es">Cargando póster…</oss-text></p><p data-i18n="image_missing" hidden="" id="dialogError" role="status"><oss-text data-oss-lang="en" lang="en">Image unavailable.</oss-text><oss-text data-oss-lang="es" lang="es">Imagen no disponible.</oss-text></p><div class="dialog-actions"><a data-i18n="open_original" href="Ilustración_OSS MASK PROTOCOL.png" rel="noopener noreferrer" target="_blank"><oss-text data-oss-lang="en" lang="en">Open original poster ↗</oss-text><oss-text data-oss-lang="es" lang="es">Abrir póster original ↗</oss-text></a></div></dialog><script>(()=>{'use strict';
+const texts={"en":{"back_link":"Back to projects","brand_aria":"SCARDOZO PROGRAMMING — back to projects","close":"Close","current":"Current project","current_aria":"Current project: OSS Mask Protocol","footer_aria":"SCARDOZO PROGRAMMING — homepage","hero_cta_role":"My contribution","hero_stat1_p":"Game jam duration","hero_stat2_p":"Team members","hero_stat3_p":"Game engine","image_loading":"Loading poster…","image_missing":"Image unavailable.","info1_h":"Role","info1_p":"Programmer & Producer","info2_h":"Focus","info3_h":"Evidence","info_h2":"Project Info","info_kicker":"01 / PROJECT INFO","motionLabel":"Pause background animation","motionResume":"Resume background animation","nav_aria":"Project navigation","nav_role":"Contribution","nav_technical":"Technical","next":"Next project","next_aria":"Next project: LOBSTAR!","open_original":"Open original poster ↗","prev_aria":"Previous project: BOO! I'm Inside Your Walls","previous":"Previous project","related_intro":"Continue exploring the game programming case studies.","related_section":"09 / MORE GAME PROJECTS","related_title":"Explore other game projects","role_h2":"My Role in the Project","role_kicker":"04 / MY CONTRIBUTION","role_label":"Programmer & Producer","section_overview":"PROJECT OVERVIEW","skip_link":"Skip to content","technical_h2":"Technical Implementation","technical_kicker":"05 / TECHNICAL DETAILS","tools_h2":"Tools Used","tools_section":"08 / PRODUCTION TOOLS","zoom":"Enlarge poster","zoom_aria":"Enlarge poster: OSS Mask Protocol","zoom_title":"OSS Mask Protocol — original cover","title":"OSS Mask Protocol — Game Programming | SCARDOZO PROGRAMMING","meta_description":"48-hour Unity game jam: programming, production coordination and final delivery.","hero_badge":"GAME PROGRAMMING · UNITY GAME JAM","subtitle":"Programmer & Producer","hero_lead":"I combined player input, interaction logic and NPC support with team coordination and delivery.","hero_alt":"OSS Mask Protocol project cover","hero_caption":"Original project artwork.","info2_p":"Fast prototyping and final delivery","info3_p":"itch.io build, PDF, and timeline","overview_h2":"Project Overview","overview_p":"OSS Mask Protocol is a Unity game developed during a 48-hour game jam by a multidisciplinary team of 8 members, combining fast prototyping, production coordination, and gameplay implementation under a strict deadline.","overview_fact1_h":"48 Hours","overview_fact1_p":"Development window","overview_fact2_h":"Game Jam","overview_fact2_p":"Production format","role_p":"I coordinated development while implementing player input, interaction logic, NPC support, priorities, and final delivery.","contribution1_h":"Player Input","contribution1_p":"Implemented player input behavior using Unity Input System and connected it to core interactions.","contribution2_h":"Interaction Logic","contribution2_p":"Developed player interaction logic and helped integrate gameplay features under jam constraints.","contribution3_h":"Production","contribution3_p":"Coordinated art, music, modeling, and animation workflow during the 48-hour production.","contribution4_h":"Final Delivery","contribution4_p":"Managed priorities, produced presentation material, and prepared the final build for submission.","gameplay_h2":"Core Gameplay & Jam Focus","gameplay_p":"The project focused on quickly delivering a playable loop with clear player interaction, NPC behavior, and enough polish for presentation within the 48-hour production window.","tag1":"Fast Prototyping","tag2":"Player Interaction","tag3":"NPC Behavior","tag4":"Production Coordination","tag5":"Game Jam Scope","tag6":"Unity Workflow","gameplay_section":"06 / GAMEPLAY & JAM","play_h2":"Get OSS Mask Protocol","flow_title":"Programming and production — conceptual view","flow_intro":"Programming and production both contribute to delivery. Conceptual relationships, not the Unity architecture.","discipline_programming":"Programming","hero_cta_play":"Game downloads","hero_cta_presentation":"Project PDF","info4_h":"Production","info4_p":"Programming plus team coordination","game_context":"Eon explores a post-apocalyptic world of robots, using animal-inspired masks with distinct powers to overcome obstacles and restore the Mother Gem’s energy.","play_kicker":"02 / PLAYABLE BUILD","play_button":"Open itch.io ↗","play_note":"Downloadable release listed on itch.io. The game is not embedded in this portfolio.","play_link":"Game","presentation_link":"Presentation","nav_timeline":"48h timeline","timeline_kicker":"03 / PRODUCTION","timeline_h2":"48-Hour Timeline","timeline_p":"A quick production timeline from concept to playable delivery.","timeline_note":"The four stages describe the production process; no individual phase durations are documented here.","timeline1_h":"Concept","timeline1_p":"The team aligned on the theme, playable idea, and minimum viable scope for the jam.","timeline2_h":"Prototype","timeline2_p":"Programming focused on core input, player interaction, and basic NPC behavior support.","timeline3_h":"Integration","timeline3_p":"Production work kept art, music, modeling, and animation moving toward a playable build.","timeline4_h":"Delivery","timeline4_p":"Final work focused on presentation material, build preparation, and submission readiness.","discipline_production":"Production","tech_programming_h2":"Programming","tech_programming_li1":"Unity Input System setup for player control.","tech_programming_li2":"Core interaction logic for the playable loop.","tech_programming_li3":"NPC behavior support and gameplay integration.","tech_production_h2":"Production","tech_production_li1":"Task prioritization under a 48-hour deadline.","tech_production_li2":"Coordination across art, music, modeling, and animation.","tech_production_li3":"Scope control to keep the prototype deliverable.","tech_delivery_h2":"Delivery","tech_delivery_li1":"Presentation and gameplay video production.","tech_delivery_li2":"Final build preparation for submission.","tech_delivery_li3":"Team communication around blockers and milestones.","presentation_kicker":"07 / PROJECT EVIDENCE","presentation_h2":"Project Presentation","presentation_p":"Full presentation including narrative, UI design, sketches, and team breakdown.","presentation_caption":"Original production document. Some browsers, especially on mobile, may not support embedded PDFs.","pdf_link":"Open full PDF ↗","pdf_details":"6 pages · PDF · 15.89 MB","pdf_error":"The preview could not be opened. Use the full PDF link.","pdf_preview":"Load PDF preview","pdf_close":"Close preview","pdf_idle":"Preview loads only when requested.","pdf_loaded":"Preview requested. If the PDF is not visible, open the original file.","pdf_loading":"Requesting preview… You can open the original PDF at any time.","pdf_frame":"OSS Mask Protocol presentation PDF","flow_programming":"Input, interactions and NPC support","flow_production":"Priorities, coordination and scope","flow_delivery":"Presentation and final build","concept_title":"Eon and the masks","platforms_label":"Listed platforms","pdf_wait":"The preview is taking longer than expected. Open the full PDF if it does not appear.","hero_tag":"Gameplay · Production"},"es":{"back_link":"Volver a proyectos","brand_aria":"SCARDOZO PROGRAMMING — volver a proyectos","close":"Cerrar","current":"Proyecto actual","current_aria":"Proyecto actual: OSS Mask Protocol","footer_aria":"SCARDOZO PROGRAMMING — inicio","hero_cta_role":"Mi aportación","hero_stat1_p":"Duración de la jam","hero_stat2_p":"Integrantes del equipo","hero_stat3_p":"Motor del juego","image_loading":"Cargando póster…","image_missing":"Imagen no disponible.","info1_h":"Rol","info1_p":"Programador y productor","info2_h":"Enfoque","info3_h":"Evidencia","info_h2":"Ficha del proyecto","info_kicker":"01 / FICHA DEL PROYECTO","motionLabel":"Pausar animación del fondo","motionResume":"Reanudar animación del fondo","nav_aria":"Navegación del proyecto","nav_role":"Aportación","nav_technical":"Desarrollo","next":"Proyecto siguiente","next_aria":"Proyecto siguiente: LOBSTAR!","open_original":"Abrir póster original ↗","prev_aria":"Proyecto anterior: BOO! I'm Inside Your Walls","previous":"Proyecto anterior","related_intro":"Continúa explorando los casos de estudio de programación de videojuegos.","related_section":"09 / MÁS VIDEOJUEGOS","related_title":"Explora otros videojuegos","role_h2":"Mi rol en el proyecto","role_kicker":"04 / MI APORTACIÓN","role_label":"Programador y productor","section_overview":"RESUMEN DEL PROYECTO","skip_link":"Saltar al contenido","technical_h2":"Implementación técnica","technical_kicker":"05 / DETALLES TÉCNICOS","tools_h2":"Herramientas usadas","tools_section":"08 / HERRAMIENTAS DE PRODUCCIÓN","zoom":"Ampliar póster","zoom_aria":"Ampliar póster: OSS Mask Protocol","zoom_title":"OSS Mask Protocol — portada original","title":"OSS Mask Protocol — Programación de videojuegos | SCARDOZO PROGRAMMING","meta_description":"Game jam de 48 horas en Unity: programación, coordinación y entrega final.","hero_badge":"PROGRAMACIÓN DE VIDEOJUEGOS · GAME JAM EN UNITY","subtitle":"Programador y productor","hero_lead":"Combiné el control del jugador, las interacciones y el apoyo a NPCs con la coordinación y la entrega del equipo.","hero_alt":"Portada de OSS Mask Protocol","hero_caption":"Material gráfico original del proyecto.","info2_p":"Prototipado rápido y entrega final","info3_p":"Versión en itch.io, PDF y cronología","overview_h2":"Resumen del proyecto","overview_p":"OSS Mask Protocol es un juego desarrollado en Unity durante una game jam de 48 horas por un equipo multidisciplinar de 8 integrantes, combinando prototipado rápido, coordinación de producción e implementación de gameplay bajo una fecha límite estricta.","overview_fact1_h":"48 horas","overview_fact1_p":"Ventana de desarrollo","overview_fact2_h":"Game jam","overview_fact2_p":"Formato de producción","role_p":"Coordiné el desarrollo mientras implementaba entrada del jugador, lógica de interacción, apoyo a NPCs, prioridades y entrega final.","contribution1_h":"Entrada del jugador","contribution1_p":"Implementé el comportamiento de entrada usando Unity Input System y lo conecté con las interacciones principales.","contribution2_h":"Lógica de interacción","contribution2_p":"Desarrollé lógica de interacción del jugador y ayudé a integrar características bajo limitaciones de jam.","contribution3_h":"Producción","contribution3_p":"Coordiné el flujo de arte, música, modelado y animación durante la producción de 48 horas.","contribution4_h":"Entrega final","contribution4_p":"Gestioné prioridades, produje material de presentación y preparé la versión final para la entrega.","gameplay_h2":"Gameplay principal y enfoque de jam","gameplay_p":"El proyecto se centró en entregar rápidamente un ciclo jugable con interacción clara, comportamiento de NPCs y suficiente pulido para la presentación dentro de la ventana de 48 horas.","tag1":"Prototipado rápido","tag2":"Interacción del jugador","tag3":"Comportamiento de NPCs","tag4":"Coordinación de producción","tag5":"Alcance de game jam","tag6":"Flujo en Unity","gameplay_section":"06 / GAMEPLAY Y JAM","play_h2":"Descarga OSS Mask Protocol","flow_title":"Programación y producción — vista conceptual","flow_intro":"Programación y producción contribuyen a la entrega. Relaciones conceptuales, no la arquitectura de Unity.","discipline_programming":"Programación","hero_cta_play":"Descargas del juego","hero_cta_presentation":"PDF del proyecto","info4_h":"Producción","info4_p":"Programación más coordinación de equipo","game_context":"Eon explora un mundo posapocalíptico de robots y utiliza máscaras inspiradas en animales, con poderes distintos, para superar obstáculos y restaurar la energía de la Gema Madre.","play_kicker":"02 / VERSIÓN JUGABLE","play_button":"Abrir itch.io ↗","play_note":"Versión descargable anunciada en itch.io. El juego no está incrustado en este portafolio.","play_link":"Juego","presentation_link":"Presentación","nav_timeline":"Cronología 48 h","timeline_kicker":"03 / PRODUCCIÓN","timeline_h2":"Cronología de 48 horas","timeline_p":"Cronología rápida de producción desde el concepto hasta la entrega jugable.","timeline_note":"Las cuatro etapas describen la producción; no se especifica la duración de cada fase.","timeline1_h":"Concepto","timeline1_p":"El equipo alineó la temática, la idea jugable y el alcance mínimo viable para la jam.","timeline2_h":"Prototipo","timeline2_p":"La programación se enfocó en entrada principal, interacción del jugador y apoyo al comportamiento de NPCs.","timeline3_h":"Integración","timeline3_p":"El trabajo de producción mantuvo arte, música, modelado y animación avanzando hacia una versión jugable.","timeline4_h":"Entrega","timeline4_p":"El tramo final se centró en material de presentación, preparación de la versión y entrega.","discipline_production":"Producción","tech_programming_h2":"Programación","tech_programming_li1":"Configuración de Unity Input System para el control del jugador.","tech_programming_li2":"Lógica principal de interacción para el ciclo jugable.","tech_programming_li3":"Apoyo al comportamiento de NPCs e integración de gameplay.","tech_production_h2":"Producción","tech_production_li1":"Priorización de tareas bajo una fecha límite de 48 horas.","tech_production_li2":"Coordinación entre arte, música, modelado y animación.","tech_production_li3":"Control de alcance para mantener el prototipo entregable.","tech_delivery_h2":"Entrega","tech_delivery_li1":"Producción de presentación y vídeo de gameplay.","tech_delivery_li2":"Preparación de la versión final para la entrega.","tech_delivery_li3":"Comunicación del equipo alrededor de bloqueos e hitos.","presentation_kicker":"07 / EVIDENCIA DEL PROYECTO","presentation_h2":"Presentación del proyecto","presentation_p":"Presentación completa con narrativa, diseño de interfaz, bocetos y desglose del equipo.","presentation_caption":"Documento original de producción. Algunos navegadores, especialmente en móvil, pueden no admitir PDF incrustados.","pdf_link":"Abrir PDF completo ↗","pdf_details":"6 páginas · PDF · 15,89 MB","pdf_error":"No se pudo abrir la vista previa. Utiliza el enlace al PDF completo.","pdf_preview":"Cargar vista previa del PDF","pdf_close":"Cerrar vista previa","pdf_idle":"La vista previa se carga solo al solicitarla.","pdf_loaded":"Vista previa solicitada. Si el PDF no es visible, abre el archivo original.","pdf_loading":"Solicitando vista previa… Puedes abrir el PDF original en cualquier momento.","pdf_frame":"Presentación PDF de OSS Mask Protocol","flow_programming":"Entradas, interacciones y apoyo a NPCs","flow_production":"Prioridades, coordinación y alcance","flow_delivery":"Presentación y versión final","concept_title":"Eon y las máscaras","platforms_label":"Plataformas indicadas","pdf_wait":"La vista previa tarda más de lo esperado. Abre el PDF completo si no aparece.","hero_tag":"Gameplay · Producción"}};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const langKeys=['language','scardozo_case_lang'];let lang='en';
 try{lang=langKeys.map(k=>localStorage.getItem(k)).find(v=>v==='en'||v==='es')||'en';}catch{}
 const langBtn=$('#langToggle'),motionBtn=$('#motionToggle');
 const translationTargets=[['data-i18n',null],['data-i18n-content','content'],['data-i18n-aria','aria-label'],['data-i18n-alt','alt'],['data-i18n-title','title']].flatMap(([attr,target])=>$$(`[${attr}]`).map(el=>({el,key:el.getAttribute(attr),target})));
 function translate(){const t=texts[lang];document.documentElement.lang=lang;
- for(const {el,key,target} of translationTargets){const v=t[key];if(v===undefined)continue;if(target)el.setAttribute(target,v);else el.textContent=v;}
- document.title=t.title;langBtn.textContent=lang==='en'?'Español':'English';langBtn.lang=lang==='en'?'es':'en';langBtn.setAttribute('aria-label',lang==='en'?'Cambiar idioma a español':'Change language to English');
+ for(const {el,key,target} of translationTargets){const v=t[key];if(v===undefined)continue;if(target){if(el.getAttribute(target)!==v)el.setAttribute(target,v);}else if(!el.firstElementChild?.matches("oss-text")&&el.textContent!==v)el.textContent=v;}
+ document.title=t.title;langBtn.lang=lang==='en'?'es':'en';langBtn.setAttribute('aria-label',lang==='en'?'Cambiar idioma a español':'Change language to English');
  $('meta[property="og:locale"]').content=lang==='en'?'en_US':'es_ES';$('meta[property="og:locale:alternate"]').content=lang==='en'?'es_ES':'en_US';
- motionBtn.querySelector('span').textContent=motionBtn.dataset.paused==='true'?t.motionResume:t.motionLabel;
+ 
  $$('.media-fallback').forEach(el=>el.textContent=t.image_missing);
  $('.fact-grid').setAttribute('aria-label',lang==='en'?'Project facts':'Datos del proyecto');
 }
@@ -787,11 +606,11 @@ function updateNav(){pending=false;const threshold=parseFloat(getComputedStyle(d
 function scheduleNav(){if(!pending){pending=true;requestAnimationFrame(updateNav);}}
 function updateOffset(){const s=getComputedStyle(header),offset=s.position==='sticky'?Math.ceil(header.getBoundingClientRect().height+(parseFloat(s.top)||0)+18):16;document.documentElement.style.setProperty('--nav-offset',`${offset}px`);scheduleNav();}
 window.addEventListener('scroll',scheduleNav,{passive:true});window.addEventListener('resize',updateOffset,{passive:true});window.addEventListener('hashchange',scheduleNav);if('ResizeObserver'in window){new ResizeObserver(updateOffset).observe(header);new ResizeObserver(scheduleNav).observe($('main'));}
-$('#year').textContent=String(new Date().getFullYear());translate();pdfFrame.title=texts[lang].pdf_frame;setPdfStatus(pdfState);langBtn.hidden=false;updateOffset();
+$('#year').textContent=String(new Date().getFullYear());motionBtn.dataset.paused=String(document.documentElement.dataset.ossPaused==='true');translate();pdfFrame.title=texts[lang].pdf_frame;setPdfStatus(pdfState);langBtn.hidden=false;document.documentElement.classList.remove('oss-boot');updateOffset();
     function initBackground() {
       const canvas = document.getElementById('binaryCanvas');
       const ctx = canvas.getContext('2d');
-      if (!ctx) return;
+      if (!ctx) {document.documentElement.classList.remove('oss-motion-boot');return;}
       const motion = matchMedia('(prefers-reduced-motion: reduce)');
       const motionToggle = document.getElementById('motionToggle');
       const motionKey = 'scardozo_background_paused';
@@ -831,7 +650,7 @@ $('#year').textContent=String(new Date().getFullYear());translate();pdfFrame.tit
         stop();
         motionToggle.hidden = motion.matches;
         motionToggle.dataset.paused = String(isPaused());
-        motionToggle.querySelector('span').textContent = isPaused() ? texts[lang].motionResume : texts[lang].motionLabel;
+        document.documentElement.dataset.ossPaused=String(isPaused());document.documentElement.classList.remove('oss-motion-boot');
         if (document.hidden) return;
         draw();
         if (!isPaused()) frame = setTimeout(tick, 50);
@@ -863,7 +682,7 @@ $('#year').textContent=String(new Date().getFullYear());translate();pdfFrame.tit
       else if (motion.addListener) motion.addListener(syncMotion);
       resizeCanvas();
     }
-    initBackground();
+    requestAnimationFrame(()=>requestAnimationFrame(initBackground));
     // V15: restore language after history navigation, including cached pages.
     function syncSavedLanguage(){try{const saved=langKeys.map(k=>localStorage.getItem(k)).find(v=>v==='en'||v==='es');if(saved&&saved!==lang){lang=saved;translate();pdfFrame.title=texts[lang].pdf_frame;setPdfStatus(pdfState);}}catch{}}
     window.addEventListener('pageshow',syncSavedLanguage);
