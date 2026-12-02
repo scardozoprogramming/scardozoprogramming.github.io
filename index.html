@@ -2,7 +2,7 @@
 
 <html lang="en">
 <head>
-<!-- SCARDOZO PROGRAMMING — V15 / R2 global integration. Source: latest user-provided R2 files. -->
+<!-- SCARDOZO PROGRAMMING — V16.4.2 / Balanced ATS CV pagination. -->
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>Santiago Cardozo Botero — Game, Web, and Interactive Developer Portfolio</title>
@@ -900,6 +900,413 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 .footer-navigation a { padding:8px 12px; min-height:44px; display:inline-flex; align-items:center; color:var(--cyan); text-decoration:underline; text-underline-offset:3px; border-radius:8px; }
 @media (min-width:651px) and (max-width:760px) { .hero { gap:20px; } .hero-kicker { font-size:1.15rem; } .lead { font-size:1rem; } }
 @media (max-width:650px) { .project-media > img { padding:2px; } .footer-navigation { margin-bottom:8px; } }
+
+
+/* SCARDOZO PROGRAMMING V16.4 FINAL - ATS CV */
+
+.experience-subheading {
+  margin: 20px 0 12px;
+}
+
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 16px;
+}
+
+.experience-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--violet);
+  border-radius: var(--radius);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+
+.experience-featured {
+  grid-column: 1/-1;
+  border-top-color: var(--cyan);
+}
+
+.experience-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.experience-status {
+  border: 1px solid var(--cyan);
+  border-radius: 6px;
+  color: var(--cyan);
+  font-size: .8rem;
+  padding: 4px 9px;
+}
+
+#experience .cv-role,
+#experience h4 {
+  color: var(--cyan);
+  font-weight: 650;
+}
+
+#experience .cv-date {
+  color: var(--muted);
+  font-size: .86rem;
+}
+
+#experience .cv-text {
+  color: var(--muted);
+}
+
+#experience .cv-label {
+  font-weight: 650;
+}
+
+#experience h4 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.experience-project,
+.education-entry {
+  border-left: 2px solid var(--line);
+  padding-left: 14px;
+  margin-top: 8px;
+  display: grid;
+  gap: 6px;
+}
+
+.experience-link {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  color: var(--cyan);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cv-export-panel {
+  margin-top: 16px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cv-export-panel p {
+  margin-top: 6px;
+  font-size: .9rem;
+}
+
+.cv-export-actions {
+  flex: 0 1 270px;
+  min-width: 0;
+}
+
+.cv-export-actions button {
+  width: 100%;
+}
+
+.cv-export-actions button:disabled {
+  opacity: .7;
+  cursor: wait;
+}
+
+.cv-export-status {
+  color: var(--muted);
+  font-size: .85rem;
+  min-height: 1.3em;
+}
+
+.cv-sheet {
+  display: none;
+}
+
+@media (max-width:1150px) {
+
+  header {
+    flex-wrap: wrap;
+  }
+
+  header nav {
+    order: 3;
+    flex: 0 0 100%;
+    justify-content: center;
+    border-top: 1px solid var(--line);
+    padding-top: 6px;
+  }
+
+}
+
+@media (max-width:650px) {
+
+  header nav {
+    display: grid;
+    grid-template-columns: repeat(6,minmax(0,1fr));
+    gap: 4px;
+  }
+
+  header nav a {
+    grid-column: span 2;
+    min-width: 0;
+    font-size: clamp(.75rem,3.2vw,.88rem);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  header nav a:nth-child(n+4) {
+    grid-column: span 3;
+  }
+
+  .experience-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .experience-card,
+  .cv-export-panel {
+    padding: 16px;
+  }
+
+  .cv-export-panel {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cv-export-actions {
+    flex: auto;
+  }
+
+}
+
+/* ==========================================================
+   ATS-ORIENTED PDF
+   Linear text, conventional headings, two A4 pages.
+   ========================================================== */
+
+@media print {
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  html {
+    background: #fff !important;
+    color-scheme: light;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body.cv-printing {
+    background: #fff !important;
+    color: #111 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body.cv-printing > :not(.cv-sheet) {
+    display: none !important;
+  }
+
+  body.cv-printing .cv-sheet {
+    display: block !important;
+    width: 100%;
+    color: #111;
+    background: #fff;
+    font: 10.5pt/1.3 Arial,Helvetica,sans-serif;
+    overflow-wrap: anywhere;
+  }
+
+  .cv-sheet .cv-page {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 210mm;
+    padding: 12mm 14mm;
+    margin: 0 auto;
+    background: #fff;
+  }
+
+  .cv-sheet .cv-page + .cv-page {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .cv-sheet .cv-identity {
+    display: flow-root;
+    padding-bottom: 3mm;
+    border-bottom: .6pt solid #536781;
+    break-inside: avoid;
+  }
+
+  .cv-sheet .cv-photo {
+    float: right;
+    width: 25mm;
+    height: 31.25mm;
+    object-fit: cover;
+    object-position: center;
+    margin: 0 0 2mm 5mm;
+    border-radius: 1mm;
+    border: .4pt solid #b7c8dc;
+  }
+
+  .cv-sheet h1 {
+    color: #111;
+    font-size: 21pt;
+    line-height: 1.1;
+    letter-spacing: 0;
+    text-wrap: wrap;
+    margin: 0 0 2mm;
+  }
+
+  .cv-sheet h2 {
+    color: #172238;
+    font-size: 12pt;
+    line-height: 1.2;
+    letter-spacing: 0;
+    margin: 3mm 0 1.5mm;
+    border-bottom: .4pt solid #a2aab5;
+    padding-bottom: 1mm;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .cv-sheet p {
+    color: #111;
+    font-size: 10.5pt;
+    line-height: 1.3;
+    margin: 0 0 1.25mm;
+    widows: 2;
+    orphans: 2;
+  }
+
+  .cv-sheet .cv-header-role {
+    font-size: 11pt;
+    font-weight: 700;
+  }
+
+  .cv-sheet .cv-contact {
+    font-size: 9pt;
+    line-height: 1.3;
+    margin-bottom: 1mm;
+  }
+
+  .cv-sheet .cv-entry {
+    margin-bottom: 2mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cv-sheet .cv-name,
+  .cv-sheet .cv-role,
+  .cv-sheet .cv-label {
+    font-weight: 700;
+  }
+
+  .cv-sheet .cv-date {
+    font-size: 9.5pt;
+    color: #303b48;
+  }
+
+  .cv-sheet a {
+    color: #172238;
+    text-decoration: underline;
+  }
+
+  .cv-sheet .cv-project-entry {
+    margin-bottom: 2.3mm;
+    break-inside: avoid;
+  }
+
+  .cv-sheet .cv-document-footer {
+    margin-top: 4mm;
+    padding-top: 2mm;
+    border-top: .5pt solid #536781;
+    text-align: center;
+    break-inside: avoid;
+  }
+
+  .cv-sheet .cv-footer-brand {
+    color: #172238;
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: .06em;
+    margin-bottom: 1mm;
+  }
+
+  .cv-sheet .cv-footer-url {
+    font-size: 9pt;
+  }
+
+}
+
+
+/* V16.4.2 - Balanced ATS CV pagination */
+
+@media print {
+
+  .cv-sheet .cv-page {
+    padding: 10mm 14mm;
+  }
+
+  .cv-sheet .cv-identity {
+    padding-bottom: 2mm;
+  }
+
+  .cv-sheet h2 {
+    margin: 2.5mm 0 1.2mm;
+    padding-bottom: .7mm;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .cv-sheet p {
+    line-height: 1.25;
+    margin-bottom: .85mm;
+  }
+
+  .cv-sheet .cv-contact {
+    margin-bottom: .65mm;
+  }
+
+  .cv-sheet .cv-entry {
+    margin-bottom: 1.4mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cv-sheet .cv-project-entry {
+    margin-bottom: 1.5mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cv-sheet .cv-project-detail {
+    font-weight: 400;
+  }
+
+  .cv-sheet .cv-page + .cv-page > h2:first-child {
+    margin-top: 0;
+  }
+
+  .cv-sheet .cv-document-footer {
+    margin-top: 3mm;
+    padding-top: 1.5mm;
+  }
+
+}
+
 </style>
 </head>
 <body>
@@ -920,6 +1327,7 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 <a data-i18n="navHome" href="#home" aria-current="location">Home</a>
 <a data-i18n="navProfile" href="#profile">Profile</a>
 
+<a data-i18n="navExperience" href="#experience">Experience</a>
 <a data-i18n="navProjects" href="#projects">Projects</a>
 <a data-i18n="navContact" href="#contact">Contact</a>
 </nav>
@@ -942,6 +1350,7 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 </div>
 <div aria-label="Explore the portfolio" role="group" class="hero-actions" data-i18n-aria-label="heroActionsAria">
 <a class="cta cta-featured" data-i18n="heroPrimaryCta" href="#projects">Explore projects</a>
+<a data-i18n="cvHero" class="cta cta-subtle" href="#experience">Experience &amp; CV</a>
 <a class="cta cta-subtle" data-i18n="heroThirdCta" href="#contact">Contact</a>
 </div>
 <button class="motion-control" id="motionToggle" type="button" data-paused="false" hidden><span data-i18n="motionLabel">Pause background animation</span></button>
@@ -955,7 +1364,7 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 </div>
 <section class="profile-section" id="profile" tabindex="-1" aria-labelledby="profileHeading">
 <h2 data-i18n="profileTitle" id="profileHeading">Developer Profile</h2>
-<p class="profile-intro" data-i18n="profileIntro">I develop gameplay systems and responsive web interfaces. Computer graphics connects both disciplines through real-time lighting, shaders and rendering.</p>
+<p class="profile-intro" data-i18n="profileIntro">Video game and web application developer currently studying at Florida Universitaria. Experienced in gameplay systems, responsive web development, interactive interfaces and technical management. I combine programming, creativity and UX/UI design to build functional digital experiences.</p>
 <div class="capability-grid">
 <article class="capability-card">
 <span class="capability-label" data-i18n="capabilityGameLabel">Unity · C#</span>
@@ -975,6 +1384,159 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 
 </div>
 </section>
+
+
+<section id="experience" tabindex="-1"
+         aria-labelledby="experienceHeading">
+
+  <p data-i18n="experienceKicker" class="eyebrow">Professional background</p>
+
+  <h2 data-i18n="experienceTitle" id="experienceHeading">Experience &amp; Education</h2>
+
+  <p data-i18n="experienceIntro" class="profile-intro">Professional experience, academic background, achievements and additional activities.</p>
+
+  <h3 class="experience-subheading">
+    <span data-i18n="cvExperience" >Professional Experience</span>
+  </h3>
+
+  <div class="experience-grid">
+
+    <article class="experience-card experience-featured"
+             data-cv-group="experience">
+
+      <div class="experience-top">
+        <h3 data-cv-line="name">Flynn’s Arcades</h3>
+
+        <span data-i18n="internStatus" class="experience-status">Ongoing internship</span>
+      </div>
+
+      <p data-i18n="internRole" data-cv-line="role" class="cv-line cv-role">Frontend Developer &amp; UX/UI Intern</p>
+      <p data-i18n="internDates" data-cv-line="date" class="cv-line cv-date">October 2026 - Present | Expected end: 15 January 2027</p>
+
+      <div class="experience-project">
+        <p data-i18n="internProject1" data-cv-line="label" class="cv-line cv-label">Completed project: website redesign and optimisation.</p>
+        <p data-i18n="internProject1Dates" data-cv-line="date" class="cv-line cv-date">5 October - 19 November 2026</p>
+        <p data-i18n="internProject1Description" data-cv-line="text" class="cv-line cv-text">Implemented game search, genre and platform filters, clearer results and UX/UI improvements.</p>
+
+        <a data-i18n="viewCaseStudy" class="experience-link" href="Websites/Flynn Arcade Practicas/flynnsarcades.html">View case study</a>
+      </div>
+
+      <div class="experience-project">
+        <p data-i18n="internProject2Description" data-cv-line="text" class="cv-line cv-text">Second project currently in development and not yet published in the portfolio.</p>
+      </div>
+
+    </article>
+
+    <article class="experience-card experience-featured"
+             data-cv-group="experience">
+
+      <div class="experience-top">
+        <h3 data-cv-line="name">Okiyama</h3>
+
+        <span data-i18n="okiExperienceStatus" class="experience-status">Current position</span>
+      </div>
+
+      <p data-i18n="okiExperienceRole" data-cv-line="role" class="cv-line cv-role">Director of the Programming Department</p>
+      <p data-i18n="okiExperienceDates" data-cv-line="date" class="cv-line cv-date">June 2024 - Present | Mexico</p>
+      <p data-i18n="okiExperienceSummary" data-cv-line="text" class="cv-line cv-text">Responsible for the development, maintenance and evolution of the company&#x27;s digital solutions and independent technical management.</p>
+
+      <div class="experience-project">
+        <p data-i18n="okiResponsibility1" data-cv-line="text" class="cv-line cv-text">Technical planning, development and maintenance of the corporate website using HTML, CSS and JavaScript.</p>
+        <p data-i18n="okiResponsibility2" data-cv-line="text" class="cv-line cv-text">Responsive interfaces and e-commerce functionality, including shopping cart, payment flow preparation and WhatsApp integration.</p>
+        <p data-i18n="okiResponsibility3" data-cv-line="text" class="cv-line cv-text">Technical troubleshooting, user experience optimisation and evaluation and implementation of technological improvements.</p>
+      </div>
+
+      <a data-i18n="viewCaseStudy" class="experience-link" href="Websites/Okiyama/okiyama.html">View case study</a>
+
+    </article>
+
+    <article class="experience-card experience-featured"
+             data-cv-group="education">
+
+      <h3 data-i18n="educationTitle" >Education</h3>
+
+      <div class="education-entry">
+        <h4 data-cv-line="name">Florida Universitaria</h4>
+        <p data-i18n="educationDegree" data-cv-line="text" class="cv-line cv-text">Bachelor&#x27;s degree in Video Game Design and Development and Interactive Experiences (in progress)</p>
+        <p data-i18n="educationDates" data-cv-line="date" class="cv-line cv-date">September 2023 - June 2027 (expected)</p>
+      </div>
+
+      <div class="education-entry">
+        <h4 data-cv-line="name">Tecnológico de Monterrey</h4>
+        <p data-i18n="educationTecProgram" data-cv-line="text" class="cv-line cv-text">High School - PrepaTec</p>
+        <p data-i18n="educationTecDates" data-cv-line="date" class="cv-line cv-date">August 2019 - May 2022</p>
+      </div>
+
+      <div class="education-entry">
+        <h4 data-cv-line="name">Gimnasio Campestre</h4>
+        <p data-i18n="educationCampestreProgram" data-cv-line="text" class="cv-line cv-text">Preschool, Primary and Secondary Education</p>
+        <p data-i18n="educationCampestreDates" data-cv-line="date" class="cv-line cv-date">August 2007 - June 2019</p>
+      </div>
+
+    </article>
+
+    <article class="experience-card experience-featured"
+             data-cv-group="skills">
+
+      <h3 data-i18n="cvSkills" >Technical Skills</h3>
+
+      <p data-i18n="skillsGames" data-cv-line="text" class="cv-line cv-text">Game Development: Unity, C#, Gameplay Programming, Multiplayer.</p>
+      <p data-i18n="skillsWeb" data-cv-line="text" class="cv-line cv-text">Web Development: JavaScript, HTML, CSS, Frontend Development, Responsive Design, UI Development, UX/UI.</p>
+      <p data-i18n="skillsGraphics" data-cv-line="text" class="cv-line cv-text">Computer Graphics: WebGL, GLSL, shaders and real-time rendering.</p>
+      <p data-i18n="skillsTools" data-cv-line="text" class="cv-line cv-text">Tools and Management: Git, GitHub, technical management and problem solving.</p>
+
+    </article>
+
+    <article class="experience-card" data-cv-group="awards">
+
+      <h3 data-i18n="awardsTitle" >Awards</h3>
+      <p data-i18n="awardsEvent" data-cv-line="role" class="cv-line cv-role">Florida Game Fest 2025 - LOBSTAR!</p>
+      <p data-i18n="awardsDescription" data-cv-line="text" class="cv-line cv-text">Team awards: Best Game - Audience Choice and Best Game - Jury Choice.</p>
+
+    </article>
+
+    <article class="experience-card" data-cv-group="languages">
+
+      <h3 data-i18n="languagesTitle" >Languages</h3>
+      <p data-i18n="spanishLevel" data-cv-line="text" class="cv-line cv-text">Spanish: Native or bilingual proficiency</p>
+      <p data-i18n="englishLevel" data-cv-line="text" class="cv-line cv-text">English: Professional working proficiency</p>
+
+    </article>
+
+    <article class="experience-card experience-featured"
+             data-cv-group="volunteering">
+
+      <h3 data-i18n="volunteerTitle" >Volunteering</h3>
+      <p data-i18n="volunteer1" data-cv-line="text" class="cv-line cv-text">Valencia CF: Emergency aid and logistics during the DANA floods.</p>
+      <p data-i18n="volunteer2" data-cv-line="text" class="cv-line cv-text">Scouts MSC: General services and logistics.</p>
+
+    </article>
+
+  </div>
+
+  <div class="cv-export-panel" id="cvExportPanel" hidden>
+
+    <div>
+
+      <h3 data-i18n="cvTitle" >Curriculum Vitae</h3>
+
+      <p data-i18n="cvHelp" class="muted">Generate your updated CV with your professional photograph. Select Save as PDF, A4, 100% scale and default margins. Disable browser headers and footers if they appear.</p>
+
+    </div>
+
+    <div class="cv-export-actions">
+
+      <button data-i18n="cvExport" class="cta cta-featured" id="cvExport" type="button">Save CV as PDF</button>
+
+      <p id="cvExportStatus" class="cv-export-status"
+         role="status" aria-live="polite"></p>
+
+    </div>
+
+  </div>
+
+</section>
+
 <section id="projects" tabindex="-1" aria-labelledby="projectsHeading">
 <h2 data-i18n="projectsTitle" id="projectsHeading">Projects</h2>
 <p class="projects-intro" data-i18n="projectsIntro">Explore all 9 projects.</p>
@@ -1153,7 +1715,7 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 <h2 data-i18n="contactTitle" id="contactHeading">Contact</h2>
 <div class="contact-grid">
 <div class="contact-card">
-<p class="muted" data-i18n="contactText">Available for opportunities in game programming, frontend development and interactive systems.</p>
+<p class="muted" data-i18n="contactText">Open to professional opportunities and collaborations in game development, frontend development and interactive software in Spain and internationally.</p>
 
 <p><strong data-i18n="emailLabel">Email</strong></p>
 <a class="cta" href="mailto:santiagocardozobotero@gmail.com">
@@ -1204,7 +1766,7 @@ const texts = {
     "stackUiSystems": "UI Systems",
     "stackInteractive": "Interactive Tools",
     "profileTitle": "Developer Profile",
-    "profileIntro": "I develop gameplay systems and responsive web interfaces. Computer graphics connects both disciplines through real-time lighting, shaders and rendering.",
+    "profileIntro": "Video game and web application developer currently studying at Florida Universitaria. Experienced in gameplay systems, responsive web development, interactive interfaces and technical management. I combine programming, creativity and UX/UI design to build functional digital experiences.",
     "capabilityGameLabel": "Unity · C#",
     "capabilityGameTitle": "Game programming",
     "capabilityGameText": "Unity, C#, player feedback, UI behavior, combat states, and match-flow systems.",
@@ -1252,7 +1814,7 @@ const texts = {
     "graphicsRole": "Graphics programming: lighting, shading and controls",
     "viewCaseStudy": "View case study",
     "contactTitle": "Contact",
-    "contactText": "Available for opportunities in game programming, frontend development and interactive systems.",
+    "contactText": "Open to professional opportunities and collaborations in game development, frontend development and interactive software in Spain and internationally.",
     "social": "Social networks",
     "brandAlt": "SCARDOZO PROGRAMMING symbol",
     "portraitAlt": "Professional portrait of Santiago Cardozo Botero",
@@ -1275,7 +1837,63 @@ const texts = {
     "portraitUnavailable": "Portrait unavailable",
     "footerFallback": "SCARDOZO PROGRAMMING",
     "footerNavAria": "Footer navigation",
-    "footerTop": "Back to top"
+    "footerTop": "Back to top",
+    "navExperience": "Experience",
+    "experienceKicker": "Professional background",
+    "experienceTitle": "Experience & Education",
+    "experienceIntro": "Professional experience, academic background, achievements and additional activities.",
+    "internRole": "Frontend Developer & UX/UI Intern",
+    "internDates": "October 2026 - Present | Expected end: 15 January 2027",
+    "internStatus": "Ongoing internship",
+    "internProject1": "Completed project: website redesign and optimisation.",
+    "internProject1Dates": "5 October - 19 November 2026",
+    "internProject1Description": "Implemented game search, genre and platform filters, clearer results and UX/UI improvements.",
+    "internProject2": "Second project",
+    "internProject2Description": "Second project currently in development and not yet published in the portfolio.",
+    "educationTitle": "Education",
+    "educationDegree": "Bachelor's degree in Video Game Design and Development and Interactive Experiences (in progress)",
+    "educationDates": "September 2023 - June 2027 (expected)",
+    "awardsTitle": "Awards",
+    "awardsEvent": "Florida Game Fest 2025 - LOBSTAR!",
+    "awardsDescription": "Team awards: Best Game - Audience Choice and Best Game - Jury Choice.",
+    "languagesTitle": "Languages",
+    "spanishLevel": "Spanish: Native or bilingual proficiency",
+    "englishLevel": "English: Professional working proficiency",
+    "volunteerTitle": "Volunteering",
+    "volunteer1": "Valencia CF: Emergency aid and logistics during the DANA floods.",
+    "volunteer2": "Scouts MSC: General services and logistics.",
+    "cvTitle": "Curriculum Vitae",
+    "cvHero": "Experience & CV",
+    "cvExport": "Save CV as PDF",
+    "cvHelp": "Generate your updated CV with your professional photograph. Select Save as PDF, A4, 100% scale and default margins. Disable browser headers and footers if they appear.",
+    "cvProfile": "Professional Profile",
+    "cvSkills": "Technical Skills",
+    "cvProjects": "Projects",
+    "cvExperience": "Professional Experience",
+    "cvLocation": "Spain",
+    "cvPreparing": "Preparing your CV...",
+    "cvError": "The CV with professional photograph could not be prepared. Please try again.",
+    "okiExperienceRole": "Director of the Programming Department",
+    "okiExperienceDates": "June 2024 - Present | Mexico",
+    "okiExperienceStatus": "Current position",
+    "okiExperienceSummary": "Responsible for the development, maintenance and evolution of the company's digital solutions and independent technical management.",
+    "okiResponsibility1": "Technical planning, development and maintenance of the corporate website using HTML, CSS and JavaScript.",
+    "okiResponsibility2": "Responsive interfaces and e-commerce functionality, including shopping cart, payment flow preparation and WhatsApp integration.",
+    "okiResponsibility3": "Technical troubleshooting, user experience optimisation and evaluation and implementation of technological improvements.",
+    "educationTec": "Tecnológico de Monterrey",
+    "educationTecProgram": "High School - PrepaTec",
+    "educationTecDates": "August 2019 - May 2022",
+    "educationCampestre": "Gimnasio Campestre",
+    "educationCampestreProgram": "Preschool, Primary and Secondary Education",
+    "educationCampestreDates": "August 2007 - June 2019",
+    "skillMultiplayer": "Multiplayer",
+    "skillTechnicalManagement": "Technical Management",
+    "skillProblemSolving": "Problem Solving",
+    "skillUIDevelopment": "UI Development",
+    "skillsGames": "Game Development: Unity, C#, Gameplay Programming, Multiplayer.",
+    "skillsWeb": "Web Development: JavaScript, HTML, CSS, Frontend Development, Responsive Design, UI Development, UX/UI.",
+    "skillsGraphics": "Computer Graphics: WebGL, GLSL, shaders and real-time rendering.",
+    "skillsTools": "Tools and Management: Git, GitHub, technical management and problem solving."
   },
   "es": {
     "title": "Santiago Cardozo Botero — Portafolio de desarrollo web, videojuegos y sistemas interactivos",
@@ -1298,7 +1916,7 @@ const texts = {
     "stackUiSystems": "Sistemas de interfaz",
     "stackInteractive": "Herramientas interactivas",
     "profileTitle": "Perfil de desarrollador",
-    "profileIntro": "Desarrollo sistemas de juego e interfaces web adaptables. Los gráficos por ordenador conectan ambas disciplinas mediante iluminación, shaders y renderizado en tiempo real.",
+    "profileIntro": "Desarrollador de videojuegos y aplicaciones web, actualmente estudiante en Florida Universitaria. Experiencia en sistemas de juego, desarrollo web responsive, interfaces interactivas y gestión técnica. Combino programación, creatividad y diseño UX/UI para crear experiencias digitales funcionales.",
     "capabilityGameLabel": "Unity · C#",
     "capabilityGameTitle": "Programación de videojuegos",
     "capabilityGameText": "Unity, C#, respuesta del jugador, comportamiento de interfaz, estados de combate y flujo de partida.",
@@ -1346,7 +1964,7 @@ const texts = {
     "graphicsRole": "Programación gráfica: iluminación, sombreado y controles",
     "viewCaseStudy": "Ver caso de estudio",
     "contactTitle": "Contacto",
-    "contactText": "Disponible para oportunidades en programación de videojuegos, desarrollo frontend y sistemas interactivos.",
+    "contactText": "Abierto a oportunidades profesionales y colaboraciones en desarrollo de videojuegos, desarrollo frontend y software interactivo, tanto en España como a nivel internacional.",
     "social": "Redes sociales",
     "brandAlt": "Isotipo de SCARDOZO PROGRAMMING",
     "portraitAlt": "Retrato profesional de Santiago Cardozo Botero",
@@ -1369,7 +1987,63 @@ const texts = {
     "portraitUnavailable": "Retrato no disponible",
     "footerFallback": "SCARDOZO PROGRAMMING",
     "footerNavAria": "Navegación del pie de página",
-    "footerTop": "Volver arriba"
+    "footerTop": "Volver arriba",
+    "navExperience": "Experiencia",
+    "experienceKicker": "Trayectoria profesional",
+    "experienceTitle": "Experiencia y formación",
+    "experienceIntro": "Experiencia profesional, formación académica, reconocimientos y actividades complementarias.",
+    "internRole": "Desarrollador frontend y UX/UI en prácticas",
+    "internDates": "Octubre de 2026 - Actualidad | Fin previsto: 15 de enero de 2027",
+    "internStatus": "Prácticas en curso",
+    "internProject1": "Proyecto finalizado: rediseño y optimización web.",
+    "internProject1Dates": "5 de octubre - 19 de noviembre de 2026",
+    "internProject1Description": "Implementación de búsqueda de videojuegos, filtros por género y plataforma, mejoras en los resultados y en la experiencia de usuario.",
+    "internProject2": "Segundo proyecto",
+    "internProject2Description": "Segundo proyecto actualmente en desarrollo y todavía no publicado en el portafolio.",
+    "educationTitle": "Formación académica",
+    "educationDegree": "Grado en Diseño y Desarrollo de Videojuegos y Experiencias Interactivas (en curso)",
+    "educationDates": "Septiembre de 2023 - Junio de 2027 (previsto)",
+    "awardsTitle": "Reconocimientos",
+    "awardsEvent": "Florida Game Fest 2025 - LOBSTAR!",
+    "awardsDescription": "Premios del equipo: mejor juego del público y mejor juego del tribunal.",
+    "languagesTitle": "Idiomas",
+    "spanishLevel": "Español: Competencia nativa o bilingüe",
+    "englishLevel": "Inglés: Competencia profesional",
+    "volunteerTitle": "Voluntariado",
+    "volunteer1": "Valencia CF: Ayuda de emergencia y logística durante la DANA.",
+    "volunteer2": "Scouts MSC: Servicios generales y logística.",
+    "cvTitle": "Currículum profesional",
+    "cvHero": "Experiencia y CV",
+    "cvExport": "Guardar CV en PDF",
+    "cvHelp": "Genera el CV actualizado con tu fotografía profesional. Selecciona Guardar como PDF, A4, escala 100 % y márgenes predeterminados. Desactiva los encabezados y pies del navegador si aparecen.",
+    "cvProfile": "Perfil profesional",
+    "cvSkills": "Competencias técnicas",
+    "cvProjects": "Proyectos",
+    "cvExperience": "Experiencia profesional",
+    "cvLocation": "España",
+    "cvPreparing": "Preparando el currículum...",
+    "cvError": "No se ha podido preparar el CV con fotografía profesional. Inténtalo de nuevo.",
+    "okiExperienceRole": "Director del Departamento de Programación",
+    "okiExperienceDates": "Junio de 2024 - Actualidad | México",
+    "okiExperienceStatus": "En activo",
+    "okiExperienceSummary": "Responsable del desarrollo, mantenimiento y evolución de las soluciones digitales de la empresa y de la gestión técnica autónoma.",
+    "okiResponsibility1": "Planificación técnica, desarrollo y mantenimiento del sitio web corporativo mediante HTML, CSS y JavaScript.",
+    "okiResponsibility2": "Interfaces responsive y funcionalidades de comercio electrónico, incluyendo carrito de compras, preparación del flujo de pagos e integración con WhatsApp.",
+    "okiResponsibility3": "Resolución de problemas técnicos, optimización de la experiencia de usuario y evaluación e implementación de mejoras tecnológicas.",
+    "educationTec": "Tecnológico de Monterrey",
+    "educationTecProgram": "Bachillerato - PrepaTec",
+    "educationTecDates": "Agosto de 2019 - Mayo de 2022",
+    "educationCampestre": "Gimnasio Campestre",
+    "educationCampestreProgram": "Educación Preescolar, Primaria y Bachillerato",
+    "educationCampestreDates": "Agosto de 2007 - Junio de 2019",
+    "skillMultiplayer": "Multijugador",
+    "skillTechnicalManagement": "Gestión técnica",
+    "skillProblemSolving": "Resolución de problemas",
+    "skillUIDevelopment": "Desarrollo de interfaces",
+    "skillsGames": "Desarrollo de videojuegos: Unity, C#, Gameplay Programming, Multiplayer.",
+    "skillsWeb": "Desarrollo web: JavaScript, HTML, CSS, Frontend Development, Responsive Design, UI Development, UX/UI.",
+    "skillsGraphics": "Gráficos por ordenador: WebGL, GLSL, shaders y renderizado en tiempo real.",
+    "skillsTools": "Herramientas y gestión: Git, GitHub, gestión técnica y resolución de problemas."
   }
 };
 (() => {
@@ -1571,6 +2245,402 @@ const texts = {
     else if (motion.addListener) motion.addListener(syncMotion);
     resizeCanvas();
   }
+
+  
+
+
+  // V16.4 FINAL: generate CV from the current website content.
+
+  const cvExport = document.getElementById('cvExport');
+  const cvPanel = document.getElementById('cvExportPanel');
+  const cvStatus = document.getElementById('cvExportStatus');
+
+  let previousPrintTitle = null;
+
+  function clearPrintableCV() {
+
+    document.body.classList.remove('cv-printing');
+
+    document.getElementById('cvSheet')?.remove();
+
+    if (previousPrintTitle !== null) {
+      document.title = previousPrintTitle;
+      previousPrintTitle = null;
+    }
+
+  }
+
+  async function loadCVPhoto() {
+
+    const originalPhoto =
+      document.querySelector('.profile-card img');
+
+    if (!originalPhoto) {
+      throw new Error('Professional photograph not found.');
+    }
+
+    const candidates = [...new Set([
+
+      originalPhoto.currentSrc,
+
+      ...(originalPhoto.getAttribute('srcset') || '')
+        .split(',')
+        .map(item => item.trim().split(/\s+/)[0]),
+
+      originalPhoto.src
+
+    ].filter(Boolean))];
+
+    for (const candidate of candidates) {
+
+      const image = new Image();
+
+      image.className = 'cv-photo';
+      image.alt = '';
+      image.width = 440;
+      image.height = 550;
+      image.loading = 'eager';
+
+      let timeout;
+
+      try {
+
+        image.src = new URL(
+          candidate, document.baseURI
+        ).href;
+
+        await Promise.race([
+
+          image.decode(),
+
+          new Promise((resolve, reject) => {
+            timeout = setTimeout(
+              () => reject(new Error('Photo timeout')),
+              8000
+            );
+          })
+
+        ]);
+
+        if (image.naturalWidth > 0) {
+          return image;
+        }
+
+      } catch (error) {
+
+        // Try the next existing photograph source.
+
+      } finally {
+
+        clearTimeout(timeout);
+
+      }
+
+    }
+
+    throw new Error('Professional photograph unavailable.');
+
+  }
+
+  async function buildPrintableCV() {
+
+    clearPrintableCV();
+
+    const t = texts[lang];
+
+    const sheet = document.createElement('article');
+
+    sheet.id = 'cvSheet';
+    sheet.className = 'cv-sheet';
+    sheet.lang = lang;
+
+    const publicURL =
+      document.querySelector('link[rel="canonical"]').href;
+
+    const publicDomain = new URL(publicURL).hostname;
+
+    if (publicDomain !== 'scardozoprogramming.github.io') {
+      throw new Error('Invalid public portfolio address.');
+    }
+
+    function add(tag, value, parent, className = '') {
+
+      const el = document.createElement(tag);
+
+      el.textContent = value;
+
+      if (className) {
+        el.className = className;
+      }
+
+      parent.appendChild(el);
+
+      return el;
+
+    }
+
+    function addLink(parent, label, address) {
+
+      const link = add('a', label, parent);
+
+      link.href = address;
+
+      return link;
+
+    }
+
+    function addGroup(page, group, title) {
+
+      const groups = document.querySelectorAll(
+        `[data-cv-group="${group}"]`
+      );
+
+      if (!groups.length) {
+        return;
+      }
+
+      add('h2', title, page);
+
+      for (const block of groups) {
+
+        const entries =
+          block.querySelectorAll('.education-entry');
+
+        const parts = entries.length
+          ? [...entries]
+          : [block];
+
+        for (const part of parts) {
+
+          const entry = add(
+            'div', '', page, 'cv-entry'
+          );
+
+          for (const node of part.querySelectorAll('[data-cv-line]')) {
+
+            const kind = node.dataset.cvLine;
+
+            const value = node.textContent.trim();
+
+            add(
+              'p',
+              value,
+              entry,
+              'cv-' + kind
+            );
+
+          }
+
+        }
+
+      }
+
+    }
+
+    // ----------------------------------------------------
+    // PAGE 1: IDENTITY, EXPERIENCE, EDUCATION AND SKILLS
+    // ----------------------------------------------------
+
+    const page1 = add('div', '', sheet, 'cv-page');
+
+    const identity = add(
+      'div', '', page1, 'cv-identity'
+    );
+
+    const photo = await loadCVPhoto();
+
+    identity.appendChild(photo);
+
+    add('p', t.cvTitle, identity, 'cv-contact');
+
+    add(
+      'h1',
+      document.querySelector('#home h1').textContent.trim(),
+      identity
+    );
+
+    add('p', t.heroTitle, identity, 'cv-header-role');
+
+    const email = document.querySelector('a[href^="mailto:"]');
+
+    const contact = add(
+      'p', t.cvLocation + ' | ', identity, 'cv-contact'
+    );
+
+    addLink(
+      contact,
+      email.getAttribute('href').replace('mailto:', ''),
+      email.href
+    );
+
+    const portfolio = add('p', '', identity, 'cv-contact');
+
+    addLink(portfolio, publicDomain, publicURL);
+
+    const social = [...document.querySelectorAll('.social-link')];
+
+    for (const link of social) {
+
+      if (/github\.com|linkedin\.com/.test(link.href)) {
+
+        const paragraph = add(
+          'p', '', identity, 'cv-contact'
+        );
+
+        addLink(
+          paragraph,
+          link.href.replace(/^https?:\/\/(www\.)?/, ''),
+          link.href
+        );
+
+      }
+
+    }
+
+    add('h2', t.cvProfile, page1);
+
+    add(
+      'p',
+      document.querySelector('#profile .profile-intro')
+        .textContent.trim(),
+      page1
+    );
+
+    addGroup(page1, 'experience', t.cvExperience);
+
+    addGroup(page1, 'education', t.educationTitle);
+
+
+
+
+
+    // ----------------------------------------------------
+    // PAGE 2: PROJECTS, AWARDS AND VOLUNTEERING
+    // ----------------------------------------------------
+
+    const page2 = add('div', '', sheet, 'cv-page');
+
+    addGroup(page2, 'skills', t.cvSkills);
+
+    addGroup(page2, 'languages', t.languagesTitle);
+
+    add('h2', t.cvProjects, page2);
+
+    // Preserve all nine projects, even if a filter is active.
+
+    for (const card of cards) {
+
+      const title =
+        card.querySelector('h3').textContent.trim();
+
+      const role =
+        card.querySelector('.project-tags').textContent.trim();
+
+      const address = new URL(
+        card.getAttribute('href'), publicURL
+      ).href;
+
+      const entry = add(
+        'div', '', page2, 'cv-project-entry'
+      );
+
+      const heading = add(
+        'p', '', entry, 'cv-name'
+      );
+
+      addLink(heading, title, address);
+
+      const detail = add(
+        'span', ' — ' + role, heading
+      );
+
+      detail.className = 'cv-project-detail';
+
+    }
+
+    addGroup(page2, 'awards', t.awardsTitle);
+
+    addGroup(page2, 'volunteering', t.volunteerTitle);
+
+    const cvFooter = add(
+      'div', '', page2, 'cv-document-footer'
+    );
+
+    add(
+      'p',
+      'SCARDOZO PROGRAMMING',
+      cvFooter,
+      'cv-footer-brand'
+    );
+
+    const footerLink = addLink(
+      cvFooter, publicDomain, publicURL
+    );
+
+    footerLink.className = 'cv-footer-url';
+
+    document.body.appendChild(sheet);
+
+    return sheet;
+
+  }
+
+  cvExport.addEventListener('click', async () => {
+
+    if (cvExport.disabled) {
+      return;
+    }
+
+    cvExport.disabled = true;
+    toggle.disabled = true;
+
+    cvStatus.textContent = texts[lang].cvPreparing;
+
+    try {
+
+      await buildPrintableCV();
+
+      previousPrintTitle = document.title;
+
+      document.title =
+        document.querySelector('#home h1').textContent.trim()
+        + ' - CV - ' + lang.toUpperCase();
+
+      document.body.classList.add('cv-printing');
+
+      cvStatus.textContent = '';
+
+      window.print();
+
+    } catch (error) {
+
+      clearPrintableCV();
+
+      cvStatus.textContent = texts[lang].cvError;
+
+      console.error(error);
+
+    } finally {
+
+      cvExport.disabled = false;
+      toggle.disabled = false;
+
+    }
+
+  });
+
+  window.addEventListener('afterprint', () => {
+
+    clearPrintableCV();
+
+    cvStatus.textContent = '';
+
+    cvExport.focus({preventScroll:true});
+
+  });
+
+  cvPanel.hidden = false;
+
   initBackground();
 })();
 
