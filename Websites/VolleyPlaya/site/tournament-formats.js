@@ -33,7 +33,8 @@ const tournamentPodiumRules = {
 function setupTournamentFormatGuide() {
   const guide = document.querySelector('#tournamentFormatGuide');
   if (!guide) return;
-  const automatic = new Set(['final-four', 'double']);
+  const rotating = guide.dataset.rotation === 'true';
+  const automatic = new Set(rotating ? [] : ['final-four', 'double']);
   guide.innerHTML = `
     <div class="section-heading">
       <p class="eyebrow">Elige con criterio</p>
@@ -61,6 +62,7 @@ function setupTournamentFormatGuide() {
       </div>
     </details>
     <details class="content-disclosure"><summary>Antes de empezar: reglas y podio</summary><div class="disclosure-body"><p>Publica puntuación, calendario, descansos y desempates antes del primer partido. Reserva tiempo para la final y el bronce; en KOTC fija también la duración de cada ronda.</p><p>Los mínimos son referencias prácticas de organización. Para un podio de tres necesitas al menos 3 equipos; con solo 2, anuncia oro y plata y marca el bronce como «No se disputa».</p></div></details>`;
+  if(rotating){guide.querySelector('.section-heading > p:last-child').textContent='Los 12 cuadros y fases de referencia. Se explican para planificación; las rotaciones se gestionan con Americano / Open Play.';guide.querySelector('.setup-hint').textContent='Las eliminatorias, grupos y ligas no definen por sí solos los cambios de compañeros. Publica el criterio de rotación y la clasificación individual antes de aplicarlos.';guide.querySelector('option[value="automatic"]').remove();}
   const search = guide.querySelector('#formatSearch');
   const filter = guide.querySelector('#formatFilter');
   const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();

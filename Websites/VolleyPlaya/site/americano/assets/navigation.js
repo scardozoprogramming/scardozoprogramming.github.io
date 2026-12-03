@@ -1,0 +1,5 @@
+(() => {
+function openHelp(){const target=document.getElementById(location.hash.slice(1));if(!target)return;for(let p=target;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;}
+function updateContext(){const app=document.getElementById('americano-app');if(!app)return;const compat=location.hash==='#compatibilidad';const intro=document.getElementById('compat-intro');if(intro)intro.hidden=!compat||Boolean(app.querySelector('.workspace-nav'));document.querySelectorAll('.module-nav a').forEach(link=>{const target=compat?'jugar.html#compatibilidad':'jugar.html';if(link.getAttribute('href')===target)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});}
+openHelp();updateContext();window.addEventListener('hashchange',()=>{openHelp();updateContext();});document.addEventListener('change',()=>requestAnimationFrame(updateContext));document.addEventListener('click',event=>{if(event.target.closest('[data-act]'))requestAnimationFrame(updateContext);});
+})();
