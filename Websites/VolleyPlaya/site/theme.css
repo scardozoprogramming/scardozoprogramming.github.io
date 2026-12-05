@@ -1,0 +1,151 @@
+/* Shared appearance controls. No filtering is applied to photography or courts. */
+html[data-theme="day"] { color-scheme: light; }
+.theme-switch { display:flex; flex:none; align-items:center; gap:3px; padding:3px; border:1px solid var(--line); border-radius:11px; background:var(--surface); }
+.theme-switch button { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-width:44px; min-height:44px; padding:8px 10px; border:0; border-radius:7px; font-size:.875rem; line-height:1.2; font-weight:700; color:var(--muted); background:transparent; }
+.theme-switch button[aria-pressed="true"] { background:#133c47; color:#fff; }
+.theme-icon { font:1.25rem/1 system-ui,sans-serif; }
+.theme-switch button:focus-visible { outline:3px solid var(--teal); outline-offset:1px; }
+@media(max-width:760px) { .theme-switch { order:1; }.theme-name { display:none; }.theme-switch button { padding:8px; } }
+
+/* Night tokens separate readable text from dark interactive surfaces. */
+html[data-theme="night"] {
+  color-scheme:dark;
+  --ink:#eef7f5; --text:#eef7f5; --deep:#eef7f5; --muted:#b5cdce;
+  --paper:#102c37; --surface:#173a45; --surface-strong:#214652;
+  --bg:#0c222b; --dark:#0b2530; --soft:#214652; --line:#446670;
+  --teal:#78ddd2; --aqua:#78ddd2; --coral:#ffb09c; --sun:#f2c65a;
+  --lime:#f2c65a; --lime-dark:#f2c65a; --red:#ffb0ac; --blue:#9cc8ff;
+  --shadow:0 12px 36px #00000029;
+  --night-base:#0c222b; --night-panel:#173a45; --night-raised:#214652;
+  --night-ink:#eef7f5; --night-muted:#b5cdce; --night-border:#446670;
+}
+html[data-theme="night"] body { color:var(--ink); background:radial-gradient(ellipse at 100% 0%,#1b4550 0,transparent 36%),var(--night-base); }
+html[data-theme="night"] ::selection { color:#102c37; background:#f2c65a; }
+html[data-theme="night"] :is(h1,h2,h3,h4,h5,h6,strong,legend) { color:inherit; }
+html[data-theme="night"] :is(.muted,.small.muted,.tiny.muted,.setup-hint,.results-count,.empty-state,.guide-note,.empty) { color:var(--muted); }
+html[data-theme="night"] :is(a,.eyebrow,.intent-kicker,.motion-cue,.choice-help,.open-play-home) { color:var(--teal); }
+html[data-theme="night"] :is(button,input,select,textarea,summary,a):focus-visible { outline-color:#8ae8df; }
+html[data-theme="night"] :is(button:disabled,.button:disabled,.btn:disabled,.score-control:disabled) { opacity:.7; }
+html[data-theme="night"] :is(input,select,textarea) { color:#eef7f5; background:#102c37; border-color:#69848c; }
+html[data-theme="night"] :is(input,textarea)::placeholder { color:#a3bec4; opacity:1; }
+html[data-theme="night"] :is(input[type="checkbox"],input[type="radio"]) { accent-color:#78ddd2; }
+html[data-theme="night"] :is(option,optgroup) { color:#eef7f5; background:#102c37; }
+
+/* Header, navigation and permanent page surfaces. */
+html[data-theme="night"] :is(.site-header,.volley-header) { background:#102c37f5; border-color:#446670; }
+html[data-theme="night"] :is(.brand,.volley-brand,.brand-wordmark,.brand .brand-wordmark,.volley-brand>span) { color:#eef7f5; }
+html[data-theme="night"] :is(.brand-wordmark small,.volley-brand small) { color:#b5cdce; }
+html[data-theme="night"] :is(.language-switch,.theme-switch) { background:#173a45; border-color:#69848c; }
+html[data-theme="night"] :is(.language-switch button,.theme-switch button) { color:#d5e7e7; }
+html[data-theme="night"] :is(.language-switch button[aria-pressed="true"],.theme-switch button[aria-pressed="true"]) { background:#78ddd2; color:#102c37; }
+html[data-theme="night"] .site-header .main-nav a,
+html[data-theme="night"] .volley-header>nav a { color:#d5e7e7; }
+html[data-theme="night"] .site-header .main-nav a[aria-current],
+html[data-theme="night"] .volley-header>nav a[href="../torneo.html"],
+html[data-theme="night"] .site-header .main-nav a:hover,
+html[data-theme="night"] .volley-header>nav a:hover { color:#f1fbf9; background:#285561; }
+html[data-theme="night"] :is(.hero,.setting-section,.movement-section,.training-section,.tournament-section) { background:transparent; }
+html[data-theme="night"] .hero { background:radial-gradient(ellipse at 85% 20%,#245660 0,transparent 55%),#102c37; }
+html[data-theme="night"] .hero h1 { color:#eef7f5; }
+html[data-theme="night"] .hero h1 em,
+html[data-theme="night"] :is(.section-heading h1 em,.section-heading h2 em,.americano-intro em) { color:#78ddd2; }
+html[data-theme="night"] :is(.hero-content>p:not(.eyebrow),.hero-content>p.hero-note,.section-heading>p:not(.eyebrow)) { color:#c8dedd; }
+html[data-theme="night"] .hero-stamp { color:#102c37; background:#f2c65a; border-color:#102c37; }
+html[data-theme="night"] .hero-stamp :is(span,strong) { color:#102c37; }
+html[data-theme="night"] .photo-label { color:#102c37; background:#fff6dc; }
+html[data-theme="night"] .hero-visual :is(figcaption,figcaption strong) { color:#fffdf7; }
+html[data-theme="night"] .hero-visual::before { border-color:#6eaaa9; }
+html[data-theme="night"] :is(.home-intents,.learning-start,.cues-section,.signal-section) { background:#102c37; }
+html[data-theme="night"] .signal-section { background:#12343e; }
+html[data-theme="night"] .signal-section>.section-heading h2 { color:#eef7f5; }
+html[data-theme="night"] :is(.beach-band,.site-footer,.volley-footer) { background:#071e27; color:#d5e7e7; }
+html[data-theme="night"] :is(.site-footer a,.footer-signoff,.volley-footer strong) { color:#eef7f5; }
+
+/* Reading cards and progressive help retain clear boundaries at night. */
+html[data-theme="night"] :is(.intent-card,.intent-card:nth-child(2),.intent-card:nth-child(3),.learning-paths a,.learning-paths a:nth-child(2),.learning-paths a:nth-child(3),.signal-info,.setting-info,.signal-court-card,.setting-court-card,.movement-card,.movement-detail,.callbook-card,.training-card,.tournament-panel,.scoreboard-card,.card,.court,.court-card,.metric,.modal,.step,.guide-chapter,.chapter-content,.guide-aside,.content-disclosure,.learning-details,.court-legend-details,.format-guide-card,.tournament-demo,.organizer-overview,.tournament-steps li) { color:#eef7f5; background:#173a45; border-color:#446670; box-shadow:none; }
+html[data-theme="night"] :is(.intent-card p,.learning-paths a small,.intent-card .intent-kicker,.movement-card p,.movement-detail p,.signal-info p,.setting-info p,.signal-info li,.setting-info li,.callbook-card>summary>span:last-child) { color:#c6dbdc; }
+html[data-theme="night"] :is(.intent-card:hover,.learning-paths a:hover) { background:#214b55; border-color:#78ddd2; }
+html[data-theme="night"] :is(.content-disclosure[open]>summary,.guide-chapter[open]>summary) { border-color:#446670; }
+html[data-theme="night"] :is(.learning-tip,.competition-note,.phase-caption,.court-mode,.system-tag,.quick-rule,.hands-panel,.final-format-note,.team-seed-list span,.league-facts span) { color:#e4f3ef; background:#214652; border-color:#446670; }
+html[data-theme="night"] :is(.phase-caption span,.quick-rule small,.hands-panel small,.court-view) { color:#c6dbdc; }
+html[data-theme="night"] :is(.phase-caption strong,.quick-rule strong,.hands-panel strong) { color:#eef7f5; }
+html[data-theme="night"] :is(.signal-hand .hand-palm,.signal-hand .hand-wrist,.signal-hand .hand-finger,.signal-hand .hand-thumb) { background:#f2c65a; border-color:#b99539; }
+html[data-theme="night"] :is(.signal-button,.tab-button,.level-button,.icon-control,.play-control,.phase-step) { color:#eef7f5; background:#214652; border-color:#69848c; }
+html[data-theme="night"] .signal-section .signal-button[aria-pressed="true"],
+html[data-theme="night"] :is(.signal-button[aria-pressed="true"],.tab-button[aria-pressed="true"],.level-button[aria-pressed="true"],.phase-step.is-active) { color:#102c37; background:#78ddd2; border-color:#78ddd2; }
+html[data-theme="night"] .phase-step :is(span,small) { color:inherit; }
+html[data-theme="night"] .phase-step>span { background:#35616b; }
+html[data-theme="night"] .phase-step.is-active>span { color:#102c37; background:#b3f0e9; }
+html[data-theme="night"] .phase-step.is-complete>span { color:#e5f8f3; background:#28665f; }
+html[data-theme="night"] .motion-progress,
+html[data-theme="night"] .motion-progress::-webkit-progress-bar { background:#355763; }
+
+/* Court sand and tactical colours stay natural; all labels remain dark on sand. */
+html[data-theme="night"] :is(.signal-court,.setting-court) { color:#173b3c; border-color:#c5a166; background-color:#e2c48a; }
+html[data-theme="night"] :is(.court-side,.signal-zone span,.setting-zone span,.demo-player small,.setting-player small) { color:#173b3c; }
+html[data-theme="night"] :is(.demo-player small,.setting-player small,.signal-zone span,.setting-zone span) { background:#fff7e2; }
+html[data-theme="night"] :is(.demo-player>span,.setting-player>span) { color:#fff; border-color:#fff7e2; }
+html[data-theme="night"] .setting-player.attack-player>span,
+html[data-theme="night"] .demo-player.attacker>span { color:#102c37; }
+html[data-theme="night"] :is(.signal-net::before,.signal-net::after,.setting-net::before,.setting-net::after) { background:#173b3c; }
+
+/* Shared button contrast: bright call to action, restrained secondary controls. */
+html[data-theme="night"] :is(.button,.btn,.hero .button.secondary,.button.secondary-dark,.btn:not(.primary):not(.danger),.button.ghost,.big-counter button) { color:#eef7f5; background:#214652; border-color:#69848c; }
+html[data-theme="night"] :is(.button.primary,.btn.primary,.btn.dark,.hero .button.primary) { color:#102c37; background:#78ddd2; border-color:#78ddd2; }
+html[data-theme="night"] :is(.button.primary:hover,.btn.primary:hover,.btn.dark:hover,.hero .button.primary:hover) { color:#102c37; background:#a1eee4; border-color:#a1eee4; }
+html[data-theme="night"] :is(.btn.danger,.button.danger) { color:#ffd0c8; background:#542f36; border-color:#b87877; }
+html[data-theme="night"] :is(.btn.warning,.warning-text,.storage-warning,.save-error) { color:#ffe2a6; }
+html[data-theme="night"] :is(.skip-link,.volley-skip) { background:#78ddd2; color:#102c37; }
+
+/* Competition navigation, results and every score entry. */
+html[data-theme="night"] :is(.tournament-switch,.organizer-nav,.module-nav,.workspace-nav,.tabbar,.league-workspace-nav) { background:#102c37; border-color:#446670; }
+html[data-theme="night"] :is(.tournament-switch a,.organizer-nav a,.module-nav a,.league-workspace-nav a,.guide-jump a,.workspace-nav button,.tabbar button) { color:#d7e9e7; background:#173a45; border-color:#446670; }
+html[data-theme="night"] :is(.tournament-switch a[aria-current],.organizer-nav a[aria-current],.module-nav a[aria-current],.workspace-nav button.active,.tabbar button.active) { color:#102c37; background:#78ddd2; border-color:#78ddd2; }
+html[data-theme="night"] :is(.tournament-switch a:hover,.organizer-nav a:hover,.module-nav a:hover,.league-workspace-nav a:hover,.guide-jump a:hover) { color:#eef7f5; background:#285561; }
+html[data-theme="night"] :is(.group-card,.flight-card,.bracket-match,.pending-match,.match-summary div,.score-log p,.scoreboard-rules,.league-team-order,.league-team-order-club li,.league-set-history>div,.league-set-inputs fieldset,.division-form,.grid-details>div,.mini-stat,.export-file,.export-sheet) { color:#eef7f5; background:#214652; border-color:#446670; }
+html[data-theme="night"] :is(.group-score-input,.knockout-score-input,.league-form input,.league-form select,.league-lineup-row select,.league-set-inputs input,.score-entry input,.score-row input) { color:#eef7f5; background:#102c37; border-color:#69848c; }
+html[data-theme="night"] :is(.standings-table,.format-table,.data-table,.matrix,.table-wrap,.format-table-scroll,.league-table-scroll) { color:#eef7f5; background:#173a45; border-color:#446670; }
+html[data-theme="night"] :is(.standings-table th,.format-table th,.data-table th,.matrix th) { color:#e5f4f1; background:#214652; border-color:#446670; }
+html[data-theme="night"] :is(.standings-table td,.format-table td,.data-table td,.matrix td,.statline,.history-row,.log-line,.league-lineup-row,.league-log li) { color:#d0e3e3; border-color:#446670; }
+html[data-theme="night"] :is(.standings-table tbody tr:first-child,.data-table tr:hover) { background:#234f59; }
+html[data-theme="night"] .format-table a { color:#8ee9dc; }
+html[data-theme="night"] :is(.tournament-podium,.individual-podium,.compat-hero) { color:#eef7f5; background:#214652; border-color:#69848c; }
+html[data-theme="night"] :is(.tournament-podium li,.individual-podium li) { color:#eef7f5; background:#173a45; }
+html[data-theme="night"] :is(.tournament-podium small,.individual-podium small) { color:#c6dbdc; }
+html[data-theme="night"] :is(.league-match-heading p,.league-set-label,.league-team-order>p,.league-set-history small,.league-team-order-club li small,.league-set-inputs small,.league-form label,.league-file-label,.league-form legend) { color:#c6dbdc; }
+html[data-theme="night"] .league-sequence li { color:#d6e8e7; background:#173a45; border-color:#69848c; }
+html[data-theme="night"] .league-sequence .is-current { color:#102c37; background:#78ddd2; border-color:#78ddd2; }
+html[data-theme="night"] .league-sequence .is-current :is(strong,small) { color:#102c37; }
+html[data-theme="night"] .league-sequence button:hover { background:#ffffff0d; }
+html[data-theme="night"] :is(.score-display,.league-scoreboard) { color:#eef7f5; background:#071e27; border:1px solid #446670; }
+html[data-theme="night"] :is(.league-score-side h3,.league-score-side p,.league-score-side small,.league-number,.score-team strong,.score-team span,.score-side) { color:#eef7f5; }
+html[data-theme="night"] .score-control { background:#214652; color:#eef7f5; border-color:#69848c; }
+html[data-theme="night"] .score-control.plus { background:#f2c65a; border-color:#f2c65a; color:#102c37; }
+html[data-theme="night"] .score-divider { color:#b5cdce; }
+
+/* Messages, warnings and practice mode are distinct from ordinary content. */
+html[data-theme="night"] :is(.notice,.league-live-note,.tournament-status,.side-change-notice,.card.highlight,.module-welcome,.guide-aside,.session-banner) { color:#e0f0eb; background:#204b48; border-color:#558a7b; }
+html[data-theme="night"] :is(.notice strong,.league-live-note strong,.side-change-notice strong) { color:#e9fff7; }
+html[data-theme="night"] :is(.alert,.league-final,.league-demo-panel[data-demo="true"],.league-demo-inline,.side-change-notice.is-active,#compat-intro) { color:#fff0cd; background:#4d4026; border-color:#ac8b44; }
+html[data-theme="night"] :is(.league-demo-panel[data-demo="true"] p,.league-demo-inline strong,.league-final h3,.league-demo-panel[data-demo="true"] .eyebrow) { color:#fff0cd; }
+html[data-theme="night"] .league-demo-controls { border-color:#ac8b44; }
+html[data-theme="night"] .league-demo-controls select { color:#eef7f5; background:#102c37; border-color:#ac8b44; }
+html[data-theme="night"] :is(.toast,.action-banner) { color:#eef7f5; background:#204e58; border-color:#5a8791; }
+html[data-theme="night"] :is(.action-banner-text strong,.action-banner-text>span,.action-banner-icon) { color:#eef7f5; }
+html[data-theme="night"] :is(.workspace-footer,.court-head,.wizard .step,.wizard .step.complete) { color:#eef7f5; background:#173a45; border-color:#446670; }
+html[data-theme="night"] :is(.wizard .step strong,.wizard .step span,.nav-label,.metric small,.metric .label,.bar-label,.court-meta,.court-meta span,.toggle,.live-status-tag,.session-time-chips>span) { color:#c6dbdc; }
+html[data-theme="night"] .wizard .step span { background:#315763; }
+html[data-theme="night"] .wizard .step.current { background:#78ddd2; border-color:#78ddd2; }
+html[data-theme="night"] .wizard .step.current :is(strong,span) { color:#102c37; }
+html[data-theme="night"] .wizard .step.current span { background:#d8fff7; }
+html[data-theme="night"] :is(.pill,.pill.gray,.pill.blue,.chip,.mode-chip,.team,.team.green,.session-time-chips>span,.rank,.court-icon,.export-file-icon,.export-sheet span) { color:#dff4ee; background:#28575d; border-color:#446670; }
+html[data-theme="night"] :is(.chip small,.team small,.team .tiny) { color:#c6dbdc; }
+html[data-theme="night"] :is(.team strong,.team b) { color:#eef7f5; }
+html[data-theme="night"] .compat-hero .score { color:#8ee9dc; }
+html[data-theme="night"] .matrix button { color:#d0e3e3; background:#214652; }
+html[data-theme="night"] :is(.matrix button.known,.matrix button.high) { color:#102c37; background:#8cdbb6; }
+html[data-theme="night"] .matrix button.low { color:#102c37; background:#f2c078; }
+html[data-theme="night"] .matrix button.active { outline-color:#f2c65a; }
+html[data-theme="night"] :is(.bar,.balance-bar) { background:#315763; }
+html[data-theme="night"] .modal-backdrop { background:#061b26d6; }
+html[data-theme="night"] .back-to-top { color:#eef7f5; background:#214652; border-color:#69848c; }

@@ -8,11 +8,11 @@
       content="Volley Beach Santi: organizador de torneos y marcador de voley playa con aviso de cambio de lado."
     />
     <title>Torneo y marcador · Volley Beach Santi</title>
-    <meta name="theme-color" content="#173b3c" />
+    <meta name="theme-color" content="#133c47">
     <link rel="icon" type="image/svg+xml" href="assets/volley-mark.svg" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="beach-theme.css" />
-  </head>
+  <link rel="stylesheet" href="experience.css"><script defer src="i18n-tournaments.js"></script><script defer src="i18n-common.js"></script><script defer src="i18n.js"></script></head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <header class="site-header">
@@ -32,18 +32,20 @@
     <main id="contenido">
       <section id="torneo" class="section tournament-section" aria-labelledby="tournament-title">
         <div class="section-heading">
-          <p class="eyebrow"><span class="sun-dot" aria-hidden="true"></span>Tu gente. Tu pista. Tu torneo.</p>
+          <p class="eyebrow"><span class="sun-dot" aria-hidden="true"></span>Organiza con parejas fijas</p>
           <h1 id="tournament-title">Parejas fijas.<br /><em>Un mismo equipo.</em></h1>
           <p>
-            Reúne a las parejas. Nosotros te ayudamos con los grupos, los cruces y el podio. Tú pon las ganas de jugar.
+            Prepara los grupos, anota resultados y resuelve las semifinales, la final y el bronce. Cada pareja juega junta durante todo el torneo.
           </p>
         </div>
 
-        <nav class="tournament-switch" aria-label="Modalidades de competición"><a href="torneo.html" aria-current="page">Parejas fijas</a><a href="cambio-parejas.html" >Cambio de parejas</a><a href="liga.html" >Liga autonómica / liga local</a></nav><p class="setup-hint">La pareja se mantiene durante la competición. Elige un cuadro, prepara los equipos y decide el podio.</p><ol class="tournament-steps" aria-label="Cómo organizar el torneo">
-          <li><a href="#configurar"><strong>Prepara</strong><span>Elige formato y escribe los equipos.</span></a></li>
-          <li><a href="#grupos"><strong>Juega los grupos</strong><span>Anota el resultado de cada partido.</span></a></li>
-          <li><a href="#fase-final"><strong>Decide el podio</strong><span>Crea los cruces y completa las finales.</span></a></li>
+        <nav class="tournament-switch" aria-label="Modalidades de competición"><a href="torneo.html" aria-current="page">Parejas fijas</a><a href="cambio-parejas.html" >Cambio de parejas</a><a href="liga.html" >Liga autonómica / liga local</a></nav><p class="competition-note"><strong>Todo, en tres pasos.</strong> Configura el torneo, juega los grupos y decide los tres puestos del podio.</p><ol class="tournament-steps organizer-overview" aria-label="Cómo organizar el torneo">
+          <li><a href="#configurar"><strong>Prepara el torneo</strong><span>Elige el formato y registra a las parejas.</span></a></li>
+          <li><a href="#grupos"><strong>Anota los resultados</strong><span>La clasificación se actualiza al jugar.</span></a></li>
+          <li><a href="#fase-final"><strong>Resuelve el podio</strong><span>Semifinales, final y partido por el bronce.</span></a></li>
         </ol>
+
+        <details class="content-disclosure format-library"><summary>Elegir formato: compara las 12 opciones</summary><div class="disclosure-body"><section id="tournamentFormatGuide" class="format-guide" aria-labelledby="format-guide-title"></section></div></details>
 
         <div class="tournament-layout">
           <article class="tournament-panel tournament-setup" id="configurar">
@@ -51,7 +53,7 @@
               <span class="system-tag">Paso 1</span>
               <h2>Prepara tu torneo</h2>
             </div>
-            <p class="setup-hint">¿No sabes cuál elegir? <a href="#tournamentFormatGuide">Compara los 12 formatos</a>. El generador ofrece las cuatro opciones de esta lista.</p>
+            <p class="setup-hint">Empieza con grupos y Final Four si quieres una fase final sencilla. Las cuatro opciones de esta lista se generan automáticamente. <a href="#tournamentFormatGuide">Consultar todos los formatos</a>.</p>
 
             <div class="tournament-form">
               <label>
@@ -70,7 +72,7 @@
             </div>
             <p class="setup-hint" id="tournamentFormatHint"></p>
 
-            <div class="team-inputs" id="teamInputs" aria-label="Nombre de los equipos"></div>
+            <details class="content-disclosure participant-list" open><summary>Parejas inscritas</summary><div class="disclosure-body"><p class="setup-hint">Escribe un nombre de pareja o los nombres de sus dos jugadores.</p><div class="team-inputs" id="teamInputs" aria-label="Nombre de los equipos"></div></div></details>
 
             <div class="tournament-actions" aria-label="Acciones del torneo">
               <button class="button primary" id="generateTournament" type="button">Crear grupos</button>
@@ -84,8 +86,8 @@
             <p class="tournament-progress" id="tournamentProgress" aria-live="polite"></p>
             <p class="setup-hint" id="tournamentSaveStatus">Tu progreso se guarda en este navegador.</p>
             <details class="tournament-demo">
-              <summary>Probar con resultados de ejemplo</summary>
-              <p>La simulación completa solo los partidos pendientes. Puedes corregir cada resultado después.</p>
+              <summary>Rellenar este torneo con ejemplos</summary>
+              <p>Se rellenan los partidos pendientes de este torneo. Los resultados de ejemplo se guardan aquí y se pueden corregir después.</p>
               <div class="tournament-actions">
                 <button class="button secondary-dark" id="simulateGroups" type="button" disabled>Completar grupos de ejemplo</button>
                 <button class="button secondary-dark" id="simulateBracket" type="button" disabled>Completar fase final de ejemplo</button>
@@ -98,8 +100,8 @@
               <span class="system-tag">Paso 2</span>
               <h2>Partidos y clasificación</h2>
             </div>
-            <p class="setup-hint">Un resultado por partido, sin empates. Orden: victorias, diferencia de puntos y puntos a favor; si persiste el empate, nombre del equipo. Acuerda estas reglas antes de jugar.</p>
-            <details class="content-disclosure"><summary>Cómo se eligen los clasificados</summary><div class="disclosure-body"><p>Para formar la fase final se prioriza el puesto dentro del grupo. Entre equipos del mismo puesto, se comparan victorias, diferencia de puntos, puntos a favor y, si todo sigue igual, el nombre.</p><p>Se comparan cifras totales, incluso si los grupos tienen distinto tamaño. En Final Four clasifican los cuatro primeros de esa lista; en oro y plata se aplica por separado a cada categoría.</p></div></details>
+            <p class="setup-hint">Introduce los puntos de ambas parejas. No se admiten empates. La clasificación usa victorias, diferencia de puntos y puntos a favor.</p>
+            <details class="content-disclosure"><summary>Clasificación, desempates y plazas de la fase final</summary><div class="disclosure-body"><p>Si persiste el empate, se ordena por nombre del equipo. Acuerda estas reglas antes de jugar.</p><p>Para formar la fase final se prioriza el puesto dentro del grupo. Entre equipos del mismo puesto, se comparan victorias, diferencia de puntos, puntos a favor y, si todo sigue igual, el nombre.</p><p>Se comparan cifras totales, incluso si los grupos tienen distinto tamaño. En Final Four clasifican los cuatro primeros de esa lista; en oro y plata se aplica por separado a cada categoría.</p></div></details>
             <div class="group-stage" id="groupStage" aria-live="polite"></div>
           </article>
 
@@ -107,19 +109,20 @@
             <div class="panel-heading">
               <span class="system-tag">Paso 3</span>
               <h2>Cruces y podio</h2>
+              <p class="setup-hint">Los ganadores de semifinales juegan por el título. Los perdedores juegan por el tercer puesto.</p>
             </div>
             <div class="bracket-stage" id="knockoutStage" aria-live="polite"></div>
           </article>
         </div>
-        <section id="tournamentFormatGuide" class="format-guide" aria-labelledby="format-guide-title"></section>
+
       </section>
 
       <section id="marcador" class="section scoreboard-section" aria-labelledby="scoreboard-title">
         <div class="section-heading">
-          <p class="eyebrow">Punto a punto, contigo</p>
+          <p class="eyebrow">Marcador para un set</p>
           <h2 id="scoreboard-title">Cada punto<br /><em>cuenta.</em></h2>
           <p>
-            Suma puntos, corrige el último toque y consulta cuándo cambiar de lado. La siguiente jugada es lo que cuenta.
+            Lleva un set punto a punto, corrige un resultado y recibe el aviso de cambio de campo. Puedes usarlo sin crear un torneo.
           </p>
         </div>
 
@@ -144,7 +147,7 @@
             </div>
 
             <div class="score-display" aria-live="polite">
-              <div class="score-side" id="scoreSideA">Lado izquierda</div>
+              <div class="score-side" id="scoreSideA">Lado izquierdo</div>
               <div class="score-team">
                 <span id="scoreNameA">Equipo 1</span>
                 <strong id="scoreA">0</strong>
@@ -164,7 +167,7 @@
                   <button class="score-control plus" type="button" data-team="1" data-delta="1" aria-label="Sumar punto al equipo 2">+</button>
                 </div>
               </div>
-              <div class="score-side" id="scoreSideB">Lado derecha</div>
+              <div class="score-side" id="scoreSideB">Lado derecho</div>
             </div>
 
             <div class="side-change-notice" id="sideChangeNotice" aria-live="assertive"></div>
@@ -180,7 +183,7 @@
           <article class="scoreboard-card match-summary-card">
             <div class="panel-heading">
               <span class="system-tag">Control</span>
-              <h3>Resumen del partido</h3>
+              <h3>Resumen del set</h3>
             </div>
             <div class="match-summary" id="matchSummary" aria-live="polite"></div>
             <div class="score-log" id="scoreLog" aria-label="Historial de puntos"></div>

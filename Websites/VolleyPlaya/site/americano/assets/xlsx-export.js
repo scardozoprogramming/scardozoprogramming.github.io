@@ -11,7 +11,7 @@
   const localDate = iso => {
     if (!iso) return '';
     const d = new Date(iso);
-    return isNaN(d.getTime()) ? String(iso) : d.toLocaleString('es-ES');
+    return isNaN(d.getTime()) ? String(iso) : d.toLocaleString(global.VolleyI18n?.language==='en'?'en-GB':'es-ES');
   };
   const fullStamp = raw => {
     if(typeof raw!=='string' || !raw) return 'Sin registro real';
@@ -27,6 +27,7 @@
   const labelCategory = {bronce:'Bronce',plata:'Plata',oro:'Oro',open:'Abierto'};
   const labelStrategy = {classic:'Americano clásico',mixed:'Mixto (variedad/equilibrio)',balance:'Equilibrar niveles'};
   const name = (state,id) => state.players.find(p=>p.id===id)?.name || `Jugador ${id}`;
+  const translate = value => typeof value === 'string' && global.VolleyI18n ? global.VolleyI18n.t(value) : value;
   const make = (title,headers,rows,widths) => ({title,headers,rows,widths});
   const pairKey = (a,b) => a < b ? `${a}:${b}` : `${b}:${a}`;
   function calculateStats(matches, ids){
@@ -153,6 +154,10 @@
       ['Copia de seguridad','Conserva el Excel descargado por si eliminas los datos del navegador. Excel no restaura la jornada en la web.'],
       ['Privacidad','La generación se realiza dentro del navegador, sin enviar datos a un servidor externo.']
     ],[32,100]));
+    if(global.VolleyI18n?.language==='en') {
+      const protectedColumns={Jugadores:[1],Competiciones:[1],Pistas:[1,5,6],Partidos:[3,9,10,11,12],'En curso':[2,4,5,6,7],Clasificacion:[1,3],'Ranking categorias':[1,3],Compatibilidad:[0,2,4],Rivales:[1,3]};
+      for(const sheet of sheetList){const original=sheet.title,protectedIndices=protectedColumns[original]||[];sheet.title=translate(original);sheet.headers=sheet.headers.map(translate);sheet.rows=sheet.rows.map(row=>row.map((value,index)=>protectedIndices.includes(index)||original==='Resumen'&&row[0]==='Jornada ID'&&index===1?value:translate(value)));}
+    }
     return sheetList;
   }
   // ZIP clásico sin compresión: formato OpenXML válido, pequeño y sin dependencias.
@@ -179,7 +184,7 @@
     return concat([...chunks,...central,new Uint8Array(footer)]);
   }
   function colLetter(i){let x=i+1,n='';while(x){x--;n=String.fromCharCode(65+x%26)+n;x=Math.floor(x/26)}return n}
-  const percentHeaders = /^(% victorias|Probabilidad estimada A)$/i;
+  const percentHeaders = /^(% victorias|Probabilidad estimada A|Win %|Wins %|Estimated probability A)$/i;
   function sheetXml(sheet) {
     const lastCol=colLetter(sheet.headers.length-1),lastRow=sheet.rows.length+4;
     const row=(values,r,kind)=>`<row r="${r}"${kind==='title'?' ht="33" customHeight="1"':kind==='header'?' ht="28" customHeight="1"':''}>`+

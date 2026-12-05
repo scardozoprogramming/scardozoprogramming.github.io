@@ -38,10 +38,10 @@ function setupTournamentFormatGuide() {
   guide.innerHTML = `
     <div class="section-heading">
       <p class="eyebrow">Elige con criterio</p>
-      <h2 id="format-guide-title">Cada torneo tiene su forma de jugar.</h2>
-      <p>Compara 12 formatos. Abre uno para ver cómo organizarlo y decidir su podio.</p>
+      <h2 id="format-guide-title">Elige la forma de jugar.</h2>
+      <p>Compara el objetivo, los equipos necesarios y la forma de decidir el podio. Abre solo el formato que te interese.</p>
     </div>
-    <p class="setup-hint">Para empezar, usa <strong>Final Four</strong>: grupos, dos semifinales, final y partido por el bronce. El generador también ofrece doble eliminación; el resto se organiza con esta guía.</p>
+    <p class="setup-hint"><strong>¿Quieres empezar rápido?</strong> Elige grupos y Final Four: semifinales, final y bronce. También puedes generar doble eliminación. Los demás formatos incluyen una guía para organizarlos.</p>
     <div class="format-guide-tools">
       <label>Buscar un formato<input id="formatSearch" type="search" placeholder="Ej.: grupos, liga, suizo…" /></label>
       <label>Mostrar<select id="formatFilter"><option value="all">Los 12 formatos</option><option value="automatic">Disponibles en el generador</option><option value="manual">Guías de organización manual</option></select></label>
@@ -62,7 +62,7 @@ function setupTournamentFormatGuide() {
       </div>
     </details>
     <details class="content-disclosure"><summary>Antes de empezar: reglas y podio</summary><div class="disclosure-body"><p>Publica puntuación, calendario, descansos y desempates antes del primer partido. Reserva tiempo para la final y el bronce; en KOTC fija también la duración de cada ronda.</p><p>Los mínimos son referencias prácticas de organización. Para un podio de tres necesitas al menos 3 equipos; con solo 2, anuncia oro y plata y marca el bronce como «No se disputa».</p></div></details>`;
-  if(rotating){guide.querySelector('.section-heading > p:last-child').textContent='Los 12 cuadros y fases de referencia. Se explican para planificación; las rotaciones se gestionan con Americano / Open Play.';guide.querySelector('.setup-hint').textContent='Las eliminatorias, grupos y ligas no definen por sí solos los cambios de compañeros. Publica el criterio de rotación y la clasificación individual antes de aplicarlos.';guide.querySelector('option[value="automatic"]').remove();}
+  if(rotating){guide.querySelector('.section-heading > p:last-child').textContent='Consulta las estructuras para combinar fases. El organizador Americano / Open Play gestiona los cambios de pareja.';guide.querySelector('.setup-hint').textContent='Las eliminatorias, grupos y ligas no definen por sí solos los cambios de compañeros. Publica el criterio de rotación y la clasificación individual antes de aplicarlos.';guide.querySelector('option[value="automatic"]').remove();}
   const search = guide.querySelector('#formatSearch');
   const filter = guide.querySelector('#formatFilter');
   const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -96,3 +96,8 @@ function setupTournamentFormatGuide() {
 }
 
 setupTournamentFormatGuide();
+// Make in-page links reveal the format library before scrolling to it.
+document.querySelectorAll('a[href="#tournamentFormatGuide"]').forEach(link => link.addEventListener('click', () => {
+  const guide=document.getElementById('tournamentFormatGuide');
+  for(let parent=guide?.parentElement;parent;parent=parent.parentElement)if(parent.tagName==='DETAILS')parent.open=true;
+}));

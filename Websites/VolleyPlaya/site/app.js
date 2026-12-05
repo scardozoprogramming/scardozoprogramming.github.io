@@ -51,6 +51,36 @@ const signalModes = [
       "La retirada empieza al leer una recepción o colocación mala. Si se inicia cuando el atacante ya salta, el bloqueador queda a medio camino."
   },
   {
+    id: "salida-linea",
+    label: "Salida a línea",
+    fingers: null,
+    handLabel: "Salida acordada con tu pareja",
+    badge: "Salida a línea · sin bloqueo",
+    title: "B sale a defender línea; D cubre diagonal",
+    meaning: "El bloqueador renuncia al salto y se separa de la red hacia la línea. Su compañero se ajusta a diagonal: los dos defienden el ataque desde el suelo.",
+    blockZone: "B: defiende línea",
+    defenseZone: "D: defiende diagonal",
+    supportZone: "Centro compartido",
+    finalCoverage: "salidaLinea",
+    exitDirection: "línea",
+    correction: "Decide la salida mientras lees la colocación. Retírate sin perder de vista al atacante y llega equilibrado antes del golpeo. No te quedes a medio camino ni hagas que tu pareja cubra la misma zona."
+  },
+  {
+    id: "salida-diagonal",
+    label: "Salida a diagonal",
+    fingers: null,
+    handLabel: "Salida acordada con tu pareja",
+    badge: "Salida a diagonal · sin bloqueo",
+    title: "B sale a defender diagonal; D cubre línea",
+    meaning: "El bloqueador se retira de la red hacia diagonal. Su compañero se desplaza a línea para repartir el campo y recibir el ataque sin dejar a nadie bloqueando.",
+    blockZone: "B: defiende diagonal",
+    defenseZone: "D: defiende línea",
+    supportZone: "Centro compartido",
+    finalCoverage: "salidaDiagonal",
+    exitDirection: "diagonal",
+    correction: "Avisa la salida y conserva la visión del balón. B y D se separan hacia zonas complementarias; ambos deben frenar y estar listos para defender antes de que el rival golpee."
+  },
+  {
     id: "tres",
     label: "3 · Finta diagonal",
     fingers: 3,
@@ -106,10 +136,23 @@ const signalCoverage = {
     defense: { x: 7, y: 52, w: 36, h: 39, player: [24, 70] },
     support: { x: 8, y: 10, w: 31, h: 38 },
     ball: [31, 38]
+  },
+  salidaLinea: {
+    block: { x: 7, y: 8, w: 37, h: 32, player: [24, 25] },
+    defense: { x: 7, y: 45, w: 37, h: 45, player: [25, 68] },
+    support: { x: 17, y: 36, w: 24, h: 16 },
+    ball: [24, 25]
+  },
+  salidaDiagonal: {
+    block: { x: 7, y: 45, w: 37, h: 45, player: [25, 68] },
+    defense: { x: 7, y: 8, w: 37, h: 32, player: [24, 25] },
+    support: { x: 17, y: 36, w: 24, h: 16 },
+    ball: [25, 68]
   }
 };
 
 function buildSignalSteps(mode) {
+  if (mode.exitDirection) return buildExitSteps(mode);
   const final = signalCoverage[mode.finalCoverage];
   const shown = signalCoverage[mode.fakeCoverage || mode.finalCoverage];
   const isAdvanced = Boolean(mode.fakeCoverage);
@@ -181,6 +224,63 @@ function buildSignalSteps(mode) {
       ball: final.ball,
       coverage: final,
       coverageTone: "active"
+    }
+  ];
+}
+
+// Retreat is decided from the set, completed before the hit, then followed by a dig.
+// FIVB Beach Volleyball Drill-book, drills 6.4 and 6.6 (retreating footwork).
+function buildExitSteps(mode) {
+  const final = signalCoverage[mode.finalCoverage];
+  const line = mode.exitDirection === "línea";
+  return [
+    {
+      name: "Acordar la salida",
+      caption: `B y D acuerdan que B saldrá a ${mode.exitDirection} si renuncia al bloqueo. No es una señal universal: confirmad vuestro acuerdo antes del saque.`,
+      cue: "Acordad la dirección de salida y la zona complementaria.",
+      players: {blocker: [46, 50], defender: [10, 73], attacker: [78, 27], setter: [80, 70]},
+      ball: [10, 73], coverage: null
+    },
+    {
+      name: "Saque y recepción",
+      caption: "D saca y entra a defender. B se acerca a la red y observa la recepción rival.",
+      cue: "B se prepara en la red; D entra a defender.",
+      players: {blocker: [47, 39], defender: [24, 61], attacker: [76, 27], setter: [79, 70]},
+      ball: [76, 27], coverage: null
+    },
+    {
+      name: "Leer la colocación",
+      caption: "Al ver la colocación rival, B decide salir en lugar de saltar. D reconoce la retirada y empieza a ajustar su zona.",
+      cue: "Decidid la retirada mientras el balón va al atacante.",
+      players: {blocker: [47, 29], defender: [28, 51], attacker: [65, 27], setter: [71, 55]},
+      ball: [71, 55], coverage: null
+    },
+    {
+      name: "Salir de la red",
+      caption: line
+        ? "B se separa de la red hacia la línea, mirando al atacante. D se abre a diagonal para no perseguir el mismo balón."
+        : "B se separa de la red hacia diagonal, sin perder de vista el balón. D ocupa la línea y mantiene libre la retirada de B.",
+      cue: line ? "B sale a línea; D se abre a diagonal." : "B sale a diagonal; D se ajusta a línea.",
+      players: {blocker: line ? [37, 28] : [37, 46], defender: line ? [26, 63] : [26, 31], attacker: [58, 27], setter: [69, 55]},
+      ball: [60, 27], coverage: final, coverageTone: "active"
+    },
+    {
+      name: "Frenar y defender",
+      caption: line
+        ? "Antes del golpeo, B ya está equilibrado en línea y D en diagonal. Nadie se queda en la red para bloquear."
+        : "Antes del golpeo, B ya está equilibrado en diagonal y D en línea. Los dos están preparados para defender desde el suelo.",
+      cue: "Los dos frenan antes del golpeo. La red queda sin bloqueador.",
+      players: {blocker: final.block.player, defender: final.defense.player, attacker: [58, 27], setter: [69, 55]},
+      ball: [57, 27], coverage: final, coverageTone: "active"
+    },
+    {
+      name: "Defensa sin bloqueo",
+      caption: line
+        ? "El rival juega a línea y B defiende tras su salida. D conserva diagonal y se prepara para colocar el siguiente balón."
+        : "El rival juega a diagonal y B defiende tras su salida. D mantiene línea y se prepara para dar continuidad al punto.",
+      cue: line ? "B defiende línea; D prepara la continuidad." : "B defiende diagonal; D prepara la continuidad.",
+      players: {blocker: final.block.player, defender: final.defense.player, attacker: [58, 27], setter: [69, 55]},
+      ball: final.ball, coverage: final, coverageTone: "active"
     }
   ];
 }
@@ -660,76 +760,6 @@ const callbook = [
   }
 ];
 
-const trainingPlans = {
-  base: [
-    {
-      time: "12 min",
-      title: "Activación con palabras de pista",
-      text: "Parejas a media pista: cada contacto debe llevar llamada de propiedad o calidad.",
-      points: ["Mía/Tuya", "Alta", "Centro", "Vuelvo"]
-    },
-    {
-      time: "18 min",
-      title: "1-1 con centro útil",
-      text: "Campo reducido. Punto válido solo si el jugador recupera base antes del siguiente contacto rival.",
-      points: ["Primer paso", "Equilibrio", "Recuperación", "Ataque seguro"]
-    },
-    {
-      time: "22 min",
-      title: "Recepción y entrada del colocador",
-      text: "Saque fácil a tres zonas. El no receptor debe cantar 'voy' y llegar a colocar con hombros orientados.",
-      points: ["Prioridad", "Ruta curva", "Ventana central", "Cobertura"]
-    }
-  ],
-  intermedio: [
-    {
-      time: "14 min",
-      title: "Saque con entrada defensiva",
-      text: "El sacador nombra objetivo y destino antes del saque; el compañero confirma bloqueo o pull.",
-      points: ["Centro/corto", "Entro", "Línea/ángulo", "Base defensiva"]
-    },
-    {
-      time: "24 min",
-      title: "Side-out con ataque nombrado",
-      text: "La pareja solo suma si recepción, colocación y dirección de ataque tienen llamada antes del golpeo.",
-      points: ["Mía", "Voy", "Línea/diagonal", "Cubro"]
-    },
-    {
-      time: "20 min",
-      title: "Bloqueo-defensa por señales",
-      text: "Alternar bloqueo línea y diagonal. El defensor debe ocupar la zona complementaria sin cambiar tarde.",
-      points: ["Señal", "Disciplina", "Corta", "Transición"]
-    }
-  ],
-  competicion: [
-    {
-      time: "18 min",
-      title: "Scouting y plan de saque",
-      text: "Diseñar tres planes: receptor débil, pasillo central y saque corto al bloqueador.",
-      points: ["Objetivo", "Entrada", "Primer bloqueo", "Ajuste por viento"]
-    },
-    {
-      time: "28 min",
-      title: "Rally de alto rendimiento",
-      text: "Juego condicionado: cada pareja debe comunicar sistema antes del saque y corrección después del punto.",
-      points: ["Pre-punto", "Transición", "Cobertura", "Reset"]
-    },
-    {
-      time: "24 min",
-      title: "Set final con tareas tácticas",
-      text: "Set a 15 con bonus por ejecutar la estrategia acordada y penalización por errores de comunicación.",
-      points: ["Presión", "Riesgo", "Rutina", "Cierre emocional"]
-    }
-  ]
-};
-
-const levels = [
-  { id: "base", label: "Base" },
-  { id: "intermedio", label: "Intermedio" },
-  { id: "competicion", label: "Competición" }
-];
-
-let activeLevel = "base";
 let activeMovement = movementPhases[0].id;
 let activeSignal = signalModes[0].id;
 let activeSignalStep = 0;
@@ -819,6 +849,7 @@ function renderSignalControls() {
 }
 
 function handSignalHTML(mode) {
+  if (mode.exitDirection) return '<div class="hands-panel"><strong>Acuerdo de pareja</strong><small>Elegid y confirmad vuestra señal para la salida. No hay un gesto universal para estas dos opciones.</small></div>';
   const fingerNames = ["Índice", "Corazón", "Anular", "Meñique"];
   const hands = ["izquierda", "derecha"]
     .map(
@@ -877,17 +908,19 @@ function renderSignalInfo(mode) {
   const defenseZone = mode.defenseZone.replace("D: cambia a ", "").replace("D: ", "");
   const signalFocus = mode.fakeCoverage
     ? `Primero muestra ${mode.fakeCoverage}; cambia en el último instante.`
+    : mode.exitDirection
+      ? "Sin salto: B se retira y los dos jugadores defienden."
     : mode.id === "pull"
       ? "Sin salto: B baja a corta y D protege el fondo."
       : "Una zona la bloquea B; la otra la defiende D.";
 
   info.innerHTML = `
-    <span class="system-tag">${mode.fakeCoverage ? "Señal avanzada" : "Sistema 2-2"}</span>
+    <span class="system-tag">${mode.exitDirection ? "Salida del bloqueo" : mode.fakeCoverage ? "Señal avanzada" : "Sistema 2-2"}</span>
     <h3>${mode.title}</h3>
     ${handSignalHTML(mode)}
     <p class="info-lead">${mode.meaning}</p>
     <div class="quick-rules">
-      <span class="quick-rule"><strong>Bloqueo</strong><small>${blockZone}</small></span>
+      <span class="quick-rule"><strong>${mode.exitDirection ? "Retirada" : "Bloqueo"}</strong><small>${blockZone}</small></span>
       <span class="quick-rule"><strong>Defensa</strong><small>${defenseZone}</small></span>
       <span class="quick-rule"><strong>Clave</strong><small>${signalFocus}</small></span>
     </div>
@@ -928,6 +961,10 @@ function renderSignalStep() {
   court.dataset.mode = mode.id;
   court.dataset.step = String(activeSignalStep);
   court.dataset.coverageTone = step.coverageTone || "none";
+  const blockerLabel = court.querySelector('.demo-player.blocker small');
+  if (blockerLabel) blockerLabel.textContent = mode.exitDirection ? "Sale a defender" : "Bloqueador";
+  const blockerLegend = court.parentElement.querySelector('.coverage-legend > span:first-child');
+  if (blockerLegend) blockerLegend.innerHTML = `<i class="legend-square block"></i>${mode.exitDirection ? "Zona que defiende B" : "Zona de bloqueo"}`;
   document.querySelector("#signalBadge").textContent = mode.badge;
   document.querySelector("#blockZoneLabel").textContent = mode.blockZone;
   document.querySelector("#defenseZoneLabel").textContent = mode.defenseZone;
@@ -1151,7 +1188,7 @@ function createTeachingMotion(prefix, selectors, options) {
     trails: document.querySelector(`#${prefix}Trails`),
     progress: document.querySelector(`#${prefix}MotionProgress`),
     cue: document.querySelector(`#${prefix}MotionCue`),
-    getCue(step, index) { return `${step.name} · ${options.cues[index]}`; }
+    getCue(step, index) { return `${step.name} · ${step.cue || options.cues[index]}`; }
   });
 }
 
@@ -1242,47 +1279,6 @@ function renderCallbook() {
       `
     )
     .join("");
-}
-
-function renderLevels() {
-  const switcher = document.querySelector("#levelSwitch");
-  if (!switcher) return;
-  switcher.innerHTML = "";
-
-  levels.forEach((level) => {
-    const button = el("button", "level-button", level.label);
-    button.type = "button";
-    button.dataset.level = level.id;
-    button.setAttribute("aria-pressed", String(level.id === activeLevel));
-    button.addEventListener("click", () => {
-      activeLevel = level.id;
-      switcher.querySelectorAll("button").forEach((option) => option.setAttribute("aria-pressed", String(option.dataset.level === activeLevel)));
-      renderTraining();
-    });
-    switcher.appendChild(button);
-  });
-}
-
-function renderTraining() {
-  const grid = document.querySelector("#trainingGrid");
-  if (!grid) return;
-  grid.innerHTML = "";
-
-  const plans = trainingPlans[activeLevel];
-  const totalMinutes = plans.reduce((total, plan) => total + Number.parseInt(plan.time, 10), 0);
-  const summary = document.querySelector("#trainingSummary");
-  if (summary) summary.textContent = `${levels.find((level) => level.id === activeLevel).label} · ${totalMinutes} minutos de práctica · 3 ejercicios`;
-
-  plans.forEach((plan, index) => {
-    const card = el("article", "training-card");
-    card.innerHTML = `
-      <span class="training-time">${index + 1} · ${plan.time}</span>
-      <h3>${plan.title}</h3>
-      <p>${plan.text}</p>
-      <details class="learning-details"><summary>En qué fijarte</summary>${listHTML(plan.points)}</details>
-    `;
-    grid.appendChild(card);
-  });
 }
 
 const tournamentState = {
@@ -1937,7 +1933,7 @@ function renderTournamentPodium(flight) {
   ];
   return `<section class="tournament-podium" aria-label="Podio de ${escapeHTML(flight.name)}">
     <h5>Podio · ${escapeHTML(flight.name)}</h5>
-    <ol>${places.map(([medal, label, team], index) => `<li><span aria-hidden="true">${medal}</span><strong>${label}</strong><span>${team ? escapeHTML(team) : index === 2 && flight.teams.length < 3 ? 'No se disputa · menos de 3 equipos' : 'Pendiente de resultados'}</span></li>`).join('')}</ol>
+    <ol>${places.map(([medal, label, team], index) => `<li><span aria-hidden="true">${medal}</span><strong>${label}</strong><span${team ? ' translate="no"' : ''}>${team ? escapeHTML(team) : index === 2 && flight.teams.length < 3 ? 'No se disputa · menos de 3 equipos' : 'Pendiente de resultados'}</span></li>`).join('')}</ol>
   </section>`;
 }
 
@@ -2369,8 +2365,6 @@ if (document.querySelector("#settingCourt")) {
 renderMovementTabs();
 renderMovement();
 renderCallbook();
-renderLevels();
-renderTraining();
 setupTournamentControls();
 setupScoreboardControls();
 
