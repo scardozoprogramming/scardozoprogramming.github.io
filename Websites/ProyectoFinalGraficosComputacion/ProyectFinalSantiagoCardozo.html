@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8" />
+    <!-- SCARDOZO PROGRAMMING — V17.2 — Global Quality, Accessibility & WebGL Improvements. -->
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Computer Graphics Demo - Lighting and Atmosphere</title>
     <meta
@@ -9,391 +10,314 @@
         content="Interactive WebGL demo exploring Gouraud, Phong, Blinn-Phong, spotlight, fog and toon shading."
         data-i18n-content="metaDescription" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="canonical" href="https://scardozoprogramming.github.io/Websites/ProyectoFinalGraficosComputacion/ProyectFinalSantiagoCardozo.html">
+    <link rel="icon" href="../../Picture/SCARDOZO_avatar_web_128.png" type="image/png">
 
     <style>
         :root {
-            --bg: #050607;
-            --panel: rgba(8, 16, 14, .88);
-            --panel-2: rgba(255, 255, 255, .055);
-            --text: #e9fff4;
-            --muted: #a9c6ba;
-            --muted-2: #78998c;
-            --accent: #00e676;
-            --accent-2: #38d6ff;
-            --border: rgba(0, 230, 118, .24);
-            --shadow: 0 24px 70px rgba(0, 0, 0, .45);
+            color-scheme: dark;
+            --page: #080e1c;
+            --surface: #10192c;
+            --surface-deep: #0b1425;
+            --text: #edf5ff;
+            --muted: #b7c8df;
+            --cyan: #38ddf8;
+            --violet: #ba9aff;
+            --line: #33425a;
+            --focus: #7ce8ff;
         }
 
-        * {
-            box-sizing: border-box;
-        }
-
+        *, *::before, *::after { box-sizing: border-box; }
         body {
             margin: 0;
-            min-height: 100vh;
-            background:
-                linear-gradient(135deg, rgba(0, 230, 118, .12), transparent 34%),
-                linear-gradient(225deg, rgba(56, 214, 255, .12), transparent 42%),
-                linear-gradient(180deg, #050607 0%, #090f0d 56%, #030403 100%);
             color: var(--text);
-            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-            line-height: 1.5;
-            overflow-x: hidden;
+            background: radial-gradient(ellipse at 12% 0, #122941 0, transparent 53%),
+                radial-gradient(ellipse at 100% 65%, #201a38 0, transparent 56%), var(--page);
+            font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
         }
-
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            background:
-                linear-gradient(rgba(0, 230, 118, .035) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(56, 214, 255, .03) 1px, transparent 1px);
-            background-size: 42px 42px;
-            mask-image: linear-gradient(to bottom, rgba(0, 0, 0, .75), transparent 86%);
+        a { color: var(--cyan); }
+        :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+        [hidden] { display: none !important; }
+        #wrap { width: min(1120px, calc(100% - 32px)); margin: 18px auto 28px; }
+        .skip-link {
+            position: absolute;
+            z-index: 3;
+            top: 8px;
+            left: 16px;
+            padding: 10px 14px;
+            transform: translateY(-160%);
+            color: var(--page);
+            background: var(--cyan);
+            border-radius: 8px;
         }
+        .skip-link:focus { transform: none; }
 
-        #wrap {
-            width: min(100% - 32px, 1440px);
-            margin: 0 auto;
-            padding: 24px 0 28px;
+        .topbar, .stage-card, #panel {
+            border: 1px solid var(--line);
+            border-radius: 17px;
+            background: var(--surface);
         }
-
-        .topbar {
+        .topbar, .brand, .top-actions, .stage-heading {
             display: flex;
             align-items: center;
+        }
+        .topbar {
+            min-height: 66px;
             justify-content: space-between;
-            gap: 16px;
-            margin-bottom: 20px;
-        }
-
-        .brand {
-            display: inline-flex;
-            align-items: center;
             gap: 12px;
-            color: var(--text);
-            text-decoration: none;
-            font-weight: 800;
+            padding: 9px 14px;
+            background: var(--surface-deep);
         }
-
-        .logo {
-            display: grid;
-            width: 44px;
-            height: 44px;
-            place-items: center;
-            border: 1px solid rgba(0, 230, 118, .5);
-            border-radius: 14px;
-            background: linear-gradient(135deg, rgba(0, 230, 118, .25), rgba(56, 214, 255, .14));
-            color: var(--accent);
-            box-shadow: 0 0 28px rgba(0, 230, 118, .13);
-        }
-
-        .back-link {
+        .brand { min-width: 0; gap: 10px; text-decoration: none; color: var(--text); }
+        .brand img { flex: 0 0 40px; }
+        .brand strong, .brand small { display: block; }
+        .brand strong { font-size: .89rem; letter-spacing: .035em; }
+        .brand small { font-size: .8rem; color: var(--muted); }
+        .top-actions { flex-wrap: wrap; gap: 8px; }
+        .top-actions > * {
             display: inline-flex;
-            min-height: 42px;
             align-items: center;
             justify-content: center;
-            border: 1px solid var(--border);
-            border-radius: 999px;
-            padding: 0 16px;
-            background: rgba(255, 255, 255, .055);
+            min-height: 44px;
+            padding: 6px 12px;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            background: var(--surface);
             color: var(--text);
+            font: 700 .83rem/1.25 system-ui, sans-serif;
             text-decoration: none;
-            font-size: 14px;
-            font-weight: 800;
-        }
-
-        .back-link:hover {
-            border-color: rgba(0, 230, 118, .58);
-            color: var(--accent);
-            box-shadow: 0 0 22px rgba(0, 230, 118, .16);
-        }
-
-        .top-actions {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: flex-end;
-            gap: 10px;
-        }
-
-        .lang-toggle {
             cursor: pointer;
-            font: inherit;
         }
+        .top-actions > :hover { border-color: var(--cyan); }
+        .intro { margin: 22px 0 16px; }
+        .eyebrow {
+            margin: 0 0 4px;
+            color: var(--cyan);
+            font-weight: 800;
+            font-size: .76rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+        h1, h2 { margin: 0; letter-spacing: -.025em; }
+        h1 { font-size: clamp(1.65rem, 3.2vw, 2.45rem); line-height: 1.12; }
+        h1 .accent { color: var(--violet); }
+        h2 { font-size: 1.08rem; line-height: 1.3; }
+        .intro > p:last-child { margin: 6px 0 0; color: var(--muted); max-width: 78ch; }
 
         .demo-grid {
             display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
-            gap: 20px;
-            align-items: stretch;
+            grid-template-columns: minmax(0, 1.52fr) minmax(320px, 1fr);
+            gap: 14px;
+            align-items: start;
         }
-
-        .stage-card,
-        #panel {
-            border: 1px solid var(--border);
-            border-radius: 22px;
-            background: var(--panel);
-            box-shadow: var(--shadow);
+        .stage-card, #panel { min-width: 0; padding: 14px; }
+        .stage-heading { justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+        .scene-tag {
+            padding: 2px 8px;
+            border-radius: 6px;
+            border: 1px solid var(--line);
+            color: var(--cyan);
+            font-weight: 750;
+            font-size: .72rem;
         }
-
-        .stage-card {
-            min-width: 0;
-            padding: 14px;
-        }
-
         .canvas-frame {
-            position: relative;
             overflow: hidden;
-            border: 1px solid rgba(0, 230, 118, .28);
-            border-radius: 18px;
-            background: #020403;
-            box-shadow:
-                inset 0 0 34px rgba(0, 230, 118, .08),
-                0 0 42px rgba(56, 214, 255, .10);
+            border-radius: 10px;
+            background: #08080d;
+            border: 1px solid var(--line);
         }
-
-        .canvas-frame::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            background:
-                linear-gradient(120deg, rgba(0, 230, 118, .10), transparent 36%),
-                linear-gradient(300deg, rgba(56, 214, 255, .12), transparent 42%);
-            mix-blend-mode: screen;
-            opacity: .58;
-        }
-
-        #glcanvas {
-            display: block;
-            width: 100%;
-            height: clamp(420px, calc(100vh - 190px), 780px);
-            background: #020403;
-            outline: none;
-            image-rendering: auto;
-            touch-action: none;
-        }
-
-        #glcanvas:focus-visible {
-            box-shadow: inset 0 0 0 2px var(--accent);
-        }
-
+        #glcanvas { display: block; width: 100%; height: clamp(315px, 48vh, 515px); touch-action: none; }
+        #glcanvas:focus-visible { outline-offset: -3px; }
+        .hint { margin: 4px 0 9px; color: var(--muted); font-size: .82rem; }
         #hud {
-            margin-top: 12px;
-            min-height: 44px;
-            border: 1px solid rgba(0, 230, 118, .22);
-            border-radius: 14px;
-            padding: 12px 14px;
-            background: rgba(0, 0, 0, .28);
-            color: #c7ffdf;
+            min-height: 45px;
+            margin: 9px 0 0;
+            padding: 7px 9px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--surface-deep);
+            font: .78rem/1.4 ui-monospace, Consolas, monospace;
             overflow-wrap: anywhere;
         }
+        #webglNotice p { margin: 0 0 7px; }
+        #webglNotice img { display: block; width: 100%; height: auto; margin: 8px 0; border-radius: 8px; }
+        .stage-card:has(#webglNotice:not([hidden])) :is(.canvas-frame, #hud) { display: none; }
 
-        #panel {
-            padding: 24px;
-            align-self: stretch;
-        }
-
-        .kicker {
-            margin: 0 0 10px;
-            color: var(--accent);
-            font-size: 12px;
-            font-weight: 900;
-            letter-spacing: .14em;
-            text-transform: uppercase;
-        }
-
-        h1,
-        h2,
-        p {
-            margin-top: 0;
-        }
-
-        h1 {
-            margin-bottom: 12px;
-            font-size: clamp(28px, 4vw, 46px);
-            line-height: 1;
-        }
-
-        h1 .plain {
-            color: var(--text);
-        }
-
-        h1 .accent {
-            color: var(--accent);
-        }
-
-        h2 {
-            margin: 28px 0 12px;
-            font-size: 16px;
-        }
-
-        p {
-            color: var(--muted);
-        }
-
-        .mono {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        }
-
-        .hint {
-            color: var(--muted-2);
-            font-size: 14px;
-        }
-
-        .control-grid {
-            display: grid;
-            gap: 8px;
-            margin: 0;
+        fieldset { min-width: 0; margin: 0 0 9px; padding: 0; border: 0; }
+        legend {
             padding: 0;
-            list-style: none;
-        }
-
-        .control-grid li {
-            display: grid;
-            grid-template-columns: 76px 1fr;
-            gap: 10px;
-            align-items: center;
-            border: 1px solid rgba(255, 255, 255, .09);
-            border-radius: 12px;
-            padding: 9px 10px;
-            background: var(--panel-2);
+            margin-bottom: 4px;
             color: var(--muted);
-            font-size: 14px;
+            font-weight: 750;
+            font-size: .81rem;
         }
-
-        kbd {
-            display: inline-flex;
-            min-height: 28px;
+        .control-row {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 6px;
+        }
+        .control-row.effects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .scene-button {
+            display: flex;
+            min-width: 0;
+            min-height: 44px;
             align-items: center;
             justify-content: center;
-            border: 1px solid rgba(0, 230, 118, .42);
+            flex-wrap: wrap;
+            gap: 4px;
+            padding: 5px 4px;
+            border: 1px solid var(--line);
             border-radius: 8px;
-            background: rgba(0, 230, 118, .10);
-            color: #c7ffdf;
-            font: 800 12px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            background: var(--surface-deep);
+            color: var(--text);
+            font: 650 .82rem/1.18 system-ui, sans-serif;
+            cursor: pointer;
         }
-
-        .note {
-            margin-top: 20px;
-            border-left: 3px solid var(--accent);
-            padding: 12px 0 12px 14px;
-            background: linear-gradient(90deg, rgba(0, 230, 118, .08), transparent);
+        .scene-button:hover:not(:disabled) { border-color: var(--cyan); }
+        .scene-button[aria-pressed="true"] {
+            border-color: var(--cyan);
+            background: #15304b;
+            box-shadow: inset 0 -2px var(--cyan);
         }
-
-        @media (max-width: 1100px) {
-            .demo-grid {
-                grid-template-columns: 1fr;
-            }
-
-            #glcanvas {
-                height: clamp(360px, 62vh, 620px);
-            }
+        .scene-button:disabled { opacity: .63; cursor: default; }
+        kbd {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 18px;
+            min-height: 20px;
+            padding: 0 4px;
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            color: var(--violet);
+            background: var(--surface-deep);
+            font: 700 .72rem/1 ui-monospace, Consolas, monospace;
         }
+        .shortcuts {
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+        }
+        .shortcuts summary {
+            min-height: 44px;
+            padding: 10px 0 6px;
+            font-weight: 700;
+            font-size: .86rem;
+            cursor: pointer;
+        }
+        .shortcuts ul { margin: 0 0 6px; padding: 0; list-style: none; }
+        .shortcuts li { display: flex; align-items: baseline; gap: 7px; margin-bottom: 5px; font-size: .84rem; }
 
-        @media (max-width: 680px) {
-            #wrap {
-                width: min(100% - 20px, 1440px);
-                padding-top: 14px;
-            }
-
-            .topbar {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            .top-actions {
-                justify-content: flex-start;
-            }
-
-            .stage-card,
-            #panel {
-                border-radius: 16px;
-            }
-
-            .stage-card {
-                padding: 10px;
-            }
-
-            #glcanvas {
-                height: 360px;
-            }
-
-            #panel {
-                padding: 18px;
-            }
-
-            .control-grid li {
-                grid-template-columns: 68px 1fr;
-            }
+        @media (min-width: 801px) and (max-height: 780px) {
+            #wrap { margin: 10px auto 12px; }
+            .intro { margin: 14px 0 10px; }
+            .stage-card, #panel { padding: 12px; }
+            #glcanvas { height: clamp(280px, 44vh, 390px); }
+            fieldset { margin-bottom: 6px; }
+        }
+        @media (max-width: 800px) {
+            .demo-grid { grid-template-columns: minmax(0, 1fr); }
+            #glcanvas { height: clamp(275px, 45vh, 470px); }
+        }
+        @media (max-width: 485px) {
+            #wrap { width: calc(100% - 24px); margin-top: 10px; }
+            .topbar { flex-wrap: wrap; padding: 9px 11px; }
+            .top-actions { width: 100%; }
+            .top-actions > * { flex: 1; }
+            .intro { margin: 17px 0 12px; }
+            .intro > p:last-child { font-size: .92rem; }
+            .stage-card, #panel { padding: 11px; }
+            #glcanvas { height: 285px; }
         }
     </style>
 </head>
 
 <body>
+    <a class="skip-link" href="#mainContent" data-i18n="skipContent">Skip to content</a>
     <div id="wrap">
         <header class="topbar">
-            <a class="brand" href="../../index.html">
-                <span class="logo">SCB</span>
-                <span>Santiago Cardozo Botero</span>
+            <a class="brand" href="../../index.html#projects">
+                <img src="../../Picture/SCARDOZO_avatar_web_128.webp" alt="" width="40" height="40">
+                <span><strong>SCARDOZO PROGRAMMING</strong><small>Santiago Cardozo Botero</small></span>
             </a>
-
             <div class="top-actions">
-                <button class="back-link lang-toggle" id="langToggle" type="button">Español</button>
-                <a class="back-link" href="proyectofinalgraficos.html" data-i18n="backProject">Back to project</a>
+                <a href="proyectofinalgraficos.html" data-i18n="backProject">Back to project</a>
+                <button id="langToggle" type="button" lang="es">Español</button>
             </div>
         </header>
 
-        <div class="demo-grid">
-            <section class="stage-card" aria-label="Interactive WebGL scene" data-i18n-aria-label="sceneLabel">
-                <div class="canvas-frame">
-                    <canvas
-                        id="glcanvas"
-                        width="1280"
-                        height="820"
-                        tabindex="0"
-                        aria-label="Interactive 3D computer graphics scene"
-                        data-i18n-aria-label="canvasLabel"></canvas>
-                </div>
-                <div id="hud" class="mono hint" aria-live="polite"></div>
-            </section>
+        <main id="mainContent" tabindex="-1">
+            <div class="intro">
+                <p class="eyebrow" data-i18n="kicker">Interactive WebGL Demo</p>
+                <h1><span data-i18n="titleMain">Lighting, Shading</span> <span class="accent" data-i18n="titleAccent">and Atmosphere</span></h1>
+                <p data-i18n="intro">Compare three lighting models in a 3D diorama. Adjust the spotlight, fog and toon effect, and explore the scene with an orbital camera.</p>
+            </div>
 
-            <aside id="panel">
-                <p class="kicker" data-i18n="kicker">Interactive WebGL Demo</p>
-                <h1>
-                    <span class="plain" data-i18n="titleMain">Lighting, Shading</span>
-                    <span class="accent" data-i18n="titleAccent">and Atmosphere</span>
-                </h1>
-                <p data-i18n="intro">
-                    Mini 3D diorama for comparing Gouraud, Phong and Blinn-Phong shading with spotlight,
-                    fog and toon rendering. The scene includes an orbital camera and axis-based movement.
-                </p>
+            <div class="demo-grid">
+                <section class="stage-card" aria-labelledby="sceneTitle">
+                    <div class="stage-heading">
+                        <h2 id="sceneTitle" data-i18n="sceneTitle">3D diorama</h2>
+                        <span class="scene-tag">WebGL</span>
+                    </div>
+                    <div class="canvas-frame">
+                        <canvas id="glcanvas" width="1280" height="820" tabindex="0"
+                            aria-label="Interactive 3D computer graphics scene" aria-describedby="controlHelp"
+                            data-i18n-aria-label="canvasLabel"></canvas>
+                    </div>
+                    <div id="hud" class="hint" role="status" aria-atomic="true"></div>
+                    <div id="webglNotice" class="hint" hidden>
+                        <p role="status" data-i18n="webglUnavailable">This browser could not render the WebGL scene.</p>
+                        <img src="diorama-blinn-phong.webp" width="768" height="432" alt="The diorama with coloured buildings and a bright highlight" data-i18n-alt="captureAlt" loading="lazy">
+                        <a href="proyectofinalgraficos.html#gallery" data-i18n="viewCapture">View the current capture and notes</a>
+                    </div>
+                </section>
 
-                <h2 data-i18n="controlsTitle">Controls</h2>
-                <ul class="control-grid">
-                    <li><kbd>1</kbd><span data-i18n="controlGouraud">Gouraud shading</span></li>
-                    <li><kbd>2</kbd><span data-i18n="controlPhong">Phong shading</span></li>
-                    <li><kbd>3</kbd><span data-i18n="controlBlinn">Blinn-Phong shading</span></li>
-                    <li><kbd>4</kbd><span data-i18n="controlSpotlight">Spotlight on / off</span></li>
-                    <li><kbd>5</kbd><span data-i18n="controlFog">Fog on / off</span></li>
-                    <li><kbd>6</kbd><span data-i18n="controlToon">Toon rendering on / off</span></li>
-                    <li><kbd>P</kbd><span data-i18n="controlProjection">Perspective / orthographic projection</span></li>
-                    <li><kbd>Drag</kbd><span data-i18n="controlDrag">Orbit camera</span></li>
-                    <li><kbd>Wheel</kbd><span data-i18n="controlWheel">Zoom camera</span></li>
-                    <li><kbd>WASD</kbd><span data-i18n="controlWASD">Move camera on X/Z axes</span></li>
-                    <li><kbd>Q / E</kbd><span data-i18n="controlQE">Move camera up / down</span></li>
-                    <li><kbd>Shift</kbd><span data-i18n="controlShift">Faster camera movement</span></li>
-                </ul>
-
-                <p class="hint note" data-i18n="note">
-                    The Phong and Blinn-Phong specular values are intentionally exaggerated so the visual
-                    difference is easier to read in a portfolio demo.
-                </p>
-            </aside>
-        </div>
+                <section id="panel" aria-labelledby="controlsTitle">
+                    <h2 id="controlsTitle" data-i18n="controlsTitle">Controls</h2>
+                    <p class="hint" id="controlHelp" data-i18n="controlFocus">Use the buttons or focus the scene or its controls to use shortcuts.</p>
+                    <div id="sceneControls">
+                    <fieldset>
+                        <legend data-i18n="shadingGroup">Shading</legend>
+                        <div class="control-row">
+                            <button class="scene-button" type="button" data-scene-action="1" aria-keyshortcuts="1" aria-pressed="true"><kbd aria-hidden="true">1</kbd><span data-i18n="controlGouraud">Gouraud</span></button>
+                            <button class="scene-button" type="button" data-scene-action="2" aria-keyshortcuts="2" aria-pressed="false"><kbd aria-hidden="true">2</kbd><span data-i18n="controlPhong">Phong</span></button>
+                            <button class="scene-button" type="button" data-scene-action="3" aria-keyshortcuts="3" aria-pressed="false"><kbd aria-hidden="true">3</kbd><span data-i18n="controlBlinn">Blinn-Phong</span></button>
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <legend data-i18n="effectsGroup">Effects and projection</legend>
+                        <div class="control-row effects">
+                            <button class="scene-button" type="button" data-scene-action="4" aria-keyshortcuts="4" aria-pressed="false"><kbd aria-hidden="true">4</kbd><span data-i18n="controlSpotlight">Spotlight</span></button>
+                            <button class="scene-button" type="button" data-scene-action="5" aria-keyshortcuts="5" aria-pressed="false"><kbd aria-hidden="true">5</kbd><span data-i18n="controlFog">Fog</span></button>
+                            <button class="scene-button" type="button" data-scene-action="6" aria-keyshortcuts="6" aria-pressed="false"><kbd aria-hidden="true">6</kbd><span data-i18n="controlToon">Toon</span></button>
+                            <button class="scene-button" type="button" data-scene-action="p" aria-keyshortcuts="P" aria-pressed="false"><kbd aria-hidden="true">P</kbd><span data-i18n="controlProjection">Orthographic</span></button>
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <legend data-i18n="cameraGroup">Camera</legend>
+                        <div class="control-row">
+                            <button class="scene-button" type="button" data-scene-action="left" data-i18n="orbitLeft">Rotate left</button>
+                            <button class="scene-button" type="button" data-scene-action="right" data-i18n="orbitRight">Rotate right</button>
+                            <button class="scene-button" type="button" data-scene-action="up" data-i18n="orbitUp">Tilt up</button>
+                            <button class="scene-button" type="button" data-scene-action="down" data-i18n="orbitDown">Tilt down</button>
+                            <button class="scene-button" type="button" data-scene-action="closer" data-i18n="zoomIn">Zoom in</button>
+                            <button class="scene-button" type="button" data-scene-action="farther" data-i18n="zoomOut">Zoom out</button>
+                        </div>
+                    </fieldset>
+                    </div>
+                    <details class="shortcuts">
+                        <summary data-i18n="shortcutsTitle">Shortcuts and technical note</summary>
+                        <ul>
+                            <li><kbd data-i18n="dragKey">Drag</kbd><span data-i18n="controlDrag">Orbit camera</span></li>
+                            <li><kbd data-i18n="wheelKey">Wheel</kbd><span data-i18n="controlWheel">Zoom camera</span></li>
+                            <li><kbd>WASD</kbd><span data-i18n="controlWASD">Move camera on X/Z axes</span></li>
+                            <li><kbd>Q / E</kbd><span data-i18n="controlQE">Move camera up / down</span></li>
+                            <li><kbd>Shift</kbd><span data-i18n="controlShift">Faster camera movement</span></li>
+                        </ul>
+                        <p class="hint" data-i18n="note">The Phong and Blinn-Phong specular values are intentionally exaggerated so the visual difference is easier to read in a portfolio demo.</p>
+                    </details>
+                </section>
+            </div>
+        </main>
     </div>
 
     <!-- =========================================================
@@ -410,18 +334,19 @@
         uniform vec3 uKa, uKd, uKs;
         uniform float uAlpha;
 
-        uniform bool uUseSpot;
+        uniform bool uUseSpot, uUseToon;
         uniform vec3 uSpotDir;     // en eye coords
         uniform float uCutoffDeg;
         uniform float uSpotExp;
 
         uniform float uKc, uKl, uKq;
 
-        varying vec3 vColor;
+        varying vec3 vColor, vPosEC;
 
         void main(){
           vec4 ecPos4 = uView * uModel * vec4(aPos, 1.0);
           vec3 ecPos  = ecPos4.xyz;
+          vPosEC = ecPos;
 
           vec3 N = normalize(uNormalMat * aNor);
           vec3 S = normalize(uLightPos - ecPos);
@@ -450,15 +375,27 @@
           vec3 specular = (uKs * uLs) * spec;
 
           vColor = ambient + (diffuse + specular) * spot * att;
+          if (uUseToon) {
+            float q = min(floor(NdotL * 4.0), 3.0) / 3.0;
+            vColor = ambient + q * uKd * uLd * spot * att;
+          }
           gl_Position = uProj * ecPos4;
         }
     </script>
 
     <script id="fs_gouraud" type="x-shader/x-fragment">
         precision mediump float;
-        varying vec3 vColor;
+        varying vec3 vColor, vPosEC;
+        uniform bool uUseFog;
+        uniform vec3 uFogColor;
+        uniform float uFogStart, uFogEnd;
         void main(){
-          gl_FragColor = vec4(vColor, 1.0);
+          vec3 color = vColor;
+          if (uUseFog) {
+            float fog = smoothstep(uFogStart, uFogEnd, length(vPosEC));
+            color = mix(color, uFogColor, fog);
+          }
+          gl_FragColor = vec4(color, 1.0);
         }
     </script>
 
@@ -568,7 +505,7 @@
           // Toon (cuantiza difusa)
           if(uUseToon){
             float levels = 4.0;
-            float q = floor(NdotL * levels) / (levels - 1.0);
+            float q = min(floor(NdotL * levels), levels - 1.0) / (levels - 1.0);
             color = ambient + q * uKd * uLd * spot * att;
           }
 
@@ -590,27 +527,43 @@
                     title: "Computer Graphics Demo - Lighting and Atmosphere",
                     metaDescription: "Interactive WebGL demo exploring Gouraud, Phong, Blinn-Phong, spotlight, fog and toon shading.",
                     backProject: "Back to project",
-                    sceneLabel: "Interactive WebGL scene",
+                    sceneTitle: "3D diorama",
+                    skipContent: "Skip to content",
                     canvasLabel: "Interactive 3D computer graphics scene",
                     kicker: "Interactive WebGL Demo",
                     titleMain: "Lighting, Shading",
                     titleAccent: "and Atmosphere",
-                    intro: "Mini 3D diorama for comparing Gouraud, Phong and Blinn-Phong shading with spotlight, fog and toon rendering. The scene includes an orbital camera and axis-based movement.",
+                    intro: "Compare three lighting models in a 3D diorama. Adjust the spotlight, fog and toon effect, and explore the scene with an orbital camera.",
                     controlsTitle: "Controls",
-                    controlGouraud: "Gouraud shading",
-                    controlPhong: "Phong shading",
-                    controlBlinn: "Blinn-Phong shading",
-                    controlSpotlight: "Spotlight on / off",
-                    controlFog: "Fog on / off",
-                    controlToon: "Toon rendering on / off",
-                    controlProjection: "Perspective / orthographic projection",
+                    controlFocus: "Use the buttons or focus the scene or its controls to use shortcuts.",
+                    shadingGroup: "Shading",
+                    effectsGroup: "Effects and projection",
+                    cameraGroup: "Camera",
+                    shortcutsTitle: "Shortcuts and technical note",
+                    dragKey: "Drag",
+                    wheelKey: "Wheel",
+                    orbitLeft: "Rotate left",
+                    orbitRight: "Rotate right",
+                    orbitUp: "Tilt up",
+                    orbitDown: "Tilt down",
+                    zoomIn: "Zoom in",
+                    zoomOut: "Zoom out",
+                    controlGouraud: "Gouraud",
+                    controlPhong: "Phong",
+                    controlBlinn: "Blinn-Phong",
+                    controlSpotlight: "Spotlight",
+                    controlFog: "Fog",
+                    controlToon: "Toon",
+                    controlProjection: "Orthographic",
                     controlDrag: "Orbit camera",
                     controlWheel: "Zoom camera",
                     controlWASD: "Move camera on X/Z axes",
                     controlQE: "Move camera up / down",
                     controlShift: "Faster camera movement",
                     note: "The Phong and Blinn-Phong specular values are intentionally exaggerated so the visual difference is easier to read in a portfolio demo.",
-                    webglUnavailable: "WebGL is not available in this browser.",
+                    webglUnavailable: "This browser could not render the WebGL scene.",
+                    viewCapture: "View the current capture and notes",
+                    captureAlt: "The diorama with coloured buildings and a bright highlight",
                     hudMode: "Mode",
                     hudSpotlight: "Spotlight",
                     hudFog: "Fog",
@@ -623,38 +576,54 @@
                     hudOff: "off"
                 },
                 es: {
-                    title: "Demo de Graficos por Computacion - Iluminacion y Atmosfera",
+                    title: "Demo de gráficos por ordenador - Iluminación y atmósfera",
                     metaDescription: "Demo interactiva WebGL que explora sombreado Gouraud, Phong, Blinn-Phong, luz focal, niebla y renderizado toon.",
                     backProject: "Volver al proyecto",
-                    sceneLabel: "Escena WebGL interactiva",
-                    canvasLabel: "Escena 3D interactiva de graficos por computacion",
+                    sceneTitle: "Diorama 3D",
+                    skipContent: "Saltar al contenido",
+                    canvasLabel: "Escena 3D interactiva de gráficos por ordenador",
                     kicker: "Demo WebGL Interactiva",
-                    titleMain: "Iluminacion, Sombreado",
-                    titleAccent: "y Atmosfera",
-                    intro: "Mini diorama 3D para comparar sombreado Gouraud, Phong y Blinn-Phong con luz focal, niebla y renderizado toon. La escena incluye una camara orbital y movimiento basado en ejes.",
+                    titleMain: "Iluminación, sombreado",
+                    titleAccent: "y atmósfera",
+                    intro: "Compara tres modelos de iluminación en un diorama 3D. Ajusta la luz focal, la niebla y el efecto toon, y explora la escena con una cámara orbital.",
                     controlsTitle: "Controles",
-                    controlGouraud: "Sombreado Gouraud",
-                    controlPhong: "Sombreado Phong",
-                    controlBlinn: "Sombreado Blinn-Phong",
-                    controlSpotlight: "Luz focal activar / desactivar",
-                    controlFog: "Niebla activar / desactivar",
-                    controlToon: "Renderizado toon activar / desactivar",
-                    controlProjection: "Proyeccion perspectiva / ortografica",
-                    controlDrag: "Orbitar camara",
-                    controlWheel: "Zoom de camara",
-                    controlWASD: "Mover camara en ejes X/Z",
-                    controlQE: "Mover camara arriba / abajo",
-                    controlShift: "Movimiento de camara mas rapido",
-                    note: "Los valores especulares de Phong y Blinn-Phong estan exagerados intencionalmente para que la diferencia visual sea mas facil de leer en una demo de portafolio.",
-                    webglUnavailable: "WebGL no esta disponible en este navegador.",
+                    controlFocus: "Usa los botones o enfoca la escena o sus controles para activar los atajos.",
+                    shadingGroup: "Sombreado",
+                    effectsGroup: "Efectos y proyección",
+                    cameraGroup: "Cámara",
+                    shortcutsTitle: "Atajos y nota técnica",
+                    dragKey: "Arrastrar",
+                    wheelKey: "Rueda",
+                    orbitLeft: "Girar izquierda",
+                    orbitRight: "Girar derecha",
+                    orbitUp: "Inclinar arriba",
+                    orbitDown: "Inclinar abajo",
+                    zoomIn: "Acercar",
+                    zoomOut: "Alejar",
+                    controlGouraud: "Gouraud",
+                    controlPhong: "Phong",
+                    controlBlinn: "Blinn-Phong",
+                    controlSpotlight: "Luz focal",
+                    controlFog: "Niebla",
+                    controlToon: "Toon",
+                    controlProjection: "Ortográfica",
+                    controlDrag: "Orbitar cámara",
+                    controlWheel: "Zoom de cámara",
+                    controlWASD: "Mover cámara en los ejes X/Z",
+                    controlQE: "Mover cámara arriba o abajo",
+                    controlShift: "Mover la cámara más rápido",
+                    note: "Los valores especulares de Phong y Blinn-Phong están exagerados a propósito para que la diferencia visual se aprecie mejor.",
+                    webglUnavailable: "El navegador no pudo dibujar la escena WebGL.",
+                    viewCapture: "Ver la captura actual y las notas",
+                    captureAlt: "Diorama con edificios de colores y un reflejo brillante",
                     hudMode: "Modo",
                     hudSpotlight: "Luz focal",
                     hudFog: "Niebla",
                     hudToon: "Toon",
-                    hudProjection: "Proyeccion",
+                    hudProjection: "Proyección",
                     hudOffset: "Desplazamiento",
                     hudPerspective: "Perspectiva",
-                    hudOrthographic: "Ortografica",
+                    hudOrthographic: "Ortográfica",
                     hudOn: "activo",
                     hudOff: "inactivo"
                 }
@@ -706,6 +675,10 @@
                     if (Object.prototype.hasOwnProperty.call(dictionary, key)) {
                         element.setAttribute("aria-label", dictionary[key]);
                     }
+                });
+
+                document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
+                    element.alt = dictionary[element.dataset.i18nAlt];
                 });
 
                 const langButton = document.getElementById("langToggle");

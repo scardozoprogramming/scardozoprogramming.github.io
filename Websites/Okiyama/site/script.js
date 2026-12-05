@@ -364,6 +364,7 @@ function updateCartCount() {
   if (!cartCount) return;
   const total = readCart().reduce((sum, item) => sum + item.quantity, 0);
   cartCount.textContent = String(total);
+  cartCount.closest(".cart-link")?.setAttribute("aria-label", `${t("Cesta")} ${total}`);
 }
 
 function setHeaderState() {
@@ -699,6 +700,7 @@ function applyLanguage(language) {
   translateAttributes(currentLanguage);
   renderLanguageControls();
   setMenuButtonLabel(menu?.classList.contains("is-open"));
+  updateCartCount();
 }
 
 document.addEventListener("click", (event) => {

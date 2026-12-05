@@ -114,7 +114,7 @@
   document.querySelectorAll('.site-header,.volley-header').forEach(header => {
     const controls = document.createElement('div'); controls.className = 'language-switch';
     controls.setAttribute('role','group'); controls.setAttribute('aria-label','Idioma');
-    controls.innerHTML = '<button type="button" data-language="es" lang="es" aria-label="Usar español">ES</button><button type="button" data-language="en" lang="en" aria-label="Use English">EN</button>';
+    controls.innerHTML = '<button type="button" data-language="es" lang="es" aria-label="ES — Español">ES</button><button type="button" data-language="en" lang="en" aria-label="EN — English">EN</button>';
     header.append(controls);
   });
   document.addEventListener('click', event => {

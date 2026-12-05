@@ -3,7 +3,7 @@
 <html lang="en">
 <!-- SCARDOZO PROGRAMMING — Smack That Rooster R2; uploaded V3 with approved R1 fixes. -->
 <head>
-<!-- SCARDOZO PROGRAMMING — V15 / R2 global integration. Source: latest user-provided R2 files. -->
+<!-- SCARDOZO PROGRAMMING — V17.2 — Global Quality, Accessibility & WebGL Improvements. -->
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="Unity multiplayer combat prototype: health, timer, victory logic and results flow." data-i18n-content="meta_description" name="description"/>
@@ -126,7 +126,7 @@ main:focus-visible, main [tabindex="-1"]:focus-visible { outline:3px solid var(-
 <body data-project="smack-that-rooster">
 <a class="skip" data-i18n="skip_link" href="#mainContent">Skip to content</a>
 <canvas aria-hidden="true" id="binaryCanvas"></canvas>
-<header class="site-header"><div class="container header-inner"><a aria-label="SCARDOZO PROGRAMMING — back to projects" class="brand" data-i18n-aria="brand_aria" href="../../index.html#projects"><img alt="" decoding="async" height="128" src="../../Picture/SCARDOZO_avatar_con_detalles_transparente.png" srcset="../../Picture/SCARDOZO_avatar_web_128.png" width="128"/><span><strong>SCARDOZO PROGRAMMING</strong><small>Santiago Cardozo Botero</small></span></a><nav aria-label="Project navigation" class="header-actions" data-i18n-aria="nav_aria"><a class="button ghost" data-i18n="back_link" href="../../index.html#projects">Back to projects</a><a data-i18n="trailer_link" href="#trailer-smack">Gameplay</a><a data-i18n="nav_doc" href="#documentation">PDF</a><a data-i18n="nav_role" href="#role">Contribution</a><a data-i18n="nav_flow" href="#match-flow">Match flow</a><a data-i18n="nav_technical" href="#technical">Technical</a><button aria-label="Cambiar idioma a español" class="button" hidden="" id="langToggle" lang="es" type="button">Español</button></nav></div></header>
+<header class="site-header"><div class="container header-inner"><a aria-label="SCARDOZO PROGRAMMING Santiago Cardozo Botero — back to projects" class="brand" data-i18n-aria="brand_aria" href="../../index.html#projects"><img alt="" decoding="async" height="128" src="../../Picture/SCARDOZO_avatar_con_detalles_transparente.png" srcset="../../Picture/SCARDOZO_avatar_web_128.png" width="128"/><span><strong>SCARDOZO PROGRAMMING</strong> <small>Santiago Cardozo Botero</small></span></a><nav aria-label="Project navigation" class="header-actions" data-i18n-aria="nav_aria"><a class="button ghost" data-i18n="back_link" href="../../index.html#projects">Back to projects</a><a data-i18n="trailer_link" href="#trailer-smack">Gameplay</a><a data-i18n="nav_doc" href="#documentation">PDF</a><a data-i18n="nav_role" href="#role">Contribution</a><a data-i18n="nav_flow" href="#match-flow">Match flow</a><a data-i18n="nav_technical" href="#technical">Technical</a><button aria-label="Cambiar idioma a español" class="button" hidden="" id="langToggle" lang="es" type="button">Español</button></nav></div></header>
 <main class="container" id="mainContent" tabindex="-1"><section aria-labelledby="page-title" class="hero">
 <div class="panel hero-copy">
 <span class="eyebrow" data-i18n="hero_badge">GAME PROGRAMMING · UNITY MULTIPLAYER COMBAT</span>
@@ -180,6 +180,7 @@ main:focus-visible, main [tabindex="-1"]:focus-visible { outline:3px solid var(-
 <video aria-describedby="gameplayCaption" aria-label="Smack That Rooster gameplay video" controls="" data-i18n-aria="video_aria" id="trailerVideo" playsinline="" poster="SmackThatRooster.webp" width="676" height="380" preload="none"><source src="SmackThatRoosterGameplay.mp4" type="video/mp4"/><span data-i18n="video_fallback">Your browser does not support embedded video.</span></video>
 </div>
 <p class="muted media-caption" data-i18n="trailer_caption" id="gameplayCaption">Combat readability, round pacing and end-of-round feedback.</p>
+<details class="note"><summary data-i18n="gameplay_description_title">Visual description of the silent recording</summary><p data-i18n="gameplay_description">From the main menu, the game enters a match between P1 and P2. Hearts and a countdown track the round while the roosters fight in a ring. A cage drops near the end and the results screen declares Player 1 the winner.</p></details>
 <p class="note" data-i18n="video_error" hidden="" id="videoError" role="status">Video unavailable. Try opening the original file.</p><div class="actions video-actions"><a class="button ghost" data-i18n="video_link" href="SmackThatRoosterGameplay.mp4" rel="noopener noreferrer" target="_blank">Open original video ↗</a><a class="button ghost" data-i18n="evidence_pdf" href="#documentation">Project PDF</a></div></section><section aria-labelledby="documentation-title" class="section panel doc-panel evidence-doc" id="documentation" tabindex="-1">
 <p class="eyebrow" data-i18n="doc_section">03 / PROJECT DOCUMENTATION</p><h2 data-i18n="doc_h2" id="documentation-title">Project PDF</h2>
 <p class="muted" data-i18n="doc_p">Combat prototype and production context.</p>
@@ -259,13 +260,13 @@ main:focus-visible, main [tabindex="-1"]:focus-visible { outline:3px solid var(-
 <article class="card tool"><div class="tool-media"><img alt="" decoding="async" loading="lazy" width="256" height="146" src="../../Picture/tools/github.png"/></div><strong>GitHub</strong></article>
 </div>
 </section><section aria-labelledby="related-title" class="section" id="related"><div class="section-heading"><p class="eyebrow" data-i18n="related_section">09 / MORE GAME PROJECTS</p><h2 data-i18n="related_title" id="related-title">Explore other game projects</h2><p data-i18n="related_intro">Continue exploring the game programming case studies.</p></div>
-<nav aria-labelledby="related-title" class="project-nav"><a aria-label="Previous project: LOBSTAR!" class="project-link" data-i18n-aria="prev_aria" href="../Lobstar/lobstar.html"><div class="media"><img alt="" decoding="async" loading="lazy" src="../Lobstar/lobstar-poster.webp" srcset="../Lobstar/lobstar-poster-preview.webp" width="800" height="1132"/></div><div class="project-link-meta"><small data-i18n="previous">Previous project</small><strong>LOBSTAR!</strong></div></a><article aria-current="page" aria-label="Current project: Smack That Rooster" class="project-link current" data-i18n-aria="current_aria"><div class="media"><img alt="" decoding="async" loading="lazy" width="1325" height="994" src="SmackThatRooster.webp"/></div><div class="project-link-meta"><small data-i18n="current">Current project</small><strong>Smack That Rooster</strong></div></article><a aria-label="Next project: BOO! I'm Inside Your Walls" class="project-link" data-i18n-aria="next_aria" href="../BooImInsideYourWall/BooImInsideYourWall.html"><div class="media"><img alt="" decoding="async" loading="lazy" src="../BooImInsideYourWall/Poster_Boo.png" srcset="../BooImInsideYourWall/Poster_Boo_preview.webp" width="1131" height="1600"/></div><div class="project-link-meta"><small data-i18n="next">Next project</small><strong>BOO! I'm Inside Your Walls</strong></div></a></nav></section></main>
+<nav aria-labelledby="related-title" class="project-nav"><a class="project-link" href="../Lobstar/lobstar.html"><div class="media"><img alt="" decoding="async" loading="lazy" src="../Lobstar/lobstar-poster.webp" srcset="../Lobstar/lobstar-poster-preview.webp" width="800" height="1132"/></div><div class="project-link-meta"><small data-i18n="previous">Previous project</small> <strong>LOBSTAR!</strong></div></a><article aria-current="page" aria-label="Current project: Smack That Rooster" class="project-link current" data-i18n-aria="current_aria"><div class="media"><img alt="" decoding="async" loading="lazy" width="1325" height="994" src="SmackThatRooster.webp"/></div><div class="project-link-meta"><small data-i18n="current">Current project</small><strong>Smack That Rooster</strong></div></article><a class="project-link" href="../BooImInsideYourWall/BooImInsideYourWall.html"><div class="media"><img alt="" decoding="async" loading="lazy" src="../BooImInsideYourWall/Poster_Boo.png" srcset="../BooImInsideYourWall/Poster_Boo_preview.webp" width="1131" height="1600"/></div><div class="project-link-meta"><small data-i18n="next">Next project</small> <strong>BOO! I'm Inside Your Walls</strong></div></a></nav></section></main>
 <footer class="footer"><div class="container"><a aria-label="SCARDOZO PROGRAMMING — homepage" data-i18n-aria="footer_aria" href="../../index.html"><img alt="" class="footer-logo" decoding="async" height="341" loading="lazy" src="../../Picture/Isologo_scardozo_programming_transparente.png" srcset="../../Picture/SCARDOZO_isologo_web_1024.webp" width="1024"/><span class="footer-fallback" hidden="">SCARDOZO PROGRAMMING</span></a><p>© <span id="year">2026</span> Santiago Cardozo Botero · SCARDOZO PROGRAMMING</p></div></footer>
 <dialog aria-labelledby="dialogTitle" class="image-dialog" id="imageDialog"><div class="dialog-bar"><h2 data-i18n="zoom_title" id="dialogTitle">Smack That Rooster — original poster</h2><button autofocus="" class="button" data-i18n="close" id="closeDialog" type="button">Close</button></div><img alt="Smack That Rooster project cover" class="dialog-image" data-i18n-alt="hero_alt" decoding="async" hidden="" id="dialogImage"/><p data-i18n="image_loading" hidden="" id="viewerLoading" role="status">Loading poster…</p><p data-i18n="image_missing" hidden="" id="dialogError" role="status">Image unavailable.</p><div class="dialog-actions"><a data-i18n="open_original" href="SmackThatRooster.webp" rel="noopener noreferrer" target="_blank">Open original poster ↗</a></div></dialog><script src="../shared/project-data.js"></script><script>(()=>{'use strict';
 const fallback={
   "en": {
     "back_link": "Back to projects",
-    "brand_aria": "SCARDOZO PROGRAMMING — back to projects",
+    "brand_aria": "SCARDOZO PROGRAMMING Santiago Cardozo Botero — back to projects",
     "close": "Close",
     "current": "Current project",
     "current_aria": "Current project: Smack That Rooster",
@@ -338,6 +339,8 @@ const fallback={
     "overview_fact2_p": "Main focus",
     "trailer_h2": "Gameplay video",
     "trailer_caption": "Combat readability, round pacing and end-of-round feedback.",
+    "gameplay_description_title": "Visual description of the silent recording",
+    "gameplay_description": "From the main menu, the game enters a match between P1 and P2. Hearts and a countdown track the round while the roosters fight in a ring. A cage drops near the end and the results screen declares Player 1 the winner.",
     "video_aria": "Smack That Rooster gameplay video",
     "evidence_intro": "Original gameplay recording and project documentation.",
     "doc_p": "Combat prototype and production context.",
@@ -399,7 +402,7 @@ const fallback={
   },
   "es": {
     "back_link": "Volver a proyectos",
-    "brand_aria": "SCARDOZO PROGRAMMING — volver a proyectos",
+    "brand_aria": "SCARDOZO PROGRAMMING Santiago Cardozo Botero — volver a proyectos",
     "close": "Cerrar",
     "current": "Proyecto actual",
     "current_aria": "Proyecto actual: Smack That Rooster",
@@ -472,6 +475,8 @@ const fallback={
     "overview_fact2_p": "Enfoque principal",
     "trailer_h2": "Vídeo de gameplay",
     "trailer_caption": "Claridad del combate, ritmo de ronda y respuesta al final de partida.",
+    "gameplay_description_title": "Descripción visual de la grabación sin audio",
+    "gameplay_description": "Desde el menú principal se entra en una partida entre P1 y P2. Los corazones y la cuenta atrás muestran el estado de la ronda mientras los gallos pelean en el ring. Cerca del final cae una jaula y la pantalla de resultados declara ganador al jugador 1.",
     "video_aria": "Vídeo de gameplay de Smack That Rooster",
     "evidence_intro": "Grabación original de gameplay y documentación del proyecto.",
     "doc_p": "Contexto del prototipo de combate y su producción.",

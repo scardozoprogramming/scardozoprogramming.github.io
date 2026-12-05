@@ -13,9 +13,17 @@
     const canvas = document.getElementById("glcanvas");
     const hud = document.getElementById("hud");
     const i18n = window.portfolioDemoI18n;
+    const sceneControls = document.getElementById("sceneControls");
+    const sceneButtons = Array.from(sceneControls.querySelectorAll("[data-scene-action]"));
+    const notice = document.getElementById("webglNotice");
 
     function text(key, fallback) {
         return i18n?.getText?.(key) || fallback;
+    }
+
+    function showUnavailable() {
+        notice.hidden = false;
+        sceneButtons.forEach(button => { button.disabled = true; });
     }
 
     const gl = canvas.getContext("webgl", {
@@ -23,7 +31,8 @@
         alpha: false,
         powerPreference: "high-performance"
     });
-    if (!gl) { alert(text("webglUnavailable", "WebGL is not available in this browser.")); return; }
+    if (!gl) { showUnavailable(); return; }
+    canvas.addEventListener("webglcontextlost", showUnavailable);
 
     gl.enable(gl.DEPTH_TEST);
     gl.depthFunc(gl.LEQUAL);
@@ -84,17 +93,17 @@
             return m;
         },
         multiply(out, a, b) {
-            const o = new Float32Array(16);
-            for (let r = 0; r < 4; r++) {
-                for (let c = 0; c < 4; c++) {
-                    o[c + r * 4] =
-                        a[r * 4 + 0] * b[c + 0] +
-                        a[r * 4 + 1] * b[c + 4] +
-                        a[r * 4 + 2] * b[c + 8] +
-                        a[r * 4 + 3] * b[c + 12];
+            const result = new Float32Array(16);
+            for (let column = 0; column < 4; column++) {
+                for (let row = 0; row < 4; row++) {
+                    result[column * 4 + row] =
+                        a[row] * b[column * 4] +
+                        a[4 + row] * b[column * 4 + 1] +
+                        a[8 + row] * b[column * 4 + 2] +
+                        a[12 + row] * b[column * 4 + 3];
                 }
             }
-            out.set(o);
+            out.set(result);
             return out;
         },
         translate(out, a, v) {
@@ -259,7 +268,6 @@
             uKl: gl.getUniformLocation(program, "uKl"),
             uKq: gl.getUniformLocation(program, "uKq"),
 
-            // solo progL
             uSpecModel: gl.getUniformLocation(program, "uSpecModel"),
             uUseToon: gl.getUniformLocation(program, "uUseToon"),
             uUseFog: gl.getUniformLocation(program, "uUseFog"),
@@ -269,8 +277,16 @@
         };
     }
 
-    const progG = getLocs(createProgram("vs_gouraud", "fs_gouraud"));
-    const progL = getLocs(createProgram("vs_lit", "fs_lit"));
+    let progG;
+    let progL;
+    try {
+        progG = getLocs(createProgram("vs_gouraud", "fs_gouraud"));
+        progL = getLocs(createProgram("vs_lit", "fs_lit"));
+    } catch (error) {
+        console.error(error);
+        showUnavailable();
+        return;
+    }
 
     // ============================================================
     // Geometry
@@ -381,7 +397,7 @@
     // ============================================================
     // Inicial: escena completa visible
     let yaw = -0.6;
-    let pitch = -0.25;
+    let pitch = 0.1;
     let radius = 30.0;
 
     let dragging = false;
@@ -399,20 +415,28 @@
     });
 
     window.addEventListener("pointerup", () => dragging = false);
+    canvas.addEventListener("lostpointercapture", () => dragging = false);
+    canvas.addEventListener("pointercancel", () => dragging = false);
+    function orbit(deltaYaw, deltaPitch) {
+        yaw += deltaYaw;
+        pitch = Math.max(-1.2, Math.min(0.2, pitch + deltaPitch));
+    }
+
+    function zoom(delta) {
+        radius = Math.max(8.0, Math.min(80.0, radius + delta));
+    }
+
     window.addEventListener("pointermove", (e) => {
         if (!dragging) return;
         const dx = (e.clientX - lastX) * 0.01;
         const dy = (e.clientY - lastY) * 0.01;
         lastX = e.clientX; lastY = e.clientY;
-        yaw += dx;
-        pitch += dy;
-        pitch = Math.max(-1.2, Math.min(0.2, pitch));
+        orbit(dx, dy);
     });
 
     canvas.addEventListener("wheel", (e) => {
         e.preventDefault();
-        radius += e.deltaY * 0.01;
-        radius = Math.max(8.0, Math.min(80.0, radius));
+        zoom(e.deltaY * 0.01);
     }, { passive: false });
 
     // ============================================================
@@ -424,27 +448,61 @@
     let useToon = false;
     let usePerspective = true;
 
-    window.addEventListener("keydown", (e) => {
-        const k = e.key.toLowerCase();
+    const sceneActions = {
+        "1": () => { renderMode = 1; },
+        "2": () => { renderMode = 2; },
+        "3": () => { renderMode = 3; },
+        "4": () => { useSpot = !useSpot; },
+        "5": () => { useFog = !useFog; },
+        "6": () => { useToon = !useToon; },
+        p: () => { usePerspective = !usePerspective; },
+        left: () => orbit(-0.2, 0),
+        right: () => orbit(0.2, 0),
+        up: () => orbit(0, 0.1),
+        down: () => orbit(0, -0.1),
+        closer: () => zoom(-3),
+        farther: () => zoom(3)
+    };
+    const movement = {
+        w: [2, -1], s: [2, 1], a: [0, -1],
+        d: [0, 1], q: [1, 1], e: [1, -1]
+    };
 
-        if (k === "1") renderMode = 1;
-        if (k === "2") renderMode = 2;
-        if (k === "3") renderMode = 3;
-        if (k === "4") useSpot = !useSpot;
-        if (k === "5") useFog = !useFog;
-        if (k === "6") useToon = !useToon;
-        if (k === "p") usePerspective = !usePerspective;
+    function syncControls() {
+        const pressed = {
+            "1": renderMode === 1, "2": renderMode === 2, "3": renderMode === 3,
+            "4": useSpot, "5": useFog, "6": useToon, p: !usePerspective
+        };
+        for (const button of sceneButtons) {
+            const action = button.dataset.sceneAction;
+            if (Object.hasOwn(pressed, action)) button.setAttribute("aria-pressed", pressed[action]);
+        }
+    }
 
-        // Movimiento en ejes (world axes)
-        const fast = e.shiftKey ? 1.6 : 1.0;
-        const speed = 0.6 * fast;
+    function applySceneAction(action) {
+        sceneActions[action]();
+        syncControls();
+    }
 
-        if (k === "w") camOffset[2] -= speed;
-        if (k === "s") camOffset[2] += speed;
-        if (k === "a") camOffset[0] -= speed;
-        if (k === "d") camOffset[0] += speed;
-        if (k === "q") camOffset[1] += speed;
-        if (k === "e") camOffset[1] -= speed;
+    sceneControls.addEventListener("click", event => {
+        const button = event.target.closest("button[data-scene-action]");
+        if (button && !gl.isContextLost()) applySceneAction(button.dataset.sceneAction);
+    });
+    syncControls();
+
+    window.addEventListener("keydown", event => {
+        if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey
+            || (event.target !== canvas && !sceneControls.contains(event.target)) || gl.isContextLost()) return;
+
+        const key = event.key.toLowerCase();
+        if (Object.hasOwn(sceneActions, key)) {
+            event.preventDefault();
+            if (!event.repeat) applySceneAction(key);
+        } else if (Object.hasOwn(movement, key)) {
+            event.preventDefault();
+            const [axis, direction] = movement[key];
+            camOffset[axis] += direction * (event.shiftKey ? 0.96 : 0.6);
+        }
     });
 
     // ============================================================
@@ -551,7 +609,6 @@
         gl.uniform1f(L.uKl, 0.04);
         gl.uniform1f(L.uKq, 0.01);
 
-        // Solo progL tiene estos uniforms
         if (L.uSpecModel) gl.uniform1i(L.uSpecModel, (renderMode === 3) ? 1 : 0);
         if (L.uUseToon) gl.uniform1i(L.uUseToon, useToon ? 1 : 0);
         if (L.uUseFog) gl.uniform1i(L.uUseFog, useFog ? 1 : 0);
@@ -564,6 +621,7 @@
     // Render loop
     // ============================================================
     function draw() {
+        if (gl.isContextLost()) return;
         resizeCanvasToDisplaySize();
         gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -593,13 +651,14 @@
             : text("hudOrthographic", "Orthographic");
         const toggleLabel = (value) => value ? text("hudOn", "on") : text("hudOff", "off");
 
-        hud.textContent =
+        const status =
             `${text("hudMode", "Mode")}: ${modeName} | ` +
             `${text("hudSpotlight", "Spotlight")}: ${toggleLabel(useSpot)} | ` +
             `${text("hudFog", "Fog")}: ${toggleLabel(useFog)} | ` +
             `${text("hudToon", "Toon")}: ${toggleLabel(useToon)} | ` +
             `${text("hudProjection", "Projection")}: ${projectionName} | ` +
             `${text("hudOffset", "Offset")}: (${camOffset[0].toFixed(1)},${camOffset[1].toFixed(1)},${camOffset[2].toFixed(1)})`;
+        if (hud.textContent !== status) hud.textContent = status;
 
         requestAnimationFrame(draw);
     }

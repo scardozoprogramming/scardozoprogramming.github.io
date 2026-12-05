@@ -2,7 +2,7 @@
 
 <html lang="en">
 <head>
-<!-- SCARDOZO PROGRAMMING — V17.1 / Hybrid Graphics Visual Consistency. -->
+<!-- SCARDOZO PROGRAMMING — V17.2 — Global Quality, Accessibility & WebGL Improvements. -->
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>Santiago Cardozo Botero — Game, Web, and Interactive Developer Portfolio</title>
@@ -612,6 +612,17 @@ section {
 .project-link::after {
   content: " →";
   margin-left: 7px;
+}
+.project-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.card:focus-within {
+  border-color: var(--tone);
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 .engine-badge {
   position: absolute;
@@ -1546,7 +1557,7 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 </div>
 <p class="filter-explainer" data-i18n="overlapExplanation" hidden>Computer Graphics belongs to both specialties and appears in both filters.</p>
 <div class="cards" id="projectGrid">
-<a class="card" data-categories="game" aria-labelledby="project-5-title project-5-action" aria-describedby="project-5-desc project-5-role" href="Videogames/Lobstar/lobstar.html">
+<article class="card" data-categories="game">
 <figure class="project-media">
 <img alt="LOBSTAR!" decoding="async" loading="lazy" src="Videogames/Lobstar/lobstar-poster.webp" srcset="Videogames/Lobstar/lobstar-poster-preview.webp" width="800" height="1132"/>
 </figure>
@@ -1560,11 +1571,11 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 <span data-i18n="lobstarRole">Developed gameplay, UI and feedback systems.</span>
 
 </div>
-<span class="project-link" id="project-5-action" data-i18n="viewCaseStudy">View case study</span>
+<a class="project-link" aria-labelledby="project-5-title project-5-action" aria-describedby="project-5-desc project-5-role" href="Videogames/Lobstar/lobstar.html"><span id="project-5-action" data-i18n="viewCaseStudy">View case study</span></a>
 <img alt="Unity" class="engine-badge" height="30" loading="lazy" src="Picture/tools/unity.webp" width="30"/>
-</a>
+</article>
 
-<a class="card flynn-case" data-categories="web" aria-labelledby="project-4-title project-4-action" aria-describedby="project-4-desc project-4-role" href="Websites/Flynn Arcade Practicas/flynnsarcades.html">
+<article class="card flynn-case" data-categories="web">
 <figure class="project-media flynn-cover">
 <img alt="Neon arcade artwork used as the hero image on the redesigned Flynn's Arcades website" data-i18n-alt="flynnImageAlt" decoding="async" height="400" loading="lazy" src="Websites/Flynn Arcade Practicas/SCARDOZO_flynn_cover.webp" width="1200"/>
 <figcaption class="flynn-cover-label" data-i18n="flynnCoverLabel">FRONTEND · BEFORE &amp; AFTER</figcaption>
@@ -1579,10 +1590,10 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 <span data-i18n="flynnRole">Implemented search, filters and UX/UI improvements.</span>
 
 </div>
-<span class="project-link" id="project-4-action" data-i18n="viewCaseStudy">View case study</span>
-</a>
+<a class="project-link" aria-labelledby="project-4-title project-4-action" aria-describedby="project-4-desc project-4-role" href="Websites/Flynn Arcade Practicas/flynnsarcades.html"><span id="project-4-action" data-i18n="viewCaseStudy">View case study</span></a>
+</article>
 
-<a class="card" data-categories="web" aria-labelledby="project-1-title project-1-action" aria-describedby="project-1-desc project-1-role" href="Websites/Okiyama/okiyama.html">
+<article class="card" data-categories="web">
 <figure class="project-media">
 <img alt="Okiyama website project" data-i18n-alt="okiyamaAlt" decoding="async" loading="lazy" src="Websites/Okiyama/assets/hero-okiyama.jpg" srcset="Websites/Okiyama/assets/hero-okiyama-preview.webp" width="960" height="540"/>
 </figure>
@@ -1596,12 +1607,12 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 <span data-i18n="okiyamaRole">Developed the UI, cart logic and payment preparation.</span>
 
 </div>
-<span class="project-link" id="project-1-action" data-i18n="viewCaseStudy">View case study</span>
-</a>
+<a class="project-link" aria-labelledby="project-1-title project-1-action" aria-describedby="project-1-desc project-1-role" href="Websites/Okiyama/okiyama.html"><span id="project-1-action" data-i18n="viewCaseStudy">View case study</span></a>
+</article>
 
-<a class="card" data-categories="game web" aria-labelledby="project-9-title project-9-action" aria-describedby="project-9-desc project-9-role" href="Websites/ProyectoFinalGraficosComputacion/proyectofinalgraficos.html">
+<article class="card" data-categories="game web">
 <figure class="project-media">
-<img alt="3D scene and rendering controls in the computer graphics project" data-i18n-alt="graphicsAlt" decoding="async" loading="lazy" src="./Websites/ProyectoFinalGraficosComputacion/CapturaPantallaInicial.png" width="1485" height="831"/>
+<img alt="WebGL diorama with coloured buildings and a Blinn-Phong highlight" data-i18n-alt="graphicsAlt" decoding="async" loading="lazy" src="./Websites/ProyectoFinalGraficosComputacion/diorama-blinn-phong.webp" width="768" height="432"/>
 </figure>
 <div class="project-meta">
 <span class="project-category bridge-category" data-i18n="categoryBridge">Games + Web · 3D Graphics</span>
@@ -1613,10 +1624,10 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 <span data-i18n="graphicsRole">Implemented lighting, shading and rendering controls.</span>
 
 </div>
-<span class="project-link" id="project-9-action" data-i18n="viewCaseStudy">View case study</span>
-</a>
+<a class="project-link" aria-labelledby="project-9-title project-9-action" aria-describedby="project-9-desc project-9-role" href="Websites/ProyectoFinalGraficosComputacion/proyectofinalgraficos.html"><span id="project-9-action" data-i18n="viewCaseStudy">View case study</span></a>
+</article>
 
-<a class="card" data-categories="game" aria-labelledby="project-6-title project-6-action" aria-describedby="project-6-desc project-6-role" href="Videogames/SmackThatRooster/smackthatrooster.html">
+<article class="card" data-categories="game">
 <figure class="project-media">
 <img alt="Smack That Rooster" decoding="async" loading="lazy" src="Videogames/SmackThatRooster/SmackThatRooster.webp" width="1325" height="994"/>
 </figure>
@@ -1630,11 +1641,11 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 <span data-i18n="roosterRole">Implemented health, timer and match results.</span>
 
 </div>
-<span class="project-link" id="project-6-action" data-i18n="viewCaseStudy">View case study</span>
+<a class="project-link" aria-labelledby="project-6-title project-6-action" aria-describedby="project-6-desc project-6-role" href="Videogames/SmackThatRooster/smackthatrooster.html"><span id="project-6-action" data-i18n="viewCaseStudy">View case study</span></a>
 <img alt="Unity" class="engine-badge" height="30" loading="lazy" src="Picture/tools/unity.webp" width="30"/>
-</a>
+</article>
 
-<a class="card" data-categories="web" aria-labelledby="project-2-title project-2-action" aria-describedby="project-2-desc project-2-role" href="Websites/VolleyPlaya/volleyplaya.html">
+<article class="card" data-categories="web">
 <figure class="project-media">
 <img alt="Volley Beach Santi website project" data-i18n-alt="volleyAlt" decoding="async" loading="lazy" src="Websites/VolleyPlaya/site/assets/hero-beach-volley.png" srcset="Websites/VolleyPlaya/site/assets/hero-beach-volley-preview.webp" width="960" height="512"/>
 </figure>
@@ -1648,10 +1659,10 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 <span data-i18n="volleyRole">Developed interactive tools and scoreboard logic.</span>
 
 </div>
-<span class="project-link" id="project-2-action" data-i18n="viewCaseStudy">View case study</span>
-</a>
+<a class="project-link" aria-labelledby="project-2-title project-2-action" aria-describedby="project-2-desc project-2-role" href="Websites/VolleyPlaya/volleyplaya.html"><span id="project-2-action" data-i18n="viewCaseStudy">View case study</span></a>
+</article>
 
-<a class="card" data-categories="game" aria-labelledby="project-7-title project-7-action" aria-describedby="project-7-desc project-7-role" href="Videogames/BooImInsideYourWall/BooImInsideYourWall.html">
+<article class="card" data-categories="game">
 <figure class="project-media">
 <img alt="BOO! I'm Inside Your Walls" decoding="async" loading="lazy" src="./Videogames/BooImInsideYourWall/Poster_Boo.png" srcset="Videogames/BooImInsideYourWall/Poster_Boo_preview.webp" width="1131" height="1600"/>
 </figure>
@@ -1665,11 +1676,11 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 <span data-i18n="booRole">Programmed player abilities and designed levels.</span>
 
 </div>
-<span class="project-link" id="project-7-action" data-i18n="viewCaseStudy">View case study</span>
+<a class="project-link" aria-labelledby="project-7-title project-7-action" aria-describedby="project-7-desc project-7-role" href="Videogames/BooImInsideYourWall/BooImInsideYourWall.html"><span id="project-7-action" data-i18n="viewCaseStudy">View case study</span></a>
 <img alt="Unity" class="engine-badge" height="30" loading="lazy" src="Picture/tools/unity.webp" width="30"/>
-</a>
+</article>
 
-<a class="card" data-categories="game" aria-labelledby="project-8-title project-8-action" aria-describedby="project-8-desc project-8-role" href="Videogames/OSSMaskProtocol/ossmaskprotocol.html">
+<article class="card" data-categories="game">
 <figure class="project-media">
 <img alt="OSS Mask Protocol" decoding="async" loading="lazy" src="./Videogames/OSSMaskProtocol/Ilustración_OSS MASK PROTOCOL.png" width="335" height="335"/>
 </figure>
@@ -1683,11 +1694,11 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 <span data-i18n="ossRole">Programming and production in a 48-hour game jam.</span>
 
 </div>
-<span class="project-link" id="project-8-action" data-i18n="viewCaseStudy">View case study</span>
+<a class="project-link" aria-labelledby="project-8-title project-8-action" aria-describedby="project-8-desc project-8-role" href="Videogames/OSSMaskProtocol/ossmaskprotocol.html"><span id="project-8-action" data-i18n="viewCaseStudy">View case study</span></a>
 <img alt="Unity" class="engine-badge" height="30" loading="lazy" src="Picture/tools/unity.webp" width="30"/>
-</a>
+</article>
 
-<a class="card" data-categories="web" aria-labelledby="project-3-title project-3-action" aria-describedby="project-3-desc project-3-role" href="Websites/PortafolioFisioNatalia/portafolionatalia.html">
+<article class="card" data-categories="web">
 <figure class="project-media">
 <img alt="Natru la Fisio: brand identity and portrait of Natalia" data-i18n-alt="nataliaAlt" decoding="async" height="597" loading="lazy" src="Websites/PortafolioFisioNatalia/assets/caso-estudio/natru-miniatura-portafolio.webp" width="1024"/>
 </figure>
@@ -1701,8 +1712,8 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 <span data-i18n="nataliaRole">Designed the visual identity and developed the website.</span>
 
 </div>
-<span class="project-link" id="project-3-action" data-i18n="viewCaseStudy">View case study</span>
-</a>
+<a class="project-link" aria-labelledby="project-3-title project-3-action" aria-describedby="project-3-desc project-3-role" href="Websites/PortafolioFisioNatalia/portafolionatalia.html"><span id="project-3-action" data-i18n="viewCaseStudy">View case study</span></a>
+</article>
 </div>
 </section>
 
@@ -1966,7 +1977,7 @@ const texts = {
     "okiyamaAlt": "Okiyama website project",
     "volleyAlt": "Volley Beach Santi website project",
     "nataliaAlt": "Natru la Fisio: brand identity and portrait of Natalia",
-    "graphicsAlt": "3D scene and rendering controls in the computer graphics project",
+    "graphicsAlt": "WebGL diorama with coloured buildings and a Blinn-Phong highlight",
     "footerAlt": "SCARDOZO PROGRAMMING full logo",
     "introLabel": "Professional portfolio",
     "emailLabel": "Email",
@@ -2120,7 +2131,7 @@ const texts = {
     "okiyamaAlt": "Proyecto web de Okiyama",
     "volleyAlt": "Proyecto web Volley Beach Santi",
     "nataliaAlt": "Natru la Fisio: identidad visual y retrato de Natalia",
-    "graphicsAlt": "Escena 3D y controles de renderizado del proyecto de gráficos por ordenador",
+    "graphicsAlt": "Diorama WebGL con edificios de colores y un reflejo Blinn-Phong",
     "footerAlt": "Logotipo completo de SCARDOZO PROGRAMMING",
     "introLabel": "Portafolio profesional",
     "emailLabel": "Correo electrónico",
@@ -2694,10 +2705,7 @@ const texts = {
 
       const role =
         card.querySelector('.project-tags').textContent.trim();
-
-      const address = new URL(
-        card.getAttribute('href'), publicURL
-      ).href;
+      const projectHref = card.querySelector('.project-link')?.getAttribute('href');
 
       const entry = add(
         'div', '', page2, 'cv-project-entry'
@@ -2707,7 +2715,11 @@ const texts = {
         'p', '', entry, 'cv-name'
       );
 
-      addLink(heading, title, address);
+      if (projectHref) {
+        addLink(heading, title, new URL(projectHref, publicURL).href);
+      } else {
+        heading.textContent = title;
+      }
 
       const detail = add(
         'span', ' — ' + role, heading
