@@ -1,0 +1,325 @@
+.brand-header picture { display: block; width: 100%; }
+.brand-mobile-name { display: none; }
+
+#inicio.hero {
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  gap: clamp(1.4rem, 4.25vw, 3.75rem);
+  padding: clamp(1.5rem, 2.8vw, 2.65rem) clamp(1.1rem, 3.7vw, 3.65rem);
+  margin-block: clamp(.65rem, 1.15vw, 1.1rem);
+}
+
+#inicio.hero::before,
+#inicio.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+#inicio.hero::before {
+  border: 1px solid #c8b3e1;
+  background:
+    radial-gradient(ellipse at 94% 7%, var(--blue), transparent 51%),
+    linear-gradient(112deg, #eddefc, #faf3fd 57%, #e5f2fd);
+}
+
+#inicio.hero::after {
+  bottom: auto;
+  height: .375rem;
+  background: linear-gradient(90deg, var(--purple) 19%, var(--blue) 19% 34%, var(--ink) 34% 36%, transparent 36%);
+}
+
+#inicio .eyebrow { margin-bottom: .75rem; }
+
+#inicio h1 {
+  font-size: clamp(3.15rem, 5.85vw, 5.25rem);
+  font-weight: 790;
+  line-height: .96;
+  letter-spacing: -.075em;
+}
+
+#inicio h1 em {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -.06em;
+}
+
+.hero-profession {
+  margin-top: .75rem;
+  font-size: clamp(1.08rem, 1.65vw, 1.35rem);
+  font-weight: 750;
+}
+
+.hero-tagline {
+  margin-top: .85rem;
+  max-width: 30ch;
+  font: clamp(1.3rem, 2.05vw, 1.85rem)/1.13 var(--serif);
+}
+
+#inicio .lead { max-width: 48ch; margin-top: .6rem; line-height: 1.55; }
+#inicio .actions { margin-top: 1rem; }
+#inicio .hero-portrait { max-width: 24rem; justify-self: center; width: calc(100% - 6px); }
+
+#destacados + .discipline-strip {
+  border-block: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+}
+
+#destacados + .discipline-strip .strip-inner span[aria-hidden] { color: #7544ac; }
+
+.featured {
+  background: var(--ink);
+  color: var(--white);
+  padding-block: clamp(1.65rem, 3.2vw, 2.85rem);
+  padding-block-start: clamp(1.25rem, 2.1vw, 1.8rem);
+}
+
+.featured-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .75rem 1rem;
+  border-bottom: 1px solid #615669;
+  padding-bottom: .75rem;
+  margin-bottom: .95rem;
+}
+
+.featured-heading h2 {
+  font-size: clamp(2rem, 4vw, 3.65rem);
+  line-height: 1.04;
+  letter-spacing: -.055em;
+}
+
+.featured-more {
+  font-size: .95rem;
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(.85rem, 2vw, 1.35rem);
+}
+
+.featured-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid #65566e;
+  border-radius: .65rem;
+  background: #161219;
+  color: var(--white);
+  overflow: hidden;
+}
+
+.featured-card:focus-visible, .featured-more:focus-visible { outline-color: var(--purple); }
+.featured-card:hover h3, .featured-card:focus-visible h3 { text-decoration: underline; text-underline-offset: .17em; }
+.featured-media { aspect-ratio: 4 / 3; background: #32253d; overflow: hidden; }
+.featured-grid article:nth-child(even) .featured-media { background: #243746; }
+.featured-media img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.featured-card-copy { display: grid; align-content: start; gap: .35rem; padding: 1rem; }
+.featured-card-copy p:first-child { color: var(--purple); font-size: .875rem; font-weight: 650; }
+.featured-card-copy h3 { font-size: clamp(1.25rem, 2.5vw, 1.75rem); line-height: 1.12; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.featured-card-copy p:last-child { color: #f0e9f4; font-size: .9375rem; line-height: 1.5; }
+
+#proyectos > .section-heading {
+  padding: clamp(1.1rem, 2.9vw, 2rem);
+  border: 1px solid #c8b3e1;
+  background: linear-gradient(110deg, #f0dfff, #f9f0fd 52%, #d9edfc);
+  box-shadow: .25rem .25rem 0 #e9dcf7;
+}
+
+#proyectos > .section-heading::after {
+  inset-block-end: 0;
+  width: clamp(6.5rem, 21vw, 17rem);
+  height: .275rem;
+}
+
+#proyectos .piece-grid .project-card { --art-surface: #ead9f9; --art-dot: #8d68b835; }
+#proyectos .piece-grid .project-card:nth-child(even) { --art-surface: #dcedfb; --art-dot: #448bb135; }
+#proyectos .piece-grid .project-copy h3 { font-size: clamp(.98rem, 1.35vw, 1.12rem); line-height: 1.28; }
+#proyectos .gallery-views button[aria-pressed='false'] { background: var(--white); }
+#proyectos .gallery-views button[aria-pressed='false']:hover { background: var(--blue); }
+#sobre-mi .about-copy p { max-width: 63ch; line-height: 1.65; }
+#formacion .timeline article { max-width: 63ch; }
+#contacto.contact { background: linear-gradient(105deg, var(--purple), #dcc6f8 65%, var(--blue)); }
+
+#formacion .tool-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .25rem .7rem .25rem .28rem;
+  font-weight: 650;
+}
+
+.tool-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: .32rem;
+  font: 750 .8rem/1 var(--sans);
+  font-style: normal;
+}
+
+.tool-icon--illustrator { color: #ff9a00; background: #330000; }
+.tool-icon--photoshop { color: #31a8ff; background: #001e36; }
+.tool-icon--indesign { color: #ff4170; background: #47021f; }
+.tool-icon--canva {
+  color: #fff;
+  background: linear-gradient(145deg, #008589, #5d36be);
+  border-radius: 50%;
+  font-family: var(--serif);
+  font-style: italic;
+}
+
+.tool-icon--figma {
+  grid-template: repeat(3, .375rem) / repeat(2, .375rem);
+  justify-content: center;
+  align-content: center;
+  background: #25232a;
+}
+
+.tool-icon--figma b { width: .375rem; height: .375rem; }
+.tool-icon--figma b:nth-child(1) { border-radius: 50% 0 0 50%; background: #f2543e; }
+.tool-icon--figma b:nth-child(2) { border-radius: 0 50% 50% 0; background: #ff806b; }
+.tool-icon--figma b:nth-child(3) { border-radius: 50% 0 0 50%; background: #a363ee; }
+.tool-icon--figma b:nth-child(4) { border-radius: 50%; background: #1bb5f7; }
+.tool-icon--figma b:nth-child(5) { border-radius: 50% 0 50% 50%; background: #1cce90; }
+
+.tool-icon--wordpress {
+  color: #fff;
+  background: #22769b;
+  border: 1px solid #22769b;
+  box-shadow: inset 0 0 0 1px #fff;
+  border-radius: 50%;
+  font-family: var(--serif);
+}
+
+.tool-icon--word, .tool-icon--excel, .tool-icon--powerpoint {
+  color: #fff;
+  background: linear-gradient(90deg, var(--office-base) 70%, var(--office-edge) 70%);
+}
+
+.tool-icon--word { --office-base: #184982; --office-edge: #4589ce; }
+.tool-icon--excel { --office-base: #126044; --office-edge: #46a77e; }
+.tool-icon--powerpoint { --office-base: #a13e25; --office-edge: #dd7855; }
+
+.case-sheet .case-intro {
+  padding: clamp(1rem, 3.5vw, 3rem);
+  border: 1px solid #c8b3e1;
+  background: linear-gradient(112deg, #efdefd, #f9f0fd 55%, #deeffc);
+  box-shadow: .25rem .25rem 0 #e9dcf7;
+}
+
+.case-sheet .case-intro h1 { font-size: clamp(2.6rem, 6.6vw, 5.85rem); line-height: 1.02; }
+.case-sheet .case-intro .lead { line-height: 1.6; }
+
+.case-roles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .65rem;
+  max-width: 52rem;
+  margin-block: 1rem;
+}
+
+.case-roles > div {
+  border-inline-start: .25rem solid #9467c5;
+  background: #fff;
+  padding: .65rem .85rem;
+}
+
+.case-roles > .shared-role { border-inline-start-color: #487fa8; background: #f1f8fe; }
+.case-roles dt { font-weight: 750; }
+.case-roles dd { margin: .2rem 0 0; color: var(--muted); line-height: 1.5; }
+.case-sheet .case-credit { border: 0; padding: 0; font-size: .9375rem; color: var(--muted); }
+
+.case-role-label {
+  display: table;
+  margin-top: .5rem;
+  padding: .18rem .55rem;
+  border-radius: 2rem;
+  background: #f0e2fb;
+  color: #38244d;
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.case-role-label--shared { background: #e2f1fc; color: #214864; }
+
+@media (min-width: 1000px) {
+  #inicio h1 { font-size: clamp(3.25rem, 4.75vw, 5.2rem); }
+  #inicio h1 em { display: inline; white-space: nowrap; }
+  #proyectos > .section-heading::before { inset: 1.4rem 1.8rem auto auto; width: 11.5rem; }
+}
+
+@media (max-width: 1000px) {
+  .featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 740px) {
+  #inicio.hero {
+    grid-template-columns: minmax(0, 1fr) clamp(5.5rem, 27vw, 9.5rem);
+    grid-template-areas:
+      'availability availability'
+      'name portrait'
+      'profession portrait'
+      'tagline tagline'
+      'description description'
+      'actions actions';
+    gap: .6rem .75rem;
+    align-items: start;
+    padding-block: 1.35rem 1.1rem;
+  }
+
+  #inicio .hero-copy { display: contents; }
+  #inicio .eyebrow { grid-area: availability; margin: 0; }
+  #inicio h1 { grid-area: name; font-size: clamp(2rem, 10vw, 4.1rem); }
+  #inicio .hero-profession { grid-area: profession; margin: 0; font-size: 1rem; line-height: 1.22; }
+  #inicio .hero-tagline { grid-area: tagline; margin: .2rem 0 0; }
+  #inicio .lead { grid-area: description; margin: 0; }
+  #inicio .actions { grid-area: actions; margin: .2rem 0 0; }
+
+  #inicio .hero-portrait {
+    grid-area: portrait;
+    align-self: start;
+    width: calc(100% - 4px);
+    padding: .25rem;
+  }
+
+  #inicio .hero-portrait figcaption, #inicio .portrait-aa,
+  #inicio .portrait-star, #inicio .portrait-index, #inicio .portrait-guides { display: none; }
+}
+
+@media (max-width: 680px) {
+  .brand-header { flex: 0 1 auto; gap: .55rem; }
+  .brand-header picture { width: 3rem; flex-shrink: 0; }
+  .brand-header picture img { height: 3rem; }
+  .brand-mobile-name {
+    display: block;
+    font-size: 1.22rem;
+    line-height: 1;
+    letter-spacing: -.05em;
+  }
+  .brand-mobile-name em { font-family: var(--serif); font-weight: 400; }
+  #proyectos .piece-grid .project-copy h3 { font-size: .96rem; }
+}
+
+@media (max-width: 360px) {
+  .featured-grid { grid-template-columns: minmax(0, 1fr); }
+  .brand-mobile-name { font-size: 1.1rem; }
+}
+
+@media (forced-colors: active) {
+  #inicio.hero::before, #inicio.hero::after, #proyectos > .section-heading::before { display: none; }
+  #proyectos > .section-heading, .case-sheet .case-intro { box-shadow: none; background: Canvas; }
+}

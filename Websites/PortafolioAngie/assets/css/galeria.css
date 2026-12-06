@@ -1,0 +1,30 @@
+#proyectos .gallery-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+  margin-bottom: 1.15rem;
+}
+
+#proyectos .gallery-views { margin-bottom: 0; }
+#proyectos .gallery-views button { min-height: 44px; font-weight: 750; }
+#proyectos .gallery-count { color: var(--muted); font-size: .9375rem; }
+#proyectos .piece-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#proyectos .piece-grid img { object-fit: contain; background: var(--paper); }
+#proyectos .project-card button { height: 100%; }
+#proyectos .project-card button:focus-visible { outline-offset: -5px; }
+
+@media (max-width: 900px) {
+  #proyectos .piece-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 680px) {
+  #proyectos .piece-grid { gap: .75rem; }
+  #proyectos .piece-grid .project-copy { padding: .8rem; }
+  #proyectos .piece-grid h3 { font-size: .9375rem; overflow-wrap: anywhere; }
+}
+
+@media (max-width: 360px) {
+  #proyectos .piece-grid { grid-template-columns: minmax(0, 1fr); }
+}

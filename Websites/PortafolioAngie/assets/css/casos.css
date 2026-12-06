@@ -1,0 +1,68 @@
+.case-back {
+  font-size: .9375rem;
+  font-weight: 750;
+  padding: .65rem 0;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.case-intro {
+  margin-bottom: clamp(2rem, 5vw, 3.75rem);
+}
+
+.case-intro h1 {
+  overflow-wrap: anywhere;
+}
+
+.case-intro .date {
+  margin-top: .75rem;
+}
+
+.case-intro .lead {
+  max-width: 62ch;
+}
+
+.case-credit {
+  border-inline-start: .2rem solid var(--purple);
+  margin-top: 1.15rem;
+  max-width: 64ch;
+  padding-inline-start: 1rem;
+}
+
+.case-sheet h2 {
+  font-size: clamp(1.75rem, 3.5vw, 2.7rem);
+  letter-spacing: -.045em;
+  margin-bottom: 1rem;
+}
+
+.case-piece {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.case-piece:only-child {
+  grid-column: 1 / -1;
+  max-width: 58rem;
+}
+
+.case-piece a {
+  display: grid;
+  place-items: center;
+  padding: clamp(.5rem, 2vw, 1rem);
+  background: #edf5fc;
+  flex: 1;
+  cursor: zoom-in;
+}
+
+.case-piece a:focus-visible {
+  outline-offset: -5px;
+}
+
+.case-piece img {
+  width: auto;
+  aspect-ratio: auto;
+  max-height: 31rem;
+  object-fit: contain;
+}
