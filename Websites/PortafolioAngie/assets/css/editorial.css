@@ -152,6 +152,7 @@
 #sobre-mi .about-copy p { max-width: 63ch; line-height: 1.65; }
 #formacion .timeline article { max-width: 63ch; }
 #contacto.contact { background: linear-gradient(105deg, var(--purple), #dcc6f8 65%, var(--blue)); }
+#contacto .contact-cv { margin-top: .65rem; }
 
 #formacion .tool-chip {
   display: inline-flex;

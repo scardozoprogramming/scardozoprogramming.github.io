@@ -310,25 +310,25 @@ window.PORTFOLIO_PROJECTS = [
   {
     "title": "Sketchbook",
     "category": "Bocetación",
-    "image": "assets/projects/sketchbook-portada.webp",
-    "alt": "Corazón anatómico dibujado a lápiz con un sombreado de líneas y una anotación a mano.",
+    "image": "assets/projects/sketchbook-craneo-portada.webp",
+    "alt": "Cráneo fragmentado dibujado a lápiz entre dos manos, con fragmentos suspendidos.",
     "type": "Cuaderno de bocetos",
-    "objective": "Selección del cuaderno con un estudio anatómico resuelto a lápiz.",
+    "objective": "Composición a lápiz de un cráneo fragmentado entre dos manos.",
     "credit": "Boceto de Angie Valentina Agredo Suárez.",
     "notebook": true,
     "url": "proyectos/sketchbook.html",
     "pieces": [
       {
-        "title": "Corazón anatómico a lápiz",
-        "alt": "Corazón anatómico dibujado a lápiz con un sombreado de líneas y una anotación a mano.",
-        "image": "assets/projects/sketchbook-corazon.webp",
-        "preview": "assets/projects/sketchbook-corazon-mini.webp"
+        "title": "Cráneo fragmentado a lápiz",
+        "alt": "Cráneo fragmentado dibujado a lápiz entre dos manos, con fragmentos suspendidos.",
+        "image": "assets/projects/sketchbook-craneo.webp",
+        "preview": "assets/projects/sketchbook-craneo-mini.webp"
       }
     ],
     "roles": [
       {
         "label": "Aportación de Angie",
-        "description": "Estudio anatómico a lápiz del corazón, con trama para dar volumen.",
+        "description": "Dibujo a lápiz de un cráneo fragmentado entre dos manos, con sombreado para dar volumen.",
         "shared": false
       }
     ]
