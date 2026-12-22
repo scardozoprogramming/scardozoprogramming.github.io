@@ -1,0 +1,1757 @@
+[
+  {
+    "slug": "muse",
+    "name": "MUSE",
+    "category": "identidad",
+    "featured": true,
+    "notebook": false,
+    "cover": "assets/projects/muse-portada.webp",
+    "width": 768,
+    "height": 576,
+    "es": {
+      "discipline": "Identidad visual y campaña",
+      "type": "Proyecto académico colaborativo",
+      "summary": "Una propuesta de identidad para un servicio de mentorías artísticas.",
+      "cover_alt": "Rostro ilustrado en amarillo y azul sobre un patrón magenta y negro.",
+      "context": "MUSE propone conectar a jóvenes creadores con profesionales de disciplinas visuales. La identidad combina un rostro ilustrado, formas curvas y una paleta de amarillo, magenta y azul. La propuesta incluye aplicaciones para exterior y redes sociales.",
+      "credit": "Equipo · Angie Valentina Agredo Suárez y Carlos Stuart Riascos Valencia.",
+      "roles": [
+        [
+          "Herramienta confirmada por Angie",
+          "Trabajó en la propuesta con Adobe Illustrator."
+        ],
+        [
+          "Crédito compartido",
+          "La identidad y sus aplicaciones se acreditan al equipo."
+        ]
+      ]
+    },
+    "pieces": [
+      {
+        "image": "assets/projects/muse-identidad.webp",
+        "preview": "assets/projects/muse-identidad-mini.webp",
+        "width": 1440,
+        "height": 810,
+        "es": {
+          "title": "Identidad visual",
+          "alt": "Rostro ilustrado en amarillo y azul sobre un patrón magenta y negro.",
+          "label": ""
+        },
+        "preview_width": 560,
+        "variants": [
+          {
+            "path": "assets/projects/muse-identidad-tarjeta.webp",
+            "width": 400
+          },
+          {
+            "path": "assets/projects/muse-identidad-mini.webp",
+            "width": 560
+          },
+          {
+            "path": "assets/projects/muse-identidad-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/muse-identidad.webp",
+            "width": 1440
+          }
+        ]
+      },
+      {
+        "image": "assets/projects/muse-aplicacion-logotipo.webp",
+        "preview": "assets/projects/muse-aplicacion-logotipo-mini.webp",
+        "width": 1440,
+        "height": 810,
+        "es": {
+          "title": "Aplicación del logotipo",
+          "alt": "Logotipo ilustrado de MUSE centrado sobre un fondo magenta.",
+          "label": ""
+        },
+        "preview_width": 560,
+        "variants": [
+          {
+            "path": "assets/projects/muse-aplicacion-logotipo-mini.webp",
+            "width": 560
+          },
+          {
+            "path": "assets/projects/muse-aplicacion-logotipo-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/muse-aplicacion-logotipo.webp",
+            "width": 1440
+          }
+        ]
+      },
+      {
+        "image": "assets/projects/muse-cartel-exterior.webp",
+        "preview": "assets/projects/muse-cartel-exterior-mini.webp",
+        "width": 345,
+        "height": 557,
+        "es": {
+          "title": "Cartel exterior",
+          "alt": "Cartel oscuro con el lema Tu talento necesita un guía y dos rostros ilustrados.",
+          "label": ""
+        },
+        "preview_width": 297,
+        "variants": [
+          {
+            "path": "assets/projects/muse-cartel-exterior-mini.webp",
+            "width": 297
+          },
+          {
+            "path": "assets/projects/muse-cartel-exterior.webp",
+            "width": 345
+          }
+        ],
+        "detail": "assets/projects/muse-cartel-exterior-detalle.webp"
+      },
+      {
+        "image": "assets/projects/muse-pieza-instagram.webp",
+        "preview": "assets/projects/muse-pieza-instagram-mini.webp",
+        "width": 536,
+        "height": 470,
+        "es": {
+          "title": "Pieza para Instagram",
+          "alt": "Anuncio gráfico con un portátil ilustrado y el titular Aprende, conecta, crece.",
+          "label": ""
+        },
+        "preview_width": 536,
+        "variants": [
+          {
+            "path": "assets/projects/muse-pieza-instagram.webp",
+            "width": 536
+          }
+        ],
+        "detail": "assets/projects/muse-pieza-instagram-detalle.webp"
+      }
+    ],
+    "small_cover": "assets/projects/muse-portada-400.webp"
+  },
+  {
+    "slug": "afromusic",
+    "name": "AFROMUSIC",
+    "category": "identidad",
+    "featured": true,
+    "notebook": false,
+    "cover": "assets/projects/afromusic-portada.webp",
+    "width": 768,
+    "height": 576,
+    "es": {
+      "discipline": "Identidad visual e ilustración",
+      "type": "Proyecto académico",
+      "summary": "Un sistema de identidad para una propuesta musical inspirada en la cultura afro.",
+      "cover_alt": "Guitarrista con gafas redondas sobre un fondo verde grisáceo, con la marca AFROMUSIC.",
+      "context": "AFROMUSIC reúne un logotipo de formas angulares y una ilustración de una guitarrista. El detalle del vinilo muestra cómo se aplica el nombre de la marca en una composición circular.",
+      "credit": "Identidad e ilustración de Angie Valentina Agredo Suárez. La segunda pieza muestra un detalle de la aplicación gráfica en vinilo.",
+      "roles": [
+        [
+          "Aportación de Angie",
+          "Identidad principal, ilustración de la guitarrista y aplicación tipográfica en vinilo."
+        ]
+      ]
+    },
+    "pieces": [
+      {
+        "image": "assets/projects/afromusic-identidad.webp",
+        "preview": "assets/projects/afromusic-identidad-mini.webp",
+        "width": 932,
+        "height": 1440,
+        "es": {
+          "title": "Identidad principal",
+          "alt": "Guitarrista con gafas redondas sobre un fondo verde grisáceo, con la marca AFROMUSIC.",
+          "label": ""
+        },
+        "preview_width": 311,
+        "variants": [
+          {
+            "path": "assets/projects/afromusic-identidad-mini.webp",
+            "width": 311
+          },
+          {
+            "path": "assets/projects/afromusic-identidad-tarjeta.webp",
+            "width": 400
+          },
+          {
+            "path": "assets/projects/afromusic-identidad-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/afromusic-identidad.webp",
+            "width": 932
+          }
+        ]
+      },
+      {
+        "image": "assets/projects/afromusic-vinilo.webp",
+        "preview": "assets/projects/afromusic-vinilo-mini.webp",
+        "width": 709,
+        "height": 675,
+        "es": {
+          "title": "Detalle de la gráfica en vinilo",
+          "alt": "Detalle de la tipografía blanca arqueada sobre el disco negro.",
+          "label": ""
+        },
+        "preview_width": 504,
+        "variants": [
+          {
+            "path": "assets/projects/afromusic-vinilo-mini.webp",
+            "width": 504
+          },
+          {
+            "path": "assets/projects/afromusic-vinilo.webp",
+            "width": 709
+          }
+        ]
+      }
+    ],
+    "small_cover": "assets/projects/afromusic-portada-400.webp"
+  },
+  {
+    "slug": "naturela",
+    "name": "Naturela",
+    "category": "merchandising",
+    "featured": true,
+    "notebook": false,
+    "cover": "assets/projects/naturela-portada.webp",
+    "width": 768,
+    "height": 576,
+    "es": {
+      "discipline": "Visual merchandising",
+      "type": "Proyecto académico colaborativo",
+      "summary": "Bocetos de escaparates, stands y góndolas para un ejercicio de exhibición comercial.",
+      "cover_alt": "Tres bocetos en perspectiva de stands rectangulares y arqueados.",
+      "context": "El ejercicio explora cómo presentar rosquillas integrales en un escaparate, un stand y distintos formatos de góndola. Los bocetos muestran alternativas de exhibición con variaciones en la ubicación del producto, la señalética y la forma de los muebles.",
+      "credit": "Equipo · Angie Valentina Agredo, Carlos Stuart Valencia y Sofia Tristancho.",
+      "roles": [
+        [
+          "Aportación de Angie",
+          "Realizó bocetos de escaparates cerrados y semiabiertos y propuestas de stand. Las tres láminas llevan su nombre. También participó en el desarrollo digital junto a su equipo."
+        ],
+        [
+          "Trabajo del equipo",
+          "Bocetos de las góndolas dobles y sencillas, acreditados al equipo del proyecto."
+        ]
+      ]
+    },
+    "pieces": [
+      {
+        "image": "assets/projects/naturela-bocetos-stand.webp",
+        "preview": "assets/projects/naturela-bocetos-stand-mini.webp",
+        "width": 1440,
+        "height": 810,
+        "es": {
+          "title": "Exploraciones para el stand",
+          "alt": "Tres bocetos en perspectiva de stands rectangulares y arqueados.",
+          "label": "Boceto de Angie"
+        },
+        "preview_width": 560,
+        "variants": [
+          {
+            "path": "assets/projects/naturela-bocetos-stand-tarjeta.webp",
+            "width": 400
+          },
+          {
+            "path": "assets/projects/naturela-bocetos-stand-mini.webp",
+            "width": 560
+          },
+          {
+            "path": "assets/projects/naturela-bocetos-stand-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/naturela-bocetos-stand.webp",
+            "width": 1440
+          }
+        ],
+        "detail": "assets/projects/naturela-bocetos-stand-detalle.webp"
+      },
+      {
+        "image": "assets/projects/naturela-bocetos-escaparate-cerrado.webp",
+        "preview": "assets/projects/naturela-bocetos-escaparate-cerrado-mini.webp",
+        "width": 1440,
+        "height": 684,
+        "es": {
+          "title": "Escaparates cerrados",
+          "alt": "Tres vitrinas cerradas dibujadas a mano con distintas disposiciones del producto.",
+          "label": "Boceto de Angie"
+        },
+        "preview_width": 560,
+        "variants": [
+          {
+            "path": "assets/projects/naturela-bocetos-escaparate-cerrado-mini.webp",
+            "width": 560
+          },
+          {
+            "path": "assets/projects/naturela-bocetos-escaparate-cerrado-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/naturela-bocetos-escaparate-cerrado.webp",
+            "width": 1440
+          }
+        ],
+        "detail": "assets/projects/naturela-bocetos-escaparate-cerrado-detalle.webp"
+      },
+      {
+        "image": "assets/projects/naturela-bocetos-escaparate-semiabierto.webp",
+        "preview": "assets/projects/naturela-bocetos-escaparate-semiabierto-mini.webp",
+        "width": 1440,
+        "height": 684,
+        "es": {
+          "title": "Escaparates semiabiertos",
+          "alt": "Tres propuestas de escaparate con estantes, cortinas y mesas de exhibición.",
+          "label": "Boceto de Angie"
+        },
+        "preview_width": 560,
+        "variants": [
+          {
+            "path": "assets/projects/naturela-bocetos-escaparate-semiabierto-mini.webp",
+            "width": 560
+          },
+          {
+            "path": "assets/projects/naturela-bocetos-escaparate-semiabierto-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/naturela-bocetos-escaparate-semiabierto.webp",
+            "width": 1440
+          }
+        ],
+        "detail": "assets/projects/naturela-bocetos-escaparate-semiabierto-detalle.webp"
+      },
+      {
+        "image": "assets/projects/naturela-gondola-doble.webp",
+        "preview": "assets/projects/naturela-gondola-doble-mini.webp",
+        "width": 1327,
+        "height": 397,
+        "es": {
+          "title": "Góndolas dobles",
+          "alt": "Tres exhibidores dobles unidos por un arco o un letrero que enmarca el producto.",
+          "label": "Trabajo del equipo"
+        },
+        "preview_width": 560,
+        "variants": [
+          {
+            "path": "assets/projects/naturela-gondola-doble-mini.webp",
+            "width": 560
+          },
+          {
+            "path": "assets/projects/naturela-gondola-doble-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/naturela-gondola-doble.webp",
+            "width": 1327
+          }
+        ]
+      },
+      {
+        "image": "assets/projects/naturela-gondola-sencilla.webp",
+        "preview": "assets/projects/naturela-gondola-sencilla-mini.webp",
+        "width": 1273,
+        "height": 469,
+        "es": {
+          "title": "Góndolas sencillas",
+          "alt": "Tres muebles de exhibición con repisas y remates curvos.",
+          "label": "Trabajo del equipo"
+        },
+        "preview_width": 560,
+        "variants": [
+          {
+            "path": "assets/projects/naturela-gondola-sencilla-mini.webp",
+            "width": 560
+          },
+          {
+            "path": "assets/projects/naturela-gondola-sencilla-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/naturela-gondola-sencilla.webp",
+            "width": 1273
+          }
+        ]
+      }
+    ],
+    "small_cover": "assets/projects/naturela-portada-400.webp"
+  },
+  {
+    "slug": "tosh",
+    "name": "Tosh",
+    "category": "empaque",
+    "featured": false,
+    "notebook": false,
+    "cover": "assets/projects/tosh-portada.webp",
+    "width": 768,
+    "height": 576,
+    "es": {
+      "discipline": "Diseño de empaque",
+      "type": "Ejercicio académico de rediseño",
+      "summary": "Propuesta de rediseño del empaque de galletas con plano de troquel y acabado UV.",
+      "cover_alt": "Desarrollo plano de la caja con medidas y líneas de doblez.",
+      "context": "La propuesta estudia la forma de una caja de galletas de limón con té verde. El plano indica las medidas y líneas de doblez de la caja. Una segunda lámina señala las áreas destinadas al barniz UV parcial.",
+      "credit": "Ejercicio acreditado a Angie Valentina Agredo Suárez. Tosh es la marca de referencia del ejercicio.",
+      "roles": [
+        [
+          "Aportación de Angie",
+          "Plano de troquel con medidas y propuesta de barniz UV parcial para el rediseño académico del empaque."
+        ]
+      ]
+    },
+    "pieces": [
+      {
+        "image": "assets/projects/tosh-plano-troquel.webp",
+        "preview": "assets/projects/tosh-plano-troquel-mini.webp",
+        "width": 537,
+        "height": 338,
+        "es": {
+          "title": "Plano de troquel",
+          "alt": "Desarrollo plano de la caja con medidas y líneas de doblez.",
+          "label": ""
+        },
+        "preview_width": 537,
+        "variants": [
+          {
+            "path": "assets/projects/tosh-plano-troquel-tarjeta.webp",
+            "width": 400
+          },
+          {
+            "path": "assets/projects/tosh-plano-troquel.webp",
+            "width": 537
+          }
+        ],
+        "detail": "assets/projects/tosh-plano-troquel-detalle.webp"
+      },
+      {
+        "image": "assets/projects/tosh-mascara-barniz-uv.webp",
+        "preview": "assets/projects/tosh-mascara-barniz-uv-mini.webp",
+        "width": 430,
+        "height": 262,
+        "es": {
+          "title": "Máscara de barniz UV parcial",
+          "alt": "Zonas de acabado parcial indicadas en negro para el frente y los laterales del empaque.",
+          "label": ""
+        },
+        "preview_width": 430,
+        "variants": [
+          {
+            "path": "assets/projects/tosh-mascara-barniz-uv.webp",
+            "width": 430
+          }
+        ],
+        "detail": "assets/projects/tosh-mascara-barniz-uv-detalle.webp"
+      }
+    ],
+    "small_cover": "assets/projects/tosh-portada-400.webp"
+  },
+  {
+    "slug": "anudada",
+    "name": "ANUDADA",
+    "category": "conceptual",
+    "featured": true,
+    "notebook": false,
+    "cover": "assets/projects/anudada-portada.webp",
+    "width": 768,
+    "height": 576,
+    "es": {
+      "discipline": "Diseño conceptual",
+      "type": "Proyecto de moda conceptual",
+      "summary": "Un concepto de colección que traduce vivencias personales en símbolos y capítulos visuales.",
+      "cover_alt": "Corazón anatómico rodeado de lunas, estrellas y motivos naturales.",
+      "context": "El emblema sitúa un corazón anatómico en el centro de una composición de elementos naturales y celestes. La lámina de colección organiza la propuesta en cuatro capítulos. Se muestra la parte gráfica y narrativa de esa lámina.",
+      "credit": "Propuesta conceptual y composición gráfica de Angie Valentina Agredo Suárez.",
+      "roles": [
+        [
+          "Aportación de Angie",
+          "Emblema y organización visual de los cuatro capítulos de la colección conceptual."
+        ]
+      ]
+    },
+    "pieces": [
+      {
+        "image": "assets/projects/anudada-emblema.webp",
+        "preview": "assets/projects/anudada-emblema-mini.webp",
+        "width": 1440,
+        "height": 810,
+        "es": {
+          "title": "Emblema",
+          "alt": "Corazón anatómico rodeado de lunas, estrellas y motivos naturales.",
+          "label": ""
+        },
+        "preview_width": 560,
+        "variants": [
+          {
+            "path": "assets/projects/anudada-emblema-tarjeta.webp",
+            "width": 400
+          },
+          {
+            "path": "assets/projects/anudada-emblema-mini.webp",
+            "width": 560
+          },
+          {
+            "path": "assets/projects/anudada-emblema-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/anudada-emblema.webp",
+            "width": 1440
+          }
+        ]
+      },
+      {
+        "image": "assets/projects/anudada-capitulos.webp",
+        "preview": "assets/projects/anudada-capitulos-mini.webp",
+        "width": 1130,
+        "height": 161,
+        "es": {
+          "title": "Cuatro capítulos de la colección",
+          "alt": "Franja de la lámina con los títulos Terremoto, Pandemia, Corazón y Nueva versión.",
+          "label": ""
+        },
+        "preview_width": 560,
+        "variants": [
+          {
+            "path": "assets/projects/anudada-capitulos-mini.webp",
+            "width": 560
+          },
+          {
+            "path": "assets/projects/anudada-capitulos-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/anudada-capitulos.webp",
+            "width": 1130
+          }
+        ]
+      }
+    ],
+    "small_cover": "assets/projects/anudada-portada-400.webp"
+  },
+  {
+    "slug": "magna-vibe",
+    "name": "MAGNA — VIBE",
+    "category": "identidad",
+    "featured": false,
+    "notebook": false,
+    "cover": "assets/projects/magna-vibe-portada.webp",
+    "width": 768,
+    "height": 576,
+    "es": {
+      "discipline": "Identidad y estrategia publicitaria",
+      "type": "Propuesta académica",
+      "summary": "Identidad de un estudio creativo y concepto publicitario para una bebida energética.",
+      "cover_alt": "Símbolo con líneas ascendentes en turquesa y coral, sobre el nombre MAGNA.",
+      "context": "MAGNA es la identidad del estudio creativo planteado en el ejercicio. Para VIBE, la propuesta «Claridad Mental» plantea posicionar una bebida energética en el entorno de trabajo de jóvenes creativos. La lámina muestra la identidad del estudio que firma la propuesta.",
+      "credit": "La presentación original acredita a Angie Valentina Agredo Suárez.",
+      "roles": [
+        [
+          "Aportación de Angie",
+          "La presentación la acredita en la propuesta de identidad de MAGNA y el concepto de campaña para VIBE."
+        ]
+      ]
+    },
+    "pieces": [
+      {
+        "image": "assets/projects/magna-identidad.webp",
+        "preview": "assets/projects/magna-identidad-mini.webp",
+        "width": 1440,
+        "height": 810,
+        "es": {
+          "title": "Identidad de MAGNA Estudio Creativo",
+          "alt": "Símbolo con líneas ascendentes en turquesa y coral, sobre el nombre MAGNA.",
+          "label": ""
+        },
+        "preview_width": 560,
+        "variants": [
+          {
+            "path": "assets/projects/magna-identidad-tarjeta.webp",
+            "width": 400
+          },
+          {
+            "path": "assets/projects/magna-identidad-mini.webp",
+            "width": 560
+          },
+          {
+            "path": "assets/projects/magna-identidad-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/magna-identidad.webp",
+            "width": 1440
+          }
+        ]
+      }
+    ],
+    "small_cover": "assets/projects/magna-vibe-portada-400.webp"
+  },
+  {
+    "slug": "festival",
+    "name": "Festival",
+    "category": "publicidad",
+    "featured": false,
+    "notebook": false,
+    "cover": "assets/projects/festival-portada.webp",
+    "width": 768,
+    "height": 576,
+    "es": {
+      "discipline": "Diseño de campaña",
+      "type": "Ejercicio académico de publicidad",
+      "summary": "Propuesta gráfica para una campaña conceptual que usa el juego y la imaginación como tema.",
+      "cover_alt": "Titular Festival, diversión en tus manos, sobre un fondo rosa y amarillo.",
+      "context": "El ejercicio propone un reloj creativo inspirado en Festival. El detalle del póster muestra el titular de la campaña y la pieza para Instagram organiza visualmente sus beneficios.",
+      "credit": "Diseño de campaña de Angie Valentina Agredo Suárez. Festival es la marca de referencia del ejercicio.",
+      "roles": [
+        [
+          "Aportación de Angie",
+          "Composición tipográfica del cartel y diseño de la pieza informativa para Instagram."
+        ]
+      ]
+    },
+    "pieces": [
+      {
+        "image": "assets/projects/festival-titular-poster.webp",
+        "preview": "assets/projects/festival-titular-poster-mini.webp",
+        "width": 1206,
+        "height": 452,
+        "es": {
+          "title": "Detalle tipográfico del póster",
+          "alt": "Titular Festival, diversión en tus manos, sobre un fondo rosa y amarillo.",
+          "label": ""
+        },
+        "preview_width": 560,
+        "variants": [
+          {
+            "path": "assets/projects/festival-titular-poster-tarjeta.webp",
+            "width": 400
+          },
+          {
+            "path": "assets/projects/festival-titular-poster-mini.webp",
+            "width": 560
+          },
+          {
+            "path": "assets/projects/festival-titular-poster-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/festival-titular-poster.webp",
+            "width": 1206
+          }
+        ]
+      },
+      {
+        "image": "assets/projects/festival-instagram.webp",
+        "preview": "assets/projects/festival-instagram-mini.webp",
+        "width": 274,
+        "height": 301,
+        "es": {
+          "title": "Pieza informativa para Instagram",
+          "alt": "Gráfica de beneficios con cuatro atributos del reloj conceptual en tonos crema y coral.",
+          "label": ""
+        },
+        "preview_width": 274,
+        "variants": [
+          {
+            "path": "assets/projects/festival-instagram.webp",
+            "width": 274
+          }
+        ]
+      }
+    ],
+    "small_cover": "assets/projects/festival-portada-400.webp"
+  },
+  {
+    "slug": "killerbot",
+    "name": "Killerbot",
+    "category": "ilustracion",
+    "featured": false,
+    "notebook": false,
+    "cover": "assets/projects/killerbot-portada.webp",
+    "width": 768,
+    "height": 576,
+    "es": {
+      "discipline": "Diseño de personajes",
+      "type": "Ejercicio de ilustración",
+      "summary": "Cartel narrativo de un personaje robótico con una silueta de cabeza cuadrada.",
+      "cover_alt": "Cartel con el título Killerbot, un robot de cabeza cuadrada y un cohete.",
+      "context": "El cartel presenta a Killerbot a través de su silueta, su expresión y elementos de ciencia ficción que acompañan el texto del personaje.",
+      "credit": "Cartel de Angie Valentina Agredo Suárez.",
+      "roles": [
+        [
+          "Aportación de Angie",
+          "Cartel ilustrado de Killerbot, con el personaje robótico y sus elementos de ciencia ficción."
+        ]
+      ]
+    },
+    "pieces": [
+      {
+        "image": "assets/projects/killerbot-cartel.webp",
+        "preview": "assets/projects/killerbot-cartel-mini.webp",
+        "width": 932,
+        "height": 1440,
+        "es": {
+          "title": "Cartel de personaje",
+          "alt": "Cartel con el título Killerbot, un robot de cabeza cuadrada y un cohete.",
+          "label": ""
+        },
+        "preview_width": 311,
+        "variants": [
+          {
+            "path": "assets/projects/killerbot-cartel-mini.webp",
+            "width": 311
+          },
+          {
+            "path": "assets/projects/killerbot-cartel-tarjeta.webp",
+            "width": 400
+          },
+          {
+            "path": "assets/projects/killerbot-cartel-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/killerbot-cartel.webp",
+            "width": 932
+          }
+        ],
+        "detail": "assets/projects/killerbot-cartel-detalle.webp"
+      }
+    ],
+    "small_cover": "assets/projects/killerbot-portada-400.webp"
+  },
+  {
+    "slug": "conociendome",
+    "name": "Conociéndome",
+    "category": "editorial",
+    "featured": false,
+    "notebook": false,
+    "cover": "assets/projects/conociendome-portada.webp",
+    "small_cover": "assets/projects/conociendome-portada-400.webp",
+    "width": 768,
+    "height": 576,
+    "proof": "documento",
+    "es": {
+      "discipline": "Diseño editorial",
+      "type": "Ejercicio editorial",
+      "summary": "Diseño de una revista de edición única con páginas de lectura y una cubierta ilustrada.",
+      "context": "La maqueta utiliza fondos degradados y combina titulares, listas y bloques de lectura. La entrega está fechada en mayo de 2023.",
+      "cover_alt": "Título Conociéndome y dibujo de unos binoculares sobre un degradado verde y azul.",
+      "credit": "La revista identifica a Angie Valentina Agredo Suárez. Se muestran dos fragmentos de la diagramación.",
+      "roles": [
+        [
+          "Aportación de Angie",
+          "Composición y jerarquía tipográfica de las páginas seleccionadas."
+        ]
+      ]
+    },
+    "pieces": [
+      {
+        "image": "assets/projects/conociendome-pieza-1.webp",
+        "preview": "assets/projects/conociendome-pieza-1-mini.webp",
+        "width": 1358,
+        "height": 1450,
+        "preview_width": 524,
+        "es": {
+          "title": "Cubierta de la revista",
+          "alt": "Título Conociéndome y dibujo de unos binoculares sobre un degradado verde y azul.",
+          "label": ""
+        },
+        "variants": [
+          {
+            "path": "assets/projects/conociendome-pieza-1-tarjeta.webp",
+            "width": 400
+          },
+          {
+            "path": "assets/projects/conociendome-pieza-1-mini.webp",
+            "width": 524
+          },
+          {
+            "path": "assets/projects/conociendome-pieza-1-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/conociendome-pieza-1.webp",
+            "width": 1358
+          }
+        ]
+      },
+      {
+        "image": "assets/projects/conociendome-pieza-2.webp",
+        "preview": "assets/projects/conociendome-pieza-2-mini.webp",
+        "width": 1025,
+        "height": 1450,
+        "preview_width": 396,
+        "es": {
+          "title": "Página de taller creativo",
+          "alt": "Titulares, párrafo y lista en una página de fondo amarillo y rosa.",
+          "label": ""
+        },
+        "variants": [
+          {
+            "path": "assets/projects/conociendome-pieza-2-mini.webp",
+            "width": 396
+          },
+          {
+            "path": "assets/projects/conociendome-pieza-2-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/conociendome-pieza-2.webp",
+            "width": 1025
+          }
+        ]
+      }
+    ],
+    "year": 2023
+  },
+  {
+    "slug": "i-love-pinch",
+    "name": "I Love Pinch",
+    "category": "empaque",
+    "featured": true,
+    "notebook": false,
+    "cover": "assets/projects/i-love-pinch-portada.webp",
+    "small_cover": "assets/projects/i-love-pinch-portada-400.webp",
+    "width": 768,
+    "height": 576,
+    "proof": "equipo",
+    "es": {
+      "discipline": "Diseño de empaque",
+      "type": "Rediseño académico colaborativo",
+      "summary": "Troqueles y variantes gráficas para el empaque de una tinta de labios.",
+      "context": "El ejercicio examina el empaque exterior de la tinta True Red. El equipo buscaba una alternativa al formato tradicional de la caja. Las láminas reúnen el desarrollo plano, líneas de doblez y dos vistas del diseño propuesto.",
+      "cover_alt": "Dos vistas desplegadas del empaque sobre fondo coral.",
+      "credit": "Crédito compartido con Mara Montero Aragón, según la portada. I Love Pinch es la marca de referencia.",
+      "roles": [
+        [
+          "Aportación de Angie",
+          "Trabajó en el troquel y en la gráfica de la caja."
+        ],
+        [
+          "Crédito compartido",
+          "Las láminas muestran la propuesta de rediseño desarrollada en equipo."
+        ]
+      ]
+    },
+    "pieces": [
+      {
+        "image": "assets/projects/i-love-pinch-pieza-1.webp",
+        "preview": "assets/projects/i-love-pinch-pieza-1-mini.webp",
+        "width": 1450,
+        "height": 816,
+        "preview_width": 560,
+        "es": {
+          "title": "Aplicaciones del diseño",
+          "alt": "Dos vistas desplegadas del empaque sobre fondo coral.",
+          "label": ""
+        },
+        "variants": [
+          {
+            "path": "assets/projects/i-love-pinch-pieza-1-tarjeta.webp",
+            "width": 400
+          },
+          {
+            "path": "assets/projects/i-love-pinch-pieza-1-mini.webp",
+            "width": 560
+          },
+          {
+            "path": "assets/projects/i-love-pinch-pieza-1-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/i-love-pinch-pieza-1.webp",
+            "width": 1450
+          }
+        ],
+        "detail": "assets/projects/i-love-pinch-pieza-1-detalle.webp"
+      },
+      {
+        "image": "assets/projects/i-love-pinch-pieza-2.webp",
+        "preview": "assets/projects/i-love-pinch-pieza-2-mini.webp",
+        "width": 1450,
+        "height": 816,
+        "preview_width": 560,
+        "es": {
+          "title": "Troquel y líneas de doblez",
+          "alt": "Lámina con siete diagramas para corte, doblez y gráfica del empaque.",
+          "label": ""
+        },
+        "variants": [
+          {
+            "path": "assets/projects/i-love-pinch-pieza-2-mini.webp",
+            "width": 560
+          },
+          {
+            "path": "assets/projects/i-love-pinch-pieza-2-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/i-love-pinch-pieza-2.webp",
+            "width": 1450
+          }
+        ],
+        "detail": "assets/projects/i-love-pinch-pieza-2-detalle.webp"
+      }
+    ]
+  },
+  {
+    "slug": "sobre-cielo",
+    "name": "Sobre Cielo",
+    "category": "publicidad",
+    "featured": false,
+    "notebook": false,
+    "cover": "assets/projects/sobre-cielo-portada.webp",
+    "small_cover": "assets/projects/sobre-cielo-portada-400.webp",
+    "width": 768,
+    "height": 576,
+    "proof": "seleccion",
+    "es": {
+      "discipline": "Cartel musical",
+      "type": "Exploración de cartel",
+      "summary": "Tres bocetos de cartel para un concierto de referencia en Buenaventura.",
+      "context": "Las tres versiones cambian el protagonismo del intérprete, el público y los parlantes. Las inscripciones del boceto se tratan como parte de la propuesta gráfica.",
+      "cover_alt": "Dos figuras bailan flanqueadas por parlantes, debajo de un titular de concierto.",
+      "credit": "Bocetos de la selección de Angie. Mr. Black figura como referencia en las láminas.",
+      "roles": [
+        [
+          "Contenido de la selección",
+          "La selección reúne tres composiciones de un mismo cartel."
+        ]
+      ]
+    },
+    "pieces": [
+      {
+        "image": "assets/projects/sobre-cielo-pieza-1.webp",
+        "preview": "assets/projects/sobre-cielo-pieza-1-mini.webp",
+        "width": 1450,
+        "height": 972,
+        "preview_width": 560,
+        "es": {
+          "title": "Composición con bailarines",
+          "alt": "Dos figuras bailan flanqueadas por parlantes, debajo de un titular de concierto.",
+          "label": ""
+        },
+        "variants": [
+          {
+            "path": "assets/projects/sobre-cielo-pieza-1-tarjeta.webp",
+            "width": 400
+          },
+          {
+            "path": "assets/projects/sobre-cielo-pieza-1-mini.webp",
+            "width": 560
+          },
+          {
+            "path": "assets/projects/sobre-cielo-pieza-1-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/sobre-cielo-pieza-1.webp",
+            "width": 1450
+          }
+        ]
+      },
+      {
+        "image": "assets/projects/sobre-cielo-pieza-2.webp",
+        "preview": "assets/projects/sobre-cielo-pieza-2-mini.webp",
+        "width": 1450,
+        "height": 972,
+        "preview_width": 560,
+        "es": {
+          "title": "Intérprete en primer plano",
+          "alt": "Un cantante con gafas y las manos alzadas ocupa el centro del boceto.",
+          "label": ""
+        },
+        "variants": [
+          {
+            "path": "assets/projects/sobre-cielo-pieza-2-mini.webp",
+            "width": 560
+          },
+          {
+            "path": "assets/projects/sobre-cielo-pieza-2-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/sobre-cielo-pieza-2.webp",
+            "width": 1450
+          }
+        ]
+      },
+      {
+        "image": "assets/projects/sobre-cielo-pieza-3.webp",
+        "preview": "assets/projects/sobre-cielo-pieza-3-mini.webp",
+        "width": 1450,
+        "height": 972,
+        "preview_width": 560,
+        "es": {
+          "title": "Composición con escenario",
+          "alt": "Un intérprete y un acompañante aparecen entre parlantes y notas musicales.",
+          "label": ""
+        },
+        "variants": [
+          {
+            "path": "assets/projects/sobre-cielo-pieza-3-mini.webp",
+            "width": 560
+          },
+          {
+            "path": "assets/projects/sobre-cielo-pieza-3-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/sobre-cielo-pieza-3.webp",
+            "width": 1450
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "natucanavis",
+    "name": "Natucanavis",
+    "category": "identidad",
+    "featured": false,
+    "notebook": false,
+    "cover": "assets/projects/natucanavis-portada.webp",
+    "small_cover": "assets/projects/natucanavis-portada-400.webp",
+    "width": 768,
+    "height": 576,
+    "proof": "seleccion",
+    "es": {
+      "discipline": "Identidad visual",
+      "type": "Exploración de marca",
+      "summary": "Estudios de símbolo y nombre para una propuesta de pomadas.",
+      "context": "Las láminas ensayan una familia de hojas, contornos curvos y distintas relaciones entre símbolo y tipografía. El cuaderno contiene versiones con los nombres Natucanavis y NNABIS.",
+      "cover_alt": "Dos hojas dentro de un contorno curvo sobre el nombre Pomadas Natucanavis.",
+      "credit": "Láminas de la selección de Angie.",
+      "roles": [
+        [
+          "Contenido de la selección",
+          "Se muestran dos alternativas de identidad del mismo ejercicio."
+        ]
+      ]
+    },
+    "pieces": [
+      {
+        "image": "assets/projects/natucanavis-pieza-1.webp",
+        "preview": "assets/projects/natucanavis-pieza-1-mini.webp",
+        "width": 1450,
+        "height": 975,
+        "preview_width": 560,
+        "es": {
+          "title": "Símbolo vegetal",
+          "alt": "Dos hojas dentro de un contorno curvo sobre el nombre Pomadas Natucanavis.",
+          "label": ""
+        },
+        "variants": [
+          {
+            "path": "assets/projects/natucanavis-pieza-1-tarjeta.webp",
+            "width": 400
+          },
+          {
+            "path": "assets/projects/natucanavis-pieza-1-mini.webp",
+            "width": 560
+          },
+          {
+            "path": "assets/projects/natucanavis-pieza-1-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/natucanavis-pieza-1.webp",
+            "width": 1450
+          }
+        ],
+        "detail": "assets/projects/natucanavis-pieza-1-detalle.webp"
+      },
+      {
+        "image": "assets/projects/natucanavis-pieza-2.webp",
+        "preview": "assets/projects/natucanavis-pieza-2-mini.webp",
+        "width": 1450,
+        "height": 975,
+        "preview_width": 560,
+        "es": {
+          "title": "Variante NNABIS",
+          "alt": "Un símbolo con corazón y hojas junto a las letras NNABIS.",
+          "label": ""
+        },
+        "variants": [
+          {
+            "path": "assets/projects/natucanavis-pieza-2-mini.webp",
+            "width": 560
+          },
+          {
+            "path": "assets/projects/natucanavis-pieza-2-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/natucanavis-pieza-2.webp",
+            "width": 1450
+          }
+        ],
+        "detail": "assets/projects/natucanavis-pieza-2-detalle.webp"
+      }
+    ]
+  },
+  {
+    "slug": "felix",
+    "name": "Félix",
+    "category": "empaque",
+    "featured": false,
+    "notebook": false,
+    "cover": "assets/projects/felix-portada.webp",
+    "small_cover": "assets/projects/felix-portada-400.webp",
+    "width": 768,
+    "height": 576,
+    "proof": "equipo",
+    "es": {
+      "discipline": "Diseño de empaque",
+      "type": "Rediseño académico colaborativo",
+      "summary": "Una propuesta de rediseño estructural para una caja de alimento para gatos.",
+      "context": "La entrega estudia el contener, proteger y transportar el producto. La galería muestra el desarrollo plano con medidas y adaptaciones de la gráfica de referencia.",
+      "cover_alt": "Tres desarrollos azules de una caja de alimento Félix, con líneas y medidas.",
+      "credit": "La presentación acredita a Angie Valentina Agredo S. y Mara Montero Aragón. Félix y sus elementos de marca se muestran como referencia del ejercicio.",
+      "roles": [
+        [
+          "Aportación de Angie",
+          "Participó en la forma de la caja y en la distribución de la gráfica sobre sus caras."
+        ],
+        [
+          "Crédito compartido",
+          "La propuesta de empaque se acredita al equipo."
+        ]
+      ]
+    },
+    "pieces": [
+      {
+        "image": "assets/projects/felix-pieza-1.webp",
+        "preview": "assets/projects/felix-pieza-1-mini.webp",
+        "width": 1450,
+        "height": 816,
+        "preview_width": 560,
+        "es": {
+          "title": "Desarrollos planos del empaque",
+          "alt": "Tres desarrollos azules de una caja de alimento Félix, con líneas y medidas.",
+          "label": ""
+        },
+        "variants": [
+          {
+            "path": "assets/projects/felix-pieza-1-tarjeta.webp",
+            "width": 400
+          },
+          {
+            "path": "assets/projects/felix-pieza-1-mini.webp",
+            "width": 560
+          },
+          {
+            "path": "assets/projects/felix-pieza-1-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/felix-pieza-1.webp",
+            "width": 1450
+          }
+        ],
+        "detail": "assets/projects/felix-pieza-1-detalle.webp"
+      }
+    ]
+  },
+  {
+    "slug": "larga-vida",
+    "name": "Larga Vida",
+    "category": "publicidad",
+    "featured": false,
+    "notebook": false,
+    "cover": "assets/projects/larga-vida-portada.webp",
+    "small_cover": "assets/projects/larga-vida-portada-400.webp",
+    "width": 768,
+    "height": 576,
+    "proof": "seleccion",
+    "es": {
+      "discipline": "Cartel ilustrado",
+      "type": "Exploración publicitaria",
+      "summary": "Un cartel de bebida con lettering y dibujo a mano.",
+      "context": "Dos botellas emergen de una cubeta. El nombre naranja encabeza la composición y el texto en diagonal acompaña el dibujo del recipiente.",
+      "cover_alt": "Titular naranja sobre dos botellas ilustradas en una cubeta.",
+      "credit": "Cartel de la selección de Angie.",
+      "roles": [
+        [
+          "Contenido de la selección",
+          "La lámina muestra una propuesta gráfica en dibujo y color."
+        ]
+      ]
+    },
+    "pieces": [
+      {
+        "image": "assets/projects/larga-vida-pieza-1.webp",
+        "preview": "assets/projects/larga-vida-pieza-1-mini.webp",
+        "width": 976,
+        "height": 1450,
+        "preview_width": 377,
+        "es": {
+          "title": "Cartel Larga Vida",
+          "alt": "Titular naranja sobre dos botellas ilustradas en una cubeta.",
+          "label": ""
+        },
+        "variants": [
+          {
+            "path": "assets/projects/larga-vida-pieza-1-mini.webp",
+            "width": 377
+          },
+          {
+            "path": "assets/projects/larga-vida-pieza-1-tarjeta.webp",
+            "width": 400
+          },
+          {
+            "path": "assets/projects/larga-vida-pieza-1-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/larga-vida-pieza-1.webp",
+            "width": 976
+          }
+        ],
+        "detail": "assets/projects/larga-vida-pieza-1-detalle.webp"
+      }
+    ]
+  },
+  {
+    "slug": "vistas-de-personaje",
+    "name": "Vistas de personaje",
+    "category": "ilustracion",
+    "featured": false,
+    "notebook": false,
+    "cover": "assets/projects/vistas-de-personaje-portada.webp",
+    "small_cover": "assets/projects/vistas-de-personaje-portada-400.webp",
+    "width": 768,
+    "height": 576,
+    "proof": "seleccion",
+    "es": {
+      "discipline": "Diseño de personajes",
+      "type": "Estudio de construcción",
+      "summary": "Estudios de silueta y proporción con distintas vistas de personaje.",
+      "context": "Las guías horizontales ayudan a comparar altura y proporciones entre vistas. Las dos láminas se presentan juntas como un estudio de construcción.",
+      "cover_alt": "Vista frontal, tres cuartos y lateral de una criatura redondeada con espinas.",
+      "credit": "Láminas de la selección de Angie.",
+      "roles": [
+        [
+          "Contenido de la selección",
+          "La selección muestra dos figuras desarrolladas en vistas múltiples."
+        ]
+      ]
+    },
+    "pieces": [
+      {
+        "image": "assets/projects/vistas-de-personaje-pieza-1.webp",
+        "preview": "assets/projects/vistas-de-personaje-pieza-1-mini.webp",
+        "width": 1450,
+        "height": 1094,
+        "preview_width": 560,
+        "es": {
+          "title": "Vistas de una criatura",
+          "alt": "Vista frontal, tres cuartos y lateral de una criatura redondeada con espinas.",
+          "label": ""
+        },
+        "variants": [
+          {
+            "path": "assets/projects/vistas-de-personaje-pieza-1-tarjeta.webp",
+            "width": 400
+          },
+          {
+            "path": "assets/projects/vistas-de-personaje-pieza-1-mini.webp",
+            "width": 560
+          },
+          {
+            "path": "assets/projects/vistas-de-personaje-pieza-1-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/vistas-de-personaje-pieza-1.webp",
+            "width": 1450
+          }
+        ],
+        "detail": "assets/projects/vistas-de-personaje-pieza-1-detalle.webp"
+      },
+      {
+        "image": "assets/projects/vistas-de-personaje-pieza-2.webp",
+        "preview": "assets/projects/vistas-de-personaje-pieza-2-mini.webp",
+        "width": 1450,
+        "height": 1024,
+        "preview_width": 560,
+        "es": {
+          "title": "Vistas de una figura humana",
+          "alt": "Tres vistas a lápiz de un personaje con gorra y abrigo.",
+          "label": ""
+        },
+        "variants": [
+          {
+            "path": "assets/projects/vistas-de-personaje-pieza-2-mini.webp",
+            "width": 560
+          },
+          {
+            "path": "assets/projects/vistas-de-personaje-pieza-2-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/vistas-de-personaje-pieza-2.webp",
+            "width": 1450
+          }
+        ],
+        "detail": "assets/projects/vistas-de-personaje-pieza-2-detalle.webp"
+      }
+    ],
+    "name_en": "Character turnarounds"
+  },
+  {
+    "slug": "cerveza-pokis",
+    "name": "Cerveza Pokis",
+    "category": "empaque",
+    "featured": false,
+    "notebook": false,
+    "cover": "assets/projects/cerveza-pokis-portada.webp",
+    "small_cover": "assets/projects/cerveza-pokis-portada-400.webp",
+    "width": 768,
+    "height": 576,
+    "proof": "documento",
+    "es": {
+      "discipline": "Diseño de etiqueta",
+      "type": "Rediseño académico",
+      "summary": "Rediseño de etiqueta con plano de troquel y propuesta de acabado UV.",
+      "context": "A partir de la referencia Poker, el ejercicio plantea una etiqueta con el nombre Cerveza Pokis. El desarrollo diferencia medidas, línea de doblez, arte y áreas de acabado.",
+      "cover_alt": "Lámina con contorno de troquel, medidas, etiqueta Cerveza Pokis y máscara UV.",
+      "credit": "La portada del ejercicio acredita a Angie Valentina Agredo Suárez. Poker figura como marca de referencia.",
+      "roles": [
+        [
+          "Aportación de Angie",
+          "Desarrollo gráfico y técnico de la etiqueta que muestra la entrega."
+        ]
+      ]
+    },
+    "pieces": [
+      {
+        "image": "assets/projects/cerveza-pokis-pieza-1.webp",
+        "preview": "assets/projects/cerveza-pokis-pieza-1-mini.webp",
+        "width": 1450,
+        "height": 816,
+        "preview_width": 560,
+        "es": {
+          "title": "Desarrollo técnico y arte",
+          "alt": "Lámina con contorno de troquel, medidas, etiqueta Cerveza Pokis y máscara UV.",
+          "label": ""
+        },
+        "variants": [
+          {
+            "path": "assets/projects/cerveza-pokis-pieza-1-tarjeta.webp",
+            "width": 400
+          },
+          {
+            "path": "assets/projects/cerveza-pokis-pieza-1-mini.webp",
+            "width": 560
+          },
+          {
+            "path": "assets/projects/cerveza-pokis-pieza-1-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/cerveza-pokis-pieza-1.webp",
+            "width": 1450
+          }
+        ],
+        "detail": "assets/projects/cerveza-pokis-pieza-1-detalle.webp"
+      }
+    ]
+  },
+  {
+    "slug": "mi-cali-bella",
+    "name": "Mi Cali Bella",
+    "category": "conceptual",
+    "featured": false,
+    "notebook": false,
+    "cover": "assets/projects/mi-cali-bella-portada.webp",
+    "small_cover": "assets/projects/mi-cali-bella-portada-400.webp",
+    "width": 768,
+    "height": 576,
+    "proof": "documento",
+    "es": {
+      "discipline": "Comunicación visual",
+      "type": "Ejercicio académico",
+      "summary": "Boceto para una propuesta visual sobre la biodiversidad de Cali.",
+      "context": "El documento plantea comunicar el valor de la naturaleza en Cali. Se presenta el boceto de la propuesta y su título original.",
+      "cover_alt": "Dibujo a lápiz sobre cuadrícula con formas naturales y la palabra Cali.",
+      "credit": "La presentación original identifica a Angie Valentina Agredo Suárez. Se incluye el boceto original separado de las imágenes de referencia.",
+      "roles": [
+        [
+          "Aportación de Angie",
+          "Planteamiento visual y boceto de la composición."
+        ]
+      ]
+    },
+    "pieces": [
+      {
+        "image": "assets/projects/mi-cali-bella-pieza-1.webp",
+        "preview": "assets/projects/mi-cali-bella-pieza-1-mini.webp",
+        "width": 1224,
+        "height": 1450,
+        "preview_width": 473,
+        "es": {
+          "title": "Boceto de composición",
+          "alt": "Dibujo a lápiz sobre cuadrícula con formas naturales y la palabra Cali.",
+          "label": ""
+        },
+        "variants": [
+          {
+            "path": "assets/projects/mi-cali-bella-pieza-1-tarjeta.webp",
+            "width": 400
+          },
+          {
+            "path": "assets/projects/mi-cali-bella-pieza-1-mini.webp",
+            "width": 473
+          },
+          {
+            "path": "assets/projects/mi-cali-bella-pieza-1-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/mi-cali-bella-pieza-1.webp",
+            "width": 1224
+          }
+        ]
+      },
+      {
+        "image": "assets/projects/mi-cali-bella-pieza-2.webp",
+        "preview": "assets/projects/mi-cali-bella-pieza-2-mini.webp",
+        "width": 1450,
+        "height": 816,
+        "preview_width": 560,
+        "es": {
+          "title": "Título del ejercicio",
+          "alt": "Lámina tipográfica con el título Mi Cali Bella y el crédito de Angie.",
+          "label": ""
+        },
+        "variants": [
+          {
+            "path": "assets/projects/mi-cali-bella-pieza-2-mini.webp",
+            "width": 560
+          },
+          {
+            "path": "assets/projects/mi-cali-bella-pieza-2-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/mi-cali-bella-pieza-2.webp",
+            "width": 1450
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "trident-dual-fresh",
+    "name": "Trident · Dual Fresh",
+    "category": "publicidad",
+    "featured": false,
+    "notebook": false,
+    "cover": "assets/projects/trident-dual-fresh-portada.webp",
+    "small_cover": "assets/projects/trident-dual-fresh-portada-400.webp",
+    "width": 768,
+    "height": 576,
+    "proof": "equipo",
+    "es": {
+      "discipline": "Concepto publicitario",
+      "type": "Ejercicio académico colaborativo",
+      "summary": "Concepto de campaña que relaciona frescura y videojuegos.",
+      "context": "El equipo presenta el concepto Dual Fresh y la frase «Refresca tu diversión». La galería reúne la lámina de concepto y un detalle del titular del afiche.",
+      "cover_alt": "Texto Refresca tu diversión en fucsia y blanco sobre negro y turquesa.",
+      "credit": "Trabajo acreditado a Juan José Rodríguez Tobar, Ángel David Giraldo Méndez, Angie Valentina Agredo Suárez, José David Cuervo y Juan Carlos Huertas Medina. Trident es la marca de referencia.",
+      "roles": [
+        [
+          "Aportación de Angie",
+          "Creó la imagen del mando junto a un compañero. Colaboraron a distancia y se apoyaron en la investigación del equipo."
+        ],
+        [
+          "Crédito compartido",
+          "El concepto de campaña y su presentación se acreditan al equipo."
+        ]
+      ]
+    },
+    "pieces": [
+      {
+        "image": "assets/projects/trident-dual-fresh-pieza-1.webp",
+        "preview": "assets/projects/trident-dual-fresh-pieza-1-mini.webp",
+        "width": 1450,
+        "height": 588,
+        "preview_width": 560,
+        "es": {
+          "title": "Titular del afiche",
+          "alt": "Texto Refresca tu diversión en fucsia y blanco sobre negro y turquesa.",
+          "label": ""
+        },
+        "variants": [
+          {
+            "path": "assets/projects/trident-dual-fresh-pieza-1-tarjeta.webp",
+            "width": 400
+          },
+          {
+            "path": "assets/projects/trident-dual-fresh-pieza-1-mini.webp",
+            "width": 560
+          },
+          {
+            "path": "assets/projects/trident-dual-fresh-pieza-1-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/trident-dual-fresh-pieza-1.webp",
+            "width": 1450
+          }
+        ]
+      },
+      {
+        "image": "assets/projects/trident-dual-fresh-pieza-2.webp",
+        "preview": "assets/projects/trident-dual-fresh-pieza-2-mini.webp",
+        "width": 1450,
+        "height": 816,
+        "preview_width": 560,
+        "es": {
+          "title": "Lámina del concepto creativo",
+          "alt": "Titular inclinado Concepto creativo con contraste negro y turquesa.",
+          "label": ""
+        },
+        "variants": [
+          {
+            "path": "assets/projects/trident-dual-fresh-pieza-2-mini.webp",
+            "width": 560
+          },
+          {
+            "path": "assets/projects/trident-dual-fresh-pieza-2-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/trident-dual-fresh-pieza-2.webp",
+            "width": 1450
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "tu-cultura",
+    "name": "Tu cultura",
+    "category": "conceptual",
+    "featured": false,
+    "notebook": false,
+    "cover": "assets/projects/tu-cultura-portada.webp",
+    "small_cover": "assets/projects/tu-cultura-portada-400.webp",
+    "width": 768,
+    "height": 576,
+    "proof": "seleccion",
+    "es": {
+      "discipline": "Comunicación visual",
+      "type": "Exploración de cartel",
+      "summary": "Alternativas de cartel sobre identidad y cultura.",
+      "context": "Una alternativa agrupa motivos en una composición circular y otra ensaya un retrato central. Las anotaciones de color forman parte de la exploración a mano.",
+      "cover_alt": "Boceto circular con figuras y motivos culturales organizados alrededor del centro.",
+      "credit": "Bocetos de la selección de Angie.",
+      "roles": [
+        [
+          "Contenido de la selección",
+          "Variantes de una misma propuesta de comunicación."
+        ]
+      ]
+    },
+    "pieces": [
+      {
+        "image": "assets/projects/tu-cultura-pieza-1.webp",
+        "preview": "assets/projects/tu-cultura-pieza-1-mini.webp",
+        "width": 1450,
+        "height": 953,
+        "preview_width": 560,
+        "es": {
+          "title": "Composición circular",
+          "alt": "Boceto circular con figuras y motivos culturales organizados alrededor del centro.",
+          "label": ""
+        },
+        "variants": [
+          {
+            "path": "assets/projects/tu-cultura-pieza-1-tarjeta.webp",
+            "width": 400
+          },
+          {
+            "path": "assets/projects/tu-cultura-pieza-1-mini.webp",
+            "width": 560
+          },
+          {
+            "path": "assets/projects/tu-cultura-pieza-1-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/tu-cultura-pieza-1.webp",
+            "width": 1450
+          }
+        ]
+      },
+      {
+        "image": "assets/projects/tu-cultura-pieza-2.webp",
+        "preview": "assets/projects/tu-cultura-pieza-2-mini.webp",
+        "width": 1450,
+        "height": 930,
+        "preview_width": 560,
+        "es": {
+          "title": "Propuesta con retrato central",
+          "alt": "Retrato dibujado con notas de color y un texto sobre identidad cultural.",
+          "label": ""
+        },
+        "variants": [
+          {
+            "path": "assets/projects/tu-cultura-pieza-2-mini.webp",
+            "width": 560
+          },
+          {
+            "path": "assets/projects/tu-cultura-pieza-2-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/tu-cultura-pieza-2.webp",
+            "width": 1450
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "monogramas-av",
+    "name": "Monogramas AV",
+    "category": "identidad",
+    "featured": false,
+    "notebook": false,
+    "cover": "assets/projects/monogramas-av-portada.webp",
+    "small_cover": "assets/projects/monogramas-av-portada-400.webp",
+    "width": 768,
+    "height": 576,
+    "proof": "seleccion",
+    "es": {
+      "discipline": "Exploración tipográfica",
+      "type": "Bocetos de marca personal",
+      "summary": "Variaciones a lápiz a partir de las iniciales A y V.",
+      "context": "Las hojas prueban superposiciones, contrastes de grosor y formas geométricas. Se presentan como un ejercicio de exploración tipográfica.",
+      "cover_alt": "Ocho recuadros con distintas combinaciones de las letras A y V.",
+      "credit": "Bocetos de la selección original de Angie. Corresponden a una exploración anterior de las iniciales.",
+      "roles": [
+        [
+          "Contenido de la selección",
+          "Exploración de ligaduras y formas de letras."
+        ]
+      ]
+    },
+    "pieces": [
+      {
+        "image": "assets/projects/monogramas-av-pieza-1.webp",
+        "preview": "assets/projects/monogramas-av-pieza-1-mini.webp",
+        "width": 1030,
+        "height": 1450,
+        "preview_width": 398,
+        "es": {
+          "title": "Variaciones de monograma",
+          "alt": "Ocho recuadros con distintas combinaciones de las letras A y V.",
+          "label": ""
+        },
+        "variants": [
+          {
+            "path": "assets/projects/monogramas-av-pieza-1-mini.webp",
+            "width": 398
+          },
+          {
+            "path": "assets/projects/monogramas-av-pieza-1-tarjeta.webp",
+            "width": 400
+          },
+          {
+            "path": "assets/projects/monogramas-av-pieza-1-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/monogramas-av-pieza-1.webp",
+            "width": 1030
+          }
+        ]
+      },
+      {
+        "image": "assets/projects/monogramas-av-pieza-2.webp",
+        "preview": "assets/projects/monogramas-av-pieza-2-mini.webp",
+        "width": 1450,
+        "height": 855,
+        "preview_width": 560,
+        "es": {
+          "title": "Dos alternativas de forma",
+          "alt": "Dos composiciones a mano con ligaduras y líneas diagonales.",
+          "label": ""
+        },
+        "variants": [
+          {
+            "path": "assets/projects/monogramas-av-pieza-2-mini.webp",
+            "width": 560
+          },
+          {
+            "path": "assets/projects/monogramas-av-pieza-2-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/monogramas-av-pieza-2.webp",
+            "width": 1450
+          }
+        ]
+      }
+    ],
+    "name_en": "AV monograms"
+  },
+  {
+    "slug": "sketchbook",
+    "name": "Sketchbook",
+    "category": "exploracion",
+    "featured": false,
+    "notebook": true,
+    "cover": "assets/projects/sketchbook-craneo-portada.webp",
+    "width": 768,
+    "height": 576,
+    "es": {
+      "discipline": "Bocetación",
+      "type": "Cuaderno de bocetos",
+      "summary": "Composición a lápiz de un cráneo fragmentado entre dos manos.",
+      "cover_alt": "Cráneo fragmentado dibujado a lápiz entre dos manos, con fragmentos suspendidos.",
+      "context": "Dos manos enmarcan un cráneo que se descompone en fragmentos. El contorno marca el gesto de las manos y el sombreado da volumen a las cavidades del cráneo.",
+      "credit": "Boceto de Angie Valentina Agredo Suárez.",
+      "roles": [
+        [
+          "Aportación de Angie",
+          "Dibujo a lápiz de un cráneo fragmentado entre dos manos, con sombreado para dar volumen."
+        ]
+      ]
+    },
+    "pieces": [
+      {
+        "image": "assets/projects/sketchbook-craneo.webp",
+        "preview": "assets/projects/sketchbook-craneo-mini.webp",
+        "width": 892,
+        "height": 1060,
+        "es": {
+          "title": "Cráneo fragmentado a lápiz",
+          "alt": "Cráneo fragmentado dibujado a lápiz entre dos manos, con fragmentos suspendidos.",
+          "label": ""
+        },
+        "preview_width": 404,
+        "variants": [
+          {
+            "path": "assets/projects/sketchbook-craneo-tarjeta.webp",
+            "width": 400
+          },
+          {
+            "path": "assets/projects/sketchbook-craneo-mini.webp",
+            "width": 404
+          },
+          {
+            "path": "assets/projects/sketchbook-craneo-medio.webp",
+            "width": 720
+          },
+          {
+            "path": "assets/projects/sketchbook-craneo.webp",
+            "width": 892
+          }
+        ]
+      }
+    ],
+    "small_cover": "assets/projects/sketchbook-craneo-portada-400.webp"
+  }
+]

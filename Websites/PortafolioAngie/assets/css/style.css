@@ -44,47 +44,6 @@ body{line-height:1.55}.header{background:#faf8fc}.nav-wrap{min-height:76px}.nav-
   pointer-events: none;
 }
 
-@media (min-width: 1000px) {
-  #proyectos > .section-heading::before,
-  #formacion > .section-heading::before {
-    content: '';
-    position: absolute;
-    inset: 3px 4px auto auto;
-    width: 10.25rem;
-    height: 2.85rem;
-    background:
-      linear-gradient(var(--ink), var(--ink)) right 3px top 9px / 1px 15px no-repeat,
-      linear-gradient(var(--ink), var(--ink)) right 0 top 12px / 9px 1px no-repeat,
-      radial-gradient(circle, var(--purple) 0 66%, transparent 69%) right 22px center / 44px 44px no-repeat,
-      linear-gradient(135deg, transparent 49%, var(--blue) 50%) right 55px center / 44px 44px no-repeat,
-      radial-gradient(circle, #8066a6 1px, transparent 1.35px) left center / 9px 9px;
-    pointer-events: none;
-  }
-}
-
-#proyectos .piece-grid .project-card {
-  --art-surface: #f1e7fc;
-  --art-dot: #8d68b82b;
-}
-
-#proyectos .piece-grid .project-card:nth-child(even) {
-  --art-surface: #e8f4fd;
-  --art-dot: #448bb12b;
-}
-
-#proyectos .piece-grid .project-card img {
-  background-color: var(--art-surface);
-  background-image: radial-gradient(circle, var(--art-dot) 1px, transparent 1.35px);
-  background-size: 13px 13px;
-}
-
-@media (min-width: 1100px) {
-  #proyectos .project-grid.piece-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
-  }
-}
-
 #sobre-mi.about {
   background-color: var(--white);
   background-image: linear-gradient(145deg, #f9f3fe, var(--white) 48%, #f0f7ff);
@@ -129,7 +88,6 @@ body{line-height:1.55}.header{background:#faf8fc}.nav-wrap{min-height:76px}.nav-
 }
 
 @media (forced-colors: active) {
-  #proyectos .piece-grid .project-card img,
   #sobre-mi.about,
   #sobre-mi .areas article,
   #formacion .tool-panel,
