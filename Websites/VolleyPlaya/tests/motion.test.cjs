@@ -186,13 +186,13 @@ test('contact ball drawing moves away from role glyphs without moving its anchor
   assert.match(ball.style.transform, /translate\(0px, 0px\)/);
 });
 
-test('all eight teaching modes preserve their final anchors', () => {
+test('all ten teaching modes preserve their final anchors', () => {
   const source = fs.readFileSync(path.join(__dirname, '../site/app.js'), 'utf8');
   const data = source.slice(0, source.indexOf('let movementPhases ='));
   const context = {};
   vm.createContext(context);
   vm.runInContext(`${data}\nthis.courtSteps = signalModes.map(buildSignalSteps).concat(settingModes.map(buildSettingSteps));`, context);
-  assert.equal(context.courtSteps.length, 8);
+  assert.equal(context.courtSteps.length, 10);
   for (const steps of context.courtSteps) {
     const f = fixture();
     f.timeline.load(steps);

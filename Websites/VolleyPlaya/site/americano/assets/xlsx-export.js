@@ -194,16 +194,16 @@
         const style=kind==='title'?2:kind==='header'?1:percentHeaders.test(sheet.headers[i])?4:typeof v==='number'?3:0;
         return typeof v==='number'&&Number.isFinite(v)?`<c r="${address}" s="${style}"><v>${v}</v></c>`:`<c r="${address}" s="${style}" t="inlineStr"><is><t xml:space="preserve">${xml(v)}</t></is></c>`;
       }).join('')+'</row>';
-    const titleRow=row([`AMERICANO OPEN PLAY · ${sheet.title}`],1,'title');
+    const titleRow=row([`${sheet.titlePrefix || 'AMERICANO OPEN PLAY'} · ${sheet.title}`],1,'title');
     const subtitle=row([`Exportación de jornada · ${new Date().toLocaleString('es-ES')} · ${sheet.rows.length} registros`],2,'subtitle');
     const headings=row(sheet.headers,4,'header');
     const rows=sheet.rows.map((cells,i)=>row(cells,i+5,'data')).join('');
     const cols='<cols>'+sheet.headers.map((h,i)=>`<col min="${i+1}" max="${i+1}" width="${Math.max(12,Math.min(85,sheet.widths?.[i]||String(h).length+4))}" customWidth="1"/>`).join('')+'</cols>';
-    return XML_DECL+`<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:${lastCol}${lastRow}"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="4" topLeftCell="A5" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="17"/>${cols}<sheetData>${titleRow}${subtitle}${headings}${rows}</sheetData><mergeCells count="1"><mergeCell ref="A1:${lastCol}1"/></mergeCells><autoFilter ref="A4:${lastCol}${Math.max(4,lastRow)}"/></worksheet>`;
+    return XML_DECL+`<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:${lastCol}${lastRow}"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="4" topLeftCell="A5" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="17"/>${cols}<sheetData>${titleRow}${subtitle}${headings}${rows}</sheetData><autoFilter ref="A4:${lastCol}${Math.max(4,lastRow)}"/><mergeCells count="1"><mergeCell ref="A1:${lastCol}1"/></mergeCells></worksheet>`;
   }
   function stylesXml(){return XML_DECL+`<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="165" formatCode="0.0%"/></numFmts><fonts count="3"><font><sz val="11"/><name val="Aptos"/><color rgb="FF1E3447"/></font><font><b/><sz val="11"/><name val="Aptos"/><color rgb="FFFFFFFF"/></font><font><b/><sz val="15"/><name val="Aptos Display"/><color rgb="FF21432A"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF20394C"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE5F2D9"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top/><bottom style="thin"><color rgb="FFD6E1E8"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment wrapText="1" vertical="center"/></xf><xf numFmtId="0" fontId="2" fillId="3" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="center"/></xf><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`}
-  function buildWorkbook(state) {
-    const sheets=sheetsForJornada(state);
+  function buildWorkbook(state) { return buildSheets(sheetsForJornada(state)); }
+  function buildSheets(sheets) {
     const entries=[];
     const types=`${XML_DECL}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`;
     entries.push({path:'[Content_Types].xml',content:types});
@@ -228,5 +228,5 @@
     setTimeout(()=>URL.revokeObjectURL(url),30000);
     return {fileName:fileName(state),size:bytes.byteLength};
   }
-  global.AmericanoExcel={download,buildWorkbook,sheetsForJornada,fileName};
+  global.AmericanoExcel={download,buildWorkbook,buildSheets,sheetsForJornada,fileName};
 })(typeof window !== 'undefined' ? window : globalThis);

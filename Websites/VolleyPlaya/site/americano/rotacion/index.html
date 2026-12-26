@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#133c47" />
+    <meta
+      name="description"
+      content="Organiza torneos americanos mixtos con rotación fija, sorteo, calendario, resultados y clasificaciones individuales."
+    />
+    <title>Americano mixto — Rotación fija · Volley Beach Santi</title>
+    <link rel="icon" href="../../assets/volley-mark.svg" />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../../beach-theme.css" />
+    <link rel="stylesheet" href="../../experience.css" />
+    <link rel="stylesheet" href="rotation.css" />
+    <script defer src="../assets/xlsx-export.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+    <link rel="stylesheet" href="../../theme.css" />
+    <script defer src="../../theme.js"></script>
+  </head>
+  <body class="rf-body">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <header class="site-header">
+      <a class="brand" href="../../index.html"
+        ><span class="brand-mark" aria-hidden="true"
+          ><img
+            src="../../assets/volley-mark.svg"
+            width="42"
+            height="42"
+            alt="" /></span
+        ><span class="brand-wordmark"
+          >Volley Beach<small>Santi · A pie de pista</small></span
+        ></a
+      >
+      <nav class="main-nav" aria-label="Principal">
+        <a href="../../index.html#entrenar">Entrenar</a
+        ><a href="../../torneo.html" aria-current="page">Torneos</a
+        ><a href="../../torneo.html#marcador">Marcador</a>
+      </nav>
+    </header>
+    <main id="contenido" class="rf-main">
+      <nav class="rf-crumb" aria-label="Ruta">
+        <a href="../../cambio-parejas.html">Cambio de parejas</a
+        ><span aria-hidden="true">/</span><span>Rotación fija</span>
+      </nav>
+      <section class="rf-hero">
+        <div>
+          <p class="eyebrow">Competición · 2 vs 2</p>
+          <h1>Americano mixto<br /><em>Rotación fija.</em></h1>
+          <p>
+            Un grupo mantiene su pista. El otro rota y cambia de compañero.
+            Organiza el sorteo, juega cada ronda y suma resultados individuales.
+          </p>
+        </div>
+        <div class="rf-hero-visual" aria-hidden="true">
+          <div class="rf-mini-court">
+            <i>A</i><b>B</b><span></span><i>A</i><b>B</b>
+          </div>
+          <div class="rf-mini-arrow">↓</div>
+          <div class="rf-mini-court">
+            <i>A</i><b>B</b><span></span><i>A</i><b>B</b>
+          </div>
+        </div>
+      </section>
+      <details class="rf-guide">
+        <summary>Cómo se juega y cómo utilizar el organizador</summary>
+        <div>
+          <h2>Reglas</h2>
+          <ol>
+            <li>
+              El grupo A incluye todas las mujeres y los hombres necesarios para
+              igualar grupos. B incluye los demás hombres. Si hay género
+              pendiente o desequilibrio, el organizador decide si autoriza una
+              excepción o espera.
+            </li>
+            <li>
+              Cada pista tiene dos integrantes de cada grupo; cada pareja tiene
+              uno de cada grupo. El grupo fijo sigue en su pista en condiciones
+              normales. El rotativo avanza a la siguiente y cambia de lado al
+              completar la vuelta.
+            </li>
+            <li>
+              Con pistas insuficientes o cambios de asistencia se ajustan las
+              rondas pendientes. No se garantiza diversidad total de rivales:
+              los fijos de una pista se enfrentan repetidamente.
+            </li>
+            <li>
+              La clasificación es individual. Cada persona recibe los puntos de
+              su pareja; usa porcentaje de victorias y diferencia media si los
+              partidos son desiguales.
+            </li>
+          </ol>
+          <h2>Guía rápida</h2>
+          <ol>
+            <li>
+              Configura nombre, horario, duración, transición y sistema de
+              puntuación.
+            </li>
+            <li>
+              Importa o registra nombres y géneros, configura pistas y sortea.
+            </li>
+            <li>
+              Revisa grupos, confirma y previsualiza calendario. Inicia la
+              primera ronda cuando estéis listos.
+            </li>
+            <li>
+              Registra marcadores de todas las pistas. Cierra la ronda y revisa
+              el siguiente destino. Gestiona incidencias desde Participantes y
+              pistas.
+            </li>
+            <li>
+              Consulta clasificaciones y descarga el informe Excel o la copia
+              JSON al finalizar. Los datos se guardan en este navegador; no se
+              sincronizan entre dispositivos.
+            </li>
+          </ol>
+        </div>
+      </details>
+      <div id="rf-app" aria-busy="true"><p>Cargando organizador…</p></div>
+      <p id="rf-status" class="rf-status" role="status" aria-live="polite"></p>
+    </main>
+    <footer class="site-footer">
+      <div>
+        <strong>Nos vemos en la arena.</strong>
+        <p>Volley Beach Santi · A pie de pista</p>
+        <p>Rotación fija v1.0.0</p>
+      </div>
+      <nav aria-label="Enlaces al pie">
+        <a href="../../cambio-parejas.html">Modalidades</a
+        ><a href="../jugar.html">Open Play</a
+        ><a href="../../index.html">Inicio</a>
+      </nav>
+    </footer>
+  </body>
+</html>

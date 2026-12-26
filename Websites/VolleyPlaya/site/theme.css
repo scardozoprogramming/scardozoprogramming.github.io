@@ -149,3 +149,12 @@ html[data-theme="night"] .matrix button.active { outline-color:#f2c65a; }
 html[data-theme="night"] :is(.bar,.balance-bar) { background:#315763; }
 html[data-theme="night"] .modal-backdrop { background:#061b26d6; }
 html[data-theme="night"] .back-to-top { color:#eef7f5; background:#214652; border-color:#69848c; }
+/* Contrast fixes identified by automated accessibility audit. */
+html[data-theme="night"] .setting-call { color:#102c37; }
+html[data-theme="night"] .signal-board,html[data-theme="night"] .signal-board :is(h3,ol,li,strong,p) { color:#102c37; }
+html[data-theme="night"] .scoreboard-section { background:#102c37; }
+html[data-theme="night"] .empty-state { background:#173a45; color:#c8dedd; border-color:#446670; }
+html[data-theme="night"] .empty-state p {color:#c8dedd;}
+html[data-theme="day"] .step p,html[data-theme="day"] .wizard .step:not(.current) strong { color:#4b6069; }
+html[data-theme="night"] .step p { color:#c8dedd; }
+.volley-footer>a { text-decoration:underline;text-underline-offset:3px; }
