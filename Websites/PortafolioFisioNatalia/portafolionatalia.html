@@ -167,13 +167,19 @@ html.natru-js #langToggle[hidden] {
   }
 }
 
-</style></head>
+.current-evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;align-items:start}
+.current-evidence-grid figure{margin:0;min-width:0}
+.current-evidence-grid figure:first-child{grid-column:1/-1}
+.current-evidence-grid img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.current-evidence-grid figcaption{margin-top:.45rem}
+</style><link rel="stylesheet" href="../../case-guide.css">
+</head>
 <body><canvas aria-hidden="true" id="binaryCanvas"></canvas>
 <a class="skip" data-i18n="skip" href="#main"><span data-natru-locale="en" lang="en">Skip to main content</span><span data-natru-locale="es" lang="es">Saltar al contenido principal</span></a>
 <header class="site-header">
 <div class="container header-inner">
 <a aria-label="SCARDOZO PROGRAMMING Santiago Cardozo Botero — back to projects" class="brand" data-i18n-aria="brandAria" href="../../index.html#projects">
-<img alt="" height="128" src="../../Picture/SCARDOZO_avatar_con_detalles_transparente.png" srcset="../../Picture/SCARDOZO_avatar_web_64.webp 64w, ../../Picture/SCARDOZO_avatar_web_128.webp 128w" sizes="(max-width:760px) 39px, 52px" decoding="async" width="128"/>
+<img alt="" height="128" src="../../Picture/SCARDOZO_avatar_web_128.webp" srcset="../../Picture/SCARDOZO_avatar_web_64.webp 64w, ../../Picture/SCARDOZO_avatar_web_128.webp 128w" sizes="(max-width:760px) 39px, 52px" decoding="async" width="128"/>
 <span>
 <strong>SCARDOZO PROGRAMMING</strong>
 <small>Santiago Cardozo Botero</small>
@@ -207,6 +213,28 @@ html.natru-js #langToggle[hidden] {
 <div class="fact"><b data-i18n="role">My role</b><span data-i18n="roleText">Brand identity, UX/UI and frontend development</span></div>
 <div class="fact"><b data-i18n="delivery">Deliverable</b><span data-i18n="deliveryText">Visual identity + published professional website</span></div>
 <div class="fact"><b data-i18n="technology">Technology</b><span>HTML5 · CSS3 · JavaScript</span></div>
+</div>
+<div class="case-guide">
+  <div class="case-guide-content" lang="en" data-case-locale="en">
+    <h2>My contribution</h2>
+    <p>I developed the visual identity, interface and responsive frontend. The clinical career, research and education presented on the site belong to Natalia.</p>
+    <ul class="case-guide-links">
+        <li><a href="#challenge">Context</a></li>
+        <li><a href="#identity">Role and credits</a></li>
+        <li><a href="#technical">Implementation</a></li>
+        <li><a href="#current-evidence">Evidence</a></li>
+    </ul>
+  </div>
+  <div class="case-guide-content" lang="es" data-case-locale="es">
+    <h2>Mi aportación</h2>
+    <p>Desarrollé la identidad visual, la interfaz y el frontend adaptable. La trayectoria clínica, la investigación y la formación presentadas corresponden a Natalia.</p>
+    <ul class="case-guide-links">
+        <li><a href="#challenge">Contexto</a></li>
+        <li><a href="#identity">Rol y autoría</a></li>
+        <li><a href="#technical">Implementación</a></li>
+        <li><a href="#current-evidence">Evidencias</a></li>
+    </ul>
+  </div>
 </div>
 <section aria-labelledby="challenge-title" class="section" id="challenge" tabindex="-1">
 <div class="section-heading"><p class="eyebrow" data-i18n="challengeLabel">01 / CONTEXT</p><h2 data-i18n="challengeTitle" id="challenge-title">A challenge in communication, design and structure</h2><p data-i18n="challengeIntro">Making an attractive page was not enough: the visual identity needed to support a substantial career history, readable information and clear actions.</p></div>
@@ -291,11 +319,28 @@ html.natru-js #langToggle[hidden] {
 <p class="note" data-i18n="resultNote">Responsible evaluation: no conversion, performance or accessibility scores are claimed without measurement. A future enhancement is to include Lighthouse evidence and real device screenshots.</p>
 </section>
 <div aria-labelledby="closingTitle" class="closing section"><div><h2 data-i18n="closingTitle" id="closingTitle">Want to see the complete result?</h2><p data-i18n="closingText">Browse the finished website or return to my other development projects.</p></div><div class="actions"><a class="button primary" data-i18n="visitSite" href="index.html" rel="noopener noreferrer" target="_blank">Visit Natru la Fisio ↗</a><a class="button ghost" data-i18n="backProjects" href="../../index.html#projects">Back to projects</a></div></div>
+<section class="section" id="current-evidence" aria-labelledby="currentEvidenceTitle">
+<h2 id="currentEvidenceTitle" data-i18n="currentEvidenceTitle">Current website and my contribution</h2>
+<p data-i18n="currentEvidenceIntro">Three browser captures of the current website show how the same content and visual identity adapt to desktop, tablet and mobile.</p>
+<div class="current-evidence-grid">
+<figure><img src="assets/caso-estudio/natru-1440.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Natru la Fisio homepage with the wordmark, professional portrait and navigation on desktop." data-i18n-alt="currentDesktopAlt"><figcaption data-i18n="currentDesktop">Desktop · 1440 × 900 viewport</figcaption></figure>
+<figure><img src="assets/caso-estudio/natru-768.webp" width="768" height="1024" loading="lazy" decoding="async" alt="Natru la Fisio homepage rendered at tablet width." data-i18n-alt="currentTabletAlt"><figcaption data-i18n="currentTablet">Tablet · 768 × 1024</figcaption></figure>
+<figure><img src="assets/caso-estudio/natru-390.webp" width="390" height="844" loading="lazy" decoding="async" alt="Natru la Fisio homepage with compact navigation on mobile." data-i18n-alt="currentMobileAlt"><figcaption data-i18n="currentMobile">Mobile · 390 × 844</figcaption></figure>
+</div>
+<h3 data-i18n="currentBrandTitle">Branding</h3>
+<p data-i18n="currentBrandText">I applied the wordmark and its variants consistently across the website. The plum, pink and sage palette, typography and curved graphic elements connect the homepage with the original brand materials shown in this case.</p>
+<h3 data-i18n="currentUxTitle">UX/UI and information architecture</h3>
+<p data-i18n="currentUxText">I organised Natalia’s profile, clinical experience, research, training and gallery into sections linked from the navigation. The experience, contact and résumé links give visitors direct paths to the information they need.</p>
+<h3 data-i18n="currentFrontendTitle">Frontend and accessibility</h3>
+<p data-i18n="currentFrontendText">I built one semantic HTML layout for all screen sizes. The CSS adapts layout and spacing, and JavaScript manages the mobile menu and identifies the current section. Visible keyboard focus, responsive WebP images and deferred gallery media support navigation and reduce the initial load.</p>
+<p data-i18n="currentCredit">My contribution covers branding, UX/UI and frontend. The clinical experience, research and recognitions belong to Natalia. These captures show the homepage and avoid patient or third-party gallery footage.</p>
+<a class="button ghost" href="index.html" data-i18n="currentVisit">Visit Natalia’s website</a>
+</section>
 </main>
 <footer class="footer">
 <div class="container">
 <a aria-label="SCARDOZO PROGRAMMING — homepage" data-i18n-aria="footerAria" href="../../index.html">
-<img alt="" class="footer-logo" decoding="async" height="341" loading="lazy" src="../../Picture/Isologo_scardozo_programming_transparente.png" srcset="../../Picture/SCARDOZO_isologo_web_1024.webp" width="1024"/>
+<img alt="" class="footer-logo" decoding="async" height="341" loading="lazy" src="../../Picture/SCARDOZO_isologo_web_1024.webp" width="1024"/>
 <span class="footer-fallback" hidden="">SCARDOZO PROGRAMMING</span>
 </a>
 <p>© <span id="year">2026</span> Santiago Cardozo Botero · SCARDOZO PROGRAMMING</p>
@@ -362,6 +407,22 @@ const texts = {
     "mobile": "Móvil / hasta 390 px",
     "fullScreen": "Abrir en ventana completa ↗",
     "previewNote": "Material gráfico original del proyecto, no una captura del navegador. Carga la web publicada mediante la vista interactiva.",
+    "currentEvidenceTitle": "Web actual y mi aportación",
+    "currentEvidenceIntro": "Tres capturas reales de la web actual muestran cómo se adaptan el contenido y la identidad visual a escritorio, tablet y móvil.",
+    "currentDesktopAlt": "Portada de Natru la Fisio con el logotipo, el retrato profesional y la navegación en escritorio.",
+    "currentTabletAlt": "Portada de Natru la Fisio vista en tablet.",
+    "currentMobileAlt": "Portada de Natru la Fisio con navegación compacta en móvil.",
+    "currentDesktop": "Escritorio · ventana de 1440 × 900",
+    "currentTablet": "Tablet · 768 × 1024",
+    "currentMobile": "Móvil · 390 × 844",
+    "currentBrandTitle": "Branding",
+    "currentBrandText": "Apliqué el logotipo y sus variantes de forma coherente en la web. La paleta de ciruela, rosa y salvia, la tipografía y los elementos curvos conectan la portada con las piezas de marca originales que se muestran en este caso.",
+    "currentUxTitle": "UX/UI y arquitectura de información",
+    "currentUxText": "Organicé el perfil, la experiencia clínica, la investigación, la formación y la galería de Natalia en secciones accesibles desde el menú. Los enlaces a experiencia, contacto y currículum ofrecen rutas directas a la información.",
+    "currentFrontendTitle": "Frontend y accesibilidad",
+    "currentFrontendText": "Construí una única estructura HTML semántica. El CSS adapta la distribución y los espaciados, y JavaScript gestiona el menú móvil e identifica la sección activa. El foco visible, las imágenes WebP adaptables y la carga diferida de la galería facilitan la navegación y reducen la carga inicial.",
+    "currentCredit": "Mi aportación abarca el branding, UX/UI y frontend. La trayectoria clínica, la investigación y los reconocimientos corresponden a Natalia. Las capturas muestran la portada y evitan reproducir material de pacientes o terceros de la galería.",
+    "currentVisit": "Visitar la web de Natalia",
     "loadDemo": "Cargar web interactiva",
     "demoNote": "La vista móvil usa hasta 390 px y la de ordenador aprovecha el ancho disponible. En pantallas pequeñas, abre la web por separado para explorar el diseño completo. El marco carga la web publicada, no una captura simulada.",
     "galleryLabel": "06 / MATERIAL SELECCIONADO",
@@ -501,6 +562,22 @@ const texts = {
     "mobile": "Mobile / up to 390 px",
     "fullScreen": "Open in full window ↗",
     "previewNote": "Original project presentation artwork, not a browser screenshot. Load the live website using the interactive preview.",
+    "currentEvidenceTitle": "Current website and my contribution",
+    "currentEvidenceIntro": "Three browser captures of the current website show how the same content and visual identity adapt to desktop, tablet and mobile.",
+    "currentDesktopAlt": "Natru la Fisio homepage with the wordmark, professional portrait and navigation on desktop.",
+    "currentTabletAlt": "Natru la Fisio homepage rendered at tablet width.",
+    "currentMobileAlt": "Natru la Fisio homepage with compact navigation on mobile.",
+    "currentDesktop": "Desktop · 1440 × 900 viewport",
+    "currentTablet": "Tableta · 768 × 1024",
+    "currentMobile": "Mobile · 390 × 844",
+    "currentBrandTitle": "Identidad de marca",
+    "currentBrandText": "I applied the wordmark and its variants consistently across the website. The plum, pink and sage palette, typography and curved graphic elements connect the homepage with the original brand materials shown in this case.",
+    "currentUxTitle": "UX/UI and information architecture",
+    "currentUxText": "I organised Natalia’s profile, clinical experience, research, training and gallery into sections linked from the navigation. The experience, contact and résumé links give visitors direct paths to the information they need.",
+    "currentFrontendTitle": "Frontend and accessibility",
+    "currentFrontendText": "I built one semantic HTML layout for all screen sizes. The CSS adapts layout and spacing, and JavaScript manages the mobile menu and identifies the current section. Visible keyboard focus, responsive WebP images and deferred gallery media support navigation and reduce the initial load.",
+    "currentCredit": "My contribution covers branding, UX/UI and frontend. The clinical experience, research and recognitions belong to Natalia. These captures show the homepage and avoid patient or third-party gallery footage.",
+    "currentVisit": "Visit Natalia’s website",
     "loadDemo": "Load interactive website",
     "demoNote": "Mobile view uses up to 390 px; desktop uses the available width. On small screens, open the site separately to explore the full layout. The frame loads the published site, not a simulated screenshot.",
     "galleryLabel": "06 / CURATED MATERIAL",

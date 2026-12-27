@@ -204,15 +204,27 @@ button:focus-visible,a:focus-visible {
 .skip-link:focus {
   clip-path: none;
 }
-#binaryCanvas {
+#binaryField {
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  overflow: hidden;
   pointer-events: none;
   z-index: 0;
   opacity: .36;
 }
+.binary-track {
+  position: absolute;
+  inset: -100% 0 0;
+  animation: binary-drift var(--fall-time) linear infinite;
+}
+.binary-track span {
+  position: absolute;
+  color: var(--binary-color);
+  font: 15px monospace;
+  opacity: var(--binary-opacity);
+}
+#binaryField[data-paused="true"] .binary-track { animation-play-state: paused; }
+@keyframes binary-drift { to { transform: translateY(50%); } }
 /* Header & navigation */
 header {
   position: sticky;
@@ -517,7 +529,7 @@ section {
   --edge: var(--violet);
   --wash: rgba(186,154,255,.07);
 }
-.card[data-categories="game web"] {
+.card[data-categories~="game"][data-categories~="web"] {
   --tone: #e3ddff;
   --edge: linear-gradient(90deg,var(--violet) 0 50%,var(--cyan) 50% 100%);
   background: linear-gradient(90deg,rgba(186,154,255,.08) 0 50%,rgba(56,221,248,.08) 50% 100%),#10192c;
@@ -911,6 +923,42 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 .footer-navigation a { padding:8px 12px; min-height:44px; display:inline-flex; align-items:center; color:var(--cyan); text-decoration:underline; text-underline-offset:3px; border-radius:8px; }
 @media (min-width:651px) and (max-width:760px) { .hero { gap:20px; } .hero-kicker { font-size:1.15rem; } .lead { font-size:1rem; } }
 @media (max-width:650px) { .project-media > img { padding:2px; } .footer-navigation { margin-bottom:8px; } }
+.showcase-title { margin: 22px 0 12px; }
+#projectGrid {
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 1550px;
+}
+#projectGrid > .card { grid-column:span 2; }
+#projectGrid > :is(.showcase-lead,.showcase-support) { grid-column:span 3; }
+#projectGrid > .showcase-lead { border-color:color-mix(in srgb,var(--tone) 40%,var(--line)); }
+#projectGrid > .showcase-lead h3 { font-size:clamp(1.35rem,2.4vw,2rem); line-height:1.15; }
+#projectGrid > .showcase-lead .project-media { aspect-ratio:16 / 9; }
+#projectGrid > .showcase-hardware .project-media img { object-fit:cover; object-position:50% 54%; padding:0; }
+@media (min-width:860px) {
+  #projectGrid > .showcase-support:not([hidden]) {
+    display:grid;
+    grid-template-columns:minmax(0, 36%) minmax(0, 1fr);
+    grid-template-rows:auto auto 1fr auto auto;
+    align-items:start;
+    column-gap:14px;
+  }
+  #projectGrid > .showcase-support > .project-media {
+    grid-column:1; grid-row:1 / -1; height:100%; min-height:150px; aspect-ratio:auto;
+  }
+  #projectGrid > .showcase-support > :not(.project-media) { grid-column:2; }
+}
+@media (max-width:850px) {
+  #projectGrid > .card { grid-column:span 3; }
+  #projectGrid { contain-intrinsic-block-size: auto 2300px; }
+}
+@media (max-width:650px) {
+  #projectGrid {
+    grid-template-columns:minmax(0,1fr);
+    contain-intrinsic-block-size: auto 3900px;
+  }
+  #projectGrid > .card { grid-column:1; }
+}
 
 
 /* SCARDOZO PROGRAMMING V16.4 FINAL - ATS CV */
@@ -1441,12 +1489,12 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 </head>
 <body>
 <a class="skip-link" data-i18n="skipLink" href="#main">Skip to main content</a>
-<canvas aria-hidden="true" id="binaryCanvas"></canvas>
+<div aria-hidden="true" id="binaryField" data-paused="true"></div>
 <div class="wrap">
 <header>
 <a class="brand" href="#home" aria-label="SCARDOZO PROGRAMMING — Home" data-i18n-aria-label="brandHome">
 <div class="logo">
-<img alt="" decoding="async" height="128" src="Picture/SCARDOZO_avatar_con_detalles_transparente.png" srcset="Picture/SCARDOZO_avatar_web_128.png" width="128"/>
+<img alt="" decoding="async" height="128" src="Picture/SCARDOZO_avatar_web_128.webp" width="128"/>
 </div>
 <div>
 <strong>SCARDOZO PROGRAMMING</strong><br/>
@@ -1489,7 +1537,7 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 
 </div>
 <figure class="profile-card">
-<img alt="Professional portrait of Santiago Cardozo Botero" data-i18n-alt="portraitAlt" decoding="async" fetchpriority="high" width="820" height="1025" src="Picture/FotoSantiagoCardozoBotero.jpeg" srcset="Picture/FotoSantiagoCardozoBotero_portafolio_440.webp 440w, Picture/FotoSantiagoCardozoBotero_portafolio.webp 820w" sizes="(max-width: 430px) calc(100vw - 50px), (max-width: 650px) 362px, (max-width: 980px) 40vw, 422px"/>
+<img alt="Professional portrait of Santiago Cardozo Botero" data-i18n-alt="portraitAlt" decoding="async" fetchpriority="high" width="820" height="1025" src="Picture/FotoSantiagoCardozoBotero_portafolio.webp" srcset="Picture/FotoSantiagoCardozoBotero_portafolio_440.webp 440w, Picture/FotoSantiagoCardozoBotero_portafolio.webp 820w" sizes="(max-width: 430px) calc(100vw - 50px), (max-width: 650px) 362px, (max-width: 980px) 40vw, 422px"/>
 <figcaption class="portrait-fallback" data-i18n="portraitUnavailable" hidden>Portrait unavailable</figcaption>
 
 </figure>
@@ -1538,28 +1586,30 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 
 <section id="projects" tabindex="-1" aria-labelledby="projectsHeading">
 <h2 data-i18n="projectsTitle" id="projectsHeading">Projects</h2>
-<p class="projects-intro" data-i18n="projectsIntro">Explore all 9 projects.</p>
+<p class="projects-intro" data-i18n="projectsIntro">Explore all 11 projects.</p>
+<p><a class="cta cta-subtle" href="#collaborations" data-i18n="collaborationsJump">Templates &amp; collaborations</a></p>
 <div aria-label="Explore by professional specialty" role="group" class="specialty-grid" hidden data-i18n-aria-label="specialtyGridAria">
 <button aria-controls="projectGrid" aria-pressed="false" class="specialty-card specialty-game" data-filter-jump="game" type="button">
 <span aria-hidden="true" class="specialty-symbol">🎮</span>
-<span class="specialty-copy"><strong data-i18n="specialtyGameTitle">Game programming</strong><span data-i18n="specialtyGameText">Unity, C#, gameplay systems and interactive 3D graphics</span></span>
-<span class="specialty-count"><span data-specialty-count="game">5</span> <span data-i18n="specialtyProjects">projects</span></span>
+<span class="specialty-copy"><strong data-i18n="specialtyGameTitle">Game development</strong><span data-i18n="specialtyGameText">Unity, C#, gameplay systems and real-time graphics</span></span>
+<span class="specialty-count"><span data-specialty-count="game">6</span> <span data-i18n="specialtyProjects">projects</span></span>
 </button>
 <button aria-controls="projectGrid" aria-pressed="false" class="specialty-card specialty-web" data-filter-jump="web" type="button">
 <span aria-hidden="true" class="specialty-symbol">&lt;/&gt;</span>
-<span class="specialty-copy"><strong data-i18n="specialtyWebTitle">Web development</strong><span data-i18n="specialtyWebText">Frontend, interfaces, UX/UI and interactive 3D experiences</span></span>
-<span class="specialty-count"><span data-specialty-count="web">5</span> <span data-i18n="specialtyProjects">projects</span></span>
+<span class="specialty-copy"><strong data-i18n="specialtyWebTitle">Web development</strong><span data-i18n="specialtyWebText">Frontend, UX/UI and browser-based interactive systems</span></span>
+<span class="specialty-count"><span data-specialty-count="web">7</span> <span data-i18n="specialtyProjects">projects</span></span>
 </button>
 </div>
 <div class="project-toolbar" hidden>
-<p aria-atomic="true" class="filter-status" id="projectFilterStatus" role="status">9 projects shown · All projects</p>
+<p aria-atomic="true" class="filter-status" id="projectFilterStatus" role="status">11 projects shown · All projects</p>
 <button aria-controls="projectGrid" aria-pressed="true" class="cta all-filter" data-i18n="showAllProjects" id="resetProjectFilter" type="button">Show all projects</button>
 </div>
-<p class="filter-explainer" data-i18n="overlapExplanation" hidden>Computer Graphics belongs to both specialties and appears in both filters.</p>
+<p class="filter-explainer" data-i18n="overlapExplanation" hidden>Projects can appear in more than one category. Collaborations are listed separately.</p>
+<h3 class="showcase-title" data-i18n="showcaseTitle">Selected projects</h3>
 <div class="cards" id="projectGrid">
-<article class="card" data-categories="game">
+<article class="card showcase-lead" data-categories="game">
 <figure class="project-media">
-<img alt="LOBSTAR!" decoding="async" loading="lazy" src="Videogames/Lobstar/lobstar-poster.webp" srcset="Videogames/Lobstar/lobstar-poster-preview.webp" width="800" height="1132"/>
+<img alt="LOBSTAR!" decoding="async" loading="lazy" src="Videogames/Lobstar/lobstar-poster.webp" srcset="Videogames/Lobstar/lobstar-poster-preview-320.webp 320w, Videogames/Lobstar/lobstar-poster-preview-640.webp 640w, Videogames/Lobstar/lobstar-poster.webp 1131w" sizes="(max-width: 650px) 56vw, 29vw" width="1131" height="1600"/>
 </figure>
 <div class="project-meta">
 <span class="project-category" data-i18n="categoryGames">Game Programming</span>
@@ -1575,7 +1625,16 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 <img alt="Unity" class="engine-badge" height="30" loading="lazy" src="Picture/tools/unity.webp" width="30"/>
 </article>
 
-<article class="card flynn-case" data-categories="web">
+<article class="card showcase-lead showcase-hardware" data-categories="game web">
+<figure class="project-media"><img src="Videogames/DreamyMusic/mando-prototipo.webp" alt="Dreamy Music’s physical controller and game screen" data-i18n-alt="dreamyAlt" width="840" height="1120" loading="lazy" decoding="async"></figure>
+<div class="project-meta"><span class="project-category">Game Development · Interactive Systems</span></div>
+<h3 id="dreamy-title">Dreamy Music</h3>
+<p class="muted" id="dreamy-desc" data-i18n="dreamyDesc">A six-lane rhythm game with an Arduino Uno controller, lighting and audio feedback.</p>
+<div class="project-tags" data-i18n="dreamyRole">I programmed the game and integrated the electronics and USB input.</div>
+<a class="project-link" href="Videogames/DreamyMusic/" aria-labelledby="dreamy-title dreamy-action" aria-describedby="dreamy-desc"><span id="dreamy-action" data-i18n="viewCaseStudy">View case study</span></a>
+</article>
+
+<article class="card flynn-case showcase-support" data-categories="web">
 <figure class="project-media flynn-cover">
 <img alt="Neon arcade artwork used as the hero image on the redesigned Flynn's Arcades website" data-i18n-alt="flynnImageAlt" decoding="async" height="400" loading="lazy" src="Websites/Flynn Arcade Practicas/SCARDOZO_flynn_cover.webp" width="1200"/>
 <figcaption class="flynn-cover-label" data-i18n="flynnCoverLabel">FRONTEND · BEFORE &amp; AFTER</figcaption>
@@ -1593,9 +1652,26 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 <a class="project-link" aria-labelledby="project-4-title project-4-action" aria-describedby="project-4-desc project-4-role" href="Websites/Flynn Arcade Practicas/flynnsarcades.html"><span id="project-4-action" data-i18n="viewCaseStudy">View case study</span></a>
 </article>
 
-<article class="card" data-categories="web">
+<article class="card showcase-support" data-categories="web">
 <figure class="project-media">
-<img alt="Okiyama website project" data-i18n-alt="okiyamaAlt" decoding="async" loading="lazy" src="Websites/Okiyama/assets/hero-okiyama.jpg" srcset="Websites/Okiyama/assets/hero-okiyama-preview.webp" width="960" height="540"/>
+<img alt="Volley Beach Santi website project" data-i18n-alt="volleyAlt" decoding="async" loading="lazy" src="Websites/VolleyPlaya/site/assets/hero-beach-volley-preview.webp" width="960" height="512"/>
+</figure>
+<div class="project-meta">
+<span class="project-category" data-i18n="categoryWeb">Web Development</span>
+<span class="featured-label" data-i18n="interactiveWebProject">Interactive Web Project</span>
+</div>
+<h3 id="project-2-title">Volley Beach Santi</h3>
+<p id="project-2-desc" class="muted" data-i18n="volleyDesc">Interactive training app with animations, tournament tools and live scoreboard logic.</p>
+<div class="project-tags" id="project-2-role">
+<span data-i18n="volleyRole">Developed interactive tools and scoreboard logic.</span>
+
+</div>
+<a class="project-link" aria-labelledby="project-2-title project-2-action" aria-describedby="project-2-desc project-2-role" href="Websites/VolleyPlaya/volleyplaya.html"><span id="project-2-action" data-i18n="viewCaseStudy">View case study</span></a>
+</article>
+
+<article class="card showcase-support" data-categories="web">
+<figure class="project-media">
+<img alt="Okiyama website project" data-i18n-alt="okiyamaAlt" decoding="async" loading="lazy" src="Websites/Okiyama/assets/hero-okiyama-preview.webp" width="960" height="540"/>
 </figure>
 <div class="project-meta">
 <span class="project-category" data-i18n="categoryWeb">Web Development</span>
@@ -1610,7 +1686,7 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 <a class="project-link" aria-labelledby="project-1-title project-1-action" aria-describedby="project-1-desc project-1-role" href="Websites/Okiyama/okiyama.html"><span id="project-1-action" data-i18n="viewCaseStudy">View case study</span></a>
 </article>
 
-<article class="card" data-categories="game web">
+<article class="card showcase-support" data-categories="game web">
 <figure class="project-media">
 <img alt="WebGL diorama with coloured buildings and a Blinn-Phong highlight" data-i18n-alt="graphicsAlt" decoding="async" loading="lazy" src="./Websites/ProyectoFinalGraficosComputacion/diorama-blinn-phong.webp" width="768" height="432"/>
 </figure>
@@ -1625,6 +1701,15 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 
 </div>
 <a class="project-link" aria-labelledby="project-9-title project-9-action" aria-describedby="project-9-desc project-9-role" href="Websites/ProyectoFinalGraficosComputacion/proyectofinalgraficos.html"><span id="project-9-action" data-i18n="viewCaseStudy">View case study</span></a>
+</article>
+
+<article class="card" data-categories="web">
+<figure class="project-media"><img src="Websites/PortafolioAngie/evidence/valentina-1440.webp" alt="Desktop view of Valentina Agredo's portfolio" data-i18n-alt="valentinaAlt" width="1280" height="800" loading="lazy" decoding="async"></figure>
+<div class="project-meta"><span class="project-category" data-i18n="categoryWeb">Web Development</span></div>
+<h3 id="valentina-title">Valentina Agredo — Graphic Designer Portfolio</h3>
+<p class="muted" id="valentina-desc" data-i18n="valentinaDesc">Bilingual portfolio with 20 graphic design projects and a sketchbook.</p>
+<div class="project-tags" data-i18n="valentinaRole">I designed the information architecture and built the responsive interface.</div>
+<a class="project-link" href="Websites/PortafolioAngie/caso-estudio.html" aria-labelledby="valentina-title valentina-action" aria-describedby="valentina-desc"><span id="valentina-action" data-i18n="viewCaseStudy">View case study</span></a>
 </article>
 
 <article class="card" data-categories="game">
@@ -1645,26 +1730,9 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 <img alt="Unity" class="engine-badge" height="30" loading="lazy" src="Picture/tools/unity.webp" width="30"/>
 </article>
 
-<article class="card" data-categories="web">
-<figure class="project-media">
-<img alt="Volley Beach Santi website project" data-i18n-alt="volleyAlt" decoding="async" loading="lazy" src="Websites/VolleyPlaya/site/assets/hero-beach-volley.png" srcset="Websites/VolleyPlaya/site/assets/hero-beach-volley-preview.webp" width="960" height="512"/>
-</figure>
-<div class="project-meta">
-<span class="project-category" data-i18n="categoryWeb">Web Development</span>
-<span class="featured-label" data-i18n="interactiveWebProject">Interactive Web Project</span>
-</div>
-<h3 id="project-2-title">Volley Beach Santi</h3>
-<p id="project-2-desc" class="muted" data-i18n="volleyDesc">Interactive training app with animations, tournament tools and live scoreboard logic.</p>
-<div class="project-tags" id="project-2-role">
-<span data-i18n="volleyRole">Developed interactive tools and scoreboard logic.</span>
-
-</div>
-<a class="project-link" aria-labelledby="project-2-title project-2-action" aria-describedby="project-2-desc project-2-role" href="Websites/VolleyPlaya/volleyplaya.html"><span id="project-2-action" data-i18n="viewCaseStudy">View case study</span></a>
-</article>
-
 <article class="card" data-categories="game">
 <figure class="project-media">
-<img alt="BOO! I'm Inside Your Walls" decoding="async" loading="lazy" src="./Videogames/BooImInsideYourWall/Poster_Boo.png" srcset="Videogames/BooImInsideYourWall/Poster_Boo_preview.webp" width="1131" height="1600"/>
+<img alt="BOO! I'm Inside Your Walls" decoding="async" loading="lazy" src="Videogames/BooImInsideYourWall/Poster_Boo_preview-480.webp" srcset="Videogames/BooImInsideYourWall/Poster_Boo_preview-320.webp 320w, Videogames/BooImInsideYourWall/Poster_Boo_preview-480.webp 480w, Videogames/BooImInsideYourWall/Poster_Boo_preview-720.webp 720w, Videogames/BooImInsideYourWall/Poster_Boo_preview.webp 1131w" sizes="(max-width: 650px) 40vw, (max-width: 850px) 23vw, 16vw" width="1131" height="1600"/>
 </figure>
 <div class="project-meta">
 <span class="project-category" data-i18n="categoryGames">Game Programming</span>
@@ -1682,7 +1750,7 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 
 <article class="card" data-categories="game">
 <figure class="project-media">
-<img alt="OSS Mask Protocol" decoding="async" loading="lazy" src="./Videogames/OSSMaskProtocol/Ilustración_OSS MASK PROTOCOL.png" width="335" height="335"/>
+<img alt="OSS Mask Protocol" decoding="async" loading="lazy" src="Videogames/OSSMaskProtocol/oss-mask-cover-335.webp" width="335" height="335"/>
 </figure>
 <div class="project-meta">
 <span class="project-category" data-i18n="categoryGames">Game Programming</span>
@@ -1715,6 +1783,15 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 <a class="project-link" aria-labelledby="project-3-title project-3-action" aria-describedby="project-3-desc project-3-role" href="Websites/PortafolioFisioNatalia/portafolionatalia.html"><span id="project-3-action" data-i18n="viewCaseStudy">View case study</span></a>
 </article>
 </div>
+</section>
+
+<section id="collaborations" tabindex="-1" aria-labelledby="collaborationsHeading">
+<h2 id="collaborationsHeading" data-i18n="collaborationsJump">Templates &amp; collaborations</h2>
+<article class="card">
+<h3 lang="en">Reusable Developer Portfolio Template — Matvei Shestakov</h3>
+<p data-i18n="matveiSummary">I built the original portfolio template, including its navigation, responsive layout and project structure. Matvei adapted it for his own work.</p>
+<a class="cta cta-subtle" href="Websites/MatveiCollaboration/index.html" data-i18n="matveiLink">View the Matvei collaboration</a>
+</article>
 </section>
 
 <section id="experience" tabindex="-1"
@@ -1815,14 +1892,17 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
       <p data-i18n="skillsWeb" data-cv-line="text" class="cv-line cv-text">Web Development: JavaScript, HTML, CSS, Frontend Development, Responsive Design, UI Development, UX/UI.</p>
       <p data-i18n="skillsGraphics" data-cv-line="text" class="cv-line cv-text">Computer Graphics: WebGL, GLSL, shaders and real-time rendering.</p>
       <p data-i18n="skillsTools" data-cv-line="text" class="cv-line cv-text">Tools and Management: Git, GitHub, technical management and problem solving.</p>
+      <p data-i18n="skillsInteractive" data-cv-line="text" class="cv-line cv-text">Interactive Systems: Arduino Uno, USB integration and Web Serial.</p>
 
     </article>
 
     <article class="experience-card" data-cv-group="awards">
 
-      <h3 data-i18n="awardsTitle" >Awards</h3>
-      <p data-i18n="awardsEvent" data-cv-line="role" class="cv-line cv-role">Florida Game Fest 2025 - LOBSTAR!</p>
-      <p data-i18n="awardsDescription" data-cv-line="text" class="cv-line cv-text">Team awards: Best Game - Audience Choice and Best Game - Jury Choice.</p>
+      <h3 data-i18n="awardsTitle">Team awards</h3>
+      <p data-i18n="awardsEvent" data-cv-line="role" class="cv-line cv-role">LOBSTAR! · Florida GameFest 2025</p>
+      <p data-i18n="awardsDescription" data-cv-line="text" class="cv-line cv-text">Best Game by audience vote and Best Game by jury decision.</p>
+      <p data-cv-line="role" class="cv-line cv-role">Dreamy Music</p>
+      <p data-i18n="dreamyAwards" data-cv-line="text" class="cv-line cv-text">1st place for Best Design and 2nd place for Best Controller, by audience vote among 12 class projects.</p>
 
     </article>
 
@@ -1892,7 +1972,7 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 </main>
 <footer>
 <div class="footer-brand">
-<img alt="SCARDOZO PROGRAMMING full logo" class="footer-logo" data-i18n-alt="footerAlt" decoding="async" loading="lazy" width="1024" height="341" src="Picture/Isologo_scardozo_programming_transparente.png" srcset="Picture/SCARDOZO_isologo_web_1024.webp"/>
+<img alt="SCARDOZO PROGRAMMING full logo" class="footer-logo" data-i18n-alt="footerAlt" decoding="async" loading="lazy" width="1024" height="341" src="Picture/SCARDOZO_isologo_web_1024.webp"/>
 <p class="footer-fallback" hidden>SCARDOZO PROGRAMMING</p>
 </div>
 <nav class="footer-navigation" aria-label="Footer navigation" data-i18n-aria-label="footerNavAria"><a href="#home" data-i18n="footerTop">Back to top</a><a href="#projects" data-i18n="navProjects">Projects</a></nav>
@@ -1932,16 +2012,26 @@ const texts = {
     "projectsTitle": "Projects",
     "projectsIntro": "Explore all {count} projects. Select a specialty to see the relevant work.",
     "filterAll": "All projects",
+    "collaborationsJump": "Templates & collaborations",
+    "matveiSummary": "I built the original portfolio template, including its navigation, responsive layout and project structure. Matvei adapted it for his own work.",
+    "matveiLink": "View the Matvei collaboration",
+    "valentinaAlt": "Desktop view of Valentina Agredo's portfolio",
+    "valentinaDesc": "Bilingual portfolio with 20 graphic design projects and a sketchbook.",
+    "valentinaRole": "I designed the information architecture and built the responsive interface.",
+    "showcaseTitle": "Selected projects",
+    "dreamyAlt": "Dreamy Music’s physical controller and game screen",
+    "dreamyDesc": "A six-lane rhythm game with an Arduino Uno controller, lighting and audio feedback.",
+    "dreamyRole": "I programmed the game and integrated the electronics and USB input.",
     "showAllProjects": "Show all projects",
     "categoryGames": "Game Programming",
     "categoryWeb": "Web Development",
     "categoryBridge": "Games + Web · 3D Graphics",
-    "overlapExplanation": "Computer Graphics belongs to both specialties and appears in both filters.",
+    "overlapExplanation": "Projects can appear in more than one category. Collaborations are listed separately.",
     "specialtyGridAria": "Explore by professional specialty",
-    "specialtyGameTitle": "Game programming",
-    "specialtyGameText": "Unity, C#, gameplay systems and interactive 3D graphics",
+    "specialtyGameTitle": "Game development",
+    "specialtyGameText": "Unity, C#, gameplay systems and real-time graphics",
     "specialtyWebTitle": "Web development",
-    "specialtyWebText": "Frontend, interfaces, UX/UI and interactive 3D experiences",
+    "specialtyWebText": "Frontend, UX/UI and browser-based interactive systems",
     "specialtyProjects": "projects",
     "featuredProject": "2 team awards · Florida Game Fest 2025",
     "professionalProject": "Professional Project",
@@ -2009,9 +2099,10 @@ const texts = {
     "educationTitle": "Education",
     "educationDegree": "Bachelor's degree in Video Game Design and Development and Interactive Experiences (in progress)",
     "educationDates": "September 2023 - June 2027 (expected)",
-    "awardsTitle": "Awards",
-    "awardsEvent": "Florida Game Fest 2025 - LOBSTAR!",
-    "awardsDescription": "Team awards: Best Game - Audience Choice and Best Game - Jury Choice.",
+    "awardsTitle": "Team awards",
+    "awardsEvent": "LOBSTAR! · Florida GameFest 2025",
+    "awardsDescription": "Best Game by audience vote and Best Game by jury decision.",
+    "dreamyAwards": "1st place for Best Design and 2nd place for Best Controller, by audience vote among 12 class projects.",
     "languagesTitle": "Languages",
     "spanishLevel": "Spanish: Native or bilingual proficiency",
     "englishLevel": "English: Professional working proficiency",
@@ -2050,6 +2141,7 @@ const texts = {
     "skillsWeb": "Web Development: JavaScript, HTML, CSS, Frontend Development, Responsive Design, UI Development, UX/UI.",
     "skillsGraphics": "Computer Graphics: WebGL, GLSL, shaders and real-time rendering.",
     "skillsTools": "Tools and Management: Git, GitHub, technical management and problem solving.",
+    "skillsInteractive": "Interactive Systems: Arduino Uno, USB integration and Web Serial.",
     "capabilityGraphicsTitle": "Computer graphics",
     "capabilityGraphicsText": "Interactive 3D graphics, lighting, shaders, shading models and real-time rendering with WebGL and GLSL.",
     "skillShaders": "Shaders",
@@ -2086,16 +2178,26 @@ const texts = {
     "projectsTitle": "Proyectos",
     "projectsIntro": "Explora los {count} proyectos. Selecciona una especialidad para ver los trabajos relacionados.",
     "filterAll": "Todos los proyectos",
+    "collaborationsJump": "Plantillas y colaboraciones",
+    "matveiSummary": "Desarrollé la plantilla original del portafolio, incluida la navegación, la estructura de proyectos y el diseño adaptable. Matvei la personalizó para presentar su propio trabajo.",
+    "matveiLink": "Ver la colaboración con Matvei",
+    "valentinaAlt": "Portafolio de Valentina Agredo en escritorio",
+    "valentinaDesc": "Portafolio bilingüe con 20 proyectos de diseño gráfico y un cuaderno de bocetos.",
+    "valentinaRole": "Diseñé la arquitectura de información y desarrollé la interfaz adaptable.",
+    "showcaseTitle": "Proyectos destacados",
+    "dreamyAlt": "Mando físico y pantalla de Dreamy Music",
+    "dreamyDesc": "Videojuego de ritmo de seis carriles con mando Arduino Uno, iluminación y respuesta sonora.",
+    "dreamyRole": "Programé el juego e integré la electrónica y la entrada USB.",
     "showAllProjects": "Ver todos los proyectos",
     "categoryGames": "Programación de videojuegos",
     "categoryWeb": "Desarrollo web",
     "categoryBridge": "Videojuegos + Web · Gráficos 3D",
-    "overlapExplanation": "Computer Graphics pertenece a ambas especialidades y aparece en los dos filtros.",
+    "overlapExplanation": "Un proyecto puede aparecer en varias categorías. Las colaboraciones se muestran por separado.",
     "specialtyGridAria": "Explorar por especialidad profesional",
-    "specialtyGameTitle": "Programación de videojuegos",
-    "specialtyGameText": "Unity, C#, sistemas de juego y gráficos 3D interactivos",
+    "specialtyGameTitle": "Desarrollo de videojuegos",
+    "specialtyGameText": "Unity, C#, sistemas de juego y gráficos en tiempo real",
     "specialtyWebTitle": "Desarrollo web",
-    "specialtyWebText": "Frontend, interfaces, UX/UI y experiencias 3D interactivas",
+    "specialtyWebText": "Frontend, UX/UI y sistemas interactivos en el navegador",
     "specialtyProjects": "proyectos",
     "featuredProject": "2 premios del equipo · Florida Game Fest 2025",
     "professionalProject": "Proyecto profesional",
@@ -2163,9 +2265,10 @@ const texts = {
     "educationTitle": "Formación académica",
     "educationDegree": "Grado en Diseño y Desarrollo de Videojuegos y Experiencias Interactivas (en curso)",
     "educationDates": "Septiembre de 2023 - Junio de 2027 (previsto)",
-    "awardsTitle": "Reconocimientos",
-    "awardsEvent": "Florida Game Fest 2025 - LOBSTAR!",
-    "awardsDescription": "Premios del equipo: mejor juego del público y mejor juego del tribunal.",
+    "awardsTitle": "Premios de equipo",
+    "awardsEvent": "LOBSTAR! · Florida GameFest 2025",
+    "awardsDescription": "Mejor Juego por voto del público y Mejor Juego por decisión del jurado.",
+    "dreamyAwards": "Primer puesto a Mejor Diseño y segundo puesto a Mejor Mando, por votación del público entre 12 proyectos de clase.",
     "languagesTitle": "Idiomas",
     "spanishLevel": "Español: Competencia nativa o bilingüe",
     "englishLevel": "Inglés: Competencia profesional",
@@ -2204,6 +2307,7 @@ const texts = {
     "skillsWeb": "Desarrollo web: JavaScript, HTML, CSS, Frontend Development, Responsive Design, UI Development, UX/UI.",
     "skillsGraphics": "Gráficos por ordenador: WebGL, GLSL, shaders y renderizado en tiempo real.",
     "skillsTools": "Herramientas y gestión: Git, GitHub, gestión técnica y resolución de problemas.",
+    "skillsInteractive": "Sistemas interactivos: Arduino Uno, integración por USB y Web Serial.",
     "capabilityGraphicsTitle": "Gráficos por ordenador",
     "capabilityGraphicsText": "Gráficos 3D interactivos, iluminación, shaders, modelos de sombreado y renderizado en tiempo real con WebGL y GLSL.",
     "skillShaders": "Shaders",
@@ -2212,28 +2316,50 @@ const texts = {
 };
 (() => {
   'use strict';
-  const cards = [...document.querySelectorAll('#projectGrid .card')];
+  const grid = document.getElementById('projectGrid');
+  const cards = [...grid.children];
+  const showcaseTitle = document.querySelector('.showcase-title');
   const filters = [...document.querySelectorAll('[data-filter-jump]')];
   const reset = document.getElementById('resetProjectFilter');
   const status = document.getElementById('projectFilterStatus');
   const toggle = document.getElementById('langToggle');
   const storageKeys = ['language', 'scardozo_case_lang'];
   let lang = 'en', active = 'all';
-  const validFilters = new Set(['all','game','web']);
+  const filterLabels = new Map(filters.map(button => [
+    button.dataset.filterJump, button.querySelector('strong').dataset.i18n
+  ]));
+  const featured = {
+    all: ['project-5-title', 'dreamy-title', 'project-4-title', 'project-2-title', 'project-1-title', 'project-9-title'],
+    game: ['project-5-title', 'dreamy-title'],
+    web: ['project-4-title', 'project-1-title', 'project-2-title', 'valentina-title']
+  };
+  const validFilters = new Set(['all', ...filterLabels.keys()]);
   try { const saved = history.state?.scardozoFilter; if(validFilters.has(saved)) active = saved; } catch {}
   try { const saved = storageKeys.map(k => localStorage.getItem(k)).find(k => k === 'en' || k === 'es'); if(saved) lang = saved; } catch {}
   const match = (card, filter) => filter === 'all' || card.dataset.categories.split(' ').includes(filter);
   function updateStatus() {
     const t = texts[lang];
-    const label = active === 'all' ? t.filterAll : active === 'game' ? t.specialtyGameTitle : t.specialtyWebTitle;
-    status.textContent = `${cards.filter(c => match(c, active)).length} ${t.resultsVisible.replace('{total}', String(cards.length))} · ${label}`;
+    const label = active === 'all' ? t.filterAll : t[filterLabels.get(active)];
+    const count = cards.filter(c => match(c, active)).length;
+    status.textContent = `${count} ${t.resultsVisible.replace('{total}', String(cards.length))} · ${label}`;
     reset.textContent = `${t.showAllProjects} (${cards.length})`;
   }
   function setFilter(filter, remember = true, refresh = true) {
     if (!validFilters.has(filter)) filter = 'all';
     active = filter;
     if (remember) { try { history.replaceState({...history.state, scardozoFilter:filter}, ''); } catch {} }
-    cards.forEach(c => { c.hidden = !match(c, filter); });
+    const selected = featured[filter].map(id => document.getElementById(id).closest('.card'));
+    for (const card of cards) {
+      const position = selected.indexOf(card);
+      card.hidden = !match(card, filter);
+      card.classList.toggle('showcase-lead', position >= 0 && position < 2);
+      card.classList.toggle('showcase-support', position >= 2);
+    }
+    const ordered = [...selected, ...cards.filter(card => !selected.includes(card))];
+    if (ordered.some((card, index) => grid.children[index] !== card)) {
+      grid.append(...ordered);
+    }
+    showcaseTitle.hidden = selected.length === 0;
     filters.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filterJump === filter)));
     reset.setAttribute('aria-pressed', String(filter === 'all'));
     updateStatus();
@@ -2241,7 +2367,9 @@ const texts = {
   }
   filters.forEach(b => b.addEventListener('click', () => setFilter(active === b.dataset.filterJump ? 'all' : b.dataset.filterJump)));
   reset.addEventListener('click', () => setFilter('all'));
-  document.querySelectorAll('[data-specialty-count]').forEach(el => {el.textContent = cards.filter(c => match(c, el.dataset.specialtyCount)).length;});
+  document.querySelectorAll('[data-specialty-count]').forEach(el => {
+    el.textContent = cards.filter(c => match(c, el.dataset.specialtyCount)).length;
+  });
   function updateImageLabels() {
     document.querySelectorAll('.project-media').forEach(el => { el.dataset.unavailable = texts[lang].imageUnavailable; });
   }
@@ -2297,25 +2425,38 @@ const texts = {
   const header = document.querySelector('header');
   const nav = [...header.querySelectorAll('nav a')];
   const sections = nav.map(a => document.querySelector(a.getAttribute('href')));
-  function updateOffset() {
+  let sectionTops = [];
+  let pageHeight = 0;
+  let navThreshold = 28;
+  let navOffset;
+  let currentSection = 0;
+  function measureNavigation() {
     const style = getComputedStyle(header);
     const offset = style.position === 'sticky'
       ? Math.ceil(header.getBoundingClientRect().height + (parseFloat(style.top) || 0) + 18)
       : 16;
-    root.style.setProperty('--nav-offset', `${offset}px`);
+    const scrollTop = scrollY;
+    sectionTops = sections.map(section => section.getBoundingClientRect().top + scrollTop);
+    pageHeight = root.scrollHeight;
+    navThreshold = offset + 12;
+    if (offset !== navOffset) {
+      navOffset = offset;
+      root.style.setProperty('--nav-offset', `${offset}px`);
+    }
+    updateNav();
   }
   function updateNav() {
-    const threshold = parseFloat(getComputedStyle(root).scrollPaddingTop) + 12;
+    const scrollTop = scrollY;
     let index = 0;
-    sections.forEach((section, n) => {
-      if (section.getBoundingClientRect().top <= threshold) index = n;
+    sectionTops.forEach((top, n) => {
+      if (top <= scrollTop + navThreshold) index = n;
     });
-    const atBottom = scrollY > 0 && innerHeight + scrollY >= root.scrollHeight - 4;
-    if (atBottom && sections.at(-1).getBoundingClientRect().top < innerHeight) index = sections.length - 1;
-    nav.forEach((link, n) => {
-      if (n === index) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
+    const atBottom = scrollTop > 0 && innerHeight + scrollTop >= pageHeight - 4;
+    if (atBottom && sectionTops.at(-1) < innerHeight + scrollTop) index = sections.length - 1;
+    if (index === currentSection) return;
+    nav[currentSection]?.removeAttribute('aria-current');
+    nav[index].setAttribute('aria-current', 'location');
+    currentSection = index;
   }
   let pending = false;
   function scheduleNav() {
@@ -2323,95 +2464,71 @@ const texts = {
     pending = true;
     requestAnimationFrame(() => { pending = false; updateNav(); });
   }
-  function refreshNavigation() { updateOffset(); scheduleNav(); }
   window.addEventListener('scroll', scheduleNav, {passive:true});
-  window.addEventListener('resize', refreshNavigation, {passive:true});
   window.addEventListener('hashchange', scheduleNav);
-  window.addEventListener('pageshow', () => { try { const saved=storageKeys.map(k=>localStorage.getItem(k)).find(v=>v==='en'||v==='es'); if(saved && saved!==lang) { lang=saved; applyLanguage(); } } catch {} refreshNavigation(); });
-  if ('ResizeObserver' in window) { new ResizeObserver(refreshNavigation).observe(header); new ResizeObserver(scheduleNav).observe(document.querySelector('main')); }
-  refreshNavigation();
+  window.addEventListener('pageshow', () => { try { const saved=storageKeys.map(k=>localStorage.getItem(k)).find(v=>v==='en'||v==='es'); if(saved && saved!==lang) { lang=saved; applyLanguage(); } } catch {} scheduleNav(); });
+  if ('ResizeObserver' in window) {
+    const navigationObserver = new ResizeObserver(measureNavigation);
+    navigationObserver.observe(header);
+    for (const section of sections) navigationObserver.observe(section);
+    navigationObserver.observe(root);
+  } else {
+    window.addEventListener('resize', measureNavigation, {passive:true});
+    window.addEventListener('load', measureNavigation, {once:true});
+  }
 
-  window.addEventListener('storage', event => { if (!storageKeys.includes(event.key)) return; try { const saved=storageKeys.map(k=>localStorage.getItem(k)).find(v=>v==='en'||v==='es'); if(saved && saved!==lang) { lang=saved; applyLanguage(); refreshNavigation(); } } catch {} });
+  window.addEventListener('storage', event => { if (!storageKeys.includes(event.key)) return; try { const saved=storageKeys.map(k=>localStorage.getItem(k)).find(v=>v==='en'||v==='es'); if(saved && saved!==lang) { lang=saved; applyLanguage(); scheduleNav(); } } catch {} });
 
-  // Decorative binary field: 20 fps cap, explicit pause, reduced-motion and tab visibility.
+  // The decorative field animates two layers without redrawing the entire viewport.
   function initBackground() {
-    const canvas = document.getElementById('binaryCanvas');
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    const field = document.getElementById('binaryField');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const motionToggle = document.getElementById('motionToggle');
     const motionKey = 'scardozo_background_paused';
     let manuallyPaused = false;
-    try { manuallyPaused = localStorage.getItem(motionKey) === 'true'; } catch {}
-    let particles = [], frame = null, lastFrame = 0;
-    const isPaused = () => manuallyPaused || motion.matches;
-    function draw(delta = 0) {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.font = '15px monospace';
-      for (const particle of particles) {
-        if (delta) {
-          particle.y += particle.speed * delta;
-          if (particle.y > canvas.height + 15) particle.y = -15;
-        }
-        ctx.globalAlpha = particle.opacity;
-        ctx.fillStyle = particle.color;
-        ctx.fillText(particle.bit, particle.x, particle.y);
-      }
-      ctx.globalAlpha = 1;
-    }
-    function stop() {
-      if (frame !== null) clearTimeout(frame);
-      frame = null;
-      lastFrame = 0;
-    }
-    function tick() {
-      const now = performance.now();
-      if (isPaused()) { syncMotion(); return; }
-      if (document.hidden) { stop(); return; }
-      if (!lastFrame) lastFrame = now;
-      const elapsed = now - lastFrame;
-      draw(Math.min(elapsed, 100) / 50); lastFrame = now;
-      frame = setTimeout(tick, 50);
-    }
     function syncMotion() {
-      stop();
+      const paused = manuallyPaused || motion.matches;
+      field.dataset.paused = String(paused || document.hidden);
       motionToggle.hidden = motion.matches;
-      motionToggle.dataset.paused = String(isPaused());
-      motionToggle.querySelector('span').textContent = isPaused() ? texts[lang].motionResume : texts[lang].motionLabel;
-      if (document.hidden) return;
-      draw();
-      if (!isPaused()) frame = setTimeout(tick, 50);
+      motionToggle.dataset.paused = String(paused);
+      motionToggle.querySelector('span').textContent = paused ? texts[lang].motionResume : texts[lang].motionLabel;
+    }
+    function syncSavedMotion() {
+      try { manuallyPaused = localStorage.getItem(motionKey) === 'true'; } catch {}
+      syncMotion();
     }
     motionToggle.addEventListener('click', () => {
       manuallyPaused = !manuallyPaused;
       try { localStorage.setItem(motionKey, String(manuallyPaused)); } catch {}
       syncMotion();
     });
-    function resizeCanvas() {
-      const width = Math.max(1, innerWidth), height = Math.max(1, innerHeight);
-      if (canvas.width === width && canvas.height === height && particles.length) return;
-      canvas.width = width;
-      canvas.height = height;
-      const count = Math.min(100, Math.max(28, Math.round(width * height / 16000)));
-      particles = Array.from({length:count}, (_, i) => ({
-        x:Math.random() * width, y:Math.random() * height,
-        bit:i % 2 ? '1' : '0', opacity:.25 + Math.random() * .5,
-        color:i % 3 === 0 ? '#ba9aff' : '#38ddf8', speed:.2 + Math.random() * .5
-      }));
-      syncMotion();
-    }
-    window.addEventListener('resize', resizeCanvas, {passive:true});
     document.addEventListener('visibilitychange', syncMotion);
-      function syncSavedMotion(){try{manuallyPaused=localStorage.getItem(motionKey)==='true';}catch{}syncMotion();}
-      window.addEventListener('pageshow',syncSavedMotion);
-      window.addEventListener('storage',event=>{if(event.key===motionKey)syncSavedMotion();});
+    window.addEventListener('pageshow', syncSavedMotion);
+    window.addEventListener('storage', event => { if (event.key === motionKey) syncSavedMotion(); });
     if (motion.addEventListener) motion.addEventListener('change', syncMotion);
-    else if (motion.addListener) motion.addListener(syncMotion);
-    resizeCanvas();
+    else motion.addListener(syncMotion);
+    syncSavedMotion();
+
+    const tracks = [52, 86].map((duration, layer) => {
+      const track = document.createElement('div');
+      track.className = 'binary-track';
+      track.style.setProperty('--fall-time', duration + 's');
+      for (let index = 0; index < 24; index++) {
+        const bit = document.createElement('span');
+        bit.textContent = String((index + layer) % 2);
+        bit.style.left = `${Math.random() * 98}%`;
+        const height = Math.random() * 50;
+        bit.style.top = `${height}%`;
+        bit.style.setProperty('--binary-color', index % 3 === 0 ? '#ba9aff' : '#38ddf8');
+        bit.style.setProperty('--binary-opacity', .25 + Math.random() * .5);
+        const duplicate = bit.cloneNode(true);
+        duplicate.style.top = `${height + 50}%`;
+        track.append(bit, duplicate);
+      }
+      return track;
+    });
+    field.append(...tracks);
   }
-
-  
-
 
   // V16.4 FINAL: generate CV from the current website content.
 
@@ -2696,7 +2813,7 @@ const texts = {
 
     add('h2', t.cvProjects, page2);
 
-    // Preserve all nine projects, even if a filter is active.
+    // Include all projects, even if a filter is active.
 
     for (const card of cards) {
 

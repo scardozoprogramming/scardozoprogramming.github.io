@@ -173,7 +173,10 @@ main:focus-visible, main [tabindex="-1"]:focus-visible { outline:3px solid var(-
 @media(max-width:760px){.footer a{width:min(100%,340px)}}
 .mini-court span {width:clamp(22px,6vw,28px);height:clamp(22px,6vw,28px);font-size:clamp(10px,2.4vw,12px)}
 .visit-card:focus-visible {outline-offset:4px}
+.module-evidence img{display:block;width:100%;height:auto;border-radius:8px;margin:.6rem 0;border:1px solid var(--line)}
+.module-evidence{min-width:0}
 </style>
+<link rel="stylesheet" href="../../case-guide.css">
 </head>
 <body>
 <canvas id="binaryCanvas" aria-hidden="true">
@@ -182,7 +185,7 @@ main:focus-visible, main [tabindex="-1"]:focus-visible { outline:3px solid var(-
 <header class="site-header">
 <div class="container header-inner">
 <a aria-label="SCARDOZO PROGRAMMING Santiago Cardozo Botero — back to portfolio" class="brand" data-i18n-aria="brandAria" href="../../index.html#projects">
-<img alt="" height="128" src="../../Picture/SCARDOZO_avatar_con_detalles_transparente.png" srcset="../../Picture/SCARDOZO_avatar_web_128.png" decoding="async" width="128"/>
+<img alt="" height="128" src="../../Picture/SCARDOZO_avatar_web_128.webp" srcset="../../Picture/SCARDOZO_avatar_web_128.png" decoding="async" width="128"/>
 <span>
 <strong>SCARDOZO PROGRAMMING</strong>
 <small>Santiago Cardozo Botero</small>
@@ -202,7 +205,7 @@ main:focus-visible, main [tabindex="-1"]:focus-visible { outline:3px solid var(-
 <div class="panel hero-copy">
 <p class="eyebrow" data-i18n="heroEyebrow" >WEB DEVELOPMENT · CASE STUDY</p>
 <h1 id="heroTitle">Volley Beach Santi</h1>
-<p class="hero-subtitle" data-i18n="heroSubtitle" >Interactive training and tournament tools</p>
+<p class="hero-subtitle" data-i18n="heroSubtitle" >Interactive Beach Volleyball Training &amp; Tournament Management Platform</p>
 <p class="lead" data-i18n="heroText" >Beach volleyball 2v2 tactics, animated positioning, tournament generation and live scoring in a responsive web app.</p>
 <div class="actions">
 <a class="button primary" href="site/index.html" data-i18n="openTraining">Open training app</a>
@@ -221,12 +224,34 @@ main:focus-visible, main [tabindex="-1"]:focus-visible { outline:3px solid var(-
 </div>
 <figure class="panel hero-image">
 <div class="shot media">
-<img src="site/assets/hero-beach-volley.png" srcset="site/assets/hero-beach-volley-preview.webp" width="960" height="512" alt="Original Volley Beach Santi project illustration" data-i18n-alt="heroAlt" fetchpriority="high" decoding="async">
+<img src="site/assets/hero-beach-volley-preview.webp" width="960" height="512" alt="Original Volley Beach Santi project illustration" data-i18n-alt="heroAlt" fetchpriority="high" decoding="async">
 </div>
 <figcaption><span data-i18n="heroCaption">Original visual resource from the project.</span>
 <a class="button ghost zoom-link" id="zoomCover" href="site/assets/hero-beach-volley.png" data-i18n="zoomCover">Enlarge illustration</a></figcaption>
 </figure>
 </section>
+<div class="case-guide">
+  <div class="case-guide-content" lang="en" data-case-locale="en">
+    <h2>My contribution</h2>
+    <p>I built the interactive training interface and the competition tools. The screenshots link to the training, tournament, Americano, league and scoreboard modules.</p>
+    <ul class="case-guide-links">
+        <li><a href="#context">Context</a></li>
+        <li><a href="#scope">Role and credits</a></li>
+        <li><a href="#technical">Implementation</a></li>
+        <li><a href="#demo">Evidence</a></li>
+    </ul>
+  </div>
+  <div class="case-guide-content" lang="es" data-case-locale="es">
+    <h2>Mi aportación</h2>
+    <p>Desarrollé la interfaz de entrenamiento interactivo y las herramientas de competición. Las capturas enlazan a los módulos de entrenamiento, torneos, Americano, liga y marcador.</p>
+    <ul class="case-guide-links">
+        <li><a href="#context">Contexto</a></li>
+        <li><a href="#scope">Rol y autoría</a></li>
+        <li><a href="#technical">Implementación</a></li>
+        <li><a href="#demo">Evidencias</a></li>
+    </ul>
+  </div>
+</div>
 <section class="section" id="case-study" tabindex="-1" aria-labelledby="overviewTitle">
 <div class="section-heading">
 <p class="eyebrow" data-i18n="overviewEyebrow" >01 / PROJECT OVERVIEW</p>
@@ -393,23 +418,37 @@ main:focus-visible, main [tabindex="-1"]:focus-visible { outline:3px solid var(-
 <section class="section" id="demo" tabindex="-1" aria-labelledby="demoTitle">
 <div class="section-heading">
 <p class="eyebrow" data-i18n="statusEyebrow" >06 / EXPLORE THE PROJECT</p>
-<h2 data-i18n="statusTitle" id="demoTitle">Explore the prototype</h2>
+<h2 data-i18n="statusTitle" id="demoTitle">Explore the platform</h2>
 </div>
-<p data-i18n="statusText" >Explore the two original prototype pages: training and tournament tools.</p>
+<p data-i18n="statusText">Open the training and competition modules from their current interfaces.</p>
 <div class="visit-grid spaced-grid">
-<a class="visit-card" href="site/index.html">
-<div class="visit-top" aria-hidden="true"><span class="visit-icon"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14"/><circle cx="7" cy="9" r="1"/><circle cx="9" cy="15" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="17" cy="15" r="1"/></svg></span><span class="micro">01</span></div>
-<h3 data-i18n="demoTrainingTitle" >Training application</h3>
-<p data-i18n="demoTrainingText" >Explore the tactical guide, movement phases and animated positioning.</p>
-<span class="open" data-i18n="openTraining" >Open training app</span>
-</a>
-<a class="visit-card" href="site/torneo.html">
-<div class="visit-top" aria-hidden="true"><span class="visit-icon"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M12 9v11M6 13h3M15 13h3M6 16h3M15 16h3"/></svg></span><span class="micro">02</span></div>
-<h3 data-i18n="demoTournamentTitle" >Tournament and scoreboard</h3>
-<p data-i18n="demoTournamentText" >Explore team setup, tournament generation and score controls.</p>
-<span class="open" data-i18n="openTournament" >Open tournament tools</span>
-</a>
+<article class="card module-evidence"><h3 data-i18n="module_entrenamiento">Interactive training</h3>
+<img src="evidence/entrenamiento-1440.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Interactive training" data-i18n-alt="module_entrenamiento">
+<p data-i18n="module_entrenamiento_text">Animated 2v2 tactics for reception, setting, attack, blocking and defence. Step through plays, change playback speed and show movement paths.</p>
+<a class="button ghost" href="site/index.html#entrenar" data-i18n="module_entrenamiento_link">Open interactive training</a></article>
+<article class="card module-evidence"><h3 data-i18n="module_parejas">Fixed-pair tournaments</h3>
+<img src="evidence/parejas-1440.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Fixed-pair tournaments" data-i18n-alt="module_parejas">
+<p data-i18n="module_parejas_text">Generate groups and matches, enter scores and advance qualifying pairs to knockout rounds and the podium. The format guide also explains formats that the generator does not offer.</p>
+<a class="button ghost" href="site/torneo.html" data-i18n="module_parejas_link">Open fixed-pair tournaments</a></article>
+<article class="card module-evidence"><h3 data-i18n="module_americano">Americano and Open Play</h3>
+<img src="evidence/americano-1440.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Americano and Open Play" data-i18n-alt="module_americano">
+<p data-i18n="module_americano_text">Register players, manage court availability and rotate partners. Review individual rankings, match history and partner compatibility. The module exports XLSX and JSON backups.</p>
+<a class="button ghost" href="site/americano/jugar.html" data-i18n="module_americano_link">Open americano and open play</a></article>
+<article class="card module-evidence"><h3 data-i18n="module_rotacion">Mixed Americano · fixed rotation</h3>
+<img src="evidence/rotacion-1440.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Mixed Americano · fixed rotation" data-i18n-alt="module_rotacion">
+<p data-i18n="module_rotacion_text">Set participants and courts, review a seeded draw and confirm the schedule. Availability changes recalculate upcoming rounds while preserving rounds already started or completed.</p>
+<a class="button ghost" href="site/americano/rotacion/index.html" data-i18n="module_rotacion_link">Open mixed americano · fixed rotation</a></article>
+<article class="card module-evidence"><h3 data-i18n="module_liga">Team league</h3>
+<img src="evidence/liga-1440.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Team league" data-i18n-alt="module_liga">
+<p data-i18n="module_liga_text">Manage club rosters, starting pairs and substitutes. Record encounters, sets and substitutions, then review the collective result.</p>
+<a class="button ghost" href="site/liga.html" data-i18n="module_liga_link">Open team league</a></article>
+<article class="card module-evidence"><h3 data-i18n="module_marcador">Live scoreboard</h3>
+<img src="evidence/marcador-1440.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Live scoreboard" data-i18n-alt="module_marcador">
+<p data-i18n="module_marcador_text">Track points, sets and side changes. Undo points and review the match history under the selected set format.</p>
+<a class="button ghost" href="site/torneo.html#marcador" data-i18n="module_marcador_link">Open live scoreboard</a></article>
 </div>
+<h3 data-i18n="moduleArchitecture">Architecture and local data</h3>
+<p data-i18n="moduleArchitectureText">The static frontend separates court animation, tournament rules and league state. Generators turn player and court configuration into fixtures. Scores feed standings and knockout progress. Competition modules save their state in browser storage, tied to the site origin. Use the export controls to move or back up a session.</p>
 <div class="actions demo-actions">
 <a class="button ghost" href="site/torneo.html#marcador" data-i18n="openScoreboard">Open scoreboard directly</a>
 <a class="button ghost" href="../../index.html#projects" data-i18n="backPortfolio">Back to projects</a>
@@ -419,7 +458,7 @@ main:focus-visible, main [tabindex="-1"]:focus-visible { outline:3px solid var(-
 <footer class="footer">
 <div class="container">
 <a aria-label="SCARDOZO PROGRAMMING — homepage" data-i18n-aria="footerAria" href="../../index.html">
-<img alt="" class="footer-logo" decoding="async" height="341" loading="lazy" src="../../Picture/Isologo_scardozo_programming_transparente.png" srcset="../../Picture/SCARDOZO_isologo_web_1024.webp" width="1024"/>
+<img alt="" class="footer-logo" decoding="async" height="341" loading="lazy" src="../../Picture/SCARDOZO_isologo_web_1024.webp" width="1024"/>
 <span class="footer-fallback" hidden="">SCARDOZO PROGRAMMING</span>
 </a>
 <p>© <span id="year">2026</span> Santiago Cardozo Botero · SCARDOZO PROGRAMMING</p>
@@ -490,9 +529,29 @@ const texts = {
     "mockToolsHeading": "Match Tools",
     "mockToolsText": "Groups, brackets, score controls and side-change reminders.",
     "statusEyebrow": "06 / EXPLORE THE PROJECT",
-    "statusTitle": "Explore the prototype",
-    "statusText": "Explore the two original prototype pages: training and tournament tools.",
-    "heroSubtitle": "Interactive training and tournament tools",
+    "statusTitle": "Explore the platform",
+    "statusText": "Open the training and competition modules from their current interfaces.",
+    "heroSubtitle": "Interactive Beach Volleyball Training & Tournament Management Platform",
+    "moduleArchitecture": "Architecture and local data",
+    "moduleArchitectureText": "The static frontend separates court animation, tournament rules and league state. Generators turn player and court configuration into fixtures. Scores feed standings and knockout progress. Competition modules save their state in browser storage, tied to the site origin. Use the export controls to move or back up a session.",
+    "module_entrenamiento": "Interactive training",
+    "module_entrenamiento_text": "Animated 2v2 tactics for reception, setting, attack, blocking and defence. Step through plays, change playback speed and show movement paths.",
+    "module_entrenamiento_link": "Open: Interactive training",
+    "module_parejas": "Fixed-pair tournaments",
+    "module_parejas_text": "Generate groups and matches, enter scores and advance qualifying pairs to knockout rounds and the podium. The format guide also explains formats that the generator does not offer.",
+    "module_parejas_link": "Open: Fixed-pair tournaments",
+    "module_americano": "Americano and Open Play",
+    "module_americano_text": "Register players, manage court availability and rotate partners. Review individual rankings, match history and partner compatibility. The module exports XLSX and JSON backups.",
+    "module_americano_link": "Open: Americano and Open Play",
+    "module_rotacion": "Mixed Americano · fixed rotation",
+    "module_rotacion_text": "Set participants and courts, review a seeded draw and confirm the schedule. Availability changes recalculate upcoming rounds while preserving rounds already started or completed.",
+    "module_rotacion_link": "Open: Mixed Americano · fixed rotation",
+    "module_liga": "Team league",
+    "module_liga_text": "Manage club rosters, starting pairs and substitutes. Record encounters, sets and substitutions, then review the collective result.",
+    "module_liga_link": "Open: Team league",
+    "module_marcador": "Live scoreboard",
+    "module_marcador_text": "Track points, sets and side changes. Undo points and review the match history under the selected set format.",
+    "module_marcador_link": "Open: Live scoreboard",
     "evidenceNote": "These diagrams explain the documented features; they are not application screenshots. Open the prototype to explore the actual interfaces.",
     "metricNote": "Figures describe the scope stated in the original project, not measured usage or performance.",
     "skip": "Skip to content",
@@ -590,9 +649,29 @@ const texts = {
     "mockToolsHeading": "Herramientas de partido",
     "mockToolsText": "Grupos, eliminatorias, controles de puntuación y recordatorios de cambio de lado.",
     "statusEyebrow": "06 / EXPLORA EL PROYECTO",
-    "statusTitle": "Explora el prototipo",
-    "statusText": "Explora las dos páginas originales del prototipo: entrenamiento y herramientas de torneo.",
-    "heroSubtitle": "Entrenamiento interactivo y herramientas de torneo",
+    "statusTitle": "Explora la plataforma",
+    "statusText": "Abre los módulos de entrenamiento y competición desde sus interfaces actuales.",
+    "heroSubtitle": "Plataforma interactiva de entrenamiento y gestión de torneos de vóley playa",
+    "moduleArchitecture": "Arquitectura y datos locales",
+    "moduleArchitectureText": "El frontend estático separa la animación de pista, las reglas de torneo y el estado de liga. Los generadores convierten la configuración de jugadores y pistas en un calendario. Los resultados alimentan las clasificaciones y los cruces. Los módulos de competición guardan su estado en el navegador, ligado al origen del sitio. Usa las exportaciones para mover o respaldar una sesión.",
+    "module_entrenamiento": "Entrenamiento interactivo",
+    "module_entrenamiento_text": "Tácticas 2v2 animadas de recepción, colocación, ataque, bloqueo y defensa. Recorre las jugadas paso a paso, ajusta la velocidad y muestra los desplazamientos.",
+    "module_entrenamiento_link": "Abrir: Entrenamiento interactivo",
+    "module_parejas": "Torneos de parejas fijas",
+    "module_parejas_text": "Genera grupos y partidos, anota resultados y lleva a las parejas clasificadas a eliminatorias y al podio. La guía también explica formatos que el generador no ofrece.",
+    "module_parejas_link": "Abrir: Torneos de parejas fijas",
+    "module_americano": "Americano y Open Play",
+    "module_americano_text": "Registra jugadores, gestiona la disponibilidad de pistas y rota compañeros. Consulta la clasificación individual, el historial y la compatibilidad entre parejas. El módulo exporta XLSX y copias JSON.",
+    "module_americano_link": "Abrir: Americano y Open Play",
+    "module_rotacion": "Americano mixto · rotación fija",
+    "module_rotacion_text": "Configura participantes y pistas, revisa un sorteo con semilla y confirma el calendario. Los cambios de disponibilidad recalculan las rondas futuras y conservan las iniciadas o terminadas.",
+    "module_rotacion_link": "Abrir: Americano mixto · rotación fija",
+    "module_liga": "Liga por equipos",
+    "module_liga_text": "Gestiona plantillas, parejas titulares y suplentes. Registra encuentros, sets y sustituciones y consulta el resultado colectivo.",
+    "module_liga_link": "Abrir: Liga por equipos",
+    "module_marcador": "Marcador en directo",
+    "module_marcador_text": "Controla puntos, sets y cambios de lado. Deshaz puntos y revisa el historial según el formato de set elegido.",
+    "module_marcador_link": "Abrir: Marcador en directo",
     "evidenceNote": "Estos esquemas explican las funciones descritas; no son capturas de la aplicación. Abre el prototipo para consultar las interfaces reales.",
     "metricNote": "Las cifras describen el alcance indicado en el proyecto original, no métricas de uso o rendimiento.",
     "skip": "Saltar al contenido",

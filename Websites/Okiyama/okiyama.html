@@ -123,6 +123,7 @@
     .dialog-loading {padding:24px;text-align:center}
     .visit-card:focus-visible {outline-offset:4px}
   </style>
+<link rel="stylesheet" href="../../case-guide.css">
 </head>
 <body>
   <canvas aria-hidden="true" id="binaryCanvas"></canvas>
@@ -130,7 +131,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="../../index.html#projects">
-        <img src="../../Picture/SCARDOZO_avatar_con_detalles_transparente.png" srcset="../../Picture/SCARDOZO_avatar_web_64.webp 64w, ../../Picture/SCARDOZO_avatar_web_128.webp 128w" sizes="(max-width:760px) 39px, 52px" decoding="async" width="128" height="128" alt="">
+        <img src="../../Picture/SCARDOZO_avatar_web_128.webp" srcset="../../Picture/SCARDOZO_avatar_web_64.webp 64w, ../../Picture/SCARDOZO_avatar_web_128.webp 128w" sizes="(max-width:760px) 39px, 52px" decoding="async" width="128" height="128" alt="">
         <span><strong>SCARDOZO PROGRAMMING</strong><small>Santiago Cardozo Botero</small></span>
       </a>
       <nav class="header-actions" aria-label="Case study navigation" data-aria-t="navAria">
@@ -167,7 +168,29 @@
       <div class="fact"><b data-t="factStatus">Project status</b><span data-t="factStatusValue">Maintenance version · checkout integration pending</span></div>
     </div>
 
-    <section class="section" id="overview" tabindex="-1" aria-labelledby="overviewTitle">
+    <div class="case-guide">
+  <div class="case-guide-content" lang="en" data-case-locale="en">
+    <h2>My contribution</h2>
+    <p>I improved the existing shopping journeys from product browsing through the cart and contact. The comparison documents the visual changes with screenshots.</p>
+    <ul class="case-guide-links">
+        <li><a href="#overview">Context</a></li>
+        <li><a href="#scope">Role and credits</a></li>
+        <li><a href="#implementation">Implementation</a></li>
+        <li><a href="#comparison">Evidence</a></li>
+    </ul>
+  </div>
+  <div class="case-guide-content" lang="es" data-case-locale="es">
+    <h2>Mi aportación</h2>
+    <p>Mejoré los recorridos de compra de la web existente, desde la consulta de productos hasta el carrito y el contacto. La comparativa documenta la evolución visual con capturas.</p>
+    <ul class="case-guide-links">
+        <li><a href="#overview">Contexto</a></li>
+        <li><a href="#scope">Rol y autoría</a></li>
+        <li><a href="#implementation">Implementación</a></li>
+        <li><a href="#comparison">Evidencias</a></li>
+    </ul>
+  </div>
+</div>
+<section class="section" id="overview" tabindex="-1" aria-labelledby="overviewTitle">
       <div class="section-heading"><p class="eyebrow" data-t="overviewNo">01 / PROJECT CONTEXT</p><h2 id="overviewTitle" data-t="overviewTitle">What I received and what I contributed.</h2><p data-t="overviewIntro">The goal was to improve the existing shopping experience while preserving the company's visual identity.</p></div>
       <div class="two-up">
         <article class="content-card"><span class="micro" data-t="contextBefore">STARTING POINT</span><h3 data-t="contextBeforeTitle">Existing company website</h3><p data-t="contextBeforeText">Okiyama already had its brand and product content. The shopping journey needed clearer navigation, stronger visual consistency and more complete cart interactions.</p></article>
@@ -239,7 +262,7 @@
 
     <section class="section closing" id="outcome" tabindex="-1" aria-labelledby="outcomeTitle"><p class="eyebrow" data-t="outcomeNo">06 / OUTCOME AND ATTRIBUTION</p><h2 id="outcomeTitle" data-t="outcomeTitle">Project outcome and current scope.</h2><p data-t="outcomeText">The available version documents my frontend and UX/UI contributions to Okiyama. The company brand and products remain the property of their respective owners. No measured sales or usability gains are claimed.</p><div class="actions"><a class="button primary" href="site/index.html" data-t="endWebsite">Explore website →</a><a class="button ghost" href="../../index.html#projects" data-t="endBack">Back to my projects</a></div></section>
   </main>
-  <footer class="footer"><div class="container"><a href="../../index.html" aria-label="SCARDOZO PROGRAMMING — homepage" data-aria-t="footerAria"><img class="footer-logo" src="../../Picture/Isologo_scardozo_programming_transparente.png" srcset="../../Picture/SCARDOZO_isologo_web_1024.webp" width="1024" height="341" loading="lazy" decoding="async" alt="" ><span class="footer-fallback" hidden>SCARDOZO PROGRAMMING</span></a><p>© <span id="year">2026</span> Santiago Cardozo Botero · SCARDOZO PROGRAMMING</p></div></footer>
+  <footer class="footer"><div class="container"><a href="../../index.html" aria-label="SCARDOZO PROGRAMMING — homepage" data-aria-t="footerAria"><img class="footer-logo" src="../../Picture/SCARDOZO_isologo_web_1024.webp" width="1024" height="341" loading="lazy" decoding="async" alt="" ><span class="footer-fallback" hidden>SCARDOZO PROGRAMMING</span></a><p>© <span id="year">2026</span> Santiago Cardozo Botero · SCARDOZO PROGRAMMING</p></div></footer>
   <dialog class="image-dialog" id="imageDialog" aria-labelledby="dialogTitle">
     <div class="dialog-bar"><h2 id="dialogTitle" data-t="zoomTitle">Screenshot</h2><button class="button" id="closeDialog" type="button" data-t="zoomClose" autofocus>Close</button></div>
     <img class="dialog-image" id="dialogImage" alt="" decoding="async" hidden>
