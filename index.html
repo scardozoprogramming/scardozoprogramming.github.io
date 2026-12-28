@@ -1782,11 +1782,18 @@ main:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--focus
 
 <section id="collaborations" tabindex="-1" aria-labelledby="collaborationsHeading">
 <h2 id="collaborationsHeading" data-i18n="collaborationsJump">Templates &amp; collaborations</h2>
+<div class="cards">
 <article class="card">
-<h3 lang="en">Reusable Developer Portfolio Template — Matvei Shestakov</h3>
-<p data-i18n="matveiSummary">I built the original portfolio template, including its navigation, responsive layout and project structure. Matvei adapted it for his own work.</p>
-<a class="cta cta-subtle" href="Websites/MatveiCollaboration/index.html" data-i18n="matveiLink">View the Matvei collaboration</a>
+<figure class="project-media">
+<img src="Websites/MatveiCollaboration/matvei-portafolio.webp" alt="Homepage of Matvei Shestakov’s portfolio, adapted from the original template" data-i18n-alt="matveiCoverAlt" width="1200" height="675" loading="lazy" decoding="async">
+</figure>
+<div class="project-meta"><span class="project-category" data-i18n="matveiCategory">Portfolio template</span></div>
+<h3 id="matvei-title" data-i18n="matveiTitle">Reusable Developer Portfolio Template — Matvei Shestakov</h3>
+<p id="matvei-summary" class="muted" data-i18n="matveiSummary">Matvei adapted the template to present his own profile and projects.</p>
+<div id="matvei-role" class="project-tags"><span data-i18n="matveiRole">I built the navigation, responsive layout and project structure of the original template.</span></div>
+<a class="project-link" href="Websites/MatveiCollaboration/index.html" aria-labelledby="matvei-title matvei-action" aria-describedby="matvei-summary matvei-role"><span id="matvei-action" data-i18n="viewCaseStudy">View case study</span></a>
 </article>
+</div>
 </section>
 
 <section id="experience" tabindex="-1"
@@ -2008,8 +2015,11 @@ const texts = {
     "projectsIntro": "Explore all {count} projects. Select a specialty to see the relevant work.",
     "filterAll": "All projects",
     "collaborationsJump": "Templates & collaborations",
-    "matveiSummary": "I built the original portfolio template, including its navigation, responsive layout and project structure. Matvei adapted it for his own work.",
-    "matveiLink": "View the Matvei collaboration",
+    "matveiCategory": "Portfolio template",
+    "matveiTitle": "Reusable Developer Portfolio Template — Matvei Shestakov",
+    "matveiSummary": "Matvei adapted the template to present his own profile and projects.",
+    "matveiRole": "I built the navigation, responsive layout and project structure of the original template.",
+    "matveiCoverAlt": "Homepage of Matvei Shestakov’s portfolio, adapted from the original template",
     "valentinaAlt": "Desktop view of Valentina Agredo's portfolio",
     "valentinaDesc": "Bilingual portfolio with 20 graphic design projects and a sketchbook.",
     "valentinaRole": "I designed the information architecture and built the responsive interface.",
@@ -2168,8 +2178,11 @@ const texts = {
     "projectsIntro": "Explora los {count} proyectos. Selecciona una especialidad para ver los trabajos relacionados.",
     "filterAll": "Todos los proyectos",
     "collaborationsJump": "Plantillas y colaboraciones",
-    "matveiSummary": "Desarrollé la plantilla original del portafolio, incluida la navegación, la estructura de proyectos y el diseño adaptable. Matvei la personalizó para presentar su propio trabajo.",
-    "matveiLink": "Ver la colaboración con Matvei",
+    "matveiCategory": "Plantilla de portafolio",
+    "matveiTitle": "Plantilla reutilizable de portafolio — Matvei Shestakov",
+    "matveiSummary": "Matvei adaptó la plantilla para presentar su perfil y sus proyectos.",
+    "matveiRole": "Desarrollé la navegación, el diseño adaptable y la estructura de proyectos de la plantilla original.",
+    "matveiCoverAlt": "Portada del portafolio de Matvei Shestakov, adaptada a partir de la plantilla original",
     "valentinaAlt": "Portafolio de Valentina Agredo en escritorio",
     "valentinaDesc": "Portafolio bilingüe con 20 proyectos de diseño gráfico y un cuaderno de bocetos.",
     "valentinaRole": "Diseñé la arquitectura de información y desarrollé la interfaz adaptable.",
