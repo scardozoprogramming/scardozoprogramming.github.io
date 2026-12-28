@@ -11,32 +11,74 @@
 <meta property="og:title" content="Reusable Developer Portfolio Template — Matvei Shestakov">
 <meta property="og:description" content="Plantilla original de Santiago Cardozo Botero y adaptación posterior de Matvei Shestakov.">
 <meta property="og:url" content="https://scardozoprogramming.github.io/Websites/MatveiCollaboration/index.html">
-<meta property="og:image" content="https://scardozoprogramming.github.io/Picture/SCARDOZO_avatar_con_detalles_transparente.png">
+<meta property="og:image" content="https://scardozoprogramming.github.io/Websites/MatveiCollaboration/matvei-portafolio.webp">
+<meta property="og:image:alt" content="Captura del portafolio de Matvei Shestakov">
 <style>
 :root{color-scheme:dark;font:100%/1.6 system-ui;background:#080e1c;color:#edf5ff}*{box-sizing:border-box}body{max-width:70rem;margin:auto;padding:1rem;background:radial-gradient(ellipse at top left,#15304b,transparent 58%)}nav{display:flex;flex-wrap:wrap;gap:1rem}a{color:#7ce8ff}a:focus-visible{outline:3px solid #7ce8ff;outline-offset:3px}nav a,.button{display:inline-flex;align-items:center;min-height:44px}.button{padding:.35rem .85rem;border:1px solid #49627c;border-radius:.5rem}header,section{padding:clamp(1rem,3vw,2rem);background:#10192c;border:1px solid #40516b;border-radius:1rem;margin-block:1rem}h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.12;margin:.3em 0;overflow-wrap:anywhere}h2{color:#cdb6ff}p,li{max-width:72ch}.skip:not(:focus){position:absolute;clip-path:inset(50%);white-space:nowrap;overflow:hidden}
 </style>
+<style>
+.evidence-cover { margin: 0; }
+.evidence-cover img { display: block; width: 100%; height: auto; border: 1px solid #40516b; border-radius: .65rem; }
+.evidence-cover figcaption { margin-top: .5rem; color: #c1d0e4; }
+</style>
+<link rel="stylesheet" href="../../case-guide.css">
+<script defer src="../../case-language.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">Saltar al contenido</a>
-<nav aria-label="Navegación del caso"><a href="../../index.html#collaborations">SCARDOZO PROGRAMMING · Colaboraciones</a><a href="#english" lang="en">English</a></nav>
-<main id="main">
+<a class="case-skip" href="#main"><span data-case-locale="es">Saltar al contenido</span><span data-case-locale="en">Skip to content</span></a>
+<nav aria-label="Navegación del caso" data-case-aria-label-en="Case study navigation">
+  <a class="case-guide-brand" href="../../index.html#collaborations">
+    <img src="../../Picture/SCARDOZO_avatar_web_128.webp" width="44" height="44" alt="" decoding="async">
+    <span data-case-locale="es">SCARDOZO PROGRAMMING · Colaboraciones</span><span data-case-locale="en">SCARDOZO PROGRAMMING · Collaborations</span>
+  </a>
+  <a class="case-language-fallback" href="#english" lang="en">English</a>
+  <button id="langToggle" class="case-language-toggle" type="button" lang="en" hidden>English</button>
+</nav>
+<main id="main" tabindex="-1">
 <header>
-<p>PLANTILLAS Y COLABORACIONES</p>
-<h1 lang="en">Reusable Developer Portfolio Template — Matvei Shestakov</h1>
-<p>Compartí con Matvei Shestakov la plantilla de una versión anterior de mi portafolio. Matvei la personalizó después para presentar su propio perfil profesional.</p>
-<a class="button" href="https://motya03.github.io/PortfolioMatvei/index.html">Visitar la adaptación de Matvei</a>
+  <p><span data-case-locale="es">PLANTILLAS Y COLABORACIONES</span><span data-case-locale="en">TEMPLATES &amp; COLLABORATIONS</span></p>
+  <h1><span data-case-locale="es">Plantilla reutilizable de portafolio — Matvei Shestakov</span><span data-case-locale="en">Reusable Developer Portfolio Template — Matvei Shestakov</span></h1>
+  <p><span data-case-locale="es">Compartí la plantilla de una versión anterior de mi portafolio. Matvei la personalizó para presentar su perfil y sus proyectos.</span><span data-case-locale="en">I shared the template from an earlier version of my portfolio. Matvei customised it to present his own profile and projects.</span></p>
+  <a class="button" href="https://motya03.github.io/PortfolioMatvei/index.html"><span data-case-locale="es">Visitar la adaptación de Matvei</span><span data-case-locale="en">Visit Matvei’s adaptation</span></a>
 </header>
-<section>
-<h2>Mi aportación a la plantilla original</h2>
-<ul>
-<li>Desarrollé la estructura de la página y el recorrido entre el perfil y los proyectos.</li>
-<li>Diseñé la navegación y una distribución adaptable que reorganiza los bloques según el ancho de pantalla.</li>
-<li>Organicé los proyectos como unidades repetibles para poder incorporar trabajos y adaptar la presentación a otra identidad profesional.</li>
-</ul>
+
+<section class="case-guide" id="case-overview" aria-labelledby="contribution-title">
+  <h2 id="contribution-title"><span data-case-locale="es">Mi aportación</span><span data-case-locale="en">My contribution</span></h2>
+  <p><span data-case-locale="es">Desarrollé la estructura, la navegación y el diseño adaptable de la plantilla original, con bloques de proyecto reutilizables.</span><span data-case-locale="en">I built the structure, navigation and responsive layout of the original template, with reusable project blocks.</span></p>
+  <ul class="case-guide-links">
+    <li><a href="#context"><span data-case-locale="es">Contexto</span><span data-case-locale="en">Context</span></a></li>
+    <li><a href="#credits"><span data-case-locale="es">Rol y autoría</span><span data-case-locale="en">Role and credits</span></a></li>
+    <li><a href="#implementation"><span data-case-locale="es">Implementación</span><span data-case-locale="en">Implementation</span></a></li>
+    <li><a href="#evidence"><span data-case-locale="es">Evidencias</span><span data-case-locale="en">Evidence</span></a></li>
+  </ul>
 </section>
-<section>
-<h2>Autoría y alcance</h2>
-<p><strong>Santiago Cardozo Botero:</strong> desarrollo y estructura de la plantilla original. <strong>Matvei Shestakov:</strong> personalización posterior y contenido de su portafolio. Los videojuegos, las competencias y el perfil publicados corresponden a Matvei y a los colaboradores que él acredite.</p>
+
+<section id="context" aria-labelledby="context-title">
+  <h2 id="context-title"><span data-case-locale="es">Contexto</span><span data-case-locale="en">Context</span></h2>
+  <p><span data-case-locale="es">Matvei partió de la estructura de mi portafolio anterior para crear el suyo. El caso documenta cómo reutilizó la base para una identidad profesional distinta.</span><span data-case-locale="en">Matvei used the structure from my earlier portfolio as the basis for his own. This case documents how he reused that structure for a different professional identity.</span></p>
+</section>
+
+<section id="implementation" aria-labelledby="implementation-title">
+  <h2 id="implementation-title"><span data-case-locale="es">Implementación de la plantilla</span><span data-case-locale="en">Template implementation</span></h2>
+  <ul>
+    <li><span data-case-locale="es">Estructuré el recorrido entre el perfil y los proyectos y diseñé su navegación.</span><span data-case-locale="en">I structured the path between the profile and project sections and designed the navigation.</span></li>
+    <li><span data-case-locale="es">Creé una distribución adaptable que reorganiza los bloques según el ancho de pantalla.</span><span data-case-locale="en">I built a responsive layout that rearranges blocks according to the screen width.</span></li>
+    <li><span data-case-locale="es">Organicé los proyectos en bloques reutilizables para incorporar nuevos trabajos y adaptar su presentación.</span><span data-case-locale="en">I organised projects into reusable blocks to make it easier to add work and adapt its presentation.</span></li>
+  </ul>
+</section>
+
+<section id="evidence" aria-labelledby="evidence-title">
+  <h2 id="evidence-title"><span data-case-locale="es">Evidencias de la adaptación</span><span data-case-locale="en">Evidence from the adaptation</span></h2>
+  <figure class="evidence-cover">
+    <img src="matvei-portafolio.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Portada del portafolio público de Matvei, con su navegación, presentación y accesos a proyectos y contacto" data-case-alt-en="Matvei’s public portfolio homepage with navigation, profile introduction, and links to projects and contact">
+    <figcaption><span data-case-locale="es">Captura del portafolio público personalizado por Matvei Shestakov.</span><span data-case-locale="en">Screenshot of the public portfolio customised by Matvei Shestakov.</span></figcaption>
+  </figure>
+</section>
+
+<section id="credits" aria-labelledby="credits-title">
+  <h2 id="credits-title"><span data-case-locale="es">Autoría y créditos</span><span data-case-locale="en">Authorship and credits</span></h2>
+  <p><strong>Santiago Cardozo Botero:</strong> <span data-case-locale="es">desarrollo y estructura de la plantilla original.</span><span data-case-locale="en">development and structure of the original template.</span></p>
+  <p><strong>Matvei Shestakov:</strong> <span data-case-locale="es">personalización y contenido de su portafolio. Los videojuegos, las competencias y el perfil corresponden a Matvei y a los colaboradores que él acredita.</span><span data-case-locale="en">customisation and content of his portfolio. The games, skills and profile belong to Matvei and the collaborators he credits.</span></p>
 </section>
 <section id="english" lang="en">
 <h2>Original template and adaptation</h2>
