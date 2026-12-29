@@ -14,33 +14,126 @@
 <meta property="og:image" content="https://scardozoprogramming.github.io/Websites/MatveiCollaboration/matvei-portafolio.webp">
 <meta property="og:image:alt" content="Captura del portafolio de Matvei Shestakov">
 <style>
-:root{color-scheme:dark;font:100%/1.6 system-ui;background:#080e1c;color:#edf5ff}*{box-sizing:border-box}body{max-width:70rem;margin:auto;padding:1rem;background:radial-gradient(ellipse at top left,#15304b,transparent 58%)}nav{display:flex;flex-wrap:wrap;gap:1rem}a{color:#7ce8ff}a:focus-visible{outline:3px solid #7ce8ff;outline-offset:3px}nav a,.button{display:inline-flex;align-items:center;min-height:44px}.button{padding:.35rem .85rem;border:1px solid #49627c;border-radius:.5rem}header,section{padding:clamp(1rem,3vw,2rem);background:#10192c;border:1px solid #40516b;border-radius:1rem;margin-block:1rem}h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.12;margin:.3em 0;overflow-wrap:anywhere}h2{color:#cdb6ff}p,li{max-width:72ch}.skip:not(:focus){position:absolute;clip-path:inset(50%);white-space:nowrap;overflow:hidden}
-</style>
-<style>
-.evidence-cover { margin: 0; }
-.evidence-cover img { display: block; width: 100%; height: auto; border: 1px solid #40516b; border-radius: .65rem; }
-.evidence-cover figcaption { margin-top: .5rem; color: #c1d0e4; }
+:root { color-scheme: dark; --bg:#050a1a; --surface:#10192c; --text:#edf5ff;
+      --muted:#b7c8dc; --cyan:#38ddf8; --violet:#ba9aff; --ok:#52ed96;
+      --line:#30405c; --max:1180px; --radius:18px; --focus:#ffe09a; --nav-offset:110px; }
+*,*::before,*::after { box-sizing:border-box }
+html { scroll-behavior:smooth;scroll-padding-top:var(--nav-offset) }
+body { margin:0;min-width:0;color:var(--text);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 10% 0%,#102d44 0,transparent 38%),radial-gradient(ellipse at 95% 70%,#1f1639 0,transparent 44%),var(--bg) }
+a { color:inherit;text-decoration:none }
+button { font:inherit;color:inherit;cursor:pointer }
+img { display:block;max-width:100% }
+h1,h2,h3,p,figure { margin:0 }
+p { color:var(--muted);overflow-wrap:anywhere }
+h1,h2,h3 { line-height:1.2;text-wrap:balance;overflow-wrap:anywhere }
+h1 { font-size:clamp(2.1rem,4vw,3.3rem);letter-spacing:-.045em;text-wrap:wrap }
+h2 { font-size:clamp(1.65rem,3vw,2.4rem);letter-spacing:-.025em }
+h3 { font-size:1.18rem }
+:focus-visible { outline:3px solid var(--focus);outline-offset:4px }
+[hidden] { display:none!important }
+.skip { position:fixed;top:.5rem;left:.5rem;transform:translateY(-150%);z-index:100;padding:.8rem;background:var(--surface);border:2px solid var(--focus);border-radius:8px }
+.skip:focus { transform:none }
+.container { width:min(100%,var(--max));margin-inline:auto;padding-inline:clamp(16px,3vw,32px) }
+.site-header { position:sticky;top:10px;z-index:5;width:calc(min(100%,var(--max)) - 2 * clamp(16px,3vw,32px));margin:20px auto 0;border:1px solid var(--line);border-radius:var(--radius);background:rgba(8,15,32,.97);box-shadow:0 12px 32px #0005 }
+.header-inner { display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px }
+.brand { display:flex;align-items:center;gap:10px;min-width:0;border-radius:8px }
+.brand img { width:52px;height:52px;object-fit:contain;flex:none }
+.brand strong { display:block;font-size:.92rem;line-height:1.25;letter-spacing:.035em }
+.brand small { display:block;font-size:.78rem;color:var(--muted) }
+.brand:hover strong { color:var(--cyan) }
+.header-actions,.actions,.tags { display:flex;align-items:center;flex-wrap:wrap;gap:9px }
+.header-actions { gap:4px;justify-content:flex-end }
+.header-actions a { padding:8px 10px;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;color:var(--muted);font-size:.92rem;font-weight:650 }
+.header-actions a:hover,.header-actions a[aria-current="location"] { background:#1b2b44;color:var(--cyan) }
+.header-actions a[aria-current="location"] { box-shadow:inset 0 -2px 0 var(--cyan) }
+.button { display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:10px 16px;border:1px solid #536781;border-radius:10px;background:#172238;color:var(--text);font-size:.95rem;font-weight:650;line-height:1.4;transition:background .18s,border-color .18s }
+.button:hover { background:#223451;border-color:var(--cyan) }
+.button.primary { background:var(--cyan);border-color:var(--cyan);color:#061323 }
+.button.primary:hover { background:#94efff }
+.button.ghost { background:transparent }
+.button.ghost:hover { background:#223451 }
+.eyebrow { font-size:.82rem;font-weight:750;text-transform:uppercase;letter-spacing:.13em;color:var(--cyan);margin-bottom:12px }
+.hero { display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:center;padding-top:clamp(32px,5vw,56px) }
+.hero-copy { min-width:0;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start }
+.hero-copy .lead { font-size:1.04rem;max-width:59ch;margin-top:14px }
+.hero-copy .actions { margin-top:18px }
+.panel { background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden }
+.hero-image { align-self:center;display:flex;flex-direction:column;justify-content:center;padding:12px;box-shadow:0 18px 50px #0006;min-width:0 }
+.hero-image .media { border-radius:11px;width:100%;flex:none }
+.hero-image figcaption { padding:10px 4px 2px;font-size:.84rem;color:var(--muted) }
+.media { position:relative;display:grid;place-items:center;aspect-ratio:16/9;min-width:0;background:radial-gradient(ellipse at center,#1b2840,#080e1c 78%);overflow:hidden }
+.media img { position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center }
+.footer { margin:clamp(44px,6vw,72px) auto 0;text-align:center }
+.footer .container { padding-block:32px 18px;border-top:1px solid var(--line);padding-inline:0 }
+.footer-logo { width:min(100%,510px);height:auto;max-height:220px;object-fit:contain;margin:0 auto 16px }
+.footer p { font-size:.87rem }
+.footer { width:min(100%,var(--max));padding-inline:clamp(16px,3vw,32px) }
+.footer a { display:block;width:fit-content;max-width:100%;margin:auto;border-radius:8px }
+.section { margin-top:clamp(44px,6vw,72px); }
+.section > h2 { margin-bottom:16px; }
+.section .panel { padding:clamp(16px,3vw,24px); }
+.section .panel p + p, .evidence-actions { margin-top:12px; }
+.section .panel ul { margin:0; padding-inline-start:1.4rem; }
+html.case-localized main.container [id] { scroll-margin-top:0; }
+@media (max-width:980px) {
+  :root { --nav-offset:160px; }
+  .header-inner { flex-wrap:wrap; }
+  .header-actions { flex:1 1 100%; justify-content:center; border-top:1px solid var(--line); padding-top:6px; }
+  .hero { grid-template-columns:1fr; }
+  .hero-image { max-width:760px; width:100%; justify-self:center; }
+}
+@media (max-width:760px) {
+  :root { --nav-offset:16px; }
+  .site-header { position:relative; top:auto; margin-top:10px; }
+  .header-inner { gap:8px; padding:10px; }
+  .brand img { width:39px; height:39px; }
+  .header-actions { justify-content:flex-start; }
+  .header-actions a, .header-actions #langToggle { font-size:.88rem; padding:8px 6px; flex:1 1 auto; }
+  .hero { padding-top:30px; gap:22px; }
+  .hero-copy { padding:20px; }
+  .footer-logo { width:min(100%,340px); }
+}
+@media (max-height:500px) {
+  :root { --nav-offset:16px; }
+  .site-header { position:relative; top:auto; }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .button { transition:none; } }
 </style>
 <link rel="stylesheet" href="../../case-guide.css">
 <script defer src="../../case-language.js"></script>
 </head>
 <body>
 <a class="case-skip" href="#main"><span data-case-locale="es">Saltar al contenido</span><span data-case-locale="en">Skip to content</span></a>
-<nav aria-label="Navegación del caso" data-case-aria-label-en="Case study navigation">
-  <a class="case-guide-brand" href="../../index.html#collaborations">
-    <img src="../../Picture/SCARDOZO_avatar_web_128.webp" width="44" height="44" alt="" decoding="async">
-    <span data-case-locale="es">SCARDOZO PROGRAMMING · Colaboraciones</span><span data-case-locale="en">SCARDOZO PROGRAMMING · Collaborations</span>
+<header class="site-header">
+<div class="container header-inner">
+  <a class="brand" href="../../index.html#collaborations">
+    <img src="../../Picture/SCARDOZO_avatar_web_128.webp" width="128" height="128" alt="" decoding="async">
+    <span><strong>SCARDOZO PROGRAMMING</strong><small>Santiago Cardozo Botero</small></span>
   </a>
-  <a class="case-language-fallback" href="#english" lang="en">English</a>
-  <button id="langToggle" class="case-language-toggle" type="button" lang="en" hidden>English</button>
-</nav>
-<main id="main" tabindex="-1">
-<header>
-  <p><span data-case-locale="es">PLANTILLAS Y COLABORACIONES</span><span data-case-locale="en">TEMPLATES &amp; COLLABORATIONS</span></p>
-  <h1><span data-case-locale="es">Plantilla reutilizable de portafolio — Matvei Shestakov</span><span data-case-locale="en">Reusable Developer Portfolio Template — Matvei Shestakov</span></h1>
-  <p><span data-case-locale="es">Compartí la plantilla de una versión anterior de mi portafolio. Matvei la personalizó para presentar su perfil y sus proyectos.</span><span data-case-locale="en">I shared the template from an earlier version of my portfolio. Matvei customised it to present his own profile and projects.</span></p>
-  <a class="button" href="https://motya03.github.io/PortfolioMatvei/index.html"><span data-case-locale="es">Visitar la adaptación de Matvei</span><span data-case-locale="en">Visit Matvei’s adaptation</span></a>
+  <nav class="header-actions" aria-label="Navegación del caso" data-case-aria-label-en="Case study navigation">
+    <a class="button ghost" href="../../index.html#collaborations"><span data-case-locale="es">Volver a colaboraciones</span><span data-case-locale="en">Back to collaborations</span></a>
+    <a href="#case-overview"><span data-case-locale="es">Mi aportación</span><span data-case-locale="en">My contribution</span></a>
+    <a href="#evidence"><span data-case-locale="es">Evidencias</span><span data-case-locale="en">Evidence</span></a>
+    <a class="case-language-fallback" href="#english" lang="en">English</a>
+    <button id="langToggle" class="button" type="button" lang="en" hidden>English</button>
+  </nav>
+</div>
 </header>
+<main id="main" class="container" tabindex="-1">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="panel hero-copy">
+    <p class="eyebrow"><span data-case-locale="es">PLANTILLAS Y COLABORACIONES</span><span data-case-locale="en">TEMPLATES &amp; COLLABORATIONS</span></p>
+    <h1 id="hero-title"><span data-case-locale="es">Plantilla reutilizable de portafolio — Matvei Shestakov</span><span data-case-locale="en">Reusable Developer Portfolio Template — Matvei Shestakov</span></h1>
+    <p class="lead"><span data-case-locale="es">Compartí la plantilla de una versión anterior de mi portafolio. Matvei la personalizó para presentar su perfil y sus proyectos.</span><span data-case-locale="en">I shared the template from an earlier version of my portfolio. Matvei customised it to present his own profile and projects.</span></p>
+    <div class="actions">
+      <a class="button primary" href="https://motya03.github.io/PortfolioMatvei/index.html"><span data-case-locale="es">Visitar la adaptación de Matvei</span><span data-case-locale="en">Visit Matvei’s adaptation</span></a>
+    </div>
+  </div>
+  <figure class="panel hero-image">
+    <div class="media"><img src="matvei-portafolio.webp" width="1200" height="675" fetchpriority="high" decoding="async" alt="Portada del portafolio público de Matvei, con su navegación, presentación y accesos a proyectos y contacto" data-case-alt-en="Matvei’s public portfolio homepage with navigation, profile introduction, and links to projects and contact"></div>
+    <figcaption><span data-case-locale="es">Captura del portafolio público personalizado por Matvei Shestakov.</span><span data-case-locale="en">Screenshot of the public portfolio customised by Matvei Shestakov.</span></figcaption>
+  </figure>
+</section>
 
 <section class="case-guide" id="case-overview" aria-labelledby="contribution-title">
   <h2 id="contribution-title"><span data-case-locale="es">Mi aportación</span><span data-case-locale="en">My contribution</span></h2>
@@ -53,33 +146,33 @@
   </ul>
 </section>
 
-<section id="context" aria-labelledby="context-title">
+<section class="section" id="context" aria-labelledby="context-title">
   <h2 id="context-title"><span data-case-locale="es">Contexto</span><span data-case-locale="en">Context</span></h2>
-  <p><span data-case-locale="es">Matvei partió de la estructura de mi portafolio anterior para crear el suyo. El caso documenta cómo reutilizó la base para una identidad profesional distinta.</span><span data-case-locale="en">Matvei used the structure from my earlier portfolio as the basis for his own. This case documents how he reused that structure for a different professional identity.</span></p>
+  <div class="panel"><p><span data-case-locale="es">Matvei partió de la estructura de mi portafolio anterior para crear el suyo. El caso documenta cómo reutilizó la base para una identidad profesional distinta.</span><span data-case-locale="en">Matvei used the structure from my earlier portfolio as the basis for his own. This case documents how he reused that structure for a different professional identity.</span></p></div>
 </section>
 
-<section id="implementation" aria-labelledby="implementation-title">
+<section class="section" id="implementation" aria-labelledby="implementation-title">
   <h2 id="implementation-title"><span data-case-locale="es">Implementación de la plantilla</span><span data-case-locale="en">Template implementation</span></h2>
-  <ul>
+  <div class="panel"><ul>
     <li><span data-case-locale="es">Estructuré el recorrido entre el perfil y los proyectos y diseñé su navegación.</span><span data-case-locale="en">I structured the path between the profile and project sections and designed the navigation.</span></li>
     <li><span data-case-locale="es">Creé una distribución adaptable que reorganiza los bloques según el ancho de pantalla.</span><span data-case-locale="en">I built a responsive layout that rearranges blocks according to the screen width.</span></li>
     <li><span data-case-locale="es">Organicé los proyectos en bloques reutilizables para incorporar nuevos trabajos y adaptar su presentación.</span><span data-case-locale="en">I organised projects into reusable blocks to make it easier to add work and adapt its presentation.</span></li>
-  </ul>
+  </ul></div>
 </section>
 
-<section id="evidence" aria-labelledby="evidence-title">
+<section class="section" id="evidence" aria-labelledby="evidence-title">
   <h2 id="evidence-title"><span data-case-locale="es">Evidencias de la adaptación</span><span data-case-locale="en">Evidence from the adaptation</span></h2>
-  <figure class="evidence-cover">
-    <img src="matvei-portafolio.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Portada del portafolio público de Matvei, con su navegación, presentación y accesos a proyectos y contacto" data-case-alt-en="Matvei’s public portfolio homepage with navigation, profile introduction, and links to projects and contact">
-    <figcaption><span data-case-locale="es">Captura del portafolio público personalizado por Matvei Shestakov.</span><span data-case-locale="en">Screenshot of the public portfolio customised by Matvei Shestakov.</span></figcaption>
-  </figure>
+  <div class="panel">
+    <p><span data-case-locale="es">La captura muestra cómo Matvei aplicó su identidad visual a la plantilla. Puedes abrirla a tamaño completo o recorrer el portafolio publicado desde la portada del caso.</span><span data-case-locale="en">The screenshot shows how Matvei applied his visual identity to the template. Open it at full size or explore the live portfolio from the case study introduction.</span></p>
+    <div class="actions evidence-actions"><a class="button ghost" href="matvei-portafolio.webp"><span data-case-locale="es">Abrir captura a tamaño completo</span><span data-case-locale="en">Open full-size screenshot</span></a></div>
+  </div>
 </section>
 
-<section id="credits" aria-labelledby="credits-title">
+<section class="section" id="credits" aria-labelledby="credits-title">
   <h2 id="credits-title"><span data-case-locale="es">Autoría y créditos</span><span data-case-locale="en">Authorship and credits</span></h2>
-  <p><strong>Santiago Cardozo Botero:</strong> <span data-case-locale="es">desarrollo y estructura de la plantilla original.</span><span data-case-locale="en">development and structure of the original template.</span></p>
+  <div class="panel"><p><strong>Santiago Cardozo Botero:</strong> <span data-case-locale="es">desarrollo y estructura de la plantilla original.</span><span data-case-locale="en">development and structure of the original template.</span></p>
   <p><strong>Matvei Shestakov:</strong> <span data-case-locale="es">personalización y contenido de su portafolio. Los videojuegos, las competencias y el perfil corresponden a Matvei y a los colaboradores que él acredita.</span><span data-case-locale="en">customisation and content of his portfolio. The games, skills and profile belong to Matvei and the collaborators he credits.</span></p>
-</section>
+</div></section>
 <section id="english" lang="en">
 <h2>Original template and adaptation</h2>
 <p>I built and shared the template from an earlier version of my developer portfolio. My contribution covers the page structure, navigation between the profile and project sections, responsive layout and reusable project blocks. Those blocks made it possible to present a different professional identity within the same basic structure.</p>
@@ -87,5 +180,13 @@
 <a class="button" href="https://motya03.github.io/PortfolioMatvei/index.html">Visit Matvei’s adaptation</a>
 </section>
 </main>
+<footer class="footer">
+  <div class="container">
+    <a href="../../index.html#collaborations" aria-label="SCARDOZO PROGRAMMING · Volver a colaboraciones" data-case-aria-label-en="SCARDOZO PROGRAMMING · Back to collaborations">
+      <img class="footer-logo" src="../../Picture/SCARDOZO_isologo_web_1024.webp" width="1024" height="341" loading="lazy" decoding="async" alt="">
+    </a>
+    <p>Santiago Cardozo Botero · SCARDOZO PROGRAMMING</p>
+  </div>
+</footer>
 </body>
 </html>
